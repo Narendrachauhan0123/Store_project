@@ -1,11 +1,17 @@
 "use client";
 
+import { PopularProduct } from "interfaces";
 import React, { useState } from "react";
 import ProductDesc from "./productDesc";
 import Review from "./review";
 import SubmitReview from "./submitReview";
 
-const DescReview = ({ data, submit }: any) => {
+type TDescReview = {
+  data: PopularProduct;
+  submit: any;
+};
+
+const DescReview = ({ data, submit }: TDescReview) => {
   const [activeTab, setActiveTab] = useState("1");
 
   const handleTabChange = (key: any) => {
@@ -14,8 +20,7 @@ const DescReview = ({ data, submit }: any) => {
 
   return (
     <div className="mt-15 ">
-    <div className=" text-lg font-medium text-center text-gray-600     mb-6">
-     
+      <div className=" text-lg font-medium text-center  text-gray-600 mb-6">
         <ul className="flex flex-wrap -mb-px">
           <li className="me-2">
             <div
@@ -47,7 +52,7 @@ const DescReview = ({ data, submit }: any) => {
       <div className="tab-content">
         {activeTab === "1" && <ProductDesc data={data} />}
         {activeTab === "2" && <Review />}
-        {activeTab === "3" && <SubmitReview data={data} onSubmit={submit} />}
+        {activeTab === "3" && <SubmitReview onSubmit={submit} />}
       </div>
     </div>
   );

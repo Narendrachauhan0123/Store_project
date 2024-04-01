@@ -8,7 +8,7 @@ const ProductDesc = (data: any) => {
   // console.log(data)
 
   return (
-    <div className="rounded-lg border p-10 shadow">
+    <div className="rounded-lg border p-10 box-shadow">
       {data ? (
         <CustomCard
           type="content"

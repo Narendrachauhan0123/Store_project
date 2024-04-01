@@ -13,7 +13,7 @@ function SampleNextArrow(props: any) {
   const { className, style, onClick } = props
   return (
     <div
-      className={`z-50  ${className}  custom-arrow next`}
+      className={`z-30  ${className}  custom-arrow next`}
       style={{ ...style, display: "block", background: "transparent" }}
       onClick={onClick}
     >
@@ -34,7 +34,7 @@ function SamplePrevArrow(props: any) {
   const { className, style, onClick, leftArrow } = props
   return (
     <div
-      className={`z-50  ${className} custom-arrow prev`}
+      className={`z-30  ${className} custom-arrow prev`}
       style={{ ...style, display: "block", background: "transparent" }}
       onClick={onClick}
     >

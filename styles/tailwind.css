@@ -37,7 +37,6 @@
     transform: translateY(4px);
   }
 
- 
   body {
     font-family: "urbanist";
   }
@@ -48,12 +47,11 @@
     border-bottom: 2px solid transparent;
     color: #666;
   }
-  
+
   .tab.active {
-    color: #2e3192; 
-    border-bottom-color: #2e3192; 
+    color: #2e3192;
+    border-bottom-color: #2e3192;
   }
-  
 
   .ant-checkbox-wrapper {
     border: 6px solid green !important;
@@ -153,12 +151,9 @@
   width: 8px !important;
 }
 
-
-
 .slick-active .slick-current {
   margin: 10px;
 }
-
 
 .slick-prev {
   left: 0 !important;
@@ -166,9 +161,6 @@
 .slick-next {
   right: 0 !important;
 }
-
-
-
 
 .hideScrollbar {
   overflow: auto;
@@ -202,7 +194,9 @@
 }
 
 .hover-shadow:hover {
-  box-shadow: 0px 46px 18px rgba(0, 0, 0, 0.01), 0px 26px 16px rgba(0, 0, 0, 0.05), 0px 12px 12px rgba(0, 0, 0, 0.09), 0px 3px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 46px 18px rgba(0, 0, 0, 0.01),
+    0px 26px 16px rgba(0, 0, 0, 0.05), 0px 12px 12px rgba(0, 0, 0, 0.09),
+    0px 3px 6px rgba(0, 0, 0, 0.1);
 }
 
 .custom-cart-button-border {
@@ -216,16 +210,13 @@
   transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
-.review-height{
+.review-height {
   max-height: 70vh;
   overflow: auto;
 }
 
-/* .coupen-popup.show {
-  opacity: 1;
-  transform: translateY(0);
-} */
-
+.box-shadow {
+  box-shadow: 0px 5px 14px 0px rgba(8, 15, 52, 0.04);
+}
 
 /* box-shadow: 0px 46px 18px rgba(0, 0, 0, 0.01), 0px 26px 16px rgba(0, 0, 0, 0.05), 0px 12px 12px rgba(0, 0, 0, 0.09), 0px 3px 6px rgba(0, 0, 0, 0.1); */
-

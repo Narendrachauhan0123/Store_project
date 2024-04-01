@@ -6,7 +6,7 @@ import { RATING, REVIEWS } from "utils/constant";
 const Review = () => {
   const [viewAllReviews, setViewAllReviews] = useState(false);
   return (
-    <div className="rounded-lg shadow">
+    <div className="rounded-lg box-shadow">
       {viewAllReviews ? (
         <div className="review-height hideScrollbar pl-10 pt-12">
           <h2 className="text-2xl font-bold">Reviews</h2>

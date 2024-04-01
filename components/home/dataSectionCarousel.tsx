@@ -129,7 +129,7 @@ const DataSectionCarousel = ({
                         book={book}
                         backgroundColor="bg-white"
                         borderStyles={{
-                          className: "border  md:rounded-xl rounded-3xl",
+                          className: "border  md:rounded-xl rounded-3xl ",
                         }}
                         // className="hover-shadow"
                       />

@@ -16,8 +16,13 @@ import Button from "components/customButton";
 import useTokenStore from "store/token";
 import SearchBar from "./searchBar";
 import { LOGOUT_MENU } from "utils/constant";
+import { UpdateProfile } from "interfaces";
 
-export default function Header() {
+interface IHeaderProps {
+  user: UpdateProfile;
+}
+
+export default function Header({ user }: IHeaderProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showMarquee, setShowMarquee] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,10 +51,6 @@ export default function Header() {
   }, []);
 
   const { books } = useCartStore((state: any) => state);
-
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
 
   useEffect(() => {
     const handleOutsideClick = (event: any) => {
@@ -114,14 +115,14 @@ export default function Header() {
           <div className="mx-auto grid w-11/12 grid-cols-6 lg:w-10/12 ">
             <div className="col-start-1 col-end-3 flex sm:col-start-1 sm:col-end-2">
               <div className="mr-2 flex items-center justify-items-end sm:hidden">
-                <div onClick={toggleMenu}>
+                <div onClick={() => setMenuOpen(true)}>
                   <Hamburger />
                 </div>
               </div>
               {menuOpen && (
                 <div
                   id="menu-container"
-                  className="z-100 fixed left-0 top-0 z-30 block h-screen w-4/5 transform overflow-hidden bg-white transition-transform sm:hidden"
+                  className="z-50 fixed left-0 top-0 block h-screen w-4/5 transform overflow-hidden bg-white transition-transform sm:hidden"
                 >
                   {token ? (
                     <ul>
@@ -131,16 +132,25 @@ export default function Header() {
                           alt="login banner"
                           className="w-full "
                         />
+
                         <div className="absolute left-7 top-7 flex">
                           <LoginProfileIcon />
                           <div className="ml-3 ">
                             <p className="text-md font-bold text-indigo-900">
-                              Lorem ipsum
+                              {user.name}
                             </p>
                             <span className="text-sm text-indigo-900">
-                              @lorem ipsum
+                              {user.email}
                             </span>
                           </div>
+                        </div>
+
+                        <div className=" absolute top-2 right-2">
+                          <Cross
+                            height={10}
+                            width={10}
+                            onClick={() => setMenuOpen(false)}
+                          />
                         </div>
                       </div>
                       <div className="p-5">
@@ -250,7 +260,7 @@ export default function Header() {
                       <div className="mr-2 flex items-center">
                         <Profile />
                       </div>
-                      <span className="text-sm ">Rajnish</span>
+                      <span className="text-sm ">{user.name}</span>
                       <div className="ml-10 text-indigo-700">
                         <DownIcon width="9" height="5" />
                       </div>

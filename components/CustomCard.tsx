@@ -213,7 +213,7 @@ export default function CustomCard(props: IProps) {
       </div>
     ) : (
       <div
-        className={`${props.backgroundColor} ${props.borderStyles?.className} hover:shadow-lg overflow-hidden  hover:border-indigo-700`}
+        className={`${props.backgroundColor} ${props.borderStyles?.className} hover:box-shadow overflow-hidden  hover:border-indigo-700 `}
       >
         <div className="relative bg-gray-100 pb-2 pt-5 lg:pb-2 lg:pt-8">
           <div className="flex  justify-center ">

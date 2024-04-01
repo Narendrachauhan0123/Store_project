@@ -58,7 +58,7 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
 
   return (
     <form action={submit}>
-      <div className="rounded-lg border p-8 shadow  ">
+      <div className="rounded-lg border p-8 box-shadow  ">
         <div className="w-full sm:w-10/12 ">
           <div>
             <div className="flex justify-between">
@@ -116,7 +116,7 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
             <textarea
               id="textarea"
               rows={7}
-              className="mt-2 block w-full rounded-3xl border  p-4 shadow-xl"
+              className="mt-2 block w-full rounded-3xl border  p-4 box-shadow"
               placeholder="please type it here... "
               {...register("review", {
                 required: "Please write a message",
