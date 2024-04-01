@@ -114,7 +114,7 @@ export default function AddressList({
                       deleteOnclick={() => handleOpenDialog(data.id)}
                       editIcon={<Edit />}
                       showEditAddress={showEditAddress}
-                      editOnclick={() =>{ setEditAdd(data.id);console.log(data.id)}}
+                      editOnclick={() =>setEditAdd(data.id)}
                     />
                   </div>
                 </div>

@@ -202,49 +202,50 @@ export const USEFULL_LINKS = [
 export const CATEGORIES = [
   {
     name:"UPSC",
-    link:""
+    link:"/upsc"
   },
   {
-    name:"KHan Sir Courses",
-    link:""
+    name:"Khan Sir Courses",
+    link:"/khan-sir-courses"
   },
   {
     name:"SSC",
-    link:""
+    link:"/ssc"
   },
   {
     name:"Defence",
-    link:""
+    link:"/defence"
   },
   {
     name:"Police",
-    link:""
+    link:"/police"
   },
   {
     name:"UP Exam",
-    link:""
+    link:"/up-exam"
   },
   {
     name:"Bihar Exam",
-    link:""
+    link:"/other-bihar-exams"
   },
   {
     name:"Teaching Exam",
-    link:""
+    link:"/teaching-exam"
   },
   {
     name:"Banking Exam",
-    link:""
+    link:"/banking-exam"
   },
   {
     name:"MP Exam",
-    link:""
+    link:"/mp-exam"
   },
   {
     name:"English Foundation",
-    link:""
+    link:"/english-foundation"
   }
 ]
+
 export const KNOW_US = [
   {
     name: "About us",

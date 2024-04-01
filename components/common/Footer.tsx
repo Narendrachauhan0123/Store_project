@@ -1,58 +1,71 @@
-import React from "react"
-import Facebook from "../icons/social-media/facebook"
-import Instagram from "../icons/social-media/instagram"
-import Twitter from "../icons/social-media/twitter"
-import Linkedin from "../icons/social-media/linkedin"
-import Youtube from "../icons/social-media/youtube"
-import Telegram from "../icons/social-media/telegram"
-import Mail from "../icons/mail"
-import Phone from "../icons/phone"
-import Link from "next/link"
-import { CATEGORIES, KNOW_US, USEFULL_LINKS } from "utils/constant"
+import React from "react";
+import Facebook from "../icons/social-media/facebook";
+import Instagram from "../icons/social-media/instagram";
+import Twitter from "../icons/social-media/twitter";
+import Linkedin from "../icons/social-media/linkedin";
+import Youtube from "../icons/social-media/youtube";
+import Telegram from "../icons/social-media/telegram";
+import Mail from "../icons/mail";
+import Phone from "../icons/phone";
+import Link from "next/link";
+import { CATEGORIES, KNOW_US, USEFULL_LINKS } from "utils/constant";
 
 export default function Footer() {
-  const [showSubscribe, setShowSubscribe] = React.useState(true)
+  const [showSubscribe, setShowSubscribe] = React.useState(true);
 
   React.useEffect(() => {
     const handleResize = () => {
-      setShowSubscribe(window.innerWidth > 600)
-    }
+      setShowSubscribe(window.innerWidth > 600);
+    };
 
-    handleResize()
+    handleResize();
 
-    window.addEventListener("resize", handleResize)
+    window.addEventListener("resize", handleResize);
     return () => {
-      window.removeEventListener("resize", handleResize)
-    }
-  }, [])
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   const socialMedia = [
     { label: <Facebook />, link: "https://www.facebook.com/livekgs" },
-    { label: <Instagram />, link: "https://www.instagram.com/khanglobalstudies_official/" },
+    {
+      label: <Instagram />,
+      link: "https://www.instagram.com/khanglobalstudies_official/",
+    },
     { label: <Twitter />, link: "https://twitter.com/kgs_live" },
-    { label: <Linkedin />, link: "https://www.linkedin.com/company/khan-global-studies/" },
+    {
+      label: <Linkedin />,
+      link: "https://www.linkedin.com/company/khan-global-studies/",
+    },
     {
       label: <Youtube />,
       link: "https://www.youtube.com/@khanglobalstudies/featured",
     },
     { label: <Telegram />, link: "https://t.me/khanglobalstudies" },
-  ]
+  ];
 
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: "smooth",
-    })
-  }
+    });
+  };
 
   return (
     <div className="mt-5 w-full bg-gray-800 px-7 sm:px-10">
       <div className="mx-auto grid  w-11/12 grid-cols-2 sm:grid-cols-3 md:grid-cols-3  lg:grid-cols-5  sm:grid-rows-2 lg:grid-rows-1   py-20 lg:w-10/12 ">
         <div className="col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
           <div className="">
-            <img src="/images/logo.png" alt="logo" className="mb-3 w-24 cursor-pointer" onClick={scrollToTop} />
+            <Link href='/'>
+              <img
+                src="/images/logo.png"
+                alt="logo"
+                className="mb-3 w-24 cursor-pointer"
+              />
+            </Link>
             <div className="w-3/4  text-white">
-              Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower B, Sector 62, Noida, Uttar Pradesh 201309
+              Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower B,
+              Sector 62, Noida, Uttar Pradesh 201309
               <p className="my-8 flex items-center gap-2">
                 <Mail /> enquiry@khanglobalstudies.com
               </p>
@@ -67,11 +80,14 @@ export default function Footer() {
                 onClick={() => (window.location.href = "tel:8757354880")}
                 className="button-size-md flex items-center gap-2 p-2 rounded-3xl bg-[#ec7954] font-semibold text-white"
               >
-                <Phone /> {/* Place your icon component directly within the button */}
+                <Phone />{" "}
+                {/* Place your icon component directly within the button */}
                 <span>8757354880</span>
               </button>
             </div>
-            <p className="font-weight-600 sub-font-family pb-4 text-white">Subscribe to the Newsletter</p>
+            <p className="font-weight-600 sub-font-family pb-4 text-white">
+              Subscribe to the Newsletter
+            </p>
             <div className="relative flex md:w-4/5   xl:w-3/5">
               <input
                 type="search"
@@ -130,5 +146,5 @@ export default function Footer() {
         </div>
       </div>
     </div>
-  )
+  );
 }
