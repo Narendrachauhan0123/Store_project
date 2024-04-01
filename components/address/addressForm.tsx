@@ -36,6 +36,8 @@ const AddressForm = ({
   const [filterCity, setFilterCity] = useState<number | null>(null);
   const [cities, setCities] = useState<City[]>([]);
   const [showAlert, setShowAlert] = useState(false);
+
+
  
 
   const handleCityChange = (event: any) => {
@@ -61,6 +63,17 @@ const AddressForm = ({
     }
   };
 
+  const [stateId, setStateId] = useState<number | undefined>(undefined);
+
+  // console.log(data?.state)
+
+  useEffect(()=> {
+    const state = STATES.find((state) => state.name == data?.state)?.id
+    setStateId(state)
+  },[])
+
+
+  // console.log("stateId", stateId)
 
   return (
     <>
@@ -156,7 +169,7 @@ const AddressForm = ({
                     errors={errors?.state}
                     message={errors.state?.message}
                     placeholder="Select State"
-                    defaultValue={defaultValue && data?.state}
+                    
                     dropdownInput
                   >
                     <select
@@ -167,6 +180,7 @@ const AddressForm = ({
                       }}
                       className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2.5  focus:border-blue-500 focus:outline-none"
                       {...register("state")}
+                      defaultValue={defaultValue && data?.state}
                       onChange={handleCityChange}
                     >
                       <option value="">Select State</option>
@@ -194,6 +208,7 @@ const AddressForm = ({
                       style={{ width: "98%" }}
                       className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2.5  focus:border-blue-500 focus:outline-none"
                       {...register("city")}
+                      
                     >
                       <option value="">Select State</option>
                       {cities.map((city) => (

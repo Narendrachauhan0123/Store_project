@@ -97,7 +97,7 @@ export default function AddressList({
                   defaultValue={true}
                   data={data}
                   isCheckout
-                  onClick={()=>setEditAdd(null)}
+                  onClick={()=>{setEditAdd(null); editReset()}}
                 />
               ) : (
                 <div

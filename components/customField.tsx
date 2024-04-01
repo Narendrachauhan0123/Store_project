@@ -9,7 +9,7 @@ interface IField {
   message: string | undefined
   placeholder?: string
   type?: string
-  defaultValue?: string
+  defaultValue?: any
   readonly?: boolean
   lockIcon?: boolean
   isPhone?: boolean
