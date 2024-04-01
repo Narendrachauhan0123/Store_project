@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.fontFamily {
+  font-family: "Urbanist", sans-serif;
+}
+
+@layer components {
+  .mySwiper > .swiper-pagination,
+  .swiper-pagination-clickable,
+  .swiper-pagination-bullets,
+  .swiper-pagination-horizontal {
+    margin-bottom: -14px !important;
+    /* border: 2px solid red; */
+    /* position: relative; */
+    /* z-index: auto; */
+  }
+
+  .cart-inline > svg {
+    display: inline;
+    margin-right: 5px;
+  }
+
+  @media only screen and (max-width: 500px) {
+    .cart-button {
+      width: 45%;
+    }
+  }
+  @media only screen and (min-width: 500px) and (max-width: 640px) {
+    .cart-button {
+      width: 40%;
+    }
+  }
+
+  .affect-button:active {
+    transform: translateY(4px);
+  }
+
+ 
+  body {
+    font-family: "urbanist";
+  }
+
+  .tab {
+    cursor: pointer;
+    padding: 10px 20px;
+    border-bottom: 2px solid transparent;
+    color: #666;
+  }
+  
+  .tab.active {
+    color: #2e3192; 
+    border-bottom-color: #2e3192; 
+  }
+  
+
+  .ant-checkbox-wrapper {
+    border: 6px solid green !important;
+  }
+  @media only screen and (max-width: 1200px) {
+    .header-text {
+      font-size: 6px;
+    }
+  }
+
+  @media only screen and (min-width: 1200px) and (max-width: 1460px) {
+    .header-text {
+      font-size: 8px;
+    }
+  }
+  @media only screen and (min-width: 1450px) {
+    .header-text {
+      font-size: 12px;
+    }
+  }
+
+  .smaller-text {
+    font-size: 9px;
+  }
+
+  @media only screen and (max-width: 600px) {
+    .discount-text {
+      font-size: 9px;
+    }
+  }
+
+  @media only screen and (min-width: 576px) and (max-width: 992px) {
+    .smaller-text {
+      font-size: 13px;
+    }
+  }
+  @media only screen and (min-width: 992px) and (max-width: 1024px) {
+    .smaller-text {
+      font-size: 14px;
+    }
+  }
+
+  @media only screen and (min-width: 1024px) and (max-width: 1200px) {
+    .smaller-text {
+      font-size: 16px;
+    }
+  }
+  @media only screen and (min-width: 1200px) {
+    .smaller-text {
+      font-size: 16px;
+    }
+  }
+
+  .category-swiper > .swiper-wrapper {
+    justify-content: center;
+  }
+
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-50%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .book-card-name {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+  }
+
+  .cart-card-name {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    line-height: 1.2em !important;
+    font-size: clamp(0.875rem, 1rem, 1.125rem) !important;
+  }
+}
+
+.dropdown-toggle::after {
+  display: none !important;
+  content: none !important;
+}
+
+.slick-dots .slick-active .hover {
+  background: #8481b9 !important;
+  height: 8px !important;
+}
+
+.slick-dots li {
+  width: 8px !important;
+}
+
+
+
+.slick-active .slick-current {
+  margin: 10px;
+}
+
+
+.slick-prev {
+  left: 0 !important;
+}
+.slick-next {
+  right: 0 !important;
+}
+
+
+
+
+.hideScrollbar {
+  overflow: auto;
+}
+
+.hideScrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+  .language_dropdown {
+    left: 43%;
+    top: 33%;
+  }
+}
+
+@media only screen and (min-width: 640px) {
+  .user-name-field {
+    width: 49%;
+  }
+}
+@media only screen and (max-width: 639px) {
+  .user-name-field {
+    width: 100%;
+  }
+}
+
+.slick-slider .slick-prev:before,
+.slick-slider .slick-next:before {
+  content: none !important;
+}
+
+.hover-shadow:hover {
+  box-shadow: 0px 46px 18px rgba(0, 0, 0, 0.01), 0px 26px 16px rgba(0, 0, 0, 0.05), 0px 12px 12px rgba(0, 0, 0, 0.09), 0px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.custom-cart-button-border {
+  border-color: rgba(186, 188, 255, 1);
+  color: rgba(46, 49, 146, 1);
+}
+
+.coupen-popup {
+  opacity: 1;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.review-height{
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* .coupen-popup.show {
+  opacity: 1;
+  transform: translateY(0);
+} */
+
+
+/* box-shadow: 0px 46px 18px rgba(0, 0, 0, 0.01), 0px 26px 16px rgba(0, 0, 0, 0.05), 0px 12px 12px rgba(0, 0, 0, 0.09), 0px 3px 6px rgba(0, 0, 0, 0.1); */
+

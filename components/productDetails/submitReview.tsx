@@ -1,0 +1,161 @@
+import React, { useState } from "react"
+import Cross from "components/icons/cross"
+import { useForm } from "react-hook-form"
+import Button from "components/customButton"
+import { useRouter } from "next/navigation"
+import useTokenStore from "store/token"
+
+interface IReview {
+  close?: boolean
+  onClick?: () => void
+  onSubmit: any
+}
+
+interface ISubmitReview {
+  star: number
+  // headline: string
+  review: string
+  product_id: number
+  policy: boolean
+}
+
+const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
+  // console.log(data)
+  const [isChecked, setIsChecked] = useState(false)
+  const [rating, setRating] = useState(0)
+  const [hover, setHover] = useState<number | null>(null)
+  const [totalStars, setTotalStars] = useState(5)
+
+  const { token } = useTokenStore()
+
+  const router = useRouter()
+
+  const handleCheckboxChange = () => {
+    setIsChecked(!isChecked)
+  }
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    reset,
+  } = useForm<ISubmitReview>()
+
+  const submit = async (formData: FormData) => {
+    try {
+      if (token) {
+        const res = await onSubmit(formData)
+        reset()
+        router.refresh()
+      } else {
+        router.push("/login")
+      }
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  return (
+    <form action={submit}>
+      <div className="rounded-lg border p-8 shadow  ">
+        <div className="w-full sm:w-10/12 ">
+          <div>
+            <div className="flex justify-between">
+              <h2 className="text-3xl font-bold">Write a review</h2>
+              <span className="cursor-pointer">
+                {close ? <Cross onClick={onClick} height={16} width={16} /> : null}
+              </span>
+            </div>
+            <p className="mt-2 text-xl font-light md:w-4/5 xl:w-2/3">
+              Sorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
+              tellus.
+            </p>
+          </div>
+
+          <div className="mt-2">
+            <h6 className="text-lg font-semibold">Your rating</h6>
+            {[...Array(totalStars)].map((star, index) => {
+              const currentRating = index + 1
+
+              return (
+                <label key={index}>
+                  <input
+                    type="radio"
+                    value={currentRating}
+                    className="hidden"
+                    {...register("star", {
+                      required: "please rate the prodcut!",
+                      onChange: (e) => {
+                        setRating(parseInt(e.target.value, 10))
+                      },
+                    })}
+                  />
+                  <span
+                    className="star"
+                    style={{
+                      fontSize: "50px",
+                      color: currentRating <= (hover || rating!) ? "#ffc107" : "#e4e5e9",
+                    }}
+                    onMouseEnter={() => setHover(currentRating)}
+                    onMouseLeave={() => setHover(null)}
+                  >
+                    &#9733;
+                  </span>
+                </label>
+              )
+            })}
+
+            {errors.star && <span className="text-red-500">Rating is required</span>}
+          </div>
+
+          <div className="mt-2">
+            <label htmlFor="textarea" className="block text-lg font-semibold">
+              Type a review
+            </label>
+            <textarea
+              id="textarea"
+              rows={7}
+              className="mt-2 block w-full rounded-3xl border  p-4 shadow-xl"
+              placeholder="please type it here... "
+              {...register("review", {
+                required: "Please write a message",
+                minLength: { value: 3, message: "Please enter at least 3 characters." },
+              })}
+            />
+            {errors.review && <span className="text-red-500">Message is required</span>}
+
+            <label htmlFor="checkbox" className="mt-8 flex items-center">
+              <input
+                type="checkbox"
+                id="checkbox"
+                checked={isChecked}
+                className="h-5 w-5 rounded text-indigo-600  focus:ring-indigo-500 "
+                {...register("policy", { onChange: handleCheckboxChange })}
+              />
+              <span className="ml-2 text-sm font-medium text-gray-500">I have read and accept the privacy policy</span>
+            </label>
+
+            {errors.policy && <span className="text-red-500">Tick the checkbox</span>}
+          </div>
+
+          <div className="my-8">
+            <Button
+              name="Add Photos"
+              type="empty"
+              className=" mr-3  w-full px-16 py-4  rounded-md font-semibold sm:w-5/12 lg:w-3/12 xl:w-2/12 "
+            />
+
+            <Button
+              name="Submit Review"
+              type="filled"
+              className="mt-2 w-full rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-3/12 xl:w-3/12"
+            />
+          </div>
+        </div>
+      </div>
+    </form>
+  )
+}
+
+export default SubmitReview

@@ -1,0 +1,107 @@
+import api from "api/dynamic"
+import Breadcrumbs from "components/breadcrumb"
+import CartTabs from "components/cart/cartTabs"
+import { IAddress, ICoupen, IPopularProducts } from "interfaces"
+import { CITIES, STATES } from "utils/constant"
+
+async function getPopularProducts() {
+  return api.get<IPopularProducts>("frontend/product/popular-products", { cache: "no-store" })
+}
+
+async function getCoupen() {
+  return api.get<ICoupen>("frontend/coupon", { cache: "no-store" })
+}
+
+async function getPaymentOption() {
+  return api.get("frontend/payment-gateway?status=5", { cache: "no-store" })
+}
+
+async function getAddress() {
+  return api.get<IAddress>("frontend/address", { cache: "no-store" })
+}
+
+export default async function Page() {
+  const popularProducts = await getPopularProducts()
+  const coupenData = await getCoupen()
+  const paymentOption = await getPaymentOption()
+  const address = await getAddress()
+
+  // console.log(coupenData)
+
+  const onSubmit = async (form: FormData) => {
+    "use server"
+    // console.log("fh")
+    // console.log(form)
+    const full_name = form.get("full_name")
+    const email = form.get("email")
+    const phone = form.get("phone")
+    const address = form.get("address")
+    const country = form.get("country")
+    const zip_code = form.get("zip_code")
+    const city_code = form.get("city")
+    const state_code = form.get("state")
+
+    const city = CITIES.find((city) => String(city.id) == city_code)
+    const state = STATES.find((state) => String(state.id) == state_code)
+
+    const data = { full_name, email, phone, address, country, zip_code }
+
+    try {
+      const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
+      // console.log("payload", payload)
+      const res = await api.post<IAddress>("frontend/address", payload)
+      console.log(res)
+      // event.set("full_name", "");
+
+      // if(res.data){
+      //   const address = await getAddress()
+      // }
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  const onEdit = async (editForm: FormData) => {
+    "use server"
+    const id = editForm.get("id")
+    const full_name = editForm.get("full_name")
+    const email = editForm.get("email")
+    const phone = editForm.get("phone")
+    const address = editForm.get("address")
+    const country = editForm.get("country")
+    const zip_code = editForm.get("zip_code")
+    const city_code = editForm.get("city")
+    const state_code = editForm.get("state")
+
+    const city = CITIES.find((city) => String(city.id) == city_code)
+    const state = STATES.find((state) => String(state.id) == state_code)
+
+    const data = { full_name, email, phone, address, country, zip_code }
+    try {
+      const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
+      // console.log(payload)
+      const res = await api.put(`frontend/address/${id}`, payload)
+      console.log(res)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  return (
+    <div className="mx-3 sm:mx-auto ">
+      <div className="mb-10 mt-8">
+        <Breadcrumbs currentPageTitle=" My Cart" />
+      </div>
+      <div>
+        <CartTabs
+          onSubmit={onSubmit}
+          addressData={address.data}
+          onEdit={onEdit}
+          popularProducts={popularProducts.data}
+          coupenData={coupenData}
+          paymentOption={paymentOption}
+        />
+      </div>
+    </div>
+  )
+}

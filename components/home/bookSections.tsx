@@ -1,0 +1,32 @@
+import ShimmerComponent from "components/shimmerComponent";
+import DataSectionCarousel from "./dataSectionCarousel";
+
+export default function BookSections({categoryProducts}:any) {
+  return (
+    <>
+      <div>
+        {categoryProducts ? (
+          categoryProducts
+            .filter((section:any) => section.products.length > 0)
+            .map((section: any, index: any) => {
+              return(
+              <DataSectionCarousel
+                unerlineImage
+                key={section.id}
+                id={section.id!.toString()}
+                slug={section.slug}
+                heading={"Popular " + section.name}
+                subHeading={section.name}
+                bookData={section.products}
+                headingStyle="text-sm sm:text-xl"
+              />
+            )})
+        ) : (
+          <div className="mt-20">
+            <ShimmerComponent type="book" />
+          </div>
+        )}
+      </div>
+    </>
+  )
+}

@@ -1,0 +1,118 @@
+"use client"
+
+import Button from "components/customButton"
+import CustomField from "components/customField"
+import Link from "next/link"
+import React from "react"
+import { useForm } from "react-hook-form"
+import { VALIDATOR } from "utils/constant"
+
+interface IRegister {
+  name: string
+  email: string
+  phone: string
+  password: string
+}
+
+const RegisterForm = ({ onSubmit }: any) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    reset,
+  } = useForm<IRegister>()
+
+  return (
+    <div className=" flex items-center justify-center">
+      <div className="mt-4 flex md:h-11/12 lg:h-3/4 w-full lg:w-11/12 xl:w-9/12 items-center justify-center rounded-2xl shadow-xl">
+        <div className="hidden md:block md:w-1/2">
+          <img src="/images/login.png" alt="login image" />
+        </div>
+
+        <div className="h-fit! flex  w-11/12  md:w-1/2 items-center justify-center ">
+          <div className="flex items-center w-full  justify-center p-4">
+            <div className="  w-full  ">
+              <div className=" ">
+                <div>
+                  <h1 className="md:pt-4 lg:pt-0 mb-4 md:lg-1 lg:mb-4 text-lg md:text-lg lg:text-xl xl:text-2xl 2xl:text-3xl font-bold">Get Started with Khan Global Studies!</h1>
+                  <p className="text-gray-500">Continue with your mobile number to login/register</p>
+                </div>
+                <form action={onSubmit}>
+                  <div className=" mt-8 md:mt-4 lg:mt-8 ">
+                    <div className="mb-2 md:flex" style={{ width: "100%" }}>
+                      <div className="md:w-1/2">
+                        <CustomField
+                          title="NAME"
+                          register={register("name", VALIDATOR.name)}
+                          errors={errors?.name}
+                          message={errors.name?.message}
+                          placeholder="Name"
+                          type="text"
+                          basicInput
+                        />
+                      </div>
+
+                      <div className="md:w-1/2">
+                        <CustomField
+                          title="EMAIL"
+                          register={register("email", VALIDATOR.email)}
+                          errors={errors?.email}
+                          message={errors.email?.message}
+                          placeholder="Your Email"
+                          type="email"
+                          basicInput
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mb-4" style={{ width: "99%" }}>
+                      <div className="w-full">
+                        <CustomField
+                          title="PHONE NUMBER"
+                          register={register("phone", VALIDATOR.phone)}
+                          errors={errors?.phone}
+                          message={errors.phone?.message}
+                          placeholder="Phone Number"
+                          type="number"
+                          isPhone
+                          basicInput
+                        />
+                      </div>
+                    </div>
+                    <div style={{ width: "100%" }}>
+                      <CustomField
+                        title="PASSWORD"
+                        register={register("password", VALIDATOR.password)}
+                        errors={errors?.password}
+                        message={errors.password?.message}
+                        placeholder="Password"
+                        type="password"
+                        basicInput
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-5">
+                    <Button type="filled" name="Sign Up" className="w-full rounded-lg" />
+                  </div>
+                </form>
+
+                <div className="mx-auto mt-3">
+                  <p className="text-center">
+                    Have a current account?{" "}
+                    <Link href="/login" className="font-bold text-indigo-900">
+                      Login
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default RegisterForm

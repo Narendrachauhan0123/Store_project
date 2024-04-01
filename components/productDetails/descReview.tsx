@@ -1,0 +1,56 @@
+"use client";
+
+import React, { useState } from "react";
+import ProductDesc from "./productDesc";
+import Review from "./review";
+import SubmitReview from "./submitReview";
+
+const DescReview = ({ data, submit }: any) => {
+  const [activeTab, setActiveTab] = useState("1");
+
+  const handleTabChange = (key: any) => {
+    setActiveTab(key);
+  };
+
+  return (
+    <div className="mt-15 ">
+    <div className=" text-lg font-medium text-center text-gray-600     mb-6">
+     
+        <ul className="flex flex-wrap -mb-px">
+          <li className="me-2">
+            <div
+              className={` tab ${activeTab === "1" ? "active" : ""}`}
+              onClick={() => handleTabChange("1")}
+            >
+              Product Description
+            </div>
+          </li>
+          <li className="me-2">
+            <div
+              className={` tab ${activeTab === "2" ? "active" : ""}`}
+              onClick={() => handleTabChange("2")}
+            >
+              Reviews
+            </div>
+          </li>
+          <li className="me-2">
+            <div
+              className={` tab ${activeTab === "3" ? "active" : ""}`}
+              onClick={() => handleTabChange("3")}
+            >
+              Submit Review
+            </div>
+          </li>
+        </ul>
+        <div className="w-full md:w-10/12 lg:w-4/5 xl:w-1/2 border-b-2 bg-gray-300"></div>
+      </div>
+      <div className="tab-content">
+        {activeTab === "1" && <ProductDesc data={data} />}
+        {activeTab === "2" && <Review />}
+        {activeTab === "3" && <SubmitReview data={data} onSubmit={submit} />}
+      </div>
+    </div>
+  );
+};
+
+export default DescReview;

@@ -1,0 +1,78 @@
+"use client"
+
+import Button from "components/customButton"
+import CustomField from "components/customField"
+import Link from "next/link"
+import { useForm } from "react-hook-form"
+import { VALIDATOR } from "utils/constant"
+
+interface ILogin {
+  email: string
+  password: string
+}
+
+export default function LoginForm({ onSubmit }: any) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    reset,
+  } = useForm<ILogin>()
+
+  return (
+    <div className=" flex items-center justify-center">
+      <div className="mt-4 flex w-full lg:w-11/12 xl:w-9/12  items-center justify-center rounded-2xl shadow-xl">
+        <div className="hidden md:block md:w-1/2">
+          <img src="/images/login.png" alt="login image" />
+        </div>
+
+        <div className="flex  w-11/12 md:w-1/2 items-center justify-center">
+          <div className=" flex w-full items-center justify-center p-4">
+            <div className="w-full">
+              <div>
+                <h1 className="mb-4 text-2xl font-bold">Welcome Back!</h1>
+                <p className="text-gray-500">Continue with your mobile number to login/register</p>
+              </div>
+              <form action={onSubmit}>
+                <div className="mt-12">
+                  <CustomField
+                    title="EMAIL"
+                    register={register("email", VALIDATOR.email)}
+                    errors={errors?.email}
+                    message={errors.email?.message}
+                    placeholder="Your Email"
+                    type="email"
+                    basicInput
+                  />
+
+                  <CustomField
+                    title="PASSWORD"
+                    register={register("password", VALIDATOR.password)}
+                    errors={errors?.password}
+                    message={errors.password?.message}
+                    placeholder="Password"
+                    type="password"
+                    basicInput
+                  />
+                </div>
+
+                <div className="mt-5">
+                  <Button name="Login" buttonType="submit" type="filled" className="w-full rounded-md" />
+                </div>
+              </form>
+              <div className="mx-auto mt-3">
+                <p className="text-center">
+                  Not a user?{" "}
+                  <Link href="/register " className="font-bold text-indigo-900">
+                    Sign Up
+                  </Link>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

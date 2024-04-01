@@ -1,0 +1,81 @@
+"use client"
+
+import api from "api/dynamic"
+import Search from "components/icons/search"
+import { ISearch } from "interfaces"
+import Link from "next/link"
+import React, { useEffect, useRef, useState } from "react"
+
+const SearchBar = () => {
+  const [searchResults, setSearchResults] = useState<any[]>([])
+  const [showDropdown, setShowDropdown] = useState(false)
+
+  const searcRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: any) => {
+      if (searcRef.current && !searcRef.current.contains(event.target)) {
+        setShowDropdown(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+    }
+  }, [])
+
+  const handleSearch = async (e: any) => {
+    try {
+      const res = await api.get<ISearch>(`frontend/product?name=${e.target.value}`)
+      // console.log("Search Results:", res.data)
+
+      setSearchResults(res.data)
+      setShowDropdown(true)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  // console.log(searchResults)
+
+  return (
+    <>
+      <div
+        ref={searcRef}
+        className="ml-8  hidden self-center sm:col-start-2 sm:col-end-4 sm:block md:col-start-2 md:col-end-4 lg:col-start-2 lg:col-end-5  xl:col-start-2 xl:col-end-5"
+      >
+        <div className=" flex items-center   rounded-lg pl-1 sm:border  sm:border-gray-300">
+          <div className="ml-1 mr-2 sm:text-gray-400">
+            <Search />
+          </div>
+
+          <input
+            className=" w-full py-2 text-sm text-gray-600 outline-none sm:bg-transparent "
+            type="text"
+            placeholder="Search for a Product"
+            aria-label="Search"
+            onChange={handleSearch}
+          />
+        </div>
+
+        {showDropdown && (
+          <div className="hideScrollbar bg-grey-300 absolute z-50 flex max-h-1/3 w-2/5 justify-center rounded-lg border border-gray-300 bg-white shadow-lg">
+            <div className="w-full  ">
+              {searchResults.map((result, index) => {
+                return(
+                <Link onClick={()=>setShowDropdown(false)} href={`${result.slug}/product-detail?id=${result.id}`}>
+                  <div key={index} className="cursor-pointer  p-2  hover:bg-gray-100">
+                    {result.name}
+                  </div>
+                </Link>
+              )})}
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  )
+}
+
+export default SearchBar
