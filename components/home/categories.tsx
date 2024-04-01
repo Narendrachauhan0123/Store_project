@@ -2,7 +2,6 @@
 
 import CustomCard from "components/CustomCard"
 import Empty from "components/Empty"
-import Shimmer from "components/shimmer"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { CATEGORY_RESPONSIVE_CAROUSEL } from "utils/constant"
@@ -18,7 +17,6 @@ export default function Categories({ categories }: any) {
   }, [categories])
   return (
     <>
-      <Shimmer isLoading={false} type="image" heading={true}>
         <Empty isEmpty={!categories?.length} EmptyComponent={<img src="images/no-data.png" className="h-96 w-96" />}>
           <Carousel numberOfItems={6} numberItemScroll={6} responsive={CATEGORY_RESPONSIVE_CAROUSEL}>
             {categories?.map((book: any, index: any) => (
@@ -28,7 +26,6 @@ export default function Categories({ categories }: any) {
             ))}
           </Carousel>
         </Empty>
-      </Shimmer>
     </>
   )
 }

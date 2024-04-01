@@ -1,6 +1,5 @@
 "use client"
 
-import ShimmerComponent from "components/shimmerComponent"
 import WishlistFunctionality from "components/wishlistFunctionality"
 import { useRouter } from "next/navigation"
 import MultipleItems from "./multiImageCarousel"
@@ -17,7 +16,7 @@ export default function BookDetails({data, wishlistData}: any) {
           <MultipleItems />
         </div>
 
-        {data ? (
+        {data && (
           <div className="">
             <div className="mx-auto w-11/12 md:mx-0 md:w-full lg:w-full xl:w-11/12 2xl:w-10/12">
               <div className="mt-10 md:mt-0">
@@ -57,9 +56,7 @@ export default function BookDetails({data, wishlistData}: any) {
               </div>
             </div>
           </div>
-        ) : (
-          <ShimmerComponent type="content" />
-        )}
+        ) }
       </div>
 
       <div className="mx-auto mb-10  hidden w-10/12  overflow-hidden rounded-lg p-10 shadow-lg md:block lg:hidden ">

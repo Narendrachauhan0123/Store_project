@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import useOrderStore from "store/order";
 import useCartStore from "store/bookStore";
-import Shimmer from "components/shimmer";
 import Empty from "components/Empty";
 import { useRouter } from "next/navigation";
 import api from "api/dynamic";
@@ -64,7 +63,6 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
         <h2 className="text-xl font-semibold text-indigo-900 ">
           Choose your Payment Option
         </h2>
-        <Shimmer isLoading={false} type="payment">
           <Empty
             isEmpty={!paymentOption?.data?.length}
             EmptyComponent={
@@ -121,7 +119,6 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
               </button>
             </div>
           </Empty>
-        </Shimmer>
       </div>
     </div>
   );

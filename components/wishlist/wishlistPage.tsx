@@ -4,7 +4,6 @@ import AppAlert from "components/appAlert"
 import Breadcrumbs from "components/breadcrumb"
 import CustomCard from "components/CustomCard"
 import Empty from "components/Empty"
-import Shimmer from "components/shimmer"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import React, { useEffect, useState } from "react"
@@ -41,19 +40,18 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
       <div className="mb-10 mt-8">
         <Breadcrumbs currentPageTitle="Wishlist" />
       </div>
-      <Shimmer isLoading={loading} type="book">
         <Empty
           isEmpty={!(token ? wishlistData?.data?.length : wishlistBooks.length)}
           EmptyComponent={
             <div>
               <div>
-                <img src="images/empty-wishlist.png" className="w-96 h-96 " />
+                <img src="images/empty-wishlist.png" className="w-96 h-96 " alt="empty wishlist " />
               </div>
               <div className="ml-10">
                 <h1 className="text-2xl font-bold">No Favorites</h1>
                 <div className="mt-2 text-gray-500">
                   <p>You have nothing on your list yet</p>
-                  <p>It's never too lateto change it :)</p>
+                  <p>Its never too lateto change it :)</p>
                 </div>
               </div>
             </div>
@@ -99,7 +97,6 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
             </div>
           </div>
         </Empty>
-      </Shimmer>
       <AppAlert onClose={() => setRemoveItem(false)} show={removeItem} message="Item is removed from Wishlist" />
     </div>
   )

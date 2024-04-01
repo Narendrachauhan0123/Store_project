@@ -14,7 +14,7 @@ const OrderComplete = () => {
   return (
       <div className='w-2/4 mx-auto mt-4 mb-20'>
         <div className='grid justify-items-center'>
-          <h2 className='text-3xl font-bold mt-5 text-indigo-950'>Yes, you've successfully ordered!</h2>
+          <h2 className="text-3xl font-bold mt-5 text-indigo-950">Yes, you have successfully ordered!</h2>
           <p className='w-4/5 text-black text-opacity-50 mt-3 flex text-center'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
         </div>
           <div className='w-full border border-white shadow-2xl rounded-3xl mt-8 pb-24'>

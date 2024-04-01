@@ -1,6 +1,6 @@
 "use client"
 
-import { Tax } from "@/interfaces"
+import { Tax } from "interfaces"
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 

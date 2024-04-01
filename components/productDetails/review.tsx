@@ -14,7 +14,7 @@ const Review = () => {
             <div className="mt-7  md:flex lg:block">
               {REVIEWS.map((review, index) => {
                 return (
-                  <div className=" md:w-10/12 lg:w-full">
+                  <div key={index} className=" md:w-10/12 lg:w-full">
                     <CustomCard
                       key={index}
                       type="avatar"
@@ -75,7 +75,7 @@ const Review = () => {
                             className="h-full rounded-full"
                             style={{
                               width: `${rating.rating}%`,
-                              backgroundColor: "#FFC531", // Example color for filled portion
+                              backgroundColor: "#FFC531",
                             }}
                           ></div>
                         </div>
@@ -90,7 +90,7 @@ const Review = () => {
             <div className="mt-12  md:flex lg:block">
               {REVIEWS.slice(0, 2).map((review, index) => {
                 return (
-                  <div className="md:w-10/12 lg:w-full">
+                  <div key={index} className="md:w-10/12 lg:w-full">
                     <CustomCard
                       key={index}
                       type="avatar"

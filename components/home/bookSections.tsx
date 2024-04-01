@@ -1,11 +1,10 @@
-import ShimmerComponent from "components/shimmerComponent";
 import DataSectionCarousel from "./dataSectionCarousel";
 
 export default function BookSections({categoryProducts}:any) {
   return (
     <>
       <div>
-        {categoryProducts ? (
+        {categoryProducts &&  (
           categoryProducts
             .filter((section:any) => section.products.length > 0)
             .map((section: any, index: any) => {
@@ -21,11 +20,7 @@ export default function BookSections({categoryProducts}:any) {
                 headingStyle="text-sm sm:text-xl"
               />
             )})
-        ) : (
-          <div className="mt-20">
-            <ShimmerComponent type="book" />
-          </div>
-        )}
+        ) }
       </div>
     </>
   )

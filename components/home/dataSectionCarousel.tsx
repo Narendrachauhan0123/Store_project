@@ -13,7 +13,6 @@ import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
 import CustomCard from "components/CustomCard";
 import { ProductData } from "interfaces";
-import ShimmerComponent from "components/shimmerComponent";
 
 type TProp = {
   id?: string;
@@ -117,7 +116,7 @@ const DataSectionCarousel = ({
           className="mySwiper  w-full"
           style={{ paddingBottom: 25 }}
         >
-          {bookData ? (
+          {bookData && (
             bookData?.map((book) => (
               <div key={book.id}>
                 <SwiperSlide>
@@ -131,16 +130,14 @@ const DataSectionCarousel = ({
                         borderStyles={{
                           className: "border  md:rounded-xl rounded-3xl ",
                         }}
-                        // className="hover-shadow"
+                        className="box-shadow"
                       />
                     </div>
                   </Link>
                 </SwiperSlide>
               </div>
             ))
-          ) : (
-            <ShimmerComponent type="book" />
-          )}
+          ) }
         </Swiper>
         <div className="ml-4 flex cursor-pointer items-center" onClick={goNext}>
           <NextArrow className="h-4 w-4 md:h-6 md:w-6" />

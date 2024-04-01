@@ -14,7 +14,7 @@ export default async function Page() {
         <h2 className="mb-9 text-3xl font-semibold">My Notifications</h2>
         <div className="mb-32 ml-12 mr-8 mt-12 divide-y divide-solid">
           {NOTIFICATIONS.map((list, index) => (
-            <div className="mt-2 flex justify-between ">
+            <div key={index} className="mt-2 flex justify-between ">
               <div className="mt-5 flex" key={index}>
                 <div className="mr-2 h-11 w-11 rounded-full" style={{ backgroundColor: "rgba(219, 221, 255, 1" }}></div>
                 <div>

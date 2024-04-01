@@ -1,7 +1,6 @@
 'use client'
 
 import CustomCard from "components/CustomCard"
-import ShimmerComponent from "components/shimmerComponent"
 import React from "react"
 
 const ProductDesc = (data: any) => {
@@ -9,7 +8,7 @@ const ProductDesc = (data: any) => {
 
   return (
     <div className="rounded-lg border p-10 box-shadow">
-      {data ? (
+      {data && (
         <CustomCard
           type="content"
           heading="Product Description"
@@ -18,9 +17,7 @@ const ProductDesc = (data: any) => {
           className="font-medium"
           width="11/12"
         />
-      ) : (
-        <ShimmerComponent type="desc" />
-      )}
+      ) }
     </div>
   )
 }

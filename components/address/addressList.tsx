@@ -6,7 +6,6 @@ import DisplayAddress from "./displayAddress"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { SaveAddress } from "./addAddress"
-import Shimmer from "../shimmer"
 import Empty from "../Empty"
 import Bin from '../icons/bin'
 import Edit from '../icons/edit'
@@ -78,7 +77,6 @@ export default function AddressList({
 
   return (
     <>
-      <Shimmer isLoading={false} type="address" className="mb-4 w-full">
         <Empty isEmpty={!addressData.length} EmptyComponent={<h1 className="text-2xl">No Saved Address Available</h1>}>
           <div
             className={`${
@@ -124,7 +122,6 @@ export default function AddressList({
             })}
           </div>
         </Empty>
-      </Shimmer>
 
       <AppDialog
         isOpen={isDialogOpen}

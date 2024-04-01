@@ -100,7 +100,7 @@ const Category = ({ category, wishlistData }: any) => {
       </div>
 
       <div className=" col-span-10 mt-8 lg:col-span-8 lg:ml-5 lg:mt-0 xl:col-span-8">
-        <Shimmer isLoading={loading} type="book" className="mt-5">
+        <Shimmer isLoading={loading} className="mt-5">
           <Empty
             isEmpty={products.length === 0}
             EmptyComponent={
@@ -112,7 +112,7 @@ const Category = ({ category, wishlistData }: any) => {
                   <h1 className="text-2xl font-bold">No Books Available</h1>
                   <div className="mt-2 text-gray-500">
                     <p>You have nothing on your list yet</p>
-                    <p>It's never too lateto change it :)</p>
+                    <p>Its never too lateto change it :)</p>
                   </div>
                 </div>
               </div>
@@ -140,7 +140,7 @@ const Category = ({ category, wishlistData }: any) => {
 
               <div className="mb-72 mt-5 grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
                 {products?.map((book, index) => (
-                  <Link href={`${book.slug}/product-detail?id=${book.id}`}>
+                  <Link key={index} href={`${book.slug}/product-detail?id=${book.id}`}>
                     <CustomCard
                       key={index}
                       type="book"

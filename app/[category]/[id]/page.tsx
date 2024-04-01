@@ -4,7 +4,6 @@ import DataSectionCarousel from "components/home/dataSectionCarousel"
 import BookDetails from "components/productDetails/bookDetails"
 import DescReview from "components/productDetails/descReview"
 import Faqs from "components/productDetails/faqs"
-import ShimmerComponent from "components/shimmerComponent"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 
 async function getPopularProducts() {
@@ -62,7 +61,7 @@ export default async function Page({
           <DescReview data={productDetail.data} submit={submitReview} />
           <Faqs />
         </div>
-        {popularProducts ? (
+        {popularProducts && (
           <div className="mt-10  px-2 pb-7 ">
             <DataSectionCarousel
               id={popularProducts?.data.map((data) => data.id).toString()}
@@ -71,10 +70,6 @@ export default async function Page({
               slug="popular-products"
               headingStyle="pl-10 text-2xl "
             />
-          </div>
-        ) : (
-          <div className="mt-10">
-            <ShimmerComponent type="book" />
           </div>
         )}
       </div>

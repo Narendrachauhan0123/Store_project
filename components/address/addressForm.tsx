@@ -185,7 +185,7 @@ const AddressForm = ({
                     >
                       <option value="">Select State</option>
                       {STATES.map((state, index) => (
-                        <option value={state.id}>{state.name}</option>
+                        <option key={index} value={state.id}>{state.name}</option>
                       ))}
                     </select>
                   </CustomField>
@@ -211,8 +211,8 @@ const AddressForm = ({
                       
                     >
                       <option value="">Select State</option>
-                      {cities.map((city) => (
-                        <option value={city.id}>{city.name}</option>
+                      {cities.map((city, index) => (
+                        <option key={index} value={city.id}>{city.name}</option>
                       ))}
                     </select>
                   </CustomField>

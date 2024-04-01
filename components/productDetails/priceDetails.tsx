@@ -81,8 +81,9 @@ export default function PriceDetails(data: any) {
               <div className="flex items-center md:hidden xl:flex">
                 <p className="mr-4  font-bold sm:ml-6">Select Language</p>
                 <div className="flex ">
-                  {LANGUAGE.map((lang: any) => (
+                  {LANGUAGE.map((lang: any, index:number) => (
                     <div
+                    key={index}
                       className="mr-2 cursor-pointer rounded-full px-3.5 py-1"
                       style={{
                         backgroundColor: "#F3F3FF",

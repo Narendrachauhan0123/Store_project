@@ -64,7 +64,7 @@ const SearchBar = () => {
             <div className="w-full  ">
               {searchResults.map((result, index) => {
                 return(
-                <Link onClick={()=>setShowDropdown(false)} href={`${result.slug}/product-detail?id=${result.id}`}>
+                <Link key={index} onClick={()=>setShowDropdown(false)} href={`${result.slug}/product-detail?id=${result.id}`}>
                   <div key={index} className="cursor-pointer  p-2  hover:bg-gray-100">
                     {result.name}
                   </div>

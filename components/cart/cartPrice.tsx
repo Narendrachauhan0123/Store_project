@@ -159,8 +159,8 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
                 Apply
               </button>
             </div>
-            {coupenData?.data?.map((data: any) => (
-              <div className="relative mt-4 rounded-xl bg-blue-50 px-4 py-3">
+            {coupenData?.data?.map((data: any,index:number) => (
+              <div key={index} className="relative mt-4 rounded-xl bg-blue-50 px-4 py-3">
                 <div className="mb-6">
                   <p>
                     <span className="font-bold ">Code : </span>
