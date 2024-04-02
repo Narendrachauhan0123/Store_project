@@ -10,18 +10,18 @@ export default function BookDetails({data, wishlistData}: any) {
 
   const router = useRouter()
   return (
-    <>
-      <div className="mb-10 grid  grid-cols-1 md:grid-cols-2 md:flex-row lg:mb-20 ">
-        <div className="w-full md:mr-5">
+    <div className="">
+      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 gap-4 lg:mb-20 "  >
+        <div className="w-11/12 md:mr-5 " >
           <MultipleItems />
         </div>
 
         {data && (
-          <div className="">
-            <div className="mx-auto w-11/12 md:mx-0 md:w-full lg:w-full xl:w-11/12 2xl:w-10/12">
+          <div className="w-11/12  h-full">
+            <div className=" ">
               <div className="mt-10 md:mt-0">
                 <div className="flex items-center">
-                  <h1 className=" mr-3 text-xl font-bold">{data?.name}</h1>
+                  <h1 className=" mr-3 text-2xl font-bold">{data?.name}</h1>
 
                   <WishlistFunctionality
                     product_id={data?.id!}
@@ -36,7 +36,7 @@ export default function BookDetails({data, wishlistData}: any) {
 
               <PriceDetails data={data} />
 
-              <div className="mt-12 overflow-hidden rounded-lg p-10 shadow-lg md:hidden lg:block ">
+              <div className="mt-12 overflow-hidden rounded-lg p-10 box-shadow md:hidden lg:block ">
                 <h2 className="mb-4 text-lg font-semibold">Product Detail</h2>
                 <p>
                   <span className="font-bold">Publisher : </span>Khan Global Studies
@@ -59,7 +59,7 @@ export default function BookDetails({data, wishlistData}: any) {
         ) }
       </div>
 
-      <div className="mx-auto mb-10  hidden w-10/12  overflow-hidden rounded-lg p-10 shadow-lg md:block lg:hidden ">
+      <div className="mx-auto mb-10  hidden w-10/12  overflow-hidden rounded-lg p-10 box-shadow md:block lg:hidden ">
         <h2 className="mb-4 text-lg font-semibold">Product Detail</h2>
         <p>
           <span className="font-bold">Publisher : </span>Khan Global Studies
@@ -77,6 +77,6 @@ export default function BookDetails({data, wishlistData}: any) {
           {/* {data?.variant?.map((lang) => lang.attribute_type.name)} */}
         </p>
       </div>
-    </>
+    </div>
   )
 }

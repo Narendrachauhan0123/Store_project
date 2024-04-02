@@ -112,7 +112,7 @@ export default function Header({ user }: IHeaderProps) {
 
       <div className=" grid-rows grid">
         <div className=" flex  items-center bg-white shadow-lg md:h-28">
-          <div className="mx-auto grid w-11/12 grid-cols-6 lg:w-10/12 ">
+          <div className="mx-3 lg:mx-auto grid w-full grid-cols-6 lg:w-10/12 ">
             <div className="col-start-1 col-end-3 flex sm:col-start-1 sm:col-end-2">
               <div className="mr-2 flex items-center justify-items-end sm:hidden">
                 <div onClick={() => setMenuOpen(true)}>
@@ -255,7 +255,7 @@ export default function Header({ user }: IHeaderProps) {
                       onClick={() => setDropdownOpen(!dropdownOpen)}
                       type="button"
                       ref={buttonRef}
-                      className="flex items-center rounded-lg  border border-gray-300 bg-white px-2 py-2 text-indigo-900"
+                      className="flex items-center rounded-lg  border border-[#DBDDFF] bg-white px-2 py-2 text-indigo-900"
                     >
                       <div className="mr-2 flex items-center">
                         <Profile />
@@ -274,7 +274,7 @@ export default function Header({ user }: IHeaderProps) {
                           <Link
                             href="/my-profile"
                             onClick={() => setDropdownOpen(false)}
-                            className="block px-4 py-2 hover:bg-gray-100 "
+                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
                           >
                             My Profile
                           </Link>
@@ -283,7 +283,7 @@ export default function Header({ user }: IHeaderProps) {
                           <Link
                             href="/saved-addresses"
                             onClick={() => setDropdownOpen(false)}
-                            className="block px-4 py-2 hover:bg-gray-100 "
+                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
                           >
                             Saved Address
                           </Link>
@@ -293,19 +293,19 @@ export default function Header({ user }: IHeaderProps) {
                           <Link
                             href="/my-orders"
                             onClick={() => setDropdownOpen(false)}
-                            className="block px-4 py-2 hover:bg-gray-100 "
+                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
                           >
                             My Orders
                           </Link>
                         </div>
-                        <div className="py-2 text-sm text-gray-700 dark:text-gray-200">
+                        <div className="py-2 text-sm text-gray-700 dark:text-gray-200 ">
                           <Link
                             href="#"
                             onClick={() => {
                               setDropdownOpen(false);
                               handleLogout;
                             }}
-                            className="block px-4 py-2 hover:bg-gray-100"
+                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
                           >
                             Logout
                           </Link>

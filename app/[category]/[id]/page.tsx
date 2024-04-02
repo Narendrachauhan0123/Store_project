@@ -56,13 +56,13 @@ export default async function Page({
         <div className="mb-10 mt-8">
           <Breadcrumbs currentPageTitle={"Product Detail"} />
         </div>
-        <div className="mx-5">
+        <div className="" style={{height:"100%"}}>
           <BookDetails data={productDetail.data} wishlistData={wishlistData.data}  />
           <DescReview data={productDetail.data} submit={submitReview} />
           <Faqs />
         </div>
         {popularProducts && (
-          <div className="mt-10  px-2 pb-7 ">
+          <div className="mt-10  pb-7 ">
             <DataSectionCarousel
               id={popularProducts?.data.map((data) => data.id).toString()}
               bookData={popularProducts?.data}

@@ -27,19 +27,20 @@ const MultipleItems = ({ className }: IProps) => {
   }
 
   return (
-    <div className="mx-auto   w-10/12 md:w-11/12  lg:w-11/12 xl:w-11/12 2xl:w-10/12 ">
+    <div className="" >
       <CustomCard
         type="image"
         image={selectedImage}
         styleClass="pt-10 pb-5 w-full"
         width="md:w-8/12 w-6/12 "
-        height="full"
+        // height="/"
       />
 
-      <div className={`mt-5  w-full`}>
-        <Carousel numberOfItems={4} numberItemScroll={4} responsive={BOOK_DETAIL_RESPONSIVE_CAROUSEL}>
+      <div className={`mt-5  flex justify-center`}>
+
+        <Carousel multiImage numberOfItems={4} numberItemScroll={4} responsive={BOOK_DETAIL_RESPONSIVE_CAROUSEL} leftArrow="black" rightArrow="black">
           {data?.map((item, index) => (
-            <div className=" px-5" key={index} onClick={() => handleCardImage(item.image)}>
+            <div className=" px-2" key={index} onClick={() => handleCardImage(item.image)}>
               <CustomCard
                 type="image"
                 image={item.image}

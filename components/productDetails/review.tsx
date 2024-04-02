@@ -67,7 +67,7 @@ const Review = () => {
                 <div className="mt-4 sm:mt-0 sm:w-1/2 flex justify-center sm:block ">
                   <div className="w-4/5 sm:w-9/12 ">
                     {RATING.map((rating, index) => (
-                      <div key={index} className="aymeflex items-center">
+                      <div key={index} className="flex items-center">
                         <p className="flex items-center mt-1">{rating.star}</p>
                         <Star fill={rating.fill} height={17} width={17} />
                         <div className="flex-1 h-1 ml-1  rounded-full">

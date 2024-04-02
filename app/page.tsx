@@ -27,7 +27,7 @@ export default async function Page() {
 
   return (
     <div className="mx-3 lg:mx-auto mb-20">
-      <div className="mb-8 md:mb-7 lg:mb-10">
+      <div className="mb-8 md:mb-7 lg:mb-10 ">
         <Carousel numberOfItems={1} numberItemScroll={1} leftArrow="white" rightArrow="white">
           {bannerImages.map((banner, index) => (
             <div className="w-full" key={index}>

@@ -1,68 +1,97 @@
-'use client'
+"use client";
 
-import React, { ReactElement, useRef } from "react"
-import Slider from "react-slick"
-import "slick-carousel/slick/slick.css"
-import "slick-carousel/slick/slick-theme.css"
-import PrevArrow from "components/icons/navigation-arrow/prevArrow"
-import NextArrow from "components/icons/navigation-arrow/nextArrow"
-import RoundPrev from "components/icons/navigation-arrow/roundPrev"
-import RoundNext from "components/icons/navigation-arrow/roundNext"
+import React from "react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import PrevArrow from "components/icons/navigation-arrow/prevArrow";
+import NextArrow from "components/icons/navigation-arrow/nextArrow";
+import RoundPrev from "components/icons/navigation-arrow/roundPrev";
+import RoundNext from "components/icons/navigation-arrow/roundNext";
+import MultiImagePrevArrow from "components/icons/navigation-arrow/multiImagePrevArrow";
+import MultiImageNextArrow from "components/icons/navigation-arrow/multiImageNextArrow";
 
 function SampleNextArrow(props: any) {
-  const { className, style, onClick } = props
+  const { className, style, onClick, rightArrow } = props;
   return (
     <div
-      className={`z-30  ${className}  custom-arrow next`}
-      style={{ ...style, display: "block", background: "transparent" }}
+      className={`z-30  ${className} `}
+      style={{ ...style, display: "block", background: "transparent", width:"5%"}}
       onClick={onClick}
     >
-      {props.rightArrow === "white" ? (
-        <div className="banner-arrow absolute bottom-2 right-2 sm:right-3">
+      {rightArrow === "white" && (
+        <div className=" absolute bottom-2 left-2">
           <RoundNext className="h-3 w-3 md:h-5 md:w-5" />
         </div>
-      ) : (
-        <div className="absolute top-0">
+      )}
+
+      {rightArrow === "grey" && (
+        <div className="flex justify-end">
           <NextArrow className="h-4 w-4 md:h-6 md:w-6" />
         </div>
       )}
-    </div>
-  )
-}
 
-function SamplePrevArrow(props: any) {
-  const { className, style, onClick, leftArrow } = props
-  return (
-    <div
-      className={`z-30  ${className} custom-arrow prev`}
-      style={{ ...style, display: "block", background: "transparent" }}
-      onClick={onClick}
-    >
-      {leftArrow === "white" ? (
-        <div className="banner-arrow absolute bottom-2 left-4 sm:left-3">
-          <RoundPrev className="h-3 w-3 md:h-5 md:w-5" />
-        </div>
-      ) : (
-        <div className="absolute top-0">
-          <PrevArrow className="h-4 w-4 md:h-6 md:w-6" />
+      {rightArrow === "black" && (
+        <div className="">
+          <MultiImageNextArrow />
         </div>
       )}
     </div>
-  )
+  );
+}
+
+function SamplePrevArrow(props: any) {
+  const { className, style, onClick, leftArrow } = props;
+  return (
+    <div
+      className={`z-30  ${className} `}
+      style={{ ...style, display: "block", background: "transparent", width:"5%" }}
+      onClick={onClick}
+    >
+      {leftArrow === "white" && (
+        <div className="absolute bottom-2  left-12">
+          <RoundPrev className="h-3 w-3 md:h-5 md:w-5" />
+        </div>
+      )}
+
+      {leftArrow === "grey" && (
+        <div className="">
+          <PrevArrow className="h-4 w-4 md:h-6 md:w-6" />
+        </div>
+      )}
+
+      {leftArrow === "black" && (
+        <div className="ml-1">
+          <MultiImagePrevArrow />
+        </div>
+      )}
+    </div>
+  );
 }
 
 interface ICarousel {
-  children: React.ReactNode
-  dots?: boolean
-  numberOfItems?: number
-  numberItemScroll?: number
-  className?: string
-  leftArrow?: any
-  rightArrow?: any
-  responsive?: any
+  children: React.ReactNode;
+  dots?: boolean;
+  numberOfItems?: number;
+  numberItemScroll?: number;
+  className?: string;
+  leftArrow?: any;
+  rightArrow?: any;
+  responsive?: any;
+  multiImage?:boolean
 }
 
-export default function Carousel ({children,className,dots,leftArrow,numberItemScroll,numberOfItems,responsive,rightArrow}:ICarousel) {
+export default function Carousel({
+  children,
+  className,
+  dots,
+  leftArrow,
+  numberItemScroll,
+  numberOfItems,
+  responsive,
+  rightArrow,
+  multiImage
+}: ICarousel) {
   const settings = {
     dots: true,
     infinite: true,
@@ -79,15 +108,13 @@ export default function Carousel ({children,className,dots,leftArrow,numberItemS
         className="mx-0 mt-3 w-2 h-2 rounded-3xl hover"
       ></div>
     ),
-    responsive:responsive,
-  }
+    responsive: responsive,
+  };
   return (
-    <div className="slider-container">
-      <Slider {...settings} className={`h-full w-full ${className}`}>
-         {children}
+    <div className={`slider-container  ${multiImage ? "multi-image-width flex justify-center" : "w-full"} `} >
+      <Slider {...settings} className={`h-full w-full  ${className}`}>
+        {children}
       </Slider>
     </div>
-  )
+  );
 }
-
-

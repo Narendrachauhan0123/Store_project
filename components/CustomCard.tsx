@@ -128,7 +128,7 @@ export default function CustomCard(props: IProps) {
         </div>
       </div>
     ) : (
-      <div className={`${styleClass} grid justify-items-center rounded-2xl bg-gray-200 `}>
+      <div className={`${styleClass} grid justify-items-center rounded-2xl bg-[#F8F8F8] `}>
         <img className={`${props.width}  h-${props.height}`} src={props.image} alt="Book" />
       </div>
     )
