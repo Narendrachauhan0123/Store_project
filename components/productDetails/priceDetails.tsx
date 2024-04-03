@@ -10,7 +10,7 @@ import { useState } from "react";
 import { LANGUAGE } from "utils/constant";
 
 export default function PriceDetails(data: any) {
-  //   console.log(data)
+    // console.log(data.data.reviews.length)
 
   const [selectedTag, setSelectedTag] = useState("Hindi");
 
@@ -30,33 +30,33 @@ export default function PriceDetails(data: any) {
 
   return (
     <>
-      <div className="mt-5">
+      <div className="mt-5 flex  items-center">
         <ReactStarRatings
           rating={4}
-          starRatedColor="gold"
-          starEmptyColor="white"
+          starRatedColor="#E9A426"
+          starEmptyColor="#C4C4C4"
           numberOfStars={5}
           starDimension="20px"
           starSpacing="2px"
         />
-        <span className="pl-5 text-gray-400">Reviews(4)</span>
+        <p className="pl-5 text-[#A2A6B0] font-normal pt-1">Reviews({data?.data.reviews.length})</p>
       </div>
 
       <div className="mt-5 flex">
         <div className="mr-7 flex items-center">
-          <p className="mr-2 text-gray-600 line-through">
-            &#8377;{Number(data?.data.mrp_price).toFixed(2)}
+          <p className="mr-2 text-[#666] opacity-90 font-semibold text-lg line-through">
+            &#8377;{Number(data?.data.mrp_price).toFixed(0)}
           </p>
-          <p className="font-bold">
-            &#8377;{Number(data?.data.selling_price).toFixed(2)}
+          <p className="font-bold text-xl">
+            &#8377;{Number(data?.data.selling_price).toFixed(0)}
           </p>
         </div>
         {data?.data.stock > 0 ? (
-          <div className="mt-2 flex items-center rounded bg-blue-50 p-1 pl-2 lg:w-1/4  xl:w-1/5">
-            <div className="flex items-center">
+          <div className="mt-2 flex items-center  justify-center rounded bg-blue-50 p-1 pl-2 lg:w-1/4  xl:w-1/5 ">
+            <div className="flex items-center ">
               <Tick />
             </div>
-            <span className="pl-2 text-green-500">in stock</span>
+            <span className="pl-2 text-[#78A962] font-normal ">in stock</span>
           </div>
         ) : (
           <div className="mt-2  w-1/4 rounded bg-blue-50 p-1 text-center md:w-1/3  lg:w-1/4  ">
@@ -89,6 +89,7 @@ export default function PriceDetails(data: any) {
                         backgroundColor: "#F3F3FF",
                         border: "2px solid",
                         color: "#2E3192",
+                        fontWeight: "600",
                         borderColor:
                           selectedTag === lang.name ? "#2E3192" : "#CACCFF",
                       }}
@@ -107,8 +108,9 @@ export default function PriceDetails(data: any) {
                       backgroundColor: "#F3F3FF",
                       border: "2px solid #CACCFF",
                       color: "#2E3192",
+                      outline:"none"
                     }}
-                    value={selectedTag}
+                    // value={selectedTag}
                     onChange={(e) => setSelectedTag(e.target.value)}
                   >
                     <option value="Hindi">Hindi</option>
@@ -125,7 +127,7 @@ export default function PriceDetails(data: any) {
         <div className="mt-12">
           <CartFunctionality
             buttonName="Buy Now"
-            className="rounded-md sm:w-2/5 lg:w-1/3"
+            className="rounded-md sm:w-2/5 md:w-2/5 xl:w-1/3"
             buttonType="filled"
             data={data?.data}
             id={data?.data?.id!}
@@ -137,7 +139,7 @@ export default function PriceDetails(data: any) {
           <CartFunctionality
             buttonName="Add to Cart"
             icon={<ReverseCart />}
-            className="ml-3 px-4 py-2.5 rounded-md sm:w-2/5 md:w-1/2 lg:w-1/3"
+            className="ml-3 px-4 py-2.5 rounded-md sm:w-2/5 md:w-1/2 xl:w-1/3"
             buttonType="empty"
             data={data?.data}
             id={data?.data?.id!}

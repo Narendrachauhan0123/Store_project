@@ -94,8 +94,8 @@ export default function CustomCard(props: IProps) {
   const contentCard = () => {
     return (
       <div className={`${props.className} w-${props.width}`}>
-        <div className="mb-5">{props.icon}</div>
-        <h1 className={`${props.headingStyles?.className} mb-4`}>{props.heading}</h1>
+        {props.icon && <div className="mb-5">{props.icon}</div>}
+        <h1 className={`${props.headingStyles?.className} mb-6`}>{props.heading}</h1>
         {props.formInput && (
           <form className="w-full max-w-sm">
             <div className="flex items-center border-b border-gray-400 py-2">
@@ -124,7 +124,7 @@ export default function CustomCard(props: IProps) {
           <img src={props.image} />
         </div>
         <div className="bg-white text-center">
-          <p className="smaller-text lg:text-md md:text-xs xl:text-lg">{props.title}</p>
+          <p className="smaller-text lg:text-md md:text-xs xl:text-lg font-semibold">{props.title}</p>
         </div>
       </div>
     ) : (
@@ -223,27 +223,27 @@ export default function CustomCard(props: IProps) {
               className="h-28 w-24 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-48 lg:w-36 xl:h-56 xl:w-40"
             />
           </div>
-          <div className="discount-text absolute right-0 top-0 rounded-bl-3xl rounded-tr-lg  bg-indigo-800 px-2 py-1 font-semibold text-white sm:text-sm md:px-3 md:py-2 lg:rounded-bl-xl lg:px-4 lg:py-3">
-            20% <br />
+          <div className="discount-text absolute right-0 top-0 rounded-bl-3xl rounded-tr-lg  bg-indigo-800 px-2 py-1 font-bold text-lg text-white sm:text-sm md:px-3 md:py-2 lg:rounded-bl-xl lg:px-4 lg:py-3">
+            {props.book?.discount}% <br />
             OFF
           </div>
         </div>
         <div className="px-4 py-2">
-          <h3 className="md:text-md smaller-text book-card-name font-semibold lg:text-lg xl:text-xl">
+          <h3 className="md:text-md smaller-text book-card-name font-bold lg:text-lg xl:text-xl text-[#222]">
             {props.book?.name}
           </h3>
-          <p className="md:text-md smaller-text book-card-name font-medium lg:text-lg xl:text-lg">{props.subTitle}</p>
+          <p className="md:text-md smaller-text book-card-name font-medium lg:text-lg xl:text-lg text-[#222]">{props.subTitle}</p>
         </div>
         <hr className="h-0.5 border-t-0 bg-neutral-100 opacity-100" />
         <div className="flex items-center justify-between px-3 py-2">
           <div>
             <span className=" smaller-text font-semibold sm:mr-2">&#8377;{Number(props.book?.selling_price!)}</span>
-            <span className="smaller-text ml-1 text-gray-500 line-through  sm:ml-1">
+            <span className="smaller-text ml-1 text-[#797979] font-semibold line-through  sm:ml-1">
               &#8377;{Number((props.book as ProductData).mrp_price!)}
             </span>
           </div>
           <div>
-            <p className="smaller-text mt-1 text-green-600 sm:mt-0  sm:font-semibold ">
+            <p className="smaller-text mt-1 text-[#249B3E] sm:mt-0  font-bold">
               Save - &#8377;{Number((props.book as ProductData).mrp_price) - Number(props.book?.selling_price!)}
             </p>
           </div>

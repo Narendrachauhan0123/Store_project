@@ -2,7 +2,7 @@ import Breadcrumbs from "components/breadcrumb"
 
 export default function Page() {
   return (
-    <div className="mx-3 sm:mx-auto mb-96">
+    <div className="mx-3 lg:mx-auto mb-96">
       <div className="mb-10 mt-8">
         <Breadcrumbs currentPageTitle="Contact Us" />
       </div>

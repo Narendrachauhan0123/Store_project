@@ -80,7 +80,7 @@ export default function AddressList({
         <Empty isEmpty={!addressData.length} EmptyComponent={<h1 className="text-2xl">No Saved Address Available</h1>}>
           <div
             className={`${
-              isCheckout ? "mb-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" : ""
+              isCheckout ? "mb-5  grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" : ""
             }`}
           >
             {addressData?.map((data: any, index: number) => {
@@ -100,14 +100,14 @@ export default function AddressList({
               ) : (
                 <div
                   key={data.id}
-                  className={`mb-7 mr-4  rounded-3xl border px-8 pb-12 pt-4 shadow-xl hover:cursor-pointer ${
+                  className={`mb-7 md:mr-4   rounded-3xl border md:px-5 pb-12 pt-4 shadow-xl hover:cursor-pointer ${
                     isCheckout ? (selectedAddress === data.id ? "border border-gray-500 bg-blue-100" : "bg-white") : ""
                   }
                     
                   }`}
                   onClick={() => isCheckout && onAddressClick(data.id)}
                 >
-                  <div className="ml-5 mt-5">
+                  <div className="mx-5 md:mx-0  mt-5">
                     <DisplayAddress
                       data={data}
                       deleteICon={<Bin />}
@@ -115,6 +115,7 @@ export default function AddressList({
                       editIcon={<Edit />}
                       showEditAddress={showEditAddress}
                       editOnclick={() =>setEditAdd(data.id)}
+                      isCheckout
                     />
                   </div>
                 </div>

@@ -60,7 +60,7 @@ const DataSectionCarousel = ({
   return (
     <div className={styleClass}>
       <div className=" mx-7 flex justify-between sm:mx-0 ">
-        <h1 className={`mt-5 md:mt-8 font-bold   ${headingStyle}`}>
+        <h1 className={`mt-5 md:mt-8 ${headingStyle}`}>
           {heading}
           {unerlineImage && <img src="/images/underline.png" />}
         </h1>

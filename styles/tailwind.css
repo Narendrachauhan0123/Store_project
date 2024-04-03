@@ -1,9 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.fontFamily {
-  font-family: "Urbanist", sans-serif;
+@layer base {
+  html {
+    font-family: "Urbanist"!important;
+  }
 }
 
 @layer components {
@@ -15,15 +18,7 @@
     /* position: relative; */
     /* z-index: auto; */
   }
-  .swiper-pagination-bullet {
-    width: 10px; /* Set the width of the dots */
-    height: 10px; /* Set the height of the dots */
-    background-color: #000; /* Set the background color of the dots */
-    margin: 0 5px; /* Adjust the spacing between the dots */
-  }
-  .swiper-pagination-bullet-active {
-    background-color: #fff; /* Set the background color of the active dot */
-  }
+  
 
   .cart-inline > svg {
     display: inline;
@@ -45,9 +40,6 @@
     transform: translateY(4px);
   }
 
-  body {
-    font-family: "urbanist";
-  }
 
   .tab {
     cursor: pointer;
@@ -57,13 +49,12 @@
   }
 
   .tab.active {
-    color: #2e3192;
-    border-bottom-color: #2e3192;
+    color: #2E3192;
+    border-bottom-color: #2E3192;
+    font-weight: 700;
+    font-size: 18px;
   }
 
-  .ant-checkbox-wrapper {
-    border: 6px solid green !important;
-  }
   @media only screen and (max-width: 1200px) {
     .header-text {
       font-size: 6px;
@@ -225,7 +216,7 @@
 }
 
 .multi-image-width{
-  width: 95%;
+  width: 96%;
 }
 
 .book-detail-height{

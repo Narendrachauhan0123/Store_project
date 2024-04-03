@@ -43,7 +43,7 @@ const SearchBar = () => {
     <>
       <div
         ref={searcRef}
-        className="ml-8  hidden self-center sm:col-start-2 sm:col-end-4 sm:block md:col-start-2 md:col-end-4 lg:col-start-2 lg:col-end-5  xl:col-start-2 xl:col-end-5"
+        className="ml-8 hidden self-center sm:col-start-2 sm:col-end-4 sm:block md:col-start-2 md:col-end-5 lg:col-start-2 lg:col-end-5  xl:col-start-2 xl:col-end-5"
       >
         <div className=" flex items-center   rounded-lg pl-1 sm:border  sm:border-gray-300">
           <div className="ml-1 mr-2 sm:text-gray-400">

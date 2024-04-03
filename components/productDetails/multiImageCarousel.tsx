@@ -44,7 +44,7 @@ const MultipleItems = ({ className }: IProps) => {
               <CustomCard
                 type="image"
                 image={item.image}
-                width="w-8/12"
+                width="w-4/12 md:w-6/12 lg:w-8/12"
                 styleClass="py-3 cursor-pointer"
               />
             </div>

@@ -21,7 +21,7 @@ export default function Categories({ categories }: any) {
         isEmpty={!categories?.length}
         EmptyComponent={<img src="images/no-data.png" className="h-96 w-96" />}
       >
-        <div className=" flex justify-center ">
+        <div className="flex justify-center ">
           <Carousel
             numberOfItems={6}
             numberItemScroll={6}
