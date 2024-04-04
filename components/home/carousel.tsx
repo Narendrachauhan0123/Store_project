@@ -16,23 +16,27 @@ function SampleNextArrow(props: any) {
   return (
     <div
       className={`z-30  ${className} `}
-      style={{ ...style, display: "block", background: "transparent", width:"5%"}}
+      style={{
+        ...style,
+        display: "block",
+        background: "transparent",
+      }}
       onClick={onClick}
     >
       {rightArrow === "white" && (
-        <div className=" absolute bottom-2 left-2">
+        <div className="absolute top-0 right-8 md:right-10">
           <RoundNext className="h-3 w-3 md:h-5 md:w-5" />
         </div>
       )}
 
       {rightArrow === "grey" && (
-        <div className="flex justify-end">
-          <NextArrow className="h-4 w-4 md:h-6 md:w-6" />
+        <div className="absolute top-0 right-4 md:right-[.65rem] lg:right-2 xl:right-0">
+          <NextArrow className="h-4 w-4 md:h-5 md:w-5 lg:h-6 lg:w-6" />
         </div>
       )}
 
       {rightArrow === "black" && (
-        <div className="">
+        <div className="absolute top-0 right-2">
           <MultiImageNextArrow />
         </div>
       )}
@@ -45,23 +49,27 @@ function SamplePrevArrow(props: any) {
   return (
     <div
       className={`z-30  ${className} `}
-      style={{ ...style, display: "block", background: "transparent", width:"5%" }}
+      style={{
+        ...style,
+        display: "block",
+        background: "transparent",
+      }}
       onClick={onClick}
     >
       {leftArrow === "white" && (
-        <div className="absolute bottom-2  left-12">
+        <div className="absolute top-0 left-8 md:left-10">
           <RoundPrev className="h-3 w-3 md:h-5 md:w-5" />
         </div>
       )}
 
       {leftArrow === "grey" && (
-        <div className="">
-          <PrevArrow className="h-4 w-4 md:h-6 md:w-6" />
+        <div className="absolute top-0 left-4 md:left-[.65rem] lg:left-2 xl:left-0">
+          <PrevArrow className="h-4 w-4 md:h-5 md:w-5 lg:h-6 lg:w-6" />
         </div>
       )}
 
       {leftArrow === "black" && (
-        <div className="ml-1">
+        <div className="absolute top-0 left-[.65rem] lg:left-2 xl:left-1">
           <MultiImagePrevArrow />
         </div>
       )}
@@ -78,7 +86,7 @@ interface ICarousel {
   leftArrow?: any;
   rightArrow?: any;
   responsive?: any;
-  multiImage?:boolean
+  multiImage?: boolean;
 }
 
 export default function Carousel({
@@ -90,7 +98,7 @@ export default function Carousel({
   numberOfItems,
   responsive,
   rightArrow,
-  multiImage
+  multiImage,
 }: ICarousel) {
   const settings = {
     dots: true,
@@ -111,7 +119,11 @@ export default function Carousel({
     responsive: responsive,
   };
   return (
-    <div className={`slider-container  ${multiImage ? "multi-image-width flex justify-center" : "w-full"} `} >
+    <div
+      className={`slider-container  ${
+        multiImage ? "multi-image-width flex justify-center" : "w-full"
+      } `}
+    >
       <Slider {...settings} className={`h-full w-full  ${className}`}>
         {children}
       </Slider>

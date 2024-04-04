@@ -59,7 +59,7 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
 
   return (
     <div className="mx-auto mt-12  pb-40">
-      <div className="mb-12 rounded-lg border border-gray-300 pb-20 pl-7 pt-10">
+      <div className="mb-12 rounded-lg border border-gray-300 pb-20 px-2 md:px-0 md:pl-7 pt-10">
         <h2 className="text-xl font-semibold text-indigo-900 ">
           Choose your Payment Option
         </h2>
@@ -71,8 +71,8 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
               </h1>
             }
           >
-            <div className="mt-6  w-4/5   pb-60">
-              <div className="ml-7">
+            <div className="mt-6 w-full md:w-4/5   pb-60">
+              <div className=" md:ml-7">
                 <div>
                   {paymentOption?.data.map((paymentList: any, index: any) => (
                     <div

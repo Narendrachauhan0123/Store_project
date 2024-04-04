@@ -55,7 +55,7 @@ const CheckoutPage = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
           <Button
             name="Add Address"
             type="empty"
-            className="my-3 rounded-lg px-9 py-2.5  text-xl"
+            className="my-3 rounded-lg px-9 py-2.5 w-auto  text-xl"
             onClick={() => setAddAddressForm(true)}
           />
         </div>
@@ -79,7 +79,7 @@ const CheckoutPage = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
           />
         )}
         <div>
-          <Button name="Save and Pay" type="filled" className="my-3 rounded-lg px-9 text-xl" onClick={handleAddress} />
+          <Button name="Save and Pay" type="filled" className="my-3 rounded-lg px-9 text-xl w-auto" onClick={handleAddress} />
         </div>
       </div>
     </div>

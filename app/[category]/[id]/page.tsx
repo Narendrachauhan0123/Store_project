@@ -52,7 +52,7 @@ export default async function Page({
 
   return (
     <>
-      <div className="mx-3 sm:mx-auto ">
+      <div className="mx-3 lg:mx-auto ">
         <div className="mb-10 mt-8">
           <Breadcrumbs currentPageTitle={"Product Detail"} />
         </div>

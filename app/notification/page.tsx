@@ -5,7 +5,7 @@ import { NOTIFICATIONS } from "utils/constant"
 
 export default async function Page() {
   return (
-    <div className="mx-3 mb-96 sm:mx-auto">
+    <div className="mx-3 lg:mx-auto mb-96 ">
       <div className="mb-10 mt-8">
         <Breadcrumbs currentPageTitle="Notifications" />
       </div>

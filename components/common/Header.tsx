@@ -207,39 +207,39 @@ export default function Header({ user }: IHeaderProps) {
               )}
               <Link href="/" className="flex">
                 <div className="my-2 flex items-center justify-end text-xl md:my-0">
-                  <img src="/images/logo.png" alt="logo" className="w-20" />
+                  <img src="/images/logo.png" alt="logo" className="w-24" />
                 </div>
-                <div className="flex items-center justify-end text-xl ">
-                  <img src="/images/kgs-store.png" alt="logo" />
+                <div className="flex items-center justify-end text-base ">
+                  <img src="/images/kgs-store.png" alt="logo" className="w-20" />
                 </div>
               </Link>
             </div>
 
             <SearchBar />
 
-            <div className=" col-start-5 col-end-7 ml-8 self-center sm:col-start-4 sm:col-end-7 md:col-start-4 md:col-end-7 lg:col-start-5 lg:col-end-7 xl:col-start-5 xl:col-end-7">
+            <div className=" col-start-5 col-end-7 ml-8 self-center sm:col-start-4 sm:col-end-7 md:col-start-5 md:col-end-7 lg:col-start-5 lg:col-end-7 xl:col-start-5 xl:col-end-7">
               <div className="flex justify-end  px-0 ">
-                <div className="flex  items-center pr-3 sm:hidden">
+                <div className="flex items-center pr-3 sm:hidden">
                   <div>
                     <MobileSearch />
                   </div>
                 </div>
 
-                <div className="grid items-center justify-items-center pr-3 md:pr-7">
+                <div className="grid items-center justify-items-center pr-3 md:pr-4 lg:pr-7">
                   <Link href="/my-wishlist">
                     <WishList />
                   </Link>
-                  <p className="header-text hidden text-gray-800 lg:block  xl:block">
+                  <p className="header-text hidden text-gray-800 lg:block">
                     My Wishlist
                   </p>
                 </div>
 
-                <div className=" pr-5 ">
+                <div className=" pr-5 grid items-center justify-items-center">
                   <Link
                     href="/cart"
                     className="relative flex flex-col items-center justify-items-center"
                   >
-                    <span className="absolute left-4 top-0 h-4 w-4 rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-5 2xl:left-7  ">
+                    <span className="absolute left-4 top-0 h-4 w-4 rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-4  ">
                       {books.length}
                     </span>
                     <Cart />

@@ -17,7 +17,7 @@ export default function BookSections({categoryProducts}:any) {
                 heading={"Popular " + section.name}
                 subHeading={section.name}
                 bookData={section.products}
-                headingStyle="text-sm sm:text-xl"
+                headingStyle="text-sm sm:text-2xl font-semibold text-[#2F2E41]"
               />
             )})
         ) }

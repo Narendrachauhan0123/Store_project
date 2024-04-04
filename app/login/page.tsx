@@ -33,7 +33,7 @@ export default async function Page() {
   };
 
   return (
-    <div className="mx-3 sm:mx-auto">
+    <div className="mx-3 lg:mx-auto">
       <LoginForm onSubmit={onSubmit} />
     </div>
   );
