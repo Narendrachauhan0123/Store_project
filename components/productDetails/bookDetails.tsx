@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation"
 import MultipleItems from "./multiImageCarousel"
 import PriceDetails from "./priceDetails"
 
-export default function BookDetails({data, wishlistData}: any) {
+export default function BookDetails({ data, wishlistData }: any) {
 
+  // console.log(data)
 
   const router = useRouter()
   return (
@@ -30,8 +31,8 @@ export default function BookDetails({data, wishlistData}: any) {
                   />
                 </div>
 
-                <p className="mt-4 text-base font-medium leading-8">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
-                <p className="mt-2 text-lg font-semibold">By Khan Global Studies</p>
+                <p className="mt-4 text-base font-medium  w-10/12">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+                <p className="mt-2 text-lg font-semibold leading-8">By Khan Global Studies</p>
               </div>
 
               <PriceDetails data={data} />
@@ -41,10 +42,10 @@ export default function BookDetails({data, wishlistData}: any) {
                 <p>
                   <span className="font-semibold text-lg">Publisher : </span> Khan Global Studies
                 </p>
-                {/* <p>
+                <p>
               <span className="font-bold">Publication Year : </span>
-              {year}
-              </p> */}
+              {data.published_year}
+              </p>
                 <p>
                   <span className="font-semibold text-lg">No of Books : </span>
                   {data?.stock}
@@ -56,7 +57,7 @@ export default function BookDetails({data, wishlistData}: any) {
               </div>
             </div>
           </div>
-        ) }
+        )}
       </div>
 
       <div className="mx-auto mb-10  hidden w-10/12  overflow-hidden rounded-lg p-10 box-shadow md:block lg:hidden ">

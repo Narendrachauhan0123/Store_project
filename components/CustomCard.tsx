@@ -66,24 +66,24 @@ export default function CustomCard(props: IProps) {
         <div>
           <div className="mb-3 flex">
             <div className="mr-5 grid items-center">
-              <div className="rounded-3xl bg-indigo-900 px-4 py-2 text-center text-lg font-bold text-white">
+              <div className="rounded-3xl bg-[#020887] px-3.5 py-2 text-center text-xl font-semibold text-white">
                 {props.avatar}
               </div>
             </div>
             <div>
-              <h3 className="text-md font-bold">{props.heading}</h3>
+              <h3 className="text-md font-normal">{props.heading}</h3>
               <p className="text-sm text-gray-600">{props.date}</p>
               <ReactStarRatings
                 rating={props.rating}
                 starRatedColor="gold"
                 starEmptyColor="white"
                 numberOfStars={5}
-                starDimension="20px"
+                starDimension="16px"
                 starSpacing="2px"
               />
             </div>
           </div>
-          <div className="mx-auto flex w-11/12 items-center justify-center ">
+          <div className="mx-auto flex w-full items-center justify-center pr-2">
             <p>{props.content}</p>
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function CustomCard(props: IProps) {
           <img src={props.image} />
         </div>
         <div className="bg-white text-center">
-          <p className="smaller-text lg:text-md md:text-xs xl:text-lg font-semibold">{props.title}</p>
+          <p className="category-text  font-semibold">{props.title}</p>
         </div>
       </div>
     ) : (
@@ -144,7 +144,7 @@ export default function CustomCard(props: IProps) {
             <img
               src="/images/book-image.png"
               alt="book"
-              className="h-36 w-28 sm:h-36 sm:w-28 md:h-36 md:w-28 lg:h-48 lg:w-36 xl:h-56 xl:w-40"
+              className="h-36 w-28 sm:h-36 sm:w-28 md:h-36 md:w-28 lg:h-48 lg:w-36 xl:h-48 xl:w-36 2xl:h-56 2xl:w-40"
             />
           </div>
           <div
@@ -220,7 +220,7 @@ export default function CustomCard(props: IProps) {
             <img
               src="/images/book-image.png"
               alt="book"
-              className="h-28 w-24 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-48 lg:w-36 xl:h-56 xl:w-40"
+              className="h-28 w-24 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-56 2xl:w-40"
             />
           </div>
           <div className="discount-text absolute right-0 top-0 rounded-bl-3xl rounded-tr-lg  bg-indigo-800 px-2 py-1 font-bold text-lg text-white sm:text-sm md:px-3 md:py-2 lg:rounded-bl-xl lg:px-4 lg:py-3">

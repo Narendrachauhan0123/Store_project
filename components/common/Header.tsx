@@ -255,12 +255,12 @@ export default function Header({ user }: IHeaderProps) {
                       onClick={() => setDropdownOpen(!dropdownOpen)}
                       type="button"
                       ref={buttonRef}
-                      className="flex items-center rounded-lg  border border-[#DBDDFF] bg-white px-2 py-2 text-indigo-900"
+                      className="flex items-center rounded-lg  border border-[#DBDDFF] bg-white px-2 py-2"
                     >
                       <div className="mr-2 flex items-center">
                         <Profile />
                       </div>
-                      <span className="text-sm ">{user.name}</span>
+                      <span className="text-sm text-[#020887] font-bold">{user.name}</span>
                       <div className="ml-10 text-indigo-700">
                         <DownIcon width="9" height="5" />
                       </div>
@@ -268,9 +268,9 @@ export default function Header({ user }: IHeaderProps) {
                     {dropdownOpen && (
                       <div
                         ref={dropdownRef}
-                        className="absolute w-44 divide-y divide-gray-100 rounded-lg bg-white shadow dark:divide-gray-600 dark:bg-gray-700"
+                        className="absolute w-44 divide-y divide-gray-100 rounded-lg bg-white shadow"
                       >
-                        <div className="py-2 text-sm text-gray-700 dark:text-gray-200">
+                        <div className="py-2 text-sm text-gray-700">
                           <Link
                             href="/my-profile"
                             onClick={() => setDropdownOpen(false)}
@@ -279,7 +279,7 @@ export default function Header({ user }: IHeaderProps) {
                             My Profile
                           </Link>
                         </div>
-                        <div className="py-2 text-sm text-gray-700 dark:text-gray-200">
+                        <div className="py-2 text-sm text-gray-700">
                           <Link
                             href="/saved-addresses"
                             onClick={() => setDropdownOpen(false)}
@@ -289,7 +289,7 @@ export default function Header({ user }: IHeaderProps) {
                           </Link>
                         </div>
 
-                        <div className="py-2 text-sm text-gray-700 dark:text-gray-200">
+                        <div className="py-2 text-sm text-gray-700">
                           <Link
                             href="/my-orders"
                             onClick={() => setDropdownOpen(false)}
@@ -298,7 +298,7 @@ export default function Header({ user }: IHeaderProps) {
                             My Orders
                           </Link>
                         </div>
-                        <div className="py-2 text-sm text-gray-700 dark:text-gray-200 ">
+                        <div className="py-2 text-sm text-gray-700 ">
                           <Link
                             href="#"
                             onClick={() => {

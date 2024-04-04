@@ -14,8 +14,8 @@ async function getProductDetail(category: string) {
   return api.get<IProductDetail>(`frontend/product/show/${category}`, { cache: "no-store" })
 }
 
-async function getWishlistData(){
-  return api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
+async function getWishlistData() {
+  return api.get<IWishlist>("frontend/product/wishlist-products", { cache: 'no-store' })
 }
 
 export default async function Page({
@@ -39,7 +39,7 @@ export default async function Page({
     const review = form.get("review")
 
     try {
-      const payload = { star: star, review:review, product_id: productDetail.data.id }
+      const payload = { star: star, review: review, product_id: productDetail.data.id }
       // console.log(payload)
       const res = await api.post(`frontend/product-review`, payload)
       // console.log(res)
@@ -47,8 +47,8 @@ export default async function Page({
       console.log(error)
     }
 
-  
   }
+
 
   return (
     <>
@@ -56,21 +56,25 @@ export default async function Page({
         <div className="mb-10 mt-8">
           <Breadcrumbs currentPageTitle={"Product Detail"} />
         </div>
-        <div className="" style={{height:"100%"}}>
-          <BookDetails data={productDetail.data} wishlistData={wishlistData.data}  />
+        <div className="" style={{ height: "100%" }}>
+          <BookDetails data={productDetail.data} wishlistData={wishlistData.data} />
           <DescReview data={productDetail.data} submit={submitReview} />
           <Faqs />
         </div>
         {popularProducts && (
+
           <div className="mt-10  pb-7 ">
             <DataSectionCarousel
               id={popularProducts?.data.map((data) => data.id).toString()}
+              subHeading={popularProducts.data.map((data)=>data.product_category?.name)}
               bookData={popularProducts?.data}
               heading="Popular Products"
               slug="popular-products"
-              headingStyle="pl-10 text-2xl "
+              headingStyle="md:pl-10 text-2xl  font-semibold  "
             />
           </div>
+
+
         )}
       </div>
     </>

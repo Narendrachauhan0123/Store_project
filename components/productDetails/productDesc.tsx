@@ -7,12 +7,12 @@ const ProductDesc = (data: any) => {
   // console.log(data)
 
   return (
-    <div className="rounded-lg border px-10 pt-16 pb-10 box-shadow">
+    <div className="rounded-lg  border border-[#EFF0F6] px-10 pt-16 pb-10 box-shadow">
       {data && (
         <CustomCard
           type="content"
           heading="Product Description"
-          headingStyles={{ className: "text-2xl font-semibold" }}
+          headingStyles={{ className: " text-2xl md:text-3xl font-semibold" }}
           content={data?.data.details}
           className="font-medium"
           width="11/12"
