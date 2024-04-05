@@ -47,7 +47,7 @@ export class Api {
   authorize(token:string) {
     this.options.headers = {
       ...this.options.headers,
-      authorization:"Bearer" + token
+      authorization:"Bearer " + token
     }
     return this
   }
@@ -70,8 +70,10 @@ export class Api {
       ...this.options,
       ...options,
       headers:{
-        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
-        "Content-Type": "application/json"
+        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
+        "Content-Type": "application/json",
+        ...this.options.headers
+
       }
     }).then((res) => this.parseResponse<T>(res));
   }
@@ -80,7 +82,7 @@ export class Api {
     return fetch(this.parseUri(url), {
       ...this.options,
       headers:{
-        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
+        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
         "Content-Type": "application/json"
       },
       method: "POST",
@@ -91,7 +93,7 @@ export class Api {
     return fetch(this.parseUri(url), {
       ...this.options,
       headers:{
-        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
+        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
         "Content-Type": "application/json"
       },
       method: "PUT",
@@ -103,7 +105,7 @@ export class Api {
     return fetch(uri, {
       ...this.options,
       headers:{
-        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299"
+        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299"
       },
       method: "DELETE",
     }).then((res)=>this.parseResponse(res));
@@ -119,9 +121,12 @@ export class Api {
 const api = new Api({
   baseUrl: "https://store.khanglobalstudies.com/api/",
   options: {
-    headers: {},
+    headers: {
+
+    },
   },
 });
+
 export default api;
 
 

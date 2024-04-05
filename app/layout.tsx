@@ -17,10 +17,11 @@ async function getProfile() {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
 
   const value = cookies().get("session")?.value
-
   let profileData = null
+  console.log({value})
 
   if (value) {
+    api.authorize(value)
     profileData = await getProfile()
   }
 
