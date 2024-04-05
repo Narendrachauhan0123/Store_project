@@ -45,13 +45,13 @@ const SearchBar = () => {
         ref={searcRef}
         className="ml-8 hidden self-center sm:col-start-2 sm:col-end-4 sm:block md:col-start-2 md:col-end-5 lg:col-start-2 lg:col-end-5  xl:col-start-2 xl:col-end-5"
       >
-        <div className=" flex items-center   rounded-lg pl-1 sm:border  sm:border-gray-300">
+        <div className=" flex items-center   rounded-lg pl-1 sm:border  sm:border-[#D0D0D0]">
           <div className="ml-1 mr-2 sm:text-gray-400">
             <Search />
           </div>
 
           <input
-            className=" w-full py-2 text-sm text-gray-600 outline-none sm:bg-transparent "
+            className=" w-full  text-lg text-[#9A9A9A] font-semibold outline-none sm:bg-transparent "
             type="text"
             placeholder="Search for a Product"
             aria-label="Search"

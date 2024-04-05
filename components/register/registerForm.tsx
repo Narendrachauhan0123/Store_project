@@ -39,7 +39,7 @@ const RegisterForm = ({ onSubmit }: any) => {
                   <p className="text-gray-500">Continue with your mobile number to login/register</p>
                 </div>
                 <form action={onSubmit}>
-                  <div className=" mt-8 md:mt-4 lg:mt-8 ">
+                  <div className=" mt-8 md:mt-4 lg:mt-10 ">
                     <div className="mb-2 md:flex" style={{ width: "100%" }}>
                       <div className="md:w-1/2">
                         <CustomField
@@ -50,6 +50,8 @@ const RegisterForm = ({ onSubmit }: any) => {
                           placeholder="Name"
                           type="text"
                           basicInput
+                          isLogin
+                          isTwoFields
                         />
                       </div>
 
@@ -62,11 +64,12 @@ const RegisterForm = ({ onSubmit }: any) => {
                           placeholder="Your Email"
                           type="email"
                           basicInput
+                          isLogin
                         />
                       </div>
                     </div>
 
-                    <div className="mb-4" style={{ width: "99%" }}>
+                    <div className="mb-4" style={{ width: "100%" }}>
                       <div className="w-full">
                         <CustomField
                           title="PHONE NUMBER"
@@ -77,6 +80,7 @@ const RegisterForm = ({ onSubmit }: any) => {
                           type="number"
                           isPhone
                           basicInput
+                          isLogin
                         />
                       </div>
                     </div>
@@ -89,6 +93,8 @@ const RegisterForm = ({ onSubmit }: any) => {
                         placeholder="Password"
                         type="password"
                         basicInput
+                        isLogin
+                        isLoginPassword
                       />
                     </div>
                   </div>

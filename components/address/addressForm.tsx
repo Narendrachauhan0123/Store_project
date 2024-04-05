@@ -78,17 +78,17 @@ const AddressForm = ({
   return (
     <>
       <form action={handleSubmit} ref={formRef}>
-        <div className="mb-7 rounded-3xl border px-0 pb-12 pt-4 shadow-xl md:px-8">
+        <div className="mb-7 rounded-3xl border border-[#EFF0F6] px-0 pb-10 pt-4   box-shadow md:px-8">
           <div className="ml-5 mt-5 w-11/12">
             <div className="flex justify-between ">
-              <h3 className="mb-6 text-2xl font-semibold">{title}</h3>
+              <h3 className="mb-6 text-2xl text-[#2F2E41] font-semibold">{title}</h3>
               {isCheckout && (
                 <div className="text-bold mt-2 cursor-pointer">
                   <Cross height={20} width={20} onClick={onClick} />
                 </div>
               )}
             </div>
-            <div className="rounded-xl border px-6 py-6">
+            <div className="rounded-xl border px-6 py-4">
               <CustomField
                 title="ID"
                 register={register("id", VALIDATOR.name)}
@@ -111,7 +111,7 @@ const AddressForm = ({
                 basicInput
                 defaultValue={defaultValue && data?.full_name}
               />
-              <div className="sm:flex" style={{ width: "99%" }}>
+              <div className="sm:flex" style={{ width: "100%" }}>
                 <div className="mr-3 mt-2 w-full sm:w-1/2">
                   <CustomField
                     title="PHONE NUMBER"
@@ -148,7 +148,7 @@ const AddressForm = ({
                 defaultValue={defaultValue && data?.address}
                 basicInput
               />
-              <div className="mt-2 sm:flex" style={{ width: "99%" }}>
+              <div className="mt-2 sm:flex" style={{ width: "100%" }}>
                 <div className="w-full sm:w-1/2">
                   <CustomField
                     title="COUNTRY"
@@ -160,6 +160,7 @@ const AddressForm = ({
                     defaultValue="India"
                     readonly={true}
                     basicInput
+                    isTwoFields
                   />
                 </div>
                 <div className="w-full sm:w-1/2">
@@ -174,11 +175,11 @@ const AddressForm = ({
                   >
                     <select
                       style={{
-                        width: "98%",
+                        width: "100%",
                         maxHeight: "10%",
                         overflowY: "auto",
                       }}
-                      className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2.5  focus:border-blue-500 focus:outline-none"
+                      className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2  focus:border-blue-500 focus:outline-none"
                       {...register("state")}
                       defaultValue={defaultValue && data?.state}
                       onChange={handleCityChange}
@@ -192,7 +193,7 @@ const AddressForm = ({
                 </div>
               </div>
 
-              <div className="sm:flex" style={{ width: "99%" }}>
+              <div className="sm:flex" style={{ width: "100%" }}>
                 <div className="w-full sm:w-1/2">
                   <CustomField
                     title="TOWN / CITY"
@@ -206,7 +207,7 @@ const AddressForm = ({
                   >
                     <select
                       style={{ width: "98%" }}
-                      className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2.5  focus:border-blue-500 focus:outline-none"
+                      className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2  focus:border-blue-500 focus:outline-none"
                       {...register("city")}
                       
                     >
@@ -231,12 +232,12 @@ const AddressForm = ({
                 </div>
               </div>
 
-              <div className="mb-8 flex">
+              <div className="mb-10 mt-2 flex">
                 <input
                   type="checkbox"
                   className="h-6 w-6 appearance-none rounded border-2 border-gray-300 checked:border-transparent checked:bg-blue-500 focus:outline-none"
                 />
-                <label className="ml-2 text-gray-500 ">
+                <label className="ml-2 text-gray-500 text-base">
                   Use a different billing address (optional)
                 </label>
               </div>
@@ -246,7 +247,7 @@ const AddressForm = ({
               <Button
                 name="Save Address"
                 type="filled"
-                className="mt-7 w-auto rounded-md px-9 py-3 text-xl"
+                className="mt-7 w-auto font-semibold rounded-md px-11 py-3 text-xl"
               />
             </div>
           </div>

@@ -16,7 +16,7 @@ import { IProfile } from "interfaces"
 interface IProp{
   children:any
   tokenValue:any
-  user:IProfile
+  user:IProfile | null
 }
 
 export default function AppLayout({children, tokenValue, user}:IProp) {
@@ -57,7 +57,7 @@ export default function AppLayout({children, tokenValue, user}:IProp) {
   const isRegister = pathname === "/register"
   return (
     <div className="font-family">
-      <div className="w-full">{!isLogin && !isRegister && <Header user={user.data} />}</div>
+      <div className="w-full">{!isLogin && !isRegister && <Header user={user?.data} />}</div>
       <React.StrictMode>
         <div className="mx-auto mt-3 w-full md:mt-3 lg:mt-8 lg:w-10/12 xl:mt-8  ">{children}</div>
       </React.StrictMode>

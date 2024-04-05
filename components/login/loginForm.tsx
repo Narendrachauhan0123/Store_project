@@ -32,28 +32,33 @@ export default function LoginForm({ onSubmit }: any) {
             <div className="w-full">
               <div>
                 <h1 className="mb-4 text-2xl font-bold">Welcome Back!</h1>
-                <p className="text-gray-500">Continue with your mobile number to login/register</p>
+                <p className="text-gray-500">Continue with your mobile number to login/register!</p>
               </div>
               <form action={onSubmit}>
-                <div className="mt-12">
-                  <CustomField
-                    title="EMAIL"
-                    register={register("email", VALIDATOR.email)}
-                    errors={errors?.email}
-                    message={errors.email?.message}
-                    placeholder="Your Email"
-                    type="email"
-                    basicInput
-                  />
+                <div className="mt-12 text-[#696F79]">
+                  <div className="mb-4">
+                    <CustomField
+                      title="Enter Email ID"
+                      register={register("email", VALIDATOR.email)}
+                      errors={errors?.email}
+                      message={errors.email?.message}
+                      placeholder="Please Enter your email ID"
+                      type="email"
+                      basicInput
+                      isLogin
+                    />
+                  </div>
 
                   <CustomField
-                    title="PASSWORD"
+                    title="Enter Password"
                     register={register("password", VALIDATOR.password)}
                     errors={errors?.password}
                     message={errors.password?.message}
-                    placeholder="Password"
-                    type="password"
+                    placeholder="Enter Password"
+                    type="text"
                     basicInput
+                    isLogin
+                    isLoginPassword
                   />
                 </div>
 

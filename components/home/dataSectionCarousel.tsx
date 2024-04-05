@@ -122,7 +122,7 @@ const DataSectionCarousel = ({
             bookData?.map((book) => (
               <div key={book.id}>
                 <SwiperSlide>
-                  <Link href={`${book.slug}/product-detail?id=${book.id}`}>
+                  <Link href={`/${book.slug}/product-detail?id=${book.id}`}>
                     <div>
                       <CustomCard
                         type="book"
@@ -147,7 +147,7 @@ const DataSectionCarousel = ({
       </div>
       <Link
         href={slug}
-        className="text-md  flex items-center justify-end text-indigo-800 sm:text-lg"
+        className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
       >
         View All <ViewArrow />{" "}
       </Link>

@@ -11,8 +11,8 @@ export default function Faqs() {
     setOpenFaq((prevFaq) => (prevFaq === faqName ? null : faqName))
   }
   return (
-    <div className=" mt-10  py-7 pl-10 ">
-      <h2 className="text-2xl font-bold  ">FAQs</h2>
+    <div className=" mt-10  py-7 md:pl-10 ">
+      <h2 className="text-2xl font-semibold  ">FAQs</h2>
       <div className="ml-0 mt-7 w-11/12  lg:ml-12">
         {FAQS.map((faq, index) => (
           <FaqsList

@@ -27,7 +27,7 @@ const Button = ({
           type={buttonType}
           className={`${
             notClickable ? "" : "affect-button hover:bg-indigo-900 "
-          } cart-button  bg-indigo-800  px-4 py-3 font-bold text-white ${className}`}
+          } cart-button  bg-[#2E3192]  px-4 py-2 font-bold text-white ${className}`}
         >
           {name}
         </button>

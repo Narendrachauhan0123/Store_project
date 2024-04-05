@@ -4,7 +4,7 @@ import Category from "components/seeAll/category"
 import { ICategory, IWishlist } from "interfaces"
 
 async function getCategoryProduct() {
-  return api.get<ICategory>("frontend/product-category", { cache: "no-store" })
+  return api.get<ICategory>("frontend/product-category", {next:{revalidate:1800}})
 }
 
 async function getWishlistData(){

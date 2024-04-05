@@ -58,16 +58,16 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
 
   return (
     <form action={submit}>
-      <div className="rounded-lg border p-8 box-shadow  ">
+      <div className="rounded-lg  border border-[#EFF0F6] p-8 box-shadow  ">
         <div className="w-full sm:w-10/12 ">
           <div>
             <div className="flex justify-between">
-              <h2 className="text-3xl font-bold">Write a review</h2>
+              <h2 className="text-2xl md:text-3xl font-bold">Write a review</h2>
               <span className="cursor-pointer">
                 {close ? <Cross onClick={onClick} height={16} width={16} /> : null}
               </span>
             </div>
-            <p className="mt-2 text-xl font-light md:w-4/5 xl:w-2/3">
+            <p className="mt-2 text-lg md:text-xl font-light md:w-4/5 xl:w-2/3">
               Sorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
               tellus.
             </p>
@@ -143,13 +143,13 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
             <Button
               name="Add Photos"
               type="empty"
-              className=" mr-3  w-full px-16 py-4  rounded-md font-semibold sm:w-5/12 lg:w-3/12 xl:w-2/12 "
+              className=" mr-3  w-full px-16 py-4  rounded-md font-semibold sm:w-5/12 lg:w-3/12 xl:w-2/12 2xl:w-2/12"
             />
 
             <Button
               name="Submit Review"
               type="filled"
-              className="mt-2 w-full rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-3/12 xl:w-3/12"
+              className="mt-2 w-full rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-3/12 xl:w-3/12 2xl:w-2/12"
             />
           </div>
         </div>

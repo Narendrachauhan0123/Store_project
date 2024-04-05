@@ -44,11 +44,11 @@ export default function PriceDetails(data: any) {
 
       <div className="mt-5 flex">
         <div className="mr-7 flex items-center">
-          <p className="mr-2 text-[#666] opacity-90 font-semibold text-lg line-through">
-            &#8377;{Number(data?.data.mrp_price).toFixed(0)}
+          <p className="mr-2 text-[#666] opacity-80 font-semibold text-lg line-through">
+          <span>&#8377;</span>{Number(data?.data.mrp_price).toFixed(2)}
           </p>
           <p className="font-bold text-xl">
-            &#8377;{Number(data?.data.selling_price).toFixed(0)}
+            &#8377;{Number(data?.data.selling_price).toFixed(2)}
           </p>
         </div>
         {data?.data.stock > 0 ? (
@@ -127,7 +127,7 @@ export default function PriceDetails(data: any) {
         <div className="mt-12">
           <CartFunctionality
             buttonName="Buy Now"
-            className="rounded-md sm:w-2/5 md:w-2/5 xl:w-1/3"
+            className="rounded-md sm:w-2/5 md:w-2/5 lg:w-2/5 xl:w-1/3"
             buttonType="filled"
             data={data?.data}
             id={data?.data?.id!}
@@ -139,7 +139,7 @@ export default function PriceDetails(data: any) {
           <CartFunctionality
             buttonName="Add to Cart"
             icon={<ReverseCart />}
-            className="ml-3 px-4 py-2.5 rounded-md sm:w-2/5 md:w-1/2 xl:w-1/3"
+            className="ml-3 px-4 py-2.5 rounded-md sm:w-2/5 md:w-1/2 lg:w-2/5 xl:w-1/3"
             buttonType="empty"
             data={data?.data}
             id={data?.data?.id!}

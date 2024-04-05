@@ -41,7 +41,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
   return (
     <>
       <form action={handleProfile} className="mb-96">
-        <div className="mb-7 rounded-lg border px-8 pb-12 pt-4 shadow-xl">
+        <div className="mb-7 rounded-lg border px-10 pb-12 pt-7 box-shadow">
           <h2 className="mb-9 text-3xl font-semibold">Profile Detail</h2>
 
           <h4 className="mb-4 text-lg font-semibold">Personal Detail:</h4>
@@ -57,10 +57,11 @@ export default function ProfileForm({ onSubmit, data }: any) {
                 type="text"
                 defaultValue={data?.name}
                 basicInput
+                isTwoFields
               />
             </div>
 
-            <div className="user-name-field">
+            <div className="w-1/2">
               <CustomField
                 title="USER NAME"
                 register={register("username")}
@@ -76,7 +77,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
             </div>
           </div>
 
-          <div className="w-11/12">
+          <div className="w-11/12 mt-3">
             <CustomField
               title="EMAIL ID"
               register={register("email", VALIDATOR.email)}
@@ -87,7 +88,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
               defaultValue={data?.email}
               basicInput
             />
-
+          <div className=" mt-3">
             <CustomField
               title="PHONE NUMBER"
               register={register("phone")}
@@ -100,6 +101,10 @@ export default function ProfileForm({ onSubmit, data }: any) {
               readonly
               basicInput
             />
+          </div>
+
+
+          <div className="mt-3">
             <CustomField
               title="COUNTRY CODE"
               register={register("country_code")}
@@ -113,11 +118,12 @@ export default function ProfileForm({ onSubmit, data }: any) {
               basicInput
             />
           </div>
+          </div>
           <div>
             <Button
               name="Save"
               type="filled"
-              className="mt-4 rounded-lg  px-9 text-2xl "
+              className="mt-4 rounded-lg   px-8 text-2xl "
             />
           </div>
         </div>

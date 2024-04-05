@@ -186,11 +186,11 @@ export const Exams = [
 
 export const USEFULL_LINKS = [
   {
-    name: " Khan global studies  (Android app)",
+    name: " Khan global studies  (Android App)",
     link: "https://play.google.com/store/apps/details?id=xyz.penpencil.khansirofficial&hl=en&gl=US&utm_source=web&utm_medium=bigradar&utm_campaign=br_web",
   },
   {
-    name: " Khan global studies  (ios app)",
+    name: " Khan global studies  (IOS App)",
     link: "https://apps.apple.com/in/app/khan-global-studies/id6446599376",
   },
   {

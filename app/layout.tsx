@@ -10,14 +10,23 @@ export const metadata: Metadata = {
   description: "KGS STORE",
 }
 
-async function getProfile(){
-  return api.get<IProfile>("profile", { cache: "no-store" })
+async function getProfile() {
+  return api.get<IProfile>("profile", {cache:'no-store'})
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
 
   const value = cookies().get("session")?.value
-  const profileData = await getProfile()
+
+  let profileData = null
+
+  if (value) {
+    profileData = await getProfile()
+  }
+
+  // console.log({ profileData })
+
+
 
   return (
     <html lang="en">
