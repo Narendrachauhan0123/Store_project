@@ -6,11 +6,11 @@ import Categories from "components/home/categories"
 import { ICategory, ProductCategory } from "interfaces"
 
 async function getCategories() {
-  return api.get<ICategory>("frontend/product-category", { cache: "no-store" })
+  return api.get<ICategory>("frontend/product-category", {next:{revalidate: 1800}})
 }
 
 async function getCategoryProducts() {
-  return api.get<ProductCategory>("frontend/product-category/product", { cache: "no-store" })
+  return api.get<ProductCategory>("frontend/product-category/product", {next:{revalidate: 1800}})
 }
 
 export default async function Page() {

@@ -51,7 +51,7 @@ const SearchBar = () => {
           </div>
 
           <input
-            className=" w-full py-2 text-lg text-[#9A9A9A] font-semibold outline-none sm:bg-transparent "
+            className=" w-full  text-lg text-[#9A9A9A] font-semibold outline-none sm:bg-transparent "
             type="text"
             placeholder="Search for a Product"
             aria-label="Search"

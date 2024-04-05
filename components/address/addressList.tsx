@@ -94,20 +94,21 @@ export default function AddressList({
                   submit={handleOnEdit}
                   defaultValue={true}
                   data={data}
-                  isCheckout
+                  isCheckout={isCheckout?true:false}
                   onClick={()=>{setEditAdd(null); editReset()}}
+                
                 />
               ) : (
                 <div
                   key={data.id}
-                  className={`mb-7 md:mr-4   rounded-3xl border md:px-5 pb-12 pt-4 shadow-xl hover:cursor-pointer ${
-                    isCheckout ? (selectedAddress === data.id ? "border border-gray-500 bg-blue-100" : "bg-white") : ""
+                  className={`mb-7 mt-10  rounded-3xl border md:px-5 pb-8 pt-2 box-shadow hover:cursor-pointer ${isCheckout?"md:mr-4" : ""} ${
+                    isCheckout ? (selectedAddress === data.id ? "border border-[#EFF0F6] bg-blue-100" : "bg-white") : ""
                   }
                     
                   }`}
                   onClick={() => isCheckout && onAddressClick(data.id)}
                 >
-                  <div className="mx-5 md:mx-0  mt-5">
+                  <div className="mx-5 md:mx-0 mt-5">
                     <DisplayAddress
                       data={data}
                       deleteICon={<Bin />}
@@ -115,7 +116,7 @@ export default function AddressList({
                       editIcon={<Edit />}
                       showEditAddress={showEditAddress}
                       editOnclick={() =>setEditAdd(data.id)}
-                      isCheckout
+                      isCheckout={isCheckout?true:false}
                     />
                   </div>
                 </div>

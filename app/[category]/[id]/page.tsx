@@ -7,15 +7,15 @@ import Faqs from "components/productDetails/faqs"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 
 async function getPopularProducts() {
-  return api.get<IPopularProducts>("frontend/product/popular-products", { cache: "no-store" })
+  return api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
 }
 
 async function getProductDetail(category: string) {
-  return api.get<IProductDetail>(`frontend/product/show/${category}`, { cache: "no-store" })
+  return api.get<IProductDetail>(`frontend/product/show/${category}`, {next:{revalidate:1800}})
 }
 
 async function getWishlistData() {
-  return api.get<IWishlist>("frontend/product/wishlist-products", { cache: 'no-store' })
+  return api.get<IWishlist>("frontend/product/wishlist-products", {next:{revalidate:1800}})
 }
 
 export default async function Page({

@@ -68,16 +68,16 @@ export default async function Page() {
   }
   // console.log(address)
   return (
-    <div className="mx-3 lg:mx-auto">
+    <div className="mx-3 lg:mx-auto mb-96">
       <div className="mb-10 mt-8">
         <Breadcrumbs currentPageTitle="Saved Address" />
       </div>
 
       <div>
         <div className="mb-6 flex justify-between ">
-          <h1 className="flex items-center text-3xl text-gray-800 sm:text-2xl md:text-3xl">Saved Addresses</h1>
+          <h1 className="flex items-center text-3xl text-gray-800 sm:text-2xl md:text-2xl font-semibold text-[#2F2E41]">Saved Addresses</h1>
         </div>
-
+        
         <AddAddress onSubmit={onSubmit} />
         <AddressList showEditAddress addressData={address.data} onEdit={onEdit} />
         

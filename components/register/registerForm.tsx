@@ -51,6 +51,7 @@ const RegisterForm = ({ onSubmit }: any) => {
                           type="text"
                           basicInput
                           isLogin
+                          isTwoFields
                         />
                       </div>
 
@@ -68,7 +69,7 @@ const RegisterForm = ({ onSubmit }: any) => {
                       </div>
                     </div>
 
-                    <div className="mb-4" style={{ width: "99%" }}>
+                    <div className="mb-4" style={{ width: "100%" }}>
                       <div className="w-full">
                         <CustomField
                           title="PHONE NUMBER"

@@ -65,12 +65,13 @@ export class Api {
   private parseBody(body: string | object) {
     return typeof body == "object" ? JSON.stringify(body) : body;
   }
-  async get<T>(url: string, options: IOptions = {}): Promise<T> {
+  async get<T>( url: string, options: IOptions = {}): Promise<T> {
     return fetch(this.parseUri(url, options), {
       ...this.options,
       ...options,
       headers:{
-        authorization:"Bearer 132|FDryA9msMXTrdiXxCsiz5RdVH28iB9ETrQyqhvlNdb663308"
+        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
+        "Content-Type": "application/json"
       }
     }).then((res) => this.parseResponse<T>(res));
   }
@@ -79,7 +80,7 @@ export class Api {
     return fetch(this.parseUri(url), {
       ...this.options,
       headers:{
-        authorization:"Bearer 132|FDryA9msMXTrdiXxCsiz5RdVH28iB9ETrQyqhvlNdb663308",
+        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
         "Content-Type": "application/json"
       },
       method: "POST",
@@ -90,7 +91,7 @@ export class Api {
     return fetch(this.parseUri(url), {
       ...this.options,
       headers:{
-        authorization:"Bearer 132|FDryA9msMXTrdiXxCsiz5RdVH28iB9ETrQyqhvlNdb663308",
+        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
         "Content-Type": "application/json"
       },
       method: "PUT",
@@ -102,7 +103,7 @@ export class Api {
     return fetch(uri, {
       ...this.options,
       headers:{
-        authorization:"Bearer 132|FDryA9msMXTrdiXxCsiz5RdVH28iB9ETrQyqhvlNdb663308"
+        authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299"
       },
       method: "DELETE",
     }).then((res)=>this.parseResponse(res));

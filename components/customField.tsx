@@ -19,6 +19,7 @@ interface IField {
   hideLabel?: boolean
   isLogin?: boolean
   isLoginPassword?: boolean
+  isTwoFields?:boolean
 }
 
 const CustomField = ({
@@ -37,7 +38,8 @@ const CustomField = ({
   basicInput,
   hideLabel,
   isLogin,
-  isLoginPassword
+  isLoginPassword,
+  isTwoFields
 
 }: IField) => {
 
@@ -53,7 +55,7 @@ const CustomField = ({
   return (
 
     <>
-      <label className={`${hideLabel ? "hidden" : (isLogin ? "block text-sm text-[#696F79] font-medium" : "block text-sm font-semibold text-gray-500")}`}>
+      <label className={`${hideLabel ? "hidden" : (isLogin ? "block text-sm text-[#696F79] font-medium" : "block text-xs font-bold text-[#6C7275]")}`}>
         {title}
         <span className="text-red-500">*</span>
       </label>
@@ -71,10 +73,10 @@ const CustomField = ({
             <input
               placeholder={placeholder}
               type={isLoginPassword ? (showPassword ? "text" : "password") : type}
-              style={{ width: "98%", outline: "none" }}
+              style={{ width: isTwoFields? "98%" : "100%", outline: "none" }}
               defaultValue={defaultValue}
               readOnly={readonly}
-              className={`  ${isPhone ? "" : (isLogin ? "rounded-md pl-7  text-sm border border-[#8692A6] px-4 py-3" : "rounded-md border border-gray-300 px-4 py-2 ")}   `}
+              className={`  ${isPhone ? "" : (isLogin ? "rounded-md pl-7  text-sm border border-[#8692A6] px-4 py-3" : "rounded-md border border-[#CBCBCB] text-[#6C7275] px-4 py-1.5 ")}   `}
               {...register}
             />
 
@@ -89,8 +91,8 @@ const CustomField = ({
 
         {errors && <p className="text-sm text-red-500">{message}</p>}
         {lockIcon && (
-          <div className="right-10 absolute">
-            <Lock className=" text-gray-400" />
+          <div className="right-4 absolute">
+            <Lock className="" />
           </div>
         )}
 
