@@ -19,6 +19,7 @@ interface IAddressForm {
   onClick?: () => void;
   isCheckout?: boolean;
   reset: any;
+  isCross?: boolean
 }
 
 const AddressForm = ({
@@ -31,6 +32,7 @@ const AddressForm = ({
   defaultValue,
   onClick,
   isCheckout,
+  isCross
 }: IAddressForm) => {
   const router = useRouter();
   const [filterCity, setFilterCity] = useState<number | null>(null);
@@ -38,7 +40,7 @@ const AddressForm = ({
   const [showAlert, setShowAlert] = useState(false);
 
 
- 
+
 
   const handleCityChange = (event: any) => {
     const selectedCityId = parseInt(event.target.value);
@@ -67,10 +69,10 @@ const AddressForm = ({
 
   // console.log(data?.state)
 
-  useEffect(()=> {
+  useEffect(() => {
     const state = STATES.find((state) => state.name == data?.state)?.id
     setStateId(state)
-  },[])
+  }, [])
 
 
   // console.log("stateId", stateId)
@@ -82,7 +84,7 @@ const AddressForm = ({
           <div className="ml-5 mt-5 w-11/12">
             <div className="flex justify-between ">
               <h3 className="mb-6 text-2xl text-[#2F2E41] font-semibold">{title}</h3>
-              {isCheckout && (
+              {isCross && (
                 <div className="text-bold mt-2 cursor-pointer">
                   <Cross height={20} width={20} onClick={onClick} />
                 </div>
@@ -111,8 +113,8 @@ const AddressForm = ({
                 basicInput
                 defaultValue={defaultValue && data?.full_name}
               />
-              <div className="sm:flex" style={{ width: "100%" }}>
-                <div className="mr-3 mt-2 w-full sm:w-1/2">
+              <div className="sm:flex mt-3" style={{ width: "100%" }}>
+                <div className="mr-3 w-full sm:w-1/2 ">
                   <CustomField
                     title="PHONE NUMBER"
                     register={register("phone", VALIDATOR.phone)}
@@ -138,17 +140,19 @@ const AddressForm = ({
                   />
                 </div>
               </div>
-              <CustomField
-                title="STREET ADDRESS"
-                register={register("address", VALIDATOR.address)}
-                errors={errors?.address}
-                message={errors.address?.message}
-                placeholder="Street Address"
-                type="text"
-                defaultValue={defaultValue && data?.address}
-                basicInput
-              />
-              <div className="mt-2 sm:flex" style={{ width: "100%" }}>
+              <div className="mt-3">
+                <CustomField
+                  title="STREET ADDRESS"
+                  register={register("address", VALIDATOR.address)}
+                  errors={errors?.address}
+                  message={errors.address?.message}
+                  placeholder="Street Address"
+                  type="text"
+                  defaultValue={defaultValue && data?.address}
+                  basicInput
+                />
+              </div>
+              <div className="mt-3 sm:flex" style={{ width: "100%" }}>
                 <div className="w-full sm:w-1/2">
                   <CustomField
                     title="COUNTRY"
@@ -170,7 +174,7 @@ const AddressForm = ({
                     errors={errors?.state}
                     message={errors.state?.message}
                     placeholder="Select State"
-                    
+
                     dropdownInput
                   >
                     <select
@@ -209,7 +213,7 @@ const AddressForm = ({
                       style={{ width: "98%" }}
                       className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2  focus:border-blue-500 focus:outline-none"
                       {...register("city")}
-                      
+
                     >
                       <option value="">Select State</option>
                       {cities.map((city, index) => (

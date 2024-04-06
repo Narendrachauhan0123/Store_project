@@ -1,10 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Star from "../icons/star";
 import CustomCard from "components/CustomCard";
 import { RATING, REVIEWS } from "utils/constant";
+import { PopularProduct, Review as Reviews} from "interfaces";
 
-const Review = () => {
+type TReview = {
+  data: PopularProduct;
+};
+
+const Review = (data:TReview) => {
   const [viewAllReviews, setViewAllReviews] = useState(false);
+  const [userReviews, setUserReviews] = useState<Reviews[]>([])
+  console.log(data.data.reviews.map((review)=>review))
+
+  useEffect(()=>{
+    setUserReviews(data.data.reviews)
+  },[data.data.reviews.length])
   return (
     <div className="rounded-lg  border border-[#EFF0F6] box-shadow">
       {viewAllReviews ? (
@@ -12,16 +23,16 @@ const Review = () => {
           <h2 className="text-3xl font-semibold">Reviews</h2>
           <div className=" w-11/12">
             <div className="mt-7  md:flex lg:block">
-              {REVIEWS.map((review, index) => {
+              {userReviews.map((review, index) => {
                 return (
                   <div key={index} className=" md:w-10/12 lg:w-full">
                     <CustomCard
                       key={index}
                       type="avatar"
-                      avatar={review.avatar}
+                      avatar={review.name.charAt(0)}
                       content={review.review}
-                      date={review.date}
-                      rating={review.rate}
+                      date={review.created_at}
+                      rating={review.star}
                       heading={review.name}
                       className=" w-full"
                       borderStyles={{ className: "border rounded-xl" }}
@@ -86,18 +97,18 @@ const Review = () => {
               </div>
             </div>
           </div>
-          <div className=" p-3  mx-auto w-full lg:w-5/12 xl:w-6/12">
-              <div className=" lg:mt-8 xl:mt-10 2xl:mt-12 md:flex lg:block">
-                {REVIEWS.slice(0, 2).map((review, index) => {
+          <div className="  p-3  mx-auto w-full lg:w-5/12 xl:w-6/12  h-full">
+              <div className=" lg:mt-8 xl:mt-10 2xl:mt-12 md:flex lg:block h-full">
+                {userReviews.slice(0, 2).map((review, index) => {
                   return (
-                    <div key={index} className="md:w-11/12 lg:w-full">
+                    <div key={index} className="md:w-11/12 lg:w-full  h-1/2" >
                       <CustomCard
                         key={index}
                         type="avatar"
-                        avatar={review.avatar}
+                        avatar={review.name.charAt(0)}
                         content={review.review}
-                        date={review.date}
-                        rating={review.rate}
+                        date={review.created_at}
+                        rating={review.star}
                         heading={review.name}
                         className="mx-auto w-full md:w-11/12"
                         borderStyles={{ className: "border rounded-xl" }}

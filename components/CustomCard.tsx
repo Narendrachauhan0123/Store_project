@@ -83,7 +83,7 @@ export default function CustomCard(props: IProps) {
               />
             </div>
           </div>
-          <div className="mx-auto flex w-full items-center justify-center pr-2">
+          <div className=" flex w-full items-center pr-2">
             <p>{props.content}</p>
           </div>
         </div>

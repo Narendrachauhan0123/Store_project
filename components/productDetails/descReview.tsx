@@ -13,10 +13,12 @@ type TDescReview = {
 
 const DescReview = ({ data, submit }: TDescReview) => {
   const [activeTab, setActiveTab] = useState("1");
-
+// console.log(data)
   const handleTabChange = (key: any) => {
     setActiveTab(key);
   };
+
+  console.log(data.reviews.length)
 
   return (
     <div className="mt-15 ">
@@ -24,7 +26,7 @@ const DescReview = ({ data, submit }: TDescReview) => {
         <ul className="flex flex-wrap">
           <li className="md:me-2">
             <div
-              className={` tab ${activeTab === "1" ? "active" : ""}`}
+              className={` tab ${activeTab === "1" ? "active" : ""} ${data.reviews.length === 0 ? "disabled" : ""}`}
               onClick={() => handleTabChange("1")}
             >
               Product Description
@@ -33,7 +35,11 @@ const DescReview = ({ data, submit }: TDescReview) => {
           <li className="md:me-2">
             <div
               className={` tab ${activeTab === "2" ? "active" : ""}`}
-              onClick={() => handleTabChange("2")}
+              onClick={() => {
+                if (data.reviews.length > 0) {
+                  handleTabChange("2");
+                }
+              }}
             >
               Reviews
             </div>
@@ -51,7 +57,7 @@ const DescReview = ({ data, submit }: TDescReview) => {
       </div>
       <div className="tab-content">
         {activeTab === "1" && <ProductDesc data={data} />}
-        {activeTab === "2" && <Review />}
+        {activeTab === "2" && <Review data={data} />}
         {activeTab === "3" && <SubmitReview onSubmit={submit} />}
       </div>
     </div>

@@ -2,9 +2,10 @@ import api from "api/dynamic"
 import Breadcrumbs from "components/breadcrumb"
 import ProfileForm from "components/profile/profileForm"
 import { IProfile } from "interfaces"
+import { revalidateTag } from "next/cache"
 
 async function getProfile() {
-  return api.get<IProfile>("profile", { cache: "no-store" })
+  return api.get<IProfile>("profile", {next:{tags:['my-profile']}})
 }
 
 export default async function Page() {
@@ -21,6 +22,7 @@ export default async function Page() {
     try {
       const payload = { name , email, phone, username, country_code }
       const res = await api.post("profile", payload)
+      revalidateTag('my-profile')
       return res
      
     } catch (error) {

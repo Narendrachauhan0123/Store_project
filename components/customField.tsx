@@ -60,7 +60,7 @@ const CustomField = ({
         <span className="text-red-500">*</span>
       </label>
       <div
-        className={`relative flex items-center gap-4 py-2 ${isPhone ? isLogin ? "rounded-md pl-4  text-sm border border-[#8692A6] px-4 py-3" : " rounded-md border  border-gray-300" : ""
+        className={`relative flex items-center gap-4 py-1.5 ${isPhone ? isLogin ? "rounded-md pl-4  text-sm border border-[#8692A6] px-4 py-3" : " rounded-md border mt-1.5  border-gray-300" : ""
           } `}
       >
         {isPhone && (

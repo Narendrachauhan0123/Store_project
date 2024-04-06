@@ -1,3 +1,4 @@
+
 type TMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 interface ICons {
   baseUrl?: string;
@@ -13,20 +14,20 @@ const DEFAULT_HEADERS = {
 export class Api {
   private baseUrl: string;
   private options: RequestInit;
-  private query:Record<string, string>={}
-  private headers:Record<string, string>={}
-  constructor({ baseUrl="", options }: ICons) {
+  private query: Record<string, string> = {}
+  private headers: Record<string, string> = {}
+  constructor({ baseUrl = "", options }: ICons) {
     this.baseUrl = baseUrl;
     this.options = { ...options, method: "GET", headers: DEFAULT_HEADERS };
   }
   private parseResponse<T>(res: Response) {
-    this.query={}
+    this.query = {}
     return new Promise(async (resolve: (value: T) => void, reject) => {
       if (!res.ok) return reject(res);
       resolve(await res.json() as T);
     });
   }
-  create(option:ICons){
+  create(option: ICons) {
     return new Api(option)
   }
   get request() {
@@ -39,15 +40,16 @@ export class Api {
     };
     return this
   }
-  setQuery(query: Record<string, string>){
+  setQuery(query: Record<string, string>) {
     this.query = query;
     return this;
   }
-  
+
   authorize(token:string) {
+
     this.options.headers = {
       ...this.options.headers,
-      authorization:"Bearer " + token
+      authorization: "Bearer " + token
     }
     return this
   }
@@ -65,50 +67,50 @@ export class Api {
   private parseBody(body: string | object) {
     return typeof body == "object" ? JSON.stringify(body) : body;
   }
-  async get<T>( url: string, options: IOptions = {}): Promise<T> {
+  async get<T>(url: string, options: IOptions = {}): Promise<T> {
     return fetch(this.parseUri(url, options), {
       ...this.options,
       ...options,
-      headers:{
-        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
+      headers: {
+        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
         "Content-Type": "application/json",
         ...this.options.headers
 
       }
     }).then((res) => this.parseResponse<T>(res));
   }
-  
-  async post<T>(url: string, body: object | string) :Promise<T> {
+
+  async post<T>(url: string, body: object | string): Promise<T> {
     return fetch(this.parseUri(url), {
       ...this.options,
-      headers:{
-        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
+      headers: {
+        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
         "Content-Type": "application/json"
       },
       method: "POST",
       body: this.parseBody(body),
-    }).then((res)=>this.parseResponse<T>(res));
+    }).then((res) => this.parseResponse<T>(res));
   }
   async put<T>(url: string, body: object | string) {
     return fetch(this.parseUri(url), {
       ...this.options,
-      headers:{
-        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299",
+      headers: {
+        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
         "Content-Type": "application/json"
       },
       method: "PUT",
       body: this.parseBody(body),
-    }).then((res)=>this.parseResponse(res));
+    }).then((res) => this.parseResponse(res));
   }
-  async delete(url: string,  options: IOptions = {}) {
+  async delete(url: string, options: IOptions = {}) {
     const uri = this.parseUri(url, options);
     return fetch(uri, {
       ...this.options,
-      headers:{
-        // authorization:"Bearer 153|hdDDALM1xkc7mdOWOoKUuisSQXarTVx4dDmXQitJ42343299"
+      headers: {
+        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784"
       },
       method: "DELETE",
-    }).then((res)=>this.parseResponse(res));
+    }).then((res) => this.parseResponse(res));
   }
   async patch(url: string, body: string | object) {
     return fetch(this.baseUrl + url, {
