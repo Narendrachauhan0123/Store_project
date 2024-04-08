@@ -4,6 +4,7 @@ import "styles/tailwind.css"
 import { cookies } from "next/headers"
 import api from "api/dynamic"
 import { IProfile } from "interfaces"
+import { revalidateTag } from "next/cache"
 
 export const metadata: Metadata = {
   title: "KGS STORE",
@@ -11,18 +12,20 @@ export const metadata: Metadata = {
 }
 
 async function getProfile() {
-  return api.get<IProfile>("profile", {cache:'no-store'})
+  return api.get<IProfile>("profile", {next:{tags:['my-profile']}})
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-
   const value = cookies().get("session")?.value
+  
   let profileData = null
-  console.log({value})
+  // console.log({value})
+
 
   if (value) {
-    api.authorize(value)
+    // api.authorize()
     profileData = await getProfile()
+    revalidateTag('my-profile')
   }
 
   // console.log({ profileData })

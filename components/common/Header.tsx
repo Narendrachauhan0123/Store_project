@@ -260,7 +260,7 @@ export default function Header({ user }: IHeaderProps) {
                       <div className="mr-2 flex items-center">
                         <Profile />
                       </div>
-                      <span className="text-sm text-[#020887] font-bold">{user?.name}</span>
+                      <span className="text-sm text-[#020887] font-bold">{user?.name.split(" ")[0]}</span>
                       <div className="ml-10 text-indigo-700">
                         <DownIcon width="9" height="5" />
                       </div>

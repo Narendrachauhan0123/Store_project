@@ -3,14 +3,17 @@ import AddAddress from "components/address/addAddress"
 import AddressList from "components/address/addressList"
 import Breadcrumbs from "components/breadcrumb"
 import { IAddress } from "interfaces"
+import { revalidateTag } from "next/cache"
 import { CITIES, STATES } from "utils/constant"
 
 async function getAddress() {
-  return api.get<IAddress>("frontend/address", {cache:'no-store'})
+  return api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
 }
 
 export default async function Page() {
   const address = await getAddress()
+
+  // console.log(address)
 
   const onSubmit = async (form: FormData) => {
     "use server"
@@ -32,6 +35,8 @@ export default async function Page() {
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
       const res = await api.post<IAddress>("frontend/address", payload)
+      // console.log(res)
+      revalidateTag('saved-address')
       return res.data
 
     } catch (error) {
@@ -60,8 +65,20 @@ export default async function Page() {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
       // console.log(payload)
       const res = await api.put(`frontend/address/${id}`, payload)
+      revalidateTag('saved-address')
       return res
      
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  const onDelete = async(id:number) => {
+    "use server"
+    try {
+      const res = api.delete(`frontend/address/${id}`)
+      revalidateTag('saved-address')
+      return res
     } catch (error) {
       console.log(error)
     }
@@ -79,7 +96,7 @@ export default async function Page() {
         </div>
         
         <AddAddress onSubmit={onSubmit} />
-        <AddressList showEditAddress addressData={address.data} onEdit={onEdit} />
+        <AddressList isCross showEditAddress addressData={address.data} onEdit={onEdit} onDelete={onDelete} />
         
       </div>
     </div>

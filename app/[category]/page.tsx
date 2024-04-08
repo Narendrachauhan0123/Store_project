@@ -1,7 +1,8 @@
 import api from "api/dynamic"
 import Breadcrumbs from "components/breadcrumb"
 import Category from "components/seeAll/category"
-import { ICategory, IWishlist } from "interfaces"
+import { ICategory, ICategoryWiseProducts, IWishlist } from "interfaces"
+import { revalidateTag } from "next/cache"
 
 async function getCategoryProduct() {
   return api.get<ICategory>("frontend/product-category", {next:{revalidate:1800}})
@@ -10,6 +11,7 @@ async function getCategoryProduct() {
 async function getWishlistData(){
   return api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
 }
+
 
 export default async function Page({
   params,
@@ -23,6 +25,19 @@ export default async function Page({
   const categoryProduct = await getCategoryProduct()
   const wishlistData = await getWishlistData()
 
+  const handleProductByCategory = async(category:string, sort_by:string)=> {
+    "use server"
+    try {
+      const res = api.post<ICategoryWiseProducts>(`frontend/product/category-wise-products?category=${category}`,
+      {
+        sort_by: sort_by,
+      })
+      return res
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   return (
     <div className="mx-3 lg:mx-auto">
       <div className="mb-10 mt-8">
@@ -30,7 +45,7 @@ export default async function Page({
       </div>
 
       <div>
-        <Category category={categoryProduct.data} wishlistData={wishlistData.data} />
+        <Category handleProductByCategory={handleProductByCategory} category={categoryProduct.data} wishlistData={wishlistData.data} />
       </div>
     </div>
   )

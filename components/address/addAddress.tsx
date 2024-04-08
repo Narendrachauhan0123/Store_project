@@ -15,7 +15,7 @@ export interface SaveAddress {
     country_code: number
   }
 
-export default function AddAddress({onSubmit, isCheckout, onClick}:any){
+export default function AddAddress({onSubmit, isCross, onClick}:any){
     const {
         register,
         handleSubmit,
@@ -25,6 +25,6 @@ export default function AddAddress({onSubmit, isCheckout, onClick}:any){
       } = useForm<SaveAddress>()
 
     return(
-        <AddressForm reset={reset} errors={errors} register={register} title="Add Delivery Address" submit={onSubmit} isCheckout={isCheckout} onClick={onClick} />
+        <AddressForm reset={reset} errors={errors} register={register} title="Add Delivery Address" submit={onSubmit} isCross={isCross} onClick={onClick} />
     )
 }
