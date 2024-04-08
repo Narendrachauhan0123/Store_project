@@ -148,6 +148,7 @@ export interface PopularProduct {
   images: any[]
   taxes: Tax[]
   reviews: Review[]
+  review_average:string
   videos: any[]
   seo: any
   wishlist: boolean

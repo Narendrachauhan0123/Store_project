@@ -118,6 +118,10 @@ export const VALIDATOR = {
   name: {
     required: "Please input your name!",
     minLength: { value: 3, message: "Please enter at least 3 characters." },
+    pattern: {
+      value: /^[A-Za-z]+$/,
+      message: "Please enter only letters in the name field."
+    }
   },
   phone: {
     required: "Please input your phone number!",

@@ -40,8 +40,6 @@ const AddressForm = ({
   const [showAlert, setShowAlert] = useState(false);
 
 
-
-
   const handleCityChange = (event: any) => {
     const selectedCityId = parseInt(event.target.value);
     setFilterCity(selectedCityId);
@@ -56,10 +54,13 @@ const AddressForm = ({
   const handleSubmit = async (formData: FormData) => {
     try {
       const res = await submit(formData);
-      setShowAlert(true);
+      if (res) {
 
-      reset();
-      router.refresh();
+        setShowAlert(true);
+        reset();
+        router.refresh();
+      }
+
     } catch (error) {
       console.error("Error submitting form:", error);
     }
@@ -75,13 +76,16 @@ const AddressForm = ({
   }, [])
 
 
+
+
+  console.log(errors.full_name)
   // console.log("stateId", stateId)
 
   return (
     <>
       <form action={handleSubmit} ref={formRef}>
         <div className="mb-7 rounded-3xl border border-[#EFF0F6] px-0 pb-10 pt-4   box-shadow md:px-8">
-          <div className="ml-5 mt-5 w-11/12">
+          <div className="ml-5 mt-5 " style={{ width: "94%" }}>
             <div className="flex justify-between ">
               <h3 className="mb-6 text-2xl text-[#2F2E41] font-semibold">{title}</h3>
               {isCross && (
@@ -93,7 +97,7 @@ const AddressForm = ({
             <div className="rounded-xl border px-6 py-4">
               <CustomField
                 title="ID"
-                register={register("id", VALIDATOR.name)}
+                register={register("id")}
                 errors={errors?.id}
                 message={errors.id?.message}
                 placeholder="ID"
@@ -105,8 +109,8 @@ const AddressForm = ({
 
               <CustomField
                 title="NAME"
-                register={register("full_name", VALIDATOR.name)}
-                errors={errors?.full_name}
+                register={register("full_name", { ...VALIDATOR.name })}
+                errors={errors.full_name}
                 message={errors.full_name?.message}
                 placeholder="Name"
                 type="text"
@@ -114,7 +118,7 @@ const AddressForm = ({
                 defaultValue={defaultValue && data?.full_name}
               />
               <div className="sm:flex mt-3" style={{ width: "100%" }}>
-                <div className="mr-3 w-full sm:w-1/2 ">
+                <div className="mr-4 w-full sm:w-1/2 ">
                   <CustomField
                     title="PHONE NUMBER"
                     register={register("phone", VALIDATOR.phone)}
@@ -125,9 +129,10 @@ const AddressForm = ({
                     defaultValue={defaultValue && data?.phone}
                     isPhone
                     basicInput
+
                   />
                 </div>
-                <div className="w-full  sm:w-1/2">
+                <div className="w-full mt-3 md:mt-0 sm:w-1/2">
                   <CustomField
                     title="EMAIL"
                     register={register("email", VALIDATOR.email)}
@@ -153,7 +158,7 @@ const AddressForm = ({
                 />
               </div>
               <div className="mt-3 sm:flex" style={{ width: "100%" }}>
-                <div className="w-full sm:w-1/2">
+                <div className=" mr-4 w-full sm:w-1/2">
                   <CustomField
                     title="COUNTRY"
                     register={register("country", VALIDATOR.country)}
@@ -164,10 +169,10 @@ const AddressForm = ({
                     defaultValue="India"
                     readonly={true}
                     basicInput
-                    isTwoFields
+
                   />
                 </div>
-                <div className="w-full sm:w-1/2">
+                <div className="w-full  mt-3 md:mt-0 sm:w-1/2">
                   <CustomField
                     title="STATE"
                     register={register("state", VALIDATOR.state)}
@@ -198,7 +203,7 @@ const AddressForm = ({
               </div>
 
               <div className="sm:flex" style={{ width: "100%" }}>
-                <div className="w-full sm:w-1/2">
+                <div className=" mr-4 w-full sm:w-1/2">
                   <CustomField
                     title="TOWN / CITY"
                     register={register("city", VALIDATOR.city)}
@@ -210,7 +215,7 @@ const AddressForm = ({
                     dropdownInput
                   >
                     <select
-                      style={{ width: "98%" }}
+                      style={{ width: "100%" }}
                       className="mb-4  rounded-md border border-gray-300 bg-white px-4 py-2  focus:border-blue-500 focus:outline-none"
                       {...register("city")}
 
@@ -236,15 +241,7 @@ const AddressForm = ({
                 </div>
               </div>
 
-              <div className="mb-10 mt-2 flex">
-                <input
-                  type="checkbox"
-                  className="h-6 w-6 appearance-none rounded border-2 border-gray-300 checked:border-transparent checked:bg-blue-500 focus:outline-none"
-                />
-                <label className="ml-2 text-gray-500 text-base">
-                  Use a different billing address (optional)
-                </label>
-              </div>
+
             </div>
 
             <div>
