@@ -17,6 +17,7 @@ import useTokenStore from "store/token";
 import SearchBar from "./searchBar";
 import { LOGOUT_MENU } from "utils/constant";
 import { UpdateProfile } from "interfaces";
+import Image from "next/image";
 
 interface IHeaderProps {
   user: UpdateProfile | undefined;
@@ -207,10 +208,7 @@ export default function Header({ user }: IHeaderProps) {
               )}
               <Link href="/" className="flex">
                 <div className="my-2 flex items-center justify-end text-xl md:my-0">
-                  <img src="/images/logo.png" alt="logo" className="w-24" />
-                </div>
-                <div className="flex items-center justify-end text-base ">
-                  <img src="/images/kgs-store.png" alt="logo" className="w-20" />
+                  <Image src="/images/logo.svg" alt="logo" width={150} height={150} />
                 </div>
               </Link>
             </div>

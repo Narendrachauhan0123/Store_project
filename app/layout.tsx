@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import AppLayout from "./appLayout"
 import "styles/tailwind.css"
+import "styles/.nProgress.css";
 import { cookies } from "next/headers"
 import api from "api/dynamic"
 import { IProfile } from "interfaces"

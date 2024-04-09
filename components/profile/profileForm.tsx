@@ -5,10 +5,10 @@ import Button from "components/customButton";
 import CustomField from "components/customField";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "utils/constant";
 
-interface IProfileData {
+export  interface IProfileData {
   name: string;
   email: string;
   phone: number;
@@ -27,8 +27,9 @@ export default function ProfileForm({ onSubmit, data }: any) {
     setValue,
   } = useForm<IProfileData>();
 
-  const handleProfile = async (formData: FormData) => {
+  const handleProfile:SubmitHandler<IProfileData> = async (formData:IProfileData) => {
     try {
+      console.log(formData)
       const res = await onSubmit(formData);
       
       router.refresh();
@@ -40,7 +41,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
 
   return (
     <>
-      <form action={handleProfile} className="mb-96">
+      <form onSubmit={handleSubmit(handleProfile)} className="mb-96">
         <div className="mb-7 rounded-lg border px-10 pb-12 pt-7 box-shadow">
           <h2 className="mb-9 text-3xl font-semibold">Profile Detail</h2>
 
@@ -50,8 +51,10 @@ export default function ProfileForm({ onSubmit, data }: any) {
             <div className="w-full sm:w-1/2">
               <CustomField
                 title="NAME"
-                register={register("name", VALIDATOR.name)}
-                errors={errors?.name}
+                register={register}
+                field="name"
+                validator={VALIDATOR.name}
+                errors={errors}
                 message={errors.name?.message}
                 placeholder="Name"
                 type="text"
@@ -64,8 +67,10 @@ export default function ProfileForm({ onSubmit, data }: any) {
             <div className="w-1/2">
               <CustomField
                 title="USER NAME"
-                register={register("username")}
-                errors={errors?.username}
+                register={register}
+                field="username"
+                validator="text"
+                errors={errors}
                 message={errors.username?.message}
                 placeholder="User Name"
                 type="text"
@@ -80,8 +85,10 @@ export default function ProfileForm({ onSubmit, data }: any) {
           <div className="w-11/12 mt-3">
             <CustomField
               title="EMAIL ID"
-              register={register("email", VALIDATOR.email)}
-              errors={errors?.email}
+              register={register}
+              field="email"
+              validator={VALIDATOR.email}
+              errors={errors}
               message={errors.email?.message}
               placeholder="Email"
               type="email"
@@ -91,8 +98,10 @@ export default function ProfileForm({ onSubmit, data }: any) {
           <div className=" mt-3">
             <CustomField
               title="PHONE NUMBER"
-              register={register("phone")}
-              errors={errors?.phone}
+              register={register}
+              field="phone"
+              validator={VALIDATOR.phone}
+              errors={errors}
               message={errors.phone?.message}
               placeholder="Phone Number"
               type="text"
@@ -107,8 +116,10 @@ export default function ProfileForm({ onSubmit, data }: any) {
           <div className="mt-3">
             <CustomField
               title="COUNTRY CODE"
-              register={register("country_code")}
-              errors={errors?.country_code}
+              register={register}
+              field="country_code"
+              validator={VALIDATOR.country_code}
+              errors={errors}
               message={errors.country_code?.message}
               placeholder="Country Code"
               type="text"

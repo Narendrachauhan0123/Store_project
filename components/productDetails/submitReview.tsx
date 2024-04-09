@@ -116,7 +116,7 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
             <textarea
               id="textarea"
               rows={7}
-              className="mt-2 block w-full rounded-3xl border  p-4 box-shadow"
+              className="mt-2 block w-full rounded-3xl border  p-4 box-shadow outline-none"
               placeholder="please type it here... "
               {...register("review", {
                 required: "Please write a message",
@@ -143,13 +143,13 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
             <Button
               name="Add Photos"
               type="empty"
-              className=" mr-3  w-full px-16 py-4  rounded-md font-semibold sm:w-5/12 lg:w-3/12 xl:w-2/12 2xl:w-2/12"
+              className=" mr-3  w-full px-12 py-4  rounded-md font-semibold sm:w-5/12 lg:w-4/12 xl:w-3/12 "
             />
 
             <Button
               name="Submit Review"
               type="filled"
-              className="mt-2 w-full rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-3/12 xl:w-3/12 2xl:w-2/12"
+              className="mt-2 w-full rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-4/12 xl:w-3/12 "
             />
           </div>
         </div>

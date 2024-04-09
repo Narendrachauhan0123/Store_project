@@ -13,6 +13,7 @@ import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
 import CustomCard from "components/CustomCard";
 import { ProductData } from "interfaces";
+import Image from "next/image";
 
 type TProp = {
   id?: string;
@@ -62,7 +63,7 @@ const DataSectionCarousel = ({
       <div className=" mx-7 flex justify-between sm:mx-0 ">
         <h1 className={`mt-5 md:mt-8 ${headingStyle}`}>
           {heading}
-          {unerlineImage && <img src="/images/underline.png" />}
+          {unerlineImage && <Image src="/images/underline.png" height={200} width={200} alt="banner-image" />}
         </h1>
       </div>
 

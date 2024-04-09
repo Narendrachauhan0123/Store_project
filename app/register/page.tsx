@@ -1,17 +1,16 @@
 import api from "api/dynamic";
-import RegisterForm from "components/register/registerForm";
-import { IRegister } from "interfaces";
+import RegisterForm, { IRegister } from "components/register/registerForm";
 import { redirect } from "next/navigation";
 
 export default async function Page() {
-  const onSubmit = async (form: FormData) => {
+  const onSubmit = async (form: IRegister) => {
     "use server";
 
     console.log("gfghtyhgvrtgfb");
-    const name = form.get("name");
-    const email = form.get("email");
-    const phone = form.get("phone");
-    const password = form.get("password");
+    const name = form.name;
+    const email = form.email;
+    const phone = form.phone;
+    const password = form.password;
 
     let res;
 

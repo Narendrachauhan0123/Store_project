@@ -2,20 +2,20 @@ import React, { useEffect, useState } from "react";
 import Star from "../icons/star";
 import CustomCard from "components/CustomCard";
 import { RATING, REVIEWS } from "utils/constant";
-import { PopularProduct, Review as Reviews} from "interfaces";
+import { PopularProduct, Review as Reviews } from "interfaces";
 
 type TReview = {
   data: PopularProduct;
 };
 
-const Review = (data:TReview) => {
+const Review = (data: TReview) => {
   const [viewAllReviews, setViewAllReviews] = useState(false);
   const [userReviews, setUserReviews] = useState<Reviews[]>([])
-  console.log(data.data.reviews.map((review)=>review))
+  console.log(data.data.reviews.map((review) => review))
 
-  useEffect(()=>{
+  useEffect(() => {
     setUserReviews(data.data.reviews)
-  },[data.data.reviews.length])
+  }, [data.data.reviews])
   return (
     <div className="rounded-lg  border border-[#EFF0F6] box-shadow">
       {viewAllReviews ? (

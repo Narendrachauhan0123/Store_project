@@ -35,7 +35,7 @@ export default async function Page({
   const submitReview = async (form: FormData) => {
     "use server"
 
-    // console.log("gfghtyhgvrtgfb")
+    console.log("gfghtyhgvrtgfb")
     const star = form.get("star")
     const review = form.get("review")
 

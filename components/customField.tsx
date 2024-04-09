@@ -1,11 +1,14 @@
 import React, { ReactElement, ReactNode, useState } from "react"
-import { FieldError, UseFormRegisterReturn } from "react-hook-form"
+import { FieldError, RegisterOptions } from "react-hook-form"
 import Lock from "./icons/lock"
+
 
 interface IField {
   title: string
-  register: UseFormRegisterReturn
-  errors: FieldError | undefined
+  field: any
+  validator: any
+  register: any
+  errors?: Record<string, any>
   message: string | undefined
   placeholder?: string
   type?: string
@@ -14,18 +17,21 @@ interface IField {
   lockIcon?: boolean
   isPhone?: boolean
   children?: ReactElement
-  dropdownInput?: any
+  dropdownInput?: any[]
   basicInput?: any
   hideLabel?: boolean
   isLogin?: boolean
   isLoginPassword?: boolean
-  isTwoFields?:boolean
+  isTwoFields?: boolean
+  selectOnChange?: any
 }
 
 const CustomField = ({
   register,
   errors,
   title,
+  field,
+  validator,
   message,
   placeholder,
   type,
@@ -39,7 +45,8 @@ const CustomField = ({
   hideLabel,
   isLogin,
   isLoginPassword,
-  isTwoFields
+  isTwoFields,
+  selectOnChange
 
 }: IField) => {
 
@@ -52,6 +59,7 @@ const CustomField = ({
       input.type = showPassword ? 'password' : 'text';
     }
   };
+
   return (
 
     <>
@@ -73,11 +81,11 @@ const CustomField = ({
             <input
               placeholder={placeholder}
               type={isLoginPassword ? (showPassword ? "text" : "password") : type}
-              style={{ width: isTwoFields? "98%" : "100%", outline: "none" }}
+              style={{ width: isTwoFields ? "98%" : "100%", outline: "none" }}
               defaultValue={defaultValue}
               readOnly={readonly}
               className={`  ${isPhone ? "" : (isLogin ? "rounded-md pl-7  text-sm border border-[#8692A6] px-4 py-3" : "rounded-md border border-[#CBCBCB] text-[#6C7275] px-4 py-1.5 ")}   `}
-              {...register}
+              {...register(field, validator)}
             />
 
             {isLoginPassword && (
@@ -85,19 +93,50 @@ const CustomField = ({
                 {showPassword ? 'Hide' : 'Show'}
               </span>
             )}
+
+            {!isPhone && errors && errors[field]?.message && (
+              <p className="text-sm text-red-500">{errors[field]?.message}</p>
+            )}
           </div>
         )}
 
 
-        {errors && <p className="text-sm text-red-500">{message}</p>}
         {lockIcon && (
           <div className="right-4 absolute">
             <Lock className="" />
           </div>
         )}
 
-        {dropdownInput ? children : ""}
+        {dropdownInput && (
+          <>
+            <select
+              style={{
+                width: "100%",
+                maxHeight: "10%",
+                overflowY: "auto",
+              }}
+              className="  rounded-md border border-gray-300 bg-white px-4 py-2  focus:border-blue-500 focus:outline-none"
+              {...register(field, validator)}
+              defaultValue={defaultValue}
+              onChange={selectOnChange}
+            >
+
+              <option value="">Select State</option>
+              {dropdownInput.map((state:any, index:number) => (
+                <option key={index} value={state.id}>{state.name}</option>
+              ))}
+            </select>
+
+          </>
+        )}
       </div>
+
+      {dropdownInput && errors && errors[field]?.message && (
+        <p className="text-sm text-red-500">{errors[field]?.message}</p>
+      )}
+      {isPhone && errors && errors[field]?.message && (
+        <p className="text-sm text-red-500">{errors[field]?.message}</p>
+      )}
     </>
   )
 }

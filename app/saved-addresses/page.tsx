@@ -1,5 +1,6 @@
 import api from "api/dynamic"
 import AddAddress from "components/address/addAddress"
+import { SaveAddress } from "components/address/addressForm"
 import AddressList from "components/address/addressList"
 import Breadcrumbs from "components/breadcrumb"
 import { IAddress } from "interfaces"
@@ -15,17 +16,17 @@ export default async function Page() {
 
   // console.log(address)
 
-  const onSubmit = async (form: FormData) => {
+  const onSubmit = async (form: SaveAddress) => {
     "use server"
   
-    const full_name = form.get("full_name")
-    const email = form.get("email")
-    const phone = form.get("phone")
-    const address = form.get("address")
-    const country = form.get("country")
-    const zip_code = form.get("zip_code")
-    const city_code = form.get("city")
-    const state_code = form.get("state")
+    const full_name = form.full_name
+    const email = form.email
+    const phone = form.phone
+    const address = form.address
+    const country = form.country
+    const zip_code = form.zip_code
+    const city_code = form.city
+    const state_code = form.state
     
     const city = CITIES.find((city) => String(city.id) == city_code)
     const state = STATES.find((state) => String(state.id) == state_code)
@@ -44,17 +45,17 @@ export default async function Page() {
     }
   }
 
-  const onEdit = async (editForm:FormData) => {
+  const onEdit = async (editForm:SaveAddress) => {
     "use server"
-    const id = editForm.get("id")
-    const full_name = editForm.get("full_name")
-    const email = editForm.get("email")
-    const phone = editForm.get("phone")
-    const address = editForm.get("address")
-    const country = editForm.get("country")
-    const zip_code = editForm.get("zip_code")
-    const city_code = editForm.get("city")
-    const state_code = editForm.get("state")
+    const id = editForm.id
+    const full_name = editForm.full_name
+    const email = editForm.email
+    const phone = editForm.phone
+    const address = editForm.address
+    const country = editForm.country
+    const zip_code = editForm.zip_code
+    const city_code = editForm.city
+    const state_code = editForm.state
     
       
     const city = CITIES.find((city) => String(city.id) == city_code)
@@ -92,7 +93,7 @@ export default async function Page() {
 
       <div>
         <div className="mb-6 flex justify-between ">
-          <h1 className="flex items-center text-3xl text-gray-800 sm:text-2xl md:text-2xl font-semibold text-[#2F2E41]">Saved Addresses</h1>
+          <h1 className="flex items-center text-3xl sm:text-2xl md:text-2xl font-semibold text-[#2F2E41]">Saved Addresses</h1>
         </div>
         
         <AddAddress onSubmit={onSubmit} />
