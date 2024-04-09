@@ -60,36 +60,34 @@ export default function CustomCard(props: IProps) {
   const router = useRouter()
 
   const avatarCard = () => {
-    const { styleClass = "mb-5 pl-4 py-5" } = props
+    const { styleClass = "mb-5 pl-4 py-5 h-full" } = props;
     return (
       <div className={`${props.borderStyles?.className} ${props.className} ${styleClass}`}>
-        <div>
-          <div className="mb-3 flex">
-            <div className="mr-5 grid items-center">
-              <div className="rounded-3xl bg-[#020887] px-3.5 py-2 text-center text-xl font-semibold text-white">
-                {props.avatar}
-              </div>
-            </div>
-            <div>
-              <h3 className="text-md font-normal">{props.heading}</h3>
-              <p className="text-sm text-gray-600">{props.date}</p>
-              <ReactStarRatings
-                rating={props.rating}
-                starRatedColor="gold"
-                starEmptyColor="white"
-                numberOfStars={5}
-                starDimension="16px"
-                starSpacing="2px"
-              />
+        <div className="flex mb-3">
+          <div className="grid items-center mr-5">
+            <div className="rounded-3xl bg-[#020887] px-3.5 py-2 text-center text-xl font-semibold text-white">
+              {props.avatar}
             </div>
           </div>
-          <div className=" flex w-full items-center pr-2">
-            <p>{props.content}</p>
+          <div>
+            <h3 className="font-normal text-md">{props.heading}</h3>
+            <p className="text-sm text-gray-600">{props.date}</p>
+            <ReactStarRatings
+              rating={props.rating}
+              starRatedColor="gold"
+              starEmptyColor="white"
+              numberOfStars={5}
+              starDimension="16px"
+              starSpacing="2px"
+            />
           </div>
         </div>
+        <div className="flex items-center w-full pr-2 ">
+          <p>{props.content}</p>
+        </div>
       </div>
-    )
-  }
+    );
+  };
 
   const contentCard = () => {
     return (
@@ -98,9 +96,9 @@ export default function CustomCard(props: IProps) {
         <h1 className={`${props.headingStyles?.className} mb-6`}>{props.heading}</h1>
         {props.formInput && (
           <form className="w-full max-w-sm">
-            <div className="flex items-center border-b border-gray-400 py-2">
+            <div className="flex items-center py-2 border-b border-gray-400">
               <input
-                className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 text-center text-lg leading-tight text-gray-400 focus:outline-none"
+                className="w-full px-2 py-1 mr-3 text-lg leading-tight text-center text-gray-400 bg-transparent border-none appearance-none focus:outline-none"
                 type="text"
                 placeholder={props.formInput}
               />
@@ -123,8 +121,8 @@ export default function CustomCard(props: IProps) {
         <div className="flex justify-center">
           <img src={props.image} />
         </div>
-        <div className="bg-white text-center">
-          <p className="category-text  font-semibold">{props.title}</p>
+        <div className="text-center bg-white">
+          <p className="font-semibold category-text">{props.title}</p>
         </div>
       </div>
     ) : (
@@ -139,7 +137,7 @@ export default function CustomCard(props: IProps) {
       <div
         className={` ${props.backgroundColor} ${props.borderStyles?.className} overflow-hidden   hover:border-indigo-700`}
       >
-        <div className="relative bg-gray-100 pb-2 pt-5 lg:pb-2 lg:pt-5">
+        <div className="relative pt-5 pb-2 bg-gray-100 lg:pb-2 lg:pt-5">
           <div className="flex justify-center">
             <img
               src="/images/book-image.png"
@@ -152,7 +150,7 @@ export default function CustomCard(props: IProps) {
               e.preventDefault()
               props.wishlistClick && props.wishlistClick()
             }}
-            className="md:text-md smaller-text absolute right-0 top-0 cursor-pointer px-2 py-1 md:px-3 md:py-2 lg:px-2 lg:py-2 lg:text-lg "
+            className="absolute top-0 right-0 px-2 py-1 cursor-pointer md:text-md smaller-text md:px-3 md:py-2 lg:px-2 lg:py-2 lg:text-lg "
           >
             <WishlistFunctionality
               product_id={props.book?.id!}
@@ -162,10 +160,10 @@ export default function CustomCard(props: IProps) {
           </div>
         </div>
         <div className="px-4 py-2">
-          <h3 className="md:text-md smaller-text book-card-name font-semibold lg:text-lg xl:text-xl">
+          <h3 className="font-semibold md:text-md smaller-text book-card-name lg:text-lg xl:text-xl">
             {props.book?.name}
           </h3>
-          <p className="lg:text-md md:text-md smaller-text book-card-name font-medium">
+          <p className="font-medium lg:text-md md:text-md smaller-text book-card-name">
             {(props.book as Product).product_category.slug}
           </p>
         </div>
@@ -176,13 +174,13 @@ export default function CustomCard(props: IProps) {
           }`}
         >
           <div className="ml-3 md:ml-1.5 lg:ml-3 xl:ml-0">
-            <span className=" smaller-text mr-2 font-semibold">
+            <span className="mr-2 font-semibold  smaller-text">
               &#8377;{Number((props.book as Product).selling_price).toFixed(2)}
             </span>
-            <span className="smaller-text ml-1  text-gray-500 line-through  sm:ml-1">
+            <span className="ml-1 text-gray-500 line-through smaller-text sm:ml-1">
               &#8377;{Number((props.book as Product).mrp_price).toFixed(2)}
             </span>
-            <p className="smaller-text text-green-600  sm:font-semibold ">
+            <p className="text-green-600 smaller-text sm:font-semibold ">
               Save - &#8377;{" "}
               {Number(
                 parseInt((props.book as Product)?.mrp_price) -
@@ -190,7 +188,7 @@ export default function CustomCard(props: IProps) {
               ).toFixed(2)}
             </p>
           </div>
-          <div className=" flex items-center">
+          <div className="flex items-center ">
             <button
               onClick={(e) => {
                 e.preventDefault()
@@ -215,15 +213,15 @@ export default function CustomCard(props: IProps) {
       <div
         className={`${props.backgroundColor} ${props.borderStyles?.className} hover:box-shadow overflow-hidden  hover:border-indigo-700 `}
       >
-        <div className="relative bg-gray-100 pb-2 pt-5 lg:pb-2 lg:pt-8">
-          <div className="flex  justify-center ">
+        <div className="relative pt-5 pb-2 bg-gray-100 lg:pb-2 lg:pt-8">
+          <div className="flex justify-center ">
             <img
               src="/images/book-image.png"
               alt="book"
-              className="h-28 w-24 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-56 2xl:w-40"
+              className="w-24 h-28 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-56 2xl:w-40"
             />
           </div>
-          <div className="discount-text absolute right-0 top-0 rounded-bl-3xl rounded-tr-lg  bg-indigo-800 px-2 py-1 font-bold text-lg text-white sm:text-sm md:px-3 md:py-2 lg:rounded-bl-xl lg:px-4 lg:py-3">
+          <div className="absolute top-0 right-0 px-2 py-1 text-lg font-bold text-white bg-indigo-800 rounded-tr-lg discount-text rounded-bl-3xl sm:text-sm md:px-3 md:py-2 lg:rounded-bl-xl lg:px-4 lg:py-3">
             {props.book?.discount}% <br />
             OFF
           </div>
@@ -237,7 +235,7 @@ export default function CustomCard(props: IProps) {
         <hr className="h-0.5 border-t-0 bg-neutral-100 opacity-100" />
         <div className="flex items-center justify-between px-3 py-2">
           <div>
-            <span className=" smaller-text font-semibold sm:mr-2">&#8377;{Number(props.book?.selling_price!)}</span>
+            <span className="font-semibold  smaller-text sm:mr-2">&#8377;{Number(props.book?.selling_price!)}</span>
             <span className="smaller-text ml-1 text-[#797979] font-semibold line-through  sm:ml-1">
               &#8377;{Number((props.book as ProductData).mrp_price!)}
             </span>
@@ -260,37 +258,37 @@ export default function CustomCard(props: IProps) {
           <div>
             <img src="/images/book-image.png" alt="book-image" className="w-28" />
           </div>
-          <div className="hidden items-center sm:flex">
+          <div className="items-center hidden sm:flex">
             <h2 className="ml-4  !line-clamp-2 flex !max-h-12 text-base font-medium lg:ml-2 xl:ml-4">
               {" "}
               {props.cart?.name}
             </h2>
           </div>
         </div>
-        <div className="grid items-center justify-items-center w-3/12  sm:w-2/12 ">
-          <div className="flex items-center justify-items-center rounded-lg border border-gray-300 px-4 py-1 lg:px-2 xl:px-4">
+        <div className="grid items-center w-3/12 justify-items-center sm:w-2/12 ">
+          <div className="flex items-center px-4 py-1 border border-gray-300 rounded-lg justify-items-center lg:px-2 xl:px-4">
             <span
-              className="mr-2 cursor-pointer font-bold text-gray-900"
+              className="mr-2 font-bold text-gray-900 cursor-pointer"
               onClick={() => props.decrementOnclick && props.decrementOnclick(props.id!)}
             >
               -
             </span>
             <span className="mr-2 font-semibold text-gray-900">{props.quantity}</span>
             <span
-              className="cursor-pointer font-bold text-gray-900"
+              className="font-bold text-gray-900 cursor-pointer"
               onClick={() => props.incrementOnclick && props.incrementOnclick(props.id!)}
             >
               +
             </span>
           </div>
         </div>
-        <div className="grid items-center justify-items-center w-3/12 sm:w-2/12 ">
-          <p className="mr-2 text-gray-600  ">{Number(props.cart?.selling_price).toFixed(2)}</p>
+        <div className="grid items-center w-3/12 justify-items-center sm:w-2/12 ">
+          <p className="mr-2 text-gray-600 ">{Number(props.cart?.selling_price).toFixed(2)}</p>
         </div>
-        <div className="grid items-center justify-items-center w-2/12 sm:w-2/12 ">
+        <div className="grid items-center w-2/12 justify-items-center sm:w-2/12 ">
           <p className="font-bold">&#8377;{props.subtotal}</p>
         </div>
-        <div className=" grid cursor-pointer items-end" style={{ width: "5%" }} onClick={props.onClick}>
+        <div className="grid items-end cursor-pointer " style={{ width: "5%" }} onClick={props.onClick}>
           <Delete />
         </div>
       </div>
