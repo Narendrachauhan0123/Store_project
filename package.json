@@ -12,6 +12,7 @@
     "@babel/plugin-proposal-class-properties": "^7.18.6",
     "@babel/preset-react": "^7.24.1",
     "next": "14.1.4",
+    "nprogress": "^0.2.0",
     "react": "^18.2.0",
     "react-aria-modal": "^5.0.2",
     "react-dom": "^18",
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@types/jest": "^29.5.12",
     "@types/node": "^20",
+    "@types/nprogress": "^0.2.3",
     "@types/react": "^18.2.73",
     "@types/react-aria-modal": "^4.0.10",
     "@types/react-dom": "^18",

@@ -1,8 +1,7 @@
 "use client"
 
 import React, { useEffect } from "react"
-import { usePathname } from "next/navigation"
-
+import { usePathname, useSearchParams } from "next/navigation"
 import useCartStore from "store/bookStore"
 import useWishlistStore from "store/wishlistStore"
 import useApiCartStore from "store/cartStore"
@@ -12,6 +11,8 @@ import useTokenStore from "store/token"
 import Footer from "components/common/Footer"
 import Header from "components/common/Header"
 import { IProfile } from "interfaces"
+import nProgress from "nprogress"
+import "styles/.nProgress.css";
 
 interface IProp{
   children:any
@@ -20,6 +21,8 @@ interface IProp{
 }
 
 export default function AppLayout({children, tokenValue, user}:IProp) {
+
+
   useEffect(() => {
     const { token, addToken } = useTokenStore.getState()
     if (!token) {
@@ -53,8 +56,17 @@ export default function AppLayout({children, tokenValue, user}:IProp) {
   }, [])
 
   const pathname = usePathname()
+  const searchParams = useSearchParams();
   const isLogin = pathname === "/login"
   const isRegister = pathname === "/register"
+
+  useEffect(() => {
+    nProgress.start();
+  }, [pathname]);
+  useEffect(() => {
+    nProgress.done();
+  }, [searchParams])
+
   return (
     <div className="font-family">
       <div className="w-full">{!isLogin && !isRegister && <Header user={user?.data} />}</div>

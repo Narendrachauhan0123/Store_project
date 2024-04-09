@@ -4,10 +4,10 @@ import Button from "components/customButton"
 import CustomField from "components/customField"
 import Link from "next/link"
 import React from "react"
-import { useForm } from "react-hook-form"
+import { SubmitHandler, useForm } from "react-hook-form"
 import { VALIDATOR } from "utils/constant"
 
-interface IRegister {
+export interface IRegister {
   name: string
   email: string
   phone: string
@@ -22,6 +22,7 @@ const RegisterForm = ({ onSubmit }: any) => {
     setValue,
     reset,
   } = useForm<IRegister>()
+
 
   return (
     <div className=" flex items-center justify-center">
@@ -38,14 +39,16 @@ const RegisterForm = ({ onSubmit }: any) => {
                   <h1 className="md:pt-4 lg:pt-0 mb-4 md:lg-1 lg:mb-4 text-lg md:text-lg lg:text-xl xl:text-2xl 2xl:text-3xl font-bold">Get Started with Khan Global Studies!</h1>
                   <p className="text-gray-500">Continue with your mobile number to login/register</p>
                 </div>
-                <form action={onSubmit}>
+                <form onSubmit={handleSubmit(onSubmit)}>
                   <div className=" mt-8 md:mt-4 lg:mt-10 ">
                     <div className="mb-2 md:flex" style={{ width: "100%" }}>
                       <div className="md:w-1/2">
                         <CustomField
                           title="NAME"
-                          register={register("name", VALIDATOR.name)}
-                          errors={errors?.name}
+                          register={register}
+                          field="name"
+                          validator={VALIDATOR.name}
+                          errors={errors}
                           message={errors.name?.message}
                           placeholder="Name"
                           type="text"
@@ -58,8 +61,10 @@ const RegisterForm = ({ onSubmit }: any) => {
                       <div className="md:w-1/2">
                         <CustomField
                           title="EMAIL"
-                          register={register("email", VALIDATOR.email)}
-                          errors={errors?.email}
+                          register={register}
+                          field="email"
+                          validator={VALIDATOR.email}
+                          errors={errors}
                           message={errors.email?.message}
                           placeholder="Your Email"
                           type="email"
@@ -73,8 +78,10 @@ const RegisterForm = ({ onSubmit }: any) => {
                       <div className="w-full">
                         <CustomField
                           title="PHONE NUMBER"
-                          register={register("phone", VALIDATOR.phone)}
-                          errors={errors?.phone}
+                          register={register}
+                          field="phone"
+                          validator={VALIDATOR.phone}
+                          errors={errors}
                           message={errors.phone?.message}
                           placeholder="Phone Number"
                           type="number"
@@ -87,8 +94,10 @@ const RegisterForm = ({ onSubmit }: any) => {
                     <div style={{ width: "100%" }}>
                       <CustomField
                         title="PASSWORD"
-                        register={register("password", VALIDATOR.password)}
-                        errors={errors?.password}
+                        register={register}
+                        field="password"
+                        validator={VALIDATOR.password}
+                        errors={errors}
                         message={errors.password?.message}
                         placeholder="Password"
                         type="password"

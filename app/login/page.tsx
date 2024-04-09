@@ -1,15 +1,15 @@
 import React from "react";
-import LoginForm from "components/login/loginForm";
+import LoginForm, { ILoginForm } from "components/login/loginForm";
 import { cookies } from "next/headers";
 import api from "api/dynamic";
-import { ILogin } from "interfaces";
 import { redirect } from "next/navigation";
+import { ILogin } from "interfaces";
 
 export default async function Page() {
-  const onSubmit = async (event: any) => {
+  const onSubmit = async (event: ILoginForm) => {
     "use server";
-    const email = event.get("email");
-    const password = event.get("password");
+    const email = event.email;
+    const password = event.password;
     try {
       const payload = { email: email, password: password };
       // console.log(payload)

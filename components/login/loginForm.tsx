@@ -6,7 +6,7 @@ import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { VALIDATOR } from "utils/constant"
 
-interface ILogin {
+export interface ILoginForm {
   email: string
   password: string
 }
@@ -18,7 +18,7 @@ export default function LoginForm({ onSubmit }: any) {
     formState: { errors },
     setValue,
     reset,
-  } = useForm<ILogin>()
+  } = useForm<ILoginForm>()
 
   return (
     <div className=" flex items-center justify-center">
@@ -34,13 +34,15 @@ export default function LoginForm({ onSubmit }: any) {
                 <h1 className="mb-4 text-2xl font-bold">Welcome Back!</h1>
                 <p className="text-gray-500">Continue with your mobile number to login/register!</p>
               </div>
-              <form action={onSubmit}>
+              <form onSubmit={handleSubmit(onSubmit)}>
                 <div className="mt-12 text-[#696F79]">
                   <div className="mb-4">
                     <CustomField
                       title="Enter Email ID"
-                      register={register("email", VALIDATOR.email)}
-                      errors={errors?.email}
+                      register={register}
+                      field="email"
+                      validator={VALIDATOR.email}
+                      errors={errors}
                       message={errors.email?.message}
                       placeholder="Please Enter your email ID"
                       type="email"
@@ -51,8 +53,10 @@ export default function LoginForm({ onSubmit }: any) {
 
                   <CustomField
                     title="Enter Password"
-                    register={register("password", VALIDATOR.password)}
-                    errors={errors?.password}
+                    register={register}
+                    field="password"
+                    validator={VALIDATOR.password}
+                    errors={errors}
                     message={errors.password?.message}
                     placeholder="Enter Password"
                     type="text"
