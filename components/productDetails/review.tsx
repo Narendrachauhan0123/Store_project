@@ -52,16 +52,16 @@ const Review = (data: TReview) => {
           </div>
         </div>
       ) : (
-        <div className="pt-12 mx-auto lg:pl-10 lg:mx-0">
+        <div className="pt-12 mx-auto px-5 lg;px-10 lg:mx-0">
           <h2 className="text-2xl font-bold md:text-3xl">Reviews</h2>
-          <div className="grid h-full grid-cols-2 gap-4">
+          <div className="grid h-full md:grid-cols-2 gap-4">
             <div className="mt-5  xl:mt-8 2xl:mt-5 rounded-xl border border-[#E3E3E3] py-24 xl:py-20 w-full ">
               <div className="items-center py-8 sm:flex">
                 <div className="flex justify-center sm:mr-5 sm:w-2/5 lg:w-1/2 xl:w-2/5 sm:justify-end">
                   <div>
                     <h1 className="flex items-center justify-center text-4xl font-bold review-font">
                       4.5
-                      <span className="ml-4">
+                      <span className="md:lg-3 lg:ml-4">
                         <Star fill={true} width={40} height={40} />
                       </span>{" "}
                     </h1>
@@ -96,7 +96,7 @@ const Review = (data: TReview) => {
                 </div>
               </div>
             </div>
-            <div className="grid w-full grid-rows-2 gap-2 mt-5 xl:mt-8 2xl:mt-5 rounded-xl">
+            <div className="grid w-full grid-rows-2 gap-2 mt-5 xl:mt-8 2xl:mt-5">
               {userReviews.slice(0, 2).map((review, index) => {
                 return (
                   <div key={index} >
@@ -107,14 +107,14 @@ const Review = (data: TReview) => {
                       date={review.created_at}
                       rating={review.star}
                       heading={review.name}
-                      borderStyles={{ className: "border rounded-xl" }}
+                      borderStyles={{ className: "border border-[#E3E3E3] rounded-xl" }}
                     />
                   </div>
                 );
               })}
             </div>
           </div>
-          <div className="grid py-10 justify-items-end sm:mr-7 md:mr-5 lg:mr-4 xl:mr-6">
+          <div className="grid py-10 justify-items-end ">
             <button
               className=" rounded-lg bg-[#F3F1FF] px-7 py-3 text-indigo-900 font-medium"
               onClick={() => setViewAllReviews(true)}
