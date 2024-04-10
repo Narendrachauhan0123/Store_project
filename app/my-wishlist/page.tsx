@@ -4,7 +4,7 @@ import { IWishlist, RemoveWishlist } from "interfaces";
 import { revalidateTag } from "next/cache";
 
 async function getWishlistData() {
-  return api.get<IWishlist>("frontend/product/wishlist-products",{cache:'no-store'});
+  return await api.get<IWishlist>("frontend/product/wishlist-products",{cache:'no-store'});
 }
 
 export default async function Page() {

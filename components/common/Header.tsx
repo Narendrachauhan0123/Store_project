@@ -112,9 +112,9 @@ export default function Header({ user }: IHeaderProps) {
       </div>
 
       <div className=" grid-rows grid">
-        <div className=" flex  items-center bg-white box-shadow md:h-28">
-          <div className="mx-3 lg:mx-auto grid w-full grid-cols-6 lg:w-10/12 ">
-            <div className="col-start-1 col-end-3 flex sm:col-start-1 sm:col-end-2">
+        <div className=" flex  items-center bg-white header-shadow md:h-28">
+          <div className="mx-3 lg:mx-auto grid w-full grid-cols-12  lg:w-10/12 ">
+            <div className="col-start-1 col-end-5 flex sm:col-start-1  sm:col-end-3">
               <div className="mr-2 flex items-center justify-items-end sm:hidden">
                 <div onClick={() => setMenuOpen(true)}>
                   <Hamburger />
@@ -215,7 +215,7 @@ export default function Header({ user }: IHeaderProps) {
 
             <SearchBar />
 
-            <div className=" col-start-5 col-end-7 ml-8 self-center sm:col-start-4 sm:col-end-7 md:col-start-5 md:col-end-7 lg:col-start-5 lg:col-end-7 xl:col-start-5 xl:col-end-7">
+            <div className=" col-start-10 col-end-13 ml-8 self-center  sm:col-start-8 sm:col-end-13 md:col-start-9 md:col-end-13 lg:col-start-9 lg:col-end-13 xl:col-start-10 xl:col-end-13">
               <div className="flex justify-end  px-0 ">
                 <div className="flex items-center pr-3 sm:hidden">
                   <div>
@@ -325,7 +325,11 @@ export default function Header({ user }: IHeaderProps) {
               </div>
             </div>
           </div>
+
+         
         </div>
+
+       
       </div>
     </>
   );

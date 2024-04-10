@@ -5,19 +5,19 @@ import { IAddress, ICoupen, IPopularProducts } from "interfaces"
 import { CITIES, STATES } from "utils/constant"
 
 async function getPopularProducts() {
-  return api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
+  return await api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
 }
 
 async function getCoupen() {
-  return api.get<ICoupen>("frontend/coupon", {next:{revalidate:1800}})
+  return await api.get<ICoupen>("frontend/coupon", {next:{revalidate:1800}})
 }
 
 async function getPaymentOption() {
-  return api.get("frontend/payment-gateway?status=5", {next:{revalidate:1800}})
+  return await api.get("frontend/payment-gateway?status=5", {next:{revalidate:1800}})
 }
 
 async function getAddress() {
-  return api.get<IAddress>("frontend/address", { cache: "no-store" })
+  return await api.get<IAddress>("frontend/address", { cache: "no-store" })
 }
 
 export default async function Page() {

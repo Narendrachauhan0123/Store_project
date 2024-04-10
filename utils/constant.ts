@@ -130,7 +130,7 @@ export const VALIDATOR = {
   email: {
     required: "Please input your email address!",
     pattern: {
-      value: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/,
+      value: /^[a-zA-Z][a-zA-Z0-9.]*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
       message: "Please enter a valid email address.",
     },
   },
@@ -140,7 +140,11 @@ export const VALIDATOR = {
   },
   password: {
     required: "Password is required!",
-  },
+    minLength: {
+        value: 6,
+        message: "Password must be at least 6 characters long.",
+    },
+},
   address: { required: "Street address is required!" },
   city: { required: "City is required!" },
   state: { required: "State is required!" },

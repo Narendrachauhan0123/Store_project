@@ -12,14 +12,15 @@ import { SubmitHandler, useForm } from "react-hook-form";
 
 interface IAddressForm {
   title: string;
-  // register: any;
-  // errors: any;
+  register: any;
+  handleSubmit: any
+  errors: any;
   submit: any;
   defaultValue?: boolean;
   data?: any;
   onClick?: () => void;
   isCheckout?: boolean;
-  // reset: any;
+  reset: any;
   isCross?: boolean
 }
 
@@ -37,9 +38,10 @@ export interface SaveAddress {
 }
 
 const AddressForm = ({
-  // reset,
-  // errors,
-  // register,
+  reset,
+  errors,
+  register,
+  handleSubmit,
   title,
   submit,
   data,
@@ -91,16 +93,16 @@ const AddressForm = ({
     }
   };
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    setValue,
-    reset,
-  } = useForm<SaveAddress>()
+  // const {
+  //   register,
+  //   handleSubmit,
+  //   formState: { errors },
+  //   setValue,
+  //   reset,
+  // } = useForm<SaveAddress>()
 
-  console.log(cities.find((city) => city.name === data?.city)?.id )
-  console.log(cities)
+  // console.log(cities.find((city) => city.name === data?.city)?.id )
+  // console.log(cities)
 
   return (
     <>

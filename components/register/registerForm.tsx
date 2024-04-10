@@ -3,25 +3,57 @@
 import Button from "components/customButton"
 import CustomField from "components/customField"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import React from "react"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { VALIDATOR } from "utils/constant"
+import {  toast } from "react-toastify";
+import { IRegister } from "interfaces"
 
-export interface IRegister {
+export interface IRegisterForm {
   name: string
   email: string
   phone: string
   password: string
+  country_code: string
 }
 
-const RegisterForm = ({ onSubmit }: any) => {
+type SubmitFunction = (formData: IRegisterForm) => Promise<IRegister | undefined>;
+
+const RegisterForm =  ({ onSubmit } :  { onSubmit: SubmitFunction }) => {
+
+  
+  const router = useRouter()
   const {
     register,
     handleSubmit,
     formState: { errors },
     setValue,
     reset,
-  } = useForm<IRegister>()
+  } = useForm<IRegisterForm>()
+
+  const handleOnSubmit: SubmitHandler<IRegisterForm> = async (formData: IRegisterForm) => {
+    try {
+      console.log(formData)
+      const res = await onSubmit(formData)
+      console.log(res?.message)
+      if (res?.status==true) {
+        toast.success("Form submitted successfully!");
+        router.push('/login')
+      }
+      if(res?.message == "The email has already been taken."){
+        toast.error("This email is already registered")
+      }
+      if(res?.message == "The phone has already been taken."){
+        toast.error("This phone number is already registered")
+      }
+      if(res?.message == "The email has already been taken. (and 1 more error)"){
+        toast.error("The email id and phone number are already registered")
+      }
+    } catch (error:any) {
+      toast.error("something went wrong");
+    }
+  }
 
 
   return (
@@ -39,7 +71,7 @@ const RegisterForm = ({ onSubmit }: any) => {
                   <h1 className="md:pt-4 lg:pt-0 mb-4 md:lg-1 lg:mb-4 text-lg md:text-lg lg:text-xl xl:text-2xl 2xl:text-3xl font-bold">Get Started with Khan Global Studies!</h1>
                   <p className="text-gray-500">Continue with your mobile number to login/register</p>
                 </div>
-                <form onSubmit={handleSubmit(onSubmit)}>
+                <form onSubmit={handleSubmit(handleOnSubmit)}>
                   <div className=" mt-8 md:mt-4 lg:mt-10 ">
                     <div className="mb-2 md:flex" style={{ width: "100%" }}>
                       <div className="md:w-1/2">
