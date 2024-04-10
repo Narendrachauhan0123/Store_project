@@ -8,7 +8,7 @@ import { revalidateTag } from "next/cache"
 import { CITIES, STATES } from "utils/constant"
 
 async function getAddress() {
-  return api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
+  return await api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
 }
 
 export default async function Page() {

@@ -8,15 +8,15 @@ import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
 
 async function getPopularProducts() {
-  return api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
+  return await api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
 }
 
 async function getProductDetail(category: string) {
-  return api.get<IProductDetail>(`frontend/product/show/${category}`, {next:{revalidate:1800, tags:['product-detail']}})
+  return await api.get<IProductDetail>(`frontend/product/show/${category}`, {next:{revalidate:1800, tags:['product-detail']}})
 }
 
 async function getWishlistData() {
-  return api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
+  return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
 }
 
 export default async function Page({

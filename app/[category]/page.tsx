@@ -5,11 +5,11 @@ import { ICategory, ICategoryWiseProducts, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
 
 async function getCategoryProduct() {
-  return api.get<ICategory>("frontend/product-category", {next:{revalidate:1800}})
+  return await api.get<ICategory>("frontend/product-category", {next:{revalidate:1800}})
 }
 
 async function getWishlistData(){
-  return api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
+  return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
 }
 
 

@@ -8,12 +8,15 @@ import { ILogin } from "interfaces";
 export default async function Page() {
   const onSubmit = async (event: ILoginForm) => {
     "use server";
+
+    console.log("h")
     const email = event.email;
     const password = event.password;
+    let res:any
     try {
       const payload = { email: email, password: password };
-      // console.log(payload)
-      const res = await api.post<ILogin>("auth/login", payload);
+      console.log(payload)
+       res = await api.post<ILogin>("auth/login", payload);
       // console.log("res", res)
       //   const encryptedSessionData = encrypt(data) // Encrypt your session data
       cookies().set("session", res.token, {
@@ -22,6 +25,8 @@ export default async function Page() {
         maxAge: 60 * 60 * 24 * 7, // One week
         path: "/",
       });
+
+     
     } catch (error) {
       console.log(error);
     }
@@ -30,6 +35,7 @@ export default async function Page() {
     if (value) {
       redirect("/");
     }
+    return res
   };
 
   return (

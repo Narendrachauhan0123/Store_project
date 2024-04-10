@@ -5,7 +5,7 @@ import { IProfile } from "interfaces"
 import { revalidateTag } from "next/cache"
 
 async function getProfile() {
-  return api.get<IProfile>("profile", {next:{tags:['my-profile']}})
+  return await api.get<IProfile>("profile", {next:{tags:['my-profile']}})
 }
 
 export default async function Page() {

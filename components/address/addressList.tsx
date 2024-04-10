@@ -94,6 +94,10 @@ export default function AddressList({
               {addressData?.map((data: any, index: number) => {
                 return editAdd === data.id ? (
                   <AddressForm
+                    errors={editError}
+                    handleSubmit={handleEditSubmit}
+                    register={editRegister}
+                    reset={editReset}
                     key={index}
                     title="Edit Delivery Address"
                     submit={handleOnEdit}

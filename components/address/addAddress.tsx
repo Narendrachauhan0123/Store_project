@@ -25,6 +25,6 @@ export default function AddAddress({onSubmit, isCross, onClick}:any){
       } = useForm<SaveAddress>()
 
     return(
-        <AddressForm title="Add Delivery Address" submit={onSubmit} isCross={isCross} onClick={onClick} />
+        <AddressForm errors={errors} handleSubmit={handleSubmit} register={register} reset={reset} title="Add Delivery Address" submit={onSubmit} isCross={isCross} onClick={onClick} />
     )
 }

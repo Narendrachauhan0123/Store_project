@@ -3,8 +3,10 @@
 import Button from "components/customButton"
 import CustomField from "components/customField"
 import Link from "next/link"
-import { useForm } from "react-hook-form"
+import { SubmitHandler, useForm } from "react-hook-form"
 import { VALIDATOR } from "utils/constant"
+import {  toast } from "react-toastify";
+import { useRouter } from "next/navigation"
 
 export interface ILoginForm {
   email: string
@@ -12,6 +14,7 @@ export interface ILoginForm {
 }
 
 export default function LoginForm({ onSubmit }: any) {
+  const router = useRouter()
   const {
     register,
     handleSubmit,
@@ -19,6 +22,26 @@ export default function LoginForm({ onSubmit }: any) {
     setValue,
     reset,
   } = useForm<ILoginForm>()
+
+  const handleOnSubmit:SubmitHandler<ILoginForm> = async(formData:ILoginForm) => {
+    try {
+      console.log(formData)
+      const res = await onSubmit(formData)
+      console.log(res)
+      if (res?.message ==  "Login Successfully.") {
+        toast.success("Logged In successfully!");
+        // router.push('/')
+      }
+      if(res?.errors){
+        toast.error("Please enter a valid email address or password !!")
+      }
+      // if(!res){
+      //   toast.error("Please enter a valid email address or password !!")
+      // }
+    } catch (error) {
+      toast.error("something went wrong");
+    }
+  }
 
   return (
     <div className=" flex items-center justify-center">
@@ -34,7 +57,7 @@ export default function LoginForm({ onSubmit }: any) {
                 <h1 className="mb-4 text-2xl font-bold">Welcome Back!</h1>
                 <p className="text-gray-500">Continue with your mobile number to login/register!</p>
               </div>
-              <form onSubmit={handleSubmit(onSubmit)}>
+              <form onSubmit={handleSubmit(handleOnSubmit)}>
                 <div className="mt-12 text-[#696F79]">
                   <div className="mb-4">
                     <CustomField

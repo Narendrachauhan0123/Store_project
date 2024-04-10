@@ -1,9 +1,10 @@
 import api from "api/dynamic";
-import RegisterForm, { IRegister } from "components/register/registerForm";
+import RegisterForm, { IRegisterForm } from "components/register/registerForm";
+import { IRegister } from "interfaces";
 import { redirect } from "next/navigation";
 
 export default async function Page() {
-  const onSubmit = async (form: IRegister) => {
+  const onSubmit = async (form: IRegisterForm): Promise<IRegister | undefined>  => {
     "use server";
 
     console.log("gfghtyhgvrtgfb");
@@ -12,19 +13,16 @@ export default async function Page() {
     const phone = form.phone;
     const password = form.password;
 
-    let res;
-
     try {
       const payload = { name, email, phone, password, country_code: "+91" };
-      res = await api.post<IRegister>("auth/signup/register", payload);
+      console.log({payload})
+      const res = await api.post<IRegister>("auth/signup/register", payload);
+      console.log(res)
+       return res
     } catch (error) {
       console.log(error);
     }
 
-    if (res) {
-      console.log(res);
-      redirect("/login");
-    }
   };
   return (
     <div className="mx-3 lg:mx-auto">
