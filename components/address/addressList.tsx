@@ -95,9 +95,6 @@ export default function AddressList({
                 return editAdd === data.id ? (
                   <AddressForm
                     key={index}
-                    reset={editReset}
-                    errors={editError}
-                    register={editRegister}
                     title="Edit Delivery Address"
                     submit={handleOnEdit}
                     defaultValue={true}
