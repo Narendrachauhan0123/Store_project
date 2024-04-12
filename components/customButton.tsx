@@ -1,4 +1,6 @@
 import React, { ReactElement } from "react";
+import Loader from "./loader";
+import NewLoader from "./new-loader";
 
 interface IButton {
   name: string;
@@ -8,6 +10,7 @@ interface IButton {
   onClick?: any;
   buttonType?: any;
   notClickable?: boolean;
+  isLoading?:boolean
 }
 
 const Button = ({
@@ -18,6 +21,7 @@ const Button = ({
   className,
   onClick,
   notClickable,
+  isLoading
 }: IButton) => {
   return (
     <>
@@ -27,9 +31,11 @@ const Button = ({
           type={buttonType}
           className={`${
             notClickable ? "" : "affect-button hover:bg-indigo-900 "
-          } cart-button  bg-[#2E3192]  px-4 py-2 font-bold text-white ${className}`}
+          } cart-button  bg-[#2E3192]  px-4 py-2  text-white ${className} `}
+
         >
-          {name}
+          {name} {isLoading && <div className="ml-2"><NewLoader /></div>} 
+   
         </button>
       )}
       {type === "empty" && (

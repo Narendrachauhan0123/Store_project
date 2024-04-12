@@ -16,6 +16,7 @@ async function getProductDetail(category: string) {
 }
 
 async function getWishlistData() {
+  await api.authorize()
   return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
 }
 
@@ -42,8 +43,10 @@ export default async function Page({
     try {
       const payload = { star: star, review: review, product_id: productDetail.data.id }
       // console.log(payload)
+      await api.authorize()
       const res = await api.post(`frontend/product-review`, payload)
       revalidateTag('product-detail')
+      return res
       // console.log(res)
     } catch (error) {
       console.log(error)
@@ -70,7 +73,7 @@ export default async function Page({
               id={popularProducts?.data.map((data) => data.id).toString()}
               subHeading={popularProducts.data.map((data)=>data.product_category?.name)}
               bookData={popularProducts?.data}
-              heading="Popular Products"
+              heading="Popular Books"
               slug="popular-products"
               headingStyle="md:pl-10 text-2xl  font-semibold  "
             />

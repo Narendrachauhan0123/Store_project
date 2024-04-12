@@ -9,6 +9,7 @@ async function getCategoryProduct() {
 }
 
 async function getWishlistData(){
+  await api.authorize()
   return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
 }
 

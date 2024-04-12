@@ -2,22 +2,27 @@ import api from "api/dynamic"
 import Breadcrumbs from "components/breadcrumb"
 import CartTabs from "components/cart/cartTabs"
 import { IAddress, ICoupen, IPopularProducts } from "interfaces"
+import { revalidateTag } from "next/cache"
 import { CITIES, STATES } from "utils/constant"
 
 async function getPopularProducts() {
+  await api.authorize()
   return await api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
 }
 
 async function getCoupen() {
+  await api.authorize()
   return await api.get<ICoupen>("frontend/coupon", {next:{revalidate:1800}})
 }
 
 async function getPaymentOption() {
+  await api.authorize()
   return await api.get("frontend/payment-gateway?status=5", {next:{revalidate:1800}})
 }
 
 async function getAddress() {
-  return await api.get<IAddress>("frontend/address", { cache: "no-store" })
+  await api.authorize()
+  return await api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
 }
 
 export default async function Page() {
@@ -49,8 +54,10 @@ export default async function Page() {
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
       // console.log("payload", payload)
+      await api.authorize()
       const res = await api.post<IAddress>("frontend/address", payload)
-      console.log(res)
+      revalidateTag('saved-address')
+      console.log(res.data)
       // event.set("full_name", "");
 
       // if(res.data){
@@ -80,8 +87,11 @@ export default async function Page() {
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
       // console.log(payload)
+      await api.authorize()
       const res = await api.put(`frontend/address/${id}`, payload)
       console.log(res)
+      revalidateTag('saved-address')
+      return res
     } catch (error) {
       console.log(error)
     }

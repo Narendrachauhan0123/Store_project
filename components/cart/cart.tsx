@@ -40,7 +40,7 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
         <DataSectionCarousel
           id={popularProducts?.map((data: any) => data.id).toString()}
           bookData={popularProducts}
-          heading="Popular Products"
+          heading="Popular Books"
           slug="popular-products"
           headingStyle="pl-10 text-2xl "
         />

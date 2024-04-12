@@ -4,11 +4,12 @@ import Button from "components/customButton"
 import CustomField from "components/customField"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import React from "react"
+import React, { useState } from "react"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { VALIDATOR } from "utils/constant"
 import {  toast } from "react-toastify";
 import { IRegister } from "interfaces"
+import api from "api/dynamic"
 
 export interface IRegisterForm {
   name: string
@@ -18,10 +19,8 @@ export interface IRegisterForm {
   country_code: string
 }
 
-type SubmitFunction = (formData: IRegisterForm) => Promise<IRegister | undefined>;
-
-const RegisterForm =  ({ onSubmit } :  { onSubmit: SubmitFunction }) => {
-
+const RegisterForm =  () => {
+const [isLoading , setIsLoading] = useState(false)
   
   const router = useRouter()
   const {
@@ -33,25 +32,32 @@ const RegisterForm =  ({ onSubmit } :  { onSubmit: SubmitFunction }) => {
   } = useForm<IRegisterForm>()
 
   const handleOnSubmit: SubmitHandler<IRegisterForm> = async (formData: IRegisterForm) => {
+    setIsLoading(true)
     try {
       console.log(formData)
-      const res = await onSubmit(formData)
+      const payload = {...formData, country_code:"+91"}
+      const res = await api.post<IRegister>("auth/signup/register", payload);
       console.log(res?.message)
       if (res?.status==true) {
-        toast.success("Form submitted successfully!");
+        toast.success("Registered successfully!");
         router.push('/login')
+        setIsLoading(false)
       }
       if(res?.message == "The email has already been taken."){
         toast.error("This email is already registered")
+        setIsLoading(false)
       }
       if(res?.message == "The phone has already been taken."){
         toast.error("This phone number is already registered")
+        setIsLoading(false)
       }
       if(res?.message == "The email has already been taken. (and 1 more error)"){
         toast.error("The email id and phone number are already registered")
+        setIsLoading(false)
       }
     } catch (error:any) {
       toast.error("something went wrong");
+      setIsLoading(false)
     }
   }
 
@@ -141,7 +147,7 @@ const RegisterForm =  ({ onSubmit } :  { onSubmit: SubmitFunction }) => {
                   </div>
 
                   <div className="mt-5">
-                    <Button type="filled" name="Sign Up" className="w-full rounded-lg" />
+                    <Button type="filled" name="Sign Up" className="w-full rounded-md flex items-center  justify-center" isLoading={isLoading} />
                   </div>
                 </form>
 

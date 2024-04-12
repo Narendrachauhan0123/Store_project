@@ -223,7 +223,7 @@ export default function Header({ user }: IHeaderProps) {
                   </div>
                 </div>
 
-                <div className="grid items-center justify-items-center pr-3 md:pr-4 lg:pr-7">
+                <div className="grid items-center justify-items-center pr-3 md:pr-4 lg:pr-6">
                   <Link href="/my-wishlist">
                     <WishList />
                   </Link>
@@ -237,7 +237,7 @@ export default function Header({ user }: IHeaderProps) {
                     href="/cart"
                     className="relative flex flex-col items-center justify-items-center"
                   >
-                    <span className="absolute left-4 top-0 h-4 w-4 rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-4  ">
+                    <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-4  ">
                       {books.length}
                     </span>
                     <Cart />
@@ -268,7 +268,7 @@ export default function Header({ user }: IHeaderProps) {
                         ref={dropdownRef}
                         className="absolute w-44 divide-y divide-gray-100 rounded-lg bg-white shadow"
                       >
-                        <div className="py-2 text-sm text-gray-700">
+                        <div className="py-2 text-sm">
                           <Link
                             href="/my-profile"
                             onClick={() => setDropdownOpen(false)}
@@ -277,7 +277,7 @@ export default function Header({ user }: IHeaderProps) {
                             My Profile
                           </Link>
                         </div>
-                        <div className="py-2 text-sm text-gray-700">
+                        <div className="py-2 text-sm ">
                           <Link
                             href="/saved-addresses"
                             onClick={() => setDropdownOpen(false)}
@@ -287,7 +287,7 @@ export default function Header({ user }: IHeaderProps) {
                           </Link>
                         </div>
 
-                        <div className="py-2 text-sm text-gray-700">
+                        <div className="py-2 text-sm ">
                           <Link
                             href="/my-orders"
                             onClick={() => setDropdownOpen(false)}
@@ -296,7 +296,7 @@ export default function Header({ user }: IHeaderProps) {
                             My Orders
                           </Link>
                         </div>
-                        <div className="py-2 text-sm text-gray-700 ">
+                        <div className="py-2 text-sm  ">
                           <Link
                             href="#"
                             onClick={() => {
@@ -317,7 +317,7 @@ export default function Header({ user }: IHeaderProps) {
                       <Button
                         name="Login"
                         type="filled"
-                        className="rounded-md sm:px-5 sm:py-1 md:px-7 md:py-2"
+                        className="rounded-lg sm:px-5 sm:py-1 md:px-8 md:py-1.5"
                       />
                     </Link>
                   </div>

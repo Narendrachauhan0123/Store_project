@@ -1,15 +1,14 @@
 'use client'
 
-import AppAlert from "components/appAlert"
 import AppDialog from "components/appDialog"
 import CustomCard from "components/CustomCard"
 import { useState } from "react"
+import { toast } from "react-toastify"
 import useCartStore from "store/bookStore"
 
 export default function CartBooks() {
     const [isDialogOpen, setIsDialogOpen] = useState(false)
     const [selectedId, setSelectedId] = useState<number | null>(null)
-    const [showAlert, setShowAlert] = useState(false)
 
     const { books, removeFromCart, incrementQuantity, decrementQuantity } = useCartStore(
         (state: any) => state,
@@ -27,11 +26,9 @@ export default function CartBooks() {
       const handleConfirm = (id: any) => {
         removeFromCart(id)
         handleCloseDialog()
-        setShowAlert(true)
+        toast.success("Book Deleted From Cart")
       }
-      const handleCloseAlert = () => {
-        setShowAlert(false)
-      }
+   
     
   return (
     <div className="w-full sm:w-11/12 md:w-11/12  lg:w-7/12 xl:w-7/12">
@@ -69,7 +66,6 @@ export default function CartBooks() {
                   handleConfirm(selectedId)
                 }}
               />
-              <AppAlert show={showAlert} onClose={handleCloseAlert} message="Item removed from cart" />
             </div>
           )
         })}

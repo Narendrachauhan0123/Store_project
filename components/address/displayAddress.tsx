@@ -7,7 +7,7 @@ interface IShowAddress {
   deleteOnclick?: () => void;
   showEditAddress?: boolean;
   data?: any;
-  isCheckout?:boolean
+  isCheckout?: boolean
 }
 
 const DisplayAddress = ({
@@ -21,28 +21,30 @@ const DisplayAddress = ({
 }: IShowAddress) => {
   // console.log(data,"address data")
   return (
-    <div className={`${isCheckout? '' : 'md:px-7'}`}>
+    <div className={`${isCheckout ? '' : 'md:px-7'}`}>
       <div className="mb-6  flex justify-between items-center ">
         <h3 className=" md:text-xl lg:text-xl text-2xl  font-semibold  ">
           Saved Addresses
         </h3>
         <div className="">
-          <div className=" flex items-center justify-center ">
-            <div
-              className="flex cursor-pointer mr-5 md:mr-6"
-              onClick={editOnclick}
-            >
-              {editIcon}
-              {showEditAddress && (
-                <h3 className="hidden md:block  ml-1 text-xl font-semibold text-[#2E3192]">
-                  Edit Address
-                </h3>
-              )}
+          {!isCheckout &&
+            <div className=" flex items-center justify-center ">
+              <div
+                className="flex cursor-pointer mr-5 md:mr-6"
+                onClick={editOnclick}
+              >
+                {editIcon}
+                {showEditAddress && (
+                  <h3 className="hidden md:block  ml-1 text-xl font-semibold text-[#2E3192]">
+                    Edit Address
+                  </h3>
+                )}
+              </div>
+              <div onClick={deleteOnclick} className="cursor-pointer">
+                {deleteICon}
+              </div>
             </div>
-            <div onClick={deleteOnclick} className="cursor-pointer">
-              {deleteICon}
-            </div>
-          </div>
+          }
         </div>
       </div>
 

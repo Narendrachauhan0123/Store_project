@@ -1,45 +1,43 @@
 "use client"
 
-import AppAlert from "components/appAlert"
 import Breadcrumbs from "components/breadcrumb"
 import CustomCard from "components/CustomCard"
 import Empty from "components/Empty"
-import Loader from "components/loader"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import React, { useEffect, useState } from "react"
+import { toast } from "react-toastify"
 import useTokenStore from "store/token"
 import useWishlistStore from "store/wishlistStore"
 
 const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
   const router = useRouter()
 
-  const [isLoading, setisLoading] = useState(true)
   const { token } = useTokenStore()
-  const [removeItem, setRemoveItem] = useState(false)
 
   const { wishlistBooks, removeFromWishlist } = useWishlistStore((state: any) => state)
 
   const handleRemoveFromWishlist = (id: number) => {
-    if (token) {
-      removeWishlist(id)
-      router.refresh()
-    } else {
-      removeFromWishlist(id)
-      setRemoveItem(true)
+    try {
+      if (token) {
+        removeWishlist(id)
+        router.refresh()
+        toast.success("Book removed from Wishlist")
+      } else {
+        removeFromWishlist(id)
+        toast.success("Book removed from Wishlist")
+      }
+   
+    } catch (error) {
+      toast.error("Something went wrong ")
     }
+
   }
 
-  useEffect(() => {
-    setisLoading(false)
-  }, [wishlistData])
 
   return (
     <>
-      {
-        isLoading ?
-          <Loader />
-          :
+     
           <div className="mx-3 sm:mx-auto">
             <div className="mb-10 mt-8">
               <Breadcrumbs currentPageTitle="Wishlist" />
@@ -101,9 +99,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
                 </div>
               </div>
             </Empty>
-            <AppAlert onClose={() => setRemoveItem(false)} show={removeItem} message="Item is removed from Wishlist" />
           </div>
-      }
     </>
   )
 }

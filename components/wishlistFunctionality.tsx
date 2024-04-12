@@ -6,6 +6,8 @@ import WishlistEmpty from "./icons/wishlistEmpty"
 import AppAlert from "./appAlert"
 import useWishlistStore from "store/wishlistStore"
 import api from "api/dynamic"
+import { toast } from "react-toastify"
+import useTokenStore from "store/token"
 
 interface IAddWishlist {
   product_id: number
@@ -14,15 +16,8 @@ interface IAddWishlist {
 }
 
 const WishlistFunctionality = ({ product_id, apiData, reload }: IAddWishlist) => {
-  const [token, setToken] = useState("")
-  useEffect(() => {
-    const item = localStorage.getItem("token")
-    if (item !== null) {
-      setToken(item)
-    }
-  }, [])
 
-  const [addAlert, setAppAlert] = useState({ add: false, remove: false })
+  const {token} = useTokenStore.getState()
 
   const {
     wishlistBooks,
@@ -34,39 +29,41 @@ const WishlistFunctionality = ({ product_id, apiData, reload }: IAddWishlist) =>
   } = useWishlistStore()
 
   const handleWishlistAction = async (id: number) => {
+    console.log(id)
     if (token) {
       try {
         const existingWishlistItem = apiData.find((wishlist: any) => wishlist.id === id)
+        console.log(existingWishlistItem)
         if (existingWishlistItem) {
+          await api.authorize()
           await api.post("frontend/wishlist/toggle", { product_id: id, toggle: false })
-          setAppAlert({ add: false, remove: true })
+          toast.success("Book removed from wishlist")
         } else {
+          await api.authorize()
           await api.post("frontend/wishlist/toggle", { product_id: id, toggle: true })
-          setAppAlert({ add: true, remove: false })
+          toast.success("Book added to wishlist")
         }
         reload()
         console.log(apiData)
       } catch (error: any) {
         console.error("Error adding item to cart:", error.message)
+        toast.error("something went wrong")
       }
     } else {
       const isBookInWishlist = wishlistBooks.some((wishlistBook) => wishlistBook.id === id)
       if (isBookInWishlist) {
         removeFromWishlist(id)
         removeWishlistFromPending(id)
-        setAppAlert({ add: false, remove: true })
+        toast.success("Book removed from wishlist")
       } else {
         addToWishlist(Array(id))
         setWishlistPendingItem(id)
-        setAppAlert({ add: true, remove: false })
+        toast.success("Book added to wishlist")
       }
     }
 
   }
 
-  const handleCloseAlert = () => {
-    setAppAlert({ add: false, remove: false })
-  }
 
   return (
     <>
@@ -84,8 +81,6 @@ const WishlistFunctionality = ({ product_id, apiData, reload }: IAddWishlist) =>
         )}
       </div>
 
-      <AppAlert show={addAlert.add} onClose={handleCloseAlert} message="Item Added to Wishlist" />
-      <AppAlert show={addAlert.remove} onClose={handleCloseAlert} message="Item Removed From Wishlist" />
     </>
   )
 }

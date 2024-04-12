@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form"
 import Button from "components/customButton"
 import { useRouter } from "next/navigation"
 import useTokenStore from "store/token"
+import { toast } from "react-toastify"
 
 interface IReview {
   close?: boolean
@@ -46,8 +47,12 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
     try {
       if (token) {
         const res = await onSubmit(formData)
-        reset()
-        router.refresh()
+        console.log(res)
+        if(res){
+          toast.success("Added Review Successfully")
+          reset()
+          router.refresh()
+        }
       } else {
         router.push("/login")
       }
@@ -58,7 +63,7 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
 
   return (
     <form action={submit}>
-      <div className="rounded-lg  border border-[#EFF0F6] p-8 box-shadow  ">
+      <div className="rounded-lg  border border-[#EFF0F6] p-8 product-detail-shadow ">
         <div className="w-full sm:w-10/12 ">
           <div>
             <div className="flex justify-between">
@@ -141,15 +146,9 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
 
           <div className="my-8">
             <Button
-              name="Add Photos"
-              type="empty"
-              className=" mr-3  w-full px-12 py-4  rounded-md font-semibold sm:w-5/12 lg:w-4/12 xl:w-3/12 "
-            />
-
-            <Button
               name="Submit Review"
               type="filled"
-              className="mt-2 w-full rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-4/12 xl:w-3/12 "
+              className="mt-2 w-full font-bold rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-4/12 xl:w-3/12 "
             />
           </div>
         </div>

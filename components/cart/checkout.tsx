@@ -5,6 +5,7 @@ import useOrderStore from "store/order"
 import Button from "components/customButton"
 import AddressList from "components/address/addressList"
 import AddAddress from "components/address/addAddress"
+import { toast } from "react-toastify"
 
 interface FormData {
   full_name: string
@@ -39,7 +40,7 @@ const CheckoutPage = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
       addAddressDetails({ id: isChecked })
       setActiveTab(3)
     } else {
-      alert("Please select an address for shipping.")
+      toast.error("Please select a delivery address to proceed")
     }
   }
 
@@ -76,6 +77,8 @@ const CheckoutPage = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
             }}
             isCheckout
             onClick={()=>setAddAddressForm(false)}
+          isCross
+
           />
         )}
         <div>

@@ -7,7 +7,6 @@ import { LANGUAGE, SORT_BY } from "utils/constant";
 import DropDown from "components/DropDown";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import Loader from "components/loader";
 
 const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
   const [loading, setLoading] = useState(false);
@@ -106,9 +105,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
         </div>
 
         <div className=" col-span-10 mt-8 lg:col-span-8 lg:ml-5 lg:mt-0 xl:col-span-8">
-          {loading ?
-            <Loader />
-            :
+         
             <Empty
               isEmpty={products.length === 0}
               EmptyComponent={
@@ -170,7 +167,6 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                 </div>
               </div>
             </Empty>
-          }
 
         </div>
       </div>
