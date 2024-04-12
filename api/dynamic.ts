@@ -1,3 +1,4 @@
+import { getTokenFromCookies } from "utils/helper";
 
 type TMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 interface ICons {
@@ -45,11 +46,11 @@ export class Api {
     return this;
   }
 
-  authorize(token:string) {
-
+ async authorize() {
+    const t = await getTokenFromCookies()
     this.options.headers = {
       ...this.options.headers,
-      authorization: "Bearer " + token
+      authorization: "Bearer " + t
     }
     return this
   }
@@ -71,22 +72,23 @@ export class Api {
     return fetch(this.parseUri(url, options), {
       ...this.options,
       ...options,
-      headers: {
-        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
-        "Content-Type": "application/json",
-        ...this.options.headers
+      // headers: {
+      //   // authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
+      //   "Content-Type": "application/json",
+      //   ...this.options.headers
 
-      }
+      // }
     }).then((res) => this.parseResponse<T>(res));
   }
 
   async post<T>(url: string, body: object | string): Promise<T> {
     return fetch(this.parseUri(url), {
       ...this.options,
-      headers: {
-        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
-        "Content-Type": "application/json"
-      },
+      // headers: {
+      //   // authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
+      //   "Content-Type": "application/json",
+      //   ...this.options.headers
+      // },
       method: "POST",
       body: this.parseBody(body),
     }).then((res) => this.parseResponse<T>(res));
@@ -94,10 +96,11 @@ export class Api {
   async put<T>(url: string, body: object | string) {
     return fetch(this.parseUri(url), {
       ...this.options,
-      headers: {
-        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
-        "Content-Type": "application/json"
-      },
+      // headers: {
+      //   // authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784",
+      //   "Content-Type": "application/json",
+      //   ...this.options.headers
+      // },
       method: "PUT",
       body: this.parseBody(body),
     }).then((res) => this.parseResponse(res));
@@ -106,9 +109,10 @@ export class Api {
     const uri = this.parseUri(url, options);
     return fetch(uri, {
       ...this.options,
-      headers: {
-        authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784"
-      },
+      // headers: {
+      //   // authorization:"Bearer 154|Kesmn8rMXd4KYL7UZ5KUeQNRnuxpApCdpKnjnPw6054e6784"
+      //   ...this.options.headers
+      // },
       method: "DELETE",
     }).then((res) => this.parseResponse(res));
   }
@@ -124,7 +128,7 @@ const api = new Api({
   baseUrl: "https://store.khanglobalstudies.com/api/",
   options: {
     headers: {
-
+      "Content-Type": "application/json",
     },
   },
 });

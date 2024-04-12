@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CATEGORY_RESPONSIVE_CAROUSEL } from "utils/constant";
 import Carousel from "./carousel";
-import Loader from "components/loader";
 
 export default function Categories({ categories }: any) {
   const [isLoading, setIsLoading] = useState(true);
@@ -17,9 +16,7 @@ export default function Categories({ categories }: any) {
 
   return (
     <>
-      {isLoading ?
-        <Loader />
-        :
+     
         <Empty
           isEmpty={!categories?.length}
           EmptyComponent={<img src="images/no-data.png" className="h-96 w-96" />}
@@ -49,7 +46,6 @@ export default function Categories({ categories }: any) {
             </Carousel>
           </div>
         </Empty>
-      }
     </>
   );
 }

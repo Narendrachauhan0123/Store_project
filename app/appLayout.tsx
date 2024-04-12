@@ -22,7 +22,7 @@ interface IProp{
 
 export default function AppLayout({children, tokenValue, user}:IProp) {
 
-
+console.log(tokenValue)
   useEffect(() => {
     const { token, addToken } = useTokenStore.getState()
     if (!token) {

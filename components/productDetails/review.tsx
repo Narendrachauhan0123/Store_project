@@ -17,15 +17,15 @@ const Review = (data: TReview) => {
     setUserReviews(data.data.reviews)
   }, [data.data.reviews])
   return (
-    <div className="rounded-lg  border border-[#EFF0F6] box-shadow">
+    <div className="rounded-lg  border border-[#EFF0F6] product-detail-shadow">
       {viewAllReviews ? (
-        <div className="pt-12 pl-10 review-height hideScrollbar">
+        <div className="pt-12 px-10 review-height hideScrollbar">
           <h2 className="text-3xl font-semibold">Reviews</h2>
-          <div className="w-11/12 ">
-            <div className="mt-7 md:flex lg:block">
+          <div className="w-full ">
+            <div className="mt-7 block">
               {userReviews.map((review, index) => {
                 return (
-                  <div key={index} className=" md:w-10/12 lg:w-full">
+                  <div key={index} className=" w-full">
                     <CustomCard
                       key={index}
                       type="avatar"

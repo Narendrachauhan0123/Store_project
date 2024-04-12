@@ -127,7 +127,7 @@ export default function PriceDetails(data: any) {
         <div className="mt-12">
           <CartFunctionality
             buttonName="Buy Now"
-            className="rounded-md sm:w-2/5 md:w-2/5 lg:w-2/5 xl:w-1/3"
+            className="rounded-md font-bold sm:w-2/5 md:w-2/5 lg:w-2/5 xl:w-1/3"
             buttonType="filled"
             data={data?.data}
             id={data?.data?.id!}

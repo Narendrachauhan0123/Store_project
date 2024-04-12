@@ -184,7 +184,7 @@ export default function CustomCard(props: IProps) {
               Save - &#8377;{" "}
               {Number(
                 parseInt((props.book as Product)?.mrp_price) -
-                  parseInt((props.book as Product).selling_price.replace(/[^\d.-]/g, "")),
+                  parseInt((props.book as Product).selling_price),
               ).toFixed(2)}
             </p>
           </div>

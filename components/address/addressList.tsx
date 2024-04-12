@@ -13,7 +13,7 @@ import AppDialog from "../appDialog"
 import AppAlert from "../appAlert"
 import api from "api/dynamic"
 import { revalidateTag } from "next/cache"
-import Loader from "components/loader"
+import { toast } from "react-toastify"
 
 export default function AddressList({
   addressData,
@@ -54,23 +54,31 @@ export default function AddressList({
   const handleOnEdit = async (formData: FormData) => {
     try {
       const res = await onEdit(formData)
+      console.log(res)
       editReset()
       setEditAdd(null)
       router.refresh()
+      return res
     } catch (error) {
       console.error("Error submitting form:", error)
     }
   }
 
   const handleDeleteAddress = async (id: number) => {
+    setIsLoading(true)
     console.log(id)
     try {
-      const response = await await onDelete(id)
+      const response = await onDelete(id)
       console.log(response)
-      setIsDialogOpen(false)
-      router.refresh()
+      if(response){
+        setIsDialogOpen(false)
+        toast.success("Deleted Address Successfully")
+        router.refresh()
+      }
+
     } catch (error) {
       console.log(error)
+      toast.error("Something went wrong ")
     }
   }
 
@@ -82,9 +90,7 @@ export default function AddressList({
 
   return (
     <>
-      {isLoading ?
-        <Loader />
-        :
+     
         <div>
           <Empty isEmpty={!addressData.length} EmptyComponent={<h1 className="text-2xl">No Saved Address Available</h1>}>
             <div
@@ -140,7 +146,6 @@ export default function AddressList({
           />
           <AppAlert show={showAlert} onClose={handleCloseAlert} message="Address Deleted Successfully" />
         </div>
-      }
 
     </>
   )

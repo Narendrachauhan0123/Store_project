@@ -1,10 +1,10 @@
 "use client"
 
-import React, { ReactElement, useState } from "react"
-import AppAlert from "./appAlert"
+import React, { ReactElement } from "react"
 import { useRouter } from "next/navigation"
 import Button from "./customButton"
 import useCartStore from "store/bookStore"
+import { toast } from "react-toastify"
 
 interface ICartItem {
   id: number
@@ -33,22 +33,18 @@ const CartFunctionality = ({
 }: ICartItem) => {
   const router = useRouter()
 
-
-  const [showAlert, setShowAlert] = useState(false)
-
   const { addToCart } = useCartStore((state: any) => state)
 
   const handleAddToCart = async () => {
     addToCart(data)
-    setShowAlert(true)
+    toast.success("Book added to cart")
     if (buyNow) {
       router.push("/cart")
+      toast.success("Book added to cart")
     }
     localStorage.setItem("ACTIVE_TAB", "1")
   }
-  const handleCloseAlert = () => {
-    setShowAlert(false)
-  }
+
 
   return (
     <>
@@ -61,7 +57,6 @@ const CartFunctionality = ({
         className={className}
       />
 
-      <AppAlert show={showAlert} onClose={handleCloseAlert} message="Item added to cart" />
     </>
   )
 }

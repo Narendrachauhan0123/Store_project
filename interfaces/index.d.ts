@@ -349,7 +349,13 @@ export interface ILogin {
   menu: any[]
   permission: Permission[]
   defaultPermission: DefaultPermission
+  errors:Error
 }
+
+export interface Error {
+  validation: string
+}
+
 export interface User {
   id: number
   name: string

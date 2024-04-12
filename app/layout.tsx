@@ -8,6 +8,7 @@ import { IProfile } from "interfaces"
 import { revalidateTag } from "next/cache"
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
+import { getTokenFromCookies } from "utils/helper";
 
 export const metadata: Metadata = {
   title: "KGS STORE",
@@ -15,20 +16,19 @@ export const metadata: Metadata = {
 }
 
  function getProfile() {
-  return   api.get<IProfile>("profile", {next:{tags:['my-profile']}})
+  return   api.get<IProfile>("profile")
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const value = cookies().get("session")?.value
+  const token = await getTokenFromCookies()
   
   let profileData = null
   // console.log({value})
 
 
-  if (value) {
-    // api.authorize()
+  if (token) {
+    await api.authorize()
     profileData = await  getProfile()
-    revalidateTag('my-profile')
   }
 
   // console.log({ profileData })
@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <body>
-        <AppLayout user={profileData} tokenValue={value}>{children}</AppLayout>
+        <AppLayout user={profileData} tokenValue={token}>{children}</AppLayout>
         <ToastContainer />
       </body>
     </html>

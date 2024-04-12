@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import DataSectionCarousel from "./dataSectionCarousel";
-import Loader from "components/loader";
 
 export default function BookSections({ categoryProducts }: any) {
   const [isLoading, setIsLoading] = useState(true);
@@ -12,9 +11,7 @@ export default function BookSections({ categoryProducts }: any) {
   }, [categoryProducts]);
   return (
     <>
-      {isLoading ?
-        <Loader />
-        :
+     
         <div>
           {categoryProducts && (
             categoryProducts
@@ -35,7 +32,6 @@ export default function BookSections({ categoryProducts }: any) {
               })
           )}
         </div>
-      }
     </>
   )
 }

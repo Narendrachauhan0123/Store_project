@@ -9,6 +9,7 @@ import { Address, City } from "interfaces";
 import { CITIES, STATES, VALIDATOR } from "utils/constant";
 import AppAlert from "components/appAlert";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 
 interface IAddressForm {
   title: string;
@@ -25,7 +26,7 @@ interface IAddressForm {
 }
 
 export interface SaveAddress {
-  id: string
+  id?: string
   full_name: string
   phone: number
   email: string
@@ -53,8 +54,7 @@ const AddressForm = ({
   const router = useRouter();
   const [filterCity, setFilterCity] = useState<number | null>(null);
   const [cities, setCities] = useState<City[]>([]);
-  const [showAlert, setShowAlert] = useState(false);
-
+const [isLoading, setIsLoading] = useState(false)
 
   const handleCityChange = (event: any) => {
     const selectedCityId = parseInt(event.target.value);
@@ -77,19 +77,26 @@ const AddressForm = ({
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmitForm: SubmitHandler<SaveAddress> = async (formData: SaveAddress) => {
+    setIsLoading(true)
     console.log(formData)
 
     try {
       const res = await submit(formData);
+      console.log(res)
       if (res) {
-
-        setShowAlert(true);
+        toast.success(defaultValue ? "Edited Address Successfully" : "Saved Address Successfully")
+        setIsLoading(false)
         reset();
         router.refresh();
+      }
+      if(!res){
+        console.log("NO Response")
       }
 
     } catch (error) {
       console.error("Error submitting form:", error);
+      setIsLoading(false)
+      toast.error("Something Went wrong")
     }
   };
 
@@ -264,21 +271,14 @@ const AddressForm = ({
               <Button
                 name="Save Address"
                 type="filled"
-                className="mt-7 w-auto font-semibold rounded-md px-11 py-3 text-xl"
+                className="mt-7 w-auto font-semibold rounded-md px-11 py-3 text-xl flex justify-center items-center"
+                isLoading={isLoading}
               />
             </div>
           </div>
         </div>
       </form>
 
-      <AppAlert
-        show={showAlert}
-        onClose={() => setShowAlert(false)}
-        message={
-          defaultValue ? "Edited Data Successfully" : "Data Saved Successfully"
-          // "tyhgn"
-        }
-      />
     </>
   );
 };

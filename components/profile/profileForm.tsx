@@ -6,6 +6,7 @@ import CustomField from "components/customField";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import { VALIDATOR } from "utils/constant";
 
 export  interface IProfileData {
@@ -18,7 +19,7 @@ export  interface IProfileData {
 
 export default function ProfileForm({ onSubmit, data }: any) {
   const router = useRouter();
-  const [showAlert, setShowAlert] = useState(false);
+  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -28,14 +29,24 @@ export default function ProfileForm({ onSubmit, data }: any) {
   } = useForm<IProfileData>();
 
   const handleProfile:SubmitHandler<IProfileData> = async (formData:IProfileData) => {
+    setIsLoading(true)
     try {
       console.log(formData)
       const res = await onSubmit(formData);
+      console.log(res)
+      if(res){
+        toast.success("Profile Updated Successfully")
+        router.refresh();
+        setIsLoading(false)
+      }else{
+        toast.error("Something went wrong")
+        setIsLoading(false)
+      }
       
-      router.refresh();
-      setShowAlert(true);
     } catch (error) {
       console.log(error);
+      toast.error("Something went wrong")
+      setIsLoading(false)
     }
   };
 
@@ -134,17 +145,13 @@ export default function ProfileForm({ onSubmit, data }: any) {
             <Button
               name="Save"
               type="filled"
-              className="mt-4 rounded-lg   px-8 text-2xl "
+              className="mt-4 rounded-lg font-semibold   px-8 text-2xl flex justify-center items-center"
+              isLoading={isLoading}
             />
           </div>
         </div>
       </form>
 
-      <AppAlert
-        show={showAlert}
-        onClose={()=>setShowAlert(false)}
-        message="Data Saved Successfully ! "
-      />
     </>
   );
 }

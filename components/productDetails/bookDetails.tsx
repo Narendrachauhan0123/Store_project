@@ -5,26 +5,15 @@ import { useRouter } from "next/navigation"
 import MultipleItems from "./multiImageCarousel"
 import PriceDetails from "./priceDetails"
 import { useEffect, useState } from "react"
-import Loader from "components/loader"
 
 export default function BookDetails({ data, wishlistData }: any) {
-
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (data && wishlistData) {
-      setIsLoading(false);
-    }
-  }, [data, wishlistData]);
 
   // console.log(data)
 
   const router = useRouter()
   return (
     <>
-      {isLoading ?
-        <Loader />
-        :
+     
         <div className="">
           <div className="mb-10 grid grid-cols-1 md:grid-cols-2 gap-4 lg:mb-20 "  >
             <div className="md:w-11/12 md:mr-5 " >
@@ -93,7 +82,6 @@ export default function BookDetails({ data, wishlistData }: any) {
             </p>
           </div>
         </div>
-      }
     </>
   )
 }

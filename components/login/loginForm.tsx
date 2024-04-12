@@ -1,12 +1,17 @@
 "use client"
 
+import react, { useState } from "react"
 import Button from "components/customButton"
 import CustomField from "components/customField"
 import Link from "next/link"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { VALIDATOR } from "utils/constant"
-import {  toast } from "react-toastify";
+import { toast } from "react-toastify";
 import { useRouter } from "next/navigation"
+import api from "api/dynamic"
+import { ILogin } from "interfaces"
+import { getTokenFromCookies, setTokenToCookies } from "utils/helper"
+
 
 export interface ILoginForm {
   email: string
@@ -15,6 +20,7 @@ export interface ILoginForm {
 
 export default function LoginForm({ onSubmit }: any) {
   const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -23,23 +29,25 @@ export default function LoginForm({ onSubmit }: any) {
     reset,
   } = useForm<ILoginForm>()
 
-  const handleOnSubmit:SubmitHandler<ILoginForm> = async(formData:ILoginForm) => {
+  const handleOnSubmit: SubmitHandler<ILoginForm> = async (formData: ILoginForm) => {
+    setIsLoading(true)
     try {
       console.log(formData)
-      const res = await onSubmit(formData)
+      const res = await api.post<ILogin>("auth/login", formData);
       console.log(res)
-      if (res?.message ==  "Login Successfully.") {
+      // console.log(res.token)
+      await setTokenToCookies(res.token)
+
+      const token = await getTokenFromCookies()
+      if (res.message == "Login Successfully." && token ) {
         toast.success("Logged In successfully!");
-        // router.push('/')
+        router.push("/")
+        setIsLoading(false)
       }
-      if(res?.errors){
-        toast.error("Please enter a valid email address or password !!")
-      }
-      // if(!res){
-      //   toast.error("Please enter a valid email address or password !!")
-      // }
+
     } catch (error) {
-      toast.error("something went wrong");
+      toast.error("Please enter a valid email address or password !!");
+      setIsLoading(false)
     }
   }
 
@@ -90,7 +98,7 @@ export default function LoginForm({ onSubmit }: any) {
                 </div>
 
                 <div className="mt-5">
-                  <Button name="Login" buttonType="submit" type="filled" className="w-full rounded-md" />
+                  <Button name="Login" buttonType="submit" type="filled" className="w-full rounded-md flex items-center  justify-center" isLoading={isLoading} />
                 </div>
               </form>
               <div className="mx-auto mt-3">

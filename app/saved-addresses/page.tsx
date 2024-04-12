@@ -8,6 +8,7 @@ import { revalidateTag } from "next/cache"
 import { CITIES, STATES } from "utils/constant"
 
 async function getAddress() {
+  await api.authorize()
   return await api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
 }
 
@@ -35,6 +36,7 @@ export default async function Page() {
   
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
+      await api.authorize()
       const res = await api.post<IAddress>("frontend/address", payload)
       // console.log(res)
       revalidateTag('saved-address')
@@ -65,7 +67,9 @@ export default async function Page() {
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
       // console.log(payload)
+      await api.authorize()
       const res = await api.put(`frontend/address/${id}`, payload)
+      // console.log(res)
       revalidateTag('saved-address')
       return res
      
@@ -77,6 +81,7 @@ export default async function Page() {
   const onDelete = async(id:number) => {
     "use server"
     try {
+      await api.authorize()
       const res = api.delete(`frontend/address/${id}`)
       revalidateTag('saved-address')
       return res
