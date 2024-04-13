@@ -3,26 +3,39 @@ import Breadcrumbs from "components/breadcrumb"
 import CartTabs from "components/cart/cartTabs"
 import { IAddress, ICoupen, IPopularProducts } from "interfaces"
 import { revalidateTag } from "next/cache"
+import { redirect } from "next/navigation"
 import { CITIES, STATES } from "utils/constant"
 
 async function getPopularProducts() {
-  await api.authorize()
-  return await api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
+  return await api.get<IPopularProducts>("frontend/product/popular-products", { next: { revalidate: 1800 } })
 }
 
 async function getCoupen() {
-  await api.authorize()
-  return await api.get<ICoupen>("frontend/coupon", {next:{revalidate:1800}})
+  try {
+    return await api.get<ICoupen>("frontend/coupon", { next: { revalidate: 1800 } })
+  } catch (error:any) {
+    return null
+  }
 }
 
 async function getPaymentOption() {
-  await api.authorize()
-  return await api.get("frontend/payment-gateway?status=5", {next:{revalidate:1800}})
+  try {
+    await api.authorize()
+    return await api.get("frontend/payment-gateway?status=5", { next: { revalidate: 1800 } })
+  } catch (error:any) {
+    return null
+  }
 }
 
 async function getAddress() {
-  await api.authorize()
-  return await api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
+
+  try {
+    await api.authorize()
+    return await api.get<IAddress>("frontend/address", { next: { tags: ['saved-address'] } })
+  } catch (error:any) {
+    return null
+  }
+ 
 }
 
 export default async function Page() {
@@ -105,7 +118,7 @@ export default async function Page() {
       <div>
         <CartTabs
           onSubmit={onSubmit}
-          addressData={address.data}
+          addressData={address?address.data:[]}
           onEdit={onEdit}
           popularProducts={popularProducts.data}
           coupenData={coupenData}

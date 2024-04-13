@@ -6,6 +6,7 @@ import DescReview from "components/productDetails/descReview"
 import Faqs from "components/productDetails/faqs"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
+import { redirect } from "next/navigation"
 import { getTokenFromCookies } from "utils/helper"
 
 async function getPopularProducts() {
@@ -49,10 +50,14 @@ export default async function Page({
     try {
       const payload = { star: star, review: review, product_id: productDetail.data.id }
       // console.log(payload)
-      await api.authorize()
-      const res = await api.post(`frontend/product-review`, payload)
-      revalidateTag('product-detail')
-      return res
+      if(token){
+        await api.authorize()
+        const res = await api.post(`frontend/product-review`, payload)
+        revalidateTag('product-detail')
+        return res
+      }else{
+        redirect("/login")
+      }
       // console.log(res)
     } catch (error) {
       console.log(error)

@@ -153,6 +153,7 @@ export default function CustomCard(props: IProps) {
             className="absolute top-0 right-0 px-2 py-1 cursor-pointer md:text-md smaller-text md:px-3 md:py-2 lg:px-2 lg:py-2 lg:text-lg "
           >
             <WishlistFunctionality
+              book= {props.book}
               product_id={props.book?.id!}
               apiData={props.wishlistData}
               reload={() => router.refresh()}
@@ -164,7 +165,7 @@ export default function CustomCard(props: IProps) {
             {props.book?.name}
           </h3>
           <p className="font-medium lg:text-md md:text-md smaller-text book-card-name">
-            {(props.book as Product).product_category.slug}
+            {((props.book as Product).product_category.slug)}
           </p>
         </div>
         <hr className="h-0.5 border-t-0 bg-neutral-100 opacity-100" />

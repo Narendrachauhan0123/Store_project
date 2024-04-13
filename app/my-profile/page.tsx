@@ -3,11 +3,16 @@ import Breadcrumbs from "components/breadcrumb"
 import ProfileForm, { IProfileData } from "components/profile/profileForm"
 import { IProfile } from "interfaces"
 import { revalidateTag } from "next/cache"
+import { redirect } from "next/navigation"
 import { getTokenFromCookies } from "utils/helper"
 
 async function getProfile() {
-  await api.authorize()
-  return await api.get<IProfile>("profile", { next: { tags: ['my-profile'] } })
+  try {
+    await api.authorize()
+    return await api.get<IProfile>("profile", { next: { tags: ['my-profile'] } })
+  } catch (error) {
+    redirect("/login")
+  }
 }
 
 export default async function Page() {

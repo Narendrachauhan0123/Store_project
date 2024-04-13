@@ -12,10 +12,11 @@ import useTokenStore from "store/token"
 interface IAddWishlist {
   product_id: number
   apiData: any
+  book:any
   reload: () => void
 }
 
-const WishlistFunctionality = ({ product_id, apiData, reload }: IAddWishlist) => {
+const WishlistFunctionality = ({ product_id, apiData, reload, book }: IAddWishlist) => {
 
   const {token} = useTokenStore.getState()
 
@@ -56,11 +57,13 @@ const WishlistFunctionality = ({ product_id, apiData, reload }: IAddWishlist) =>
         removeWishlistFromPending(id)
         toast.success("Book removed from wishlist")
       } else {
-        addToWishlist(Array(id))
+        console.log(id)
+        addToWishlist(book)
         setWishlistPendingItem(id)
         toast.success("Book added to wishlist")
       }
     }
+console.log(wishlistBooks)
 
   }
 

@@ -5,11 +5,17 @@ import AddressList from "components/address/addressList"
 import Breadcrumbs from "components/breadcrumb"
 import { IAddress } from "interfaces"
 import { revalidateTag } from "next/cache"
+import { redirect } from "next/navigation"
 import { CITIES, STATES } from "utils/constant"
 
 async function getAddress() {
-  await api.authorize()
-  return await api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
+  try {
+    await api.authorize()
+    return await api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
+  } catch (error) {
+    redirect("/login")
+  }
+ 
 }
 
 export default async function Page() {

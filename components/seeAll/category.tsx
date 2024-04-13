@@ -7,9 +7,10 @@ import { LANGUAGE, SORT_BY } from "utils/constant";
 import DropDown from "components/DropDown";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import Loader from "components/loader";
 
 const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true)
   const [products, setProducts] = useState<CategoryWiseProducts[]>([]);
 
   const router = useRouter();
@@ -34,20 +35,18 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
       //     sort_by: filter.sortBy,
       //   }
       // );
-      setLoading(true)
+      setIsLoading(true)
       const res = await handleProductByCategory(filter.category, filter.sortBy)
       console.log(res)
       setProducts(res.data.products);
-      setLoading(false);
+      setIsLoading(false)
     } catch (e) {
       console.log({ e });
-      setLoading(false)
+      setIsLoading(false)
     }
   };
   // console.log({products})
   useEffect(() => {
-
-
     handleLoadProduct();
   }, [pathname, filter.lang, filter.sortBy]);
 
@@ -60,52 +59,54 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
   return (
     <>
 
-      <div className="grid grid-cols-10">
-        <div className=" col-span-10 lg:col-span-2  xl:col-span-2">
-          <div className="sm:flex sm:justify-between lg:block xl:block">
-            <div className="w-auto">
-              {
+      {isLoading ?
+        <Loader /> :
+        <div className="grid grid-cols-10">
+          <div className=" col-span-10 lg:col-span-2  xl:col-span-2">
+            <div className="sm:flex sm:justify-between lg:block xl:block">
+              <div className="w-auto">
+                {
+                  <DropDown
+                    title={getCategoryTitle()}
+                    data={category || []}
+                    onClickItem={(category) => {
+                      setFilter((filter) => ({
+                        ...filter,
+                        category: category.slug,
+                      }));
+                      router.push(category.slug);
+                    }}
+                  />
+                }
+              </div>
+
+              <div className="mt-5 sm:mt-0 sm:w-auto md:ml-7 lg:ml-0 lg:mt-5">
                 <DropDown
-                  title={getCategoryTitle()}
-                  data={category || []}
-                  onClickItem={(category) => {
-                    setFilter((filter) => ({
-                      ...filter,
-                      category: category.slug,
-                    }));
-                    router.push(category.slug);
-                  }}
+                  title={filter.lang}
+                  data={LANGUAGE}
+                  onClickItem={(lang) => { setFilter((filter) => ({ ...filter, lang: lang.name })) }
+                  }
                 />
-              }
-            </div>
+              </div>
 
-            <div className="mt-5 sm:mt-0 sm:w-auto md:ml-7 lg:ml-0 lg:mt-5">
-              <DropDown
-                title={filter.lang}
-                data={LANGUAGE}
-                onClickItem={(lang) => { setFilter((filter) => ({ ...filter, lang: lang.name })) }
-                }
-              />
-            </div>
-
-            <div className="mt-5 sm:mt-0 sm:w-auto md:ml-7 md:block lg:ml-0   lg:hidden">
-              <DropDown
-                title={
-                  <>
-                    <b>Sort By :</b> {filter.sortBy}
-                  </>
-                }
-                data={SORT_BY}
-                onClickItem={(sort) =>
-                  setFilter((filter) => ({ ...filter, sortBy: sort.name }))
-                }
-              />
+              <div className="mt-5 sm:mt-0 sm:w-auto md:ml-7 md:block lg:ml-0   lg:hidden">
+                <DropDown
+                  title={
+                    <>
+                      <b>Sort By :</b> {filter.sortBy}
+                    </>
+                  }
+                  data={SORT_BY}
+                  onClickItem={(sort) =>
+                    setFilter((filter) => ({ ...filter, sortBy: sort.name }))
+                  }
+                />
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className=" col-span-10 mt-8 lg:col-span-8 lg:ml-5 lg:mt-0 xl:col-span-8">
-         
+          <div className=" col-span-10 mt-8 lg:col-span-8 lg:ml-5 lg:mt-0 xl:col-span-8">
+
             <Empty
               isEmpty={products.length === 0}
               EmptyComponent={
@@ -168,9 +169,9 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
               </div>
             </Empty>
 
+          </div>
         </div>
-      </div>
-
+      }
     </>
   );
 };
