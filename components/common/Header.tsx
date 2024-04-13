@@ -242,11 +242,11 @@ export default function Header({ user }: IHeaderProps) {
                   </div>
                 </div>
 
-                <div className="grid items-center justify-items-center pr-3 md:pr-4 lg:pr-6">
+                <div className="grid  items-center justify-items-center pr-3 md:pr-4 lg:pr-6">
                   <Link href="/my-wishlist">
                     <WishList />
                   </Link>
-                  <p className="header-text hidden text-gray-800 lg:block">
+                  <p className="header-text hidden text-[#616161] font-semibold lg:block">
                     My Wishlist
                   </p>
                 </div>
@@ -261,7 +261,7 @@ export default function Header({ user }: IHeaderProps) {
                     </span>
                     <Cart />
                   </Link>
-                  <p className="header-text hidden text-gray-800 lg:block  xl:block">
+                  <p className="header-text hidden text-[#616161] font-semibold lg:block  ">
                     My Cart
                   </p>
                 </div>

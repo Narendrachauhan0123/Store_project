@@ -34,14 +34,14 @@ const DescReview = ({ data, submit }: TDescReview) => {
           </li>
           <li className="md:me-2">
             <div
-              className={` tab ${activeTab === "2" ? "active" : ""}`}
+              className={` tab ${activeTab === "2" ? "active" : ""} ${data.reviews.length == 0 && "text-[#DFDFDF]"}`}
               onClick={() => {
                 if (data.reviews.length > 0) {
                   handleTabChange("2");
                 }
               }}
             >
-              Reviews
+              Reviews ({data.reviews.length})
             </div>
           </li>
           <li className="md:me-2">

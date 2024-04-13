@@ -110,7 +110,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
             <Empty
               isEmpty={products.length === 0}
               EmptyComponent={
-                <div>
+                <div className="m-40">
                   <div>
                     <img src="images/no-data.png" className="sm:h-96 sm:w-96 " />
                   </div>
