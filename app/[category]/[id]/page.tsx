@@ -6,7 +6,7 @@ import DescReview from "components/productDetails/descReview"
 import Faqs from "components/productDetails/faqs"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
-import { redirect } from "next/navigation"
+import { getTokenFromCookies } from "utils/helper"
 
 async function getPopularProducts() {
   return await api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
@@ -16,17 +16,13 @@ async function getProductDetail(category: string) {
   return await api.get<IProductDetail>(`frontend/product/show/${category}`, {next:{revalidate:1800, tags:['product-detail']}})
 }
 
-async function getWishlistData() {
- try {
+async function getWishlistData(token: string | undefined) {
+  if (!token) {
+    return null; 
+  }
   await api.authorize()
   return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
-  } catch (error:any) {
-    if(error.statusText=='Unauthorized'){
-      redirect('/login')
-    }
-    return {data:[]}
-  }
-  }
+}
 
 export default async function Page({
   params,
@@ -35,25 +31,35 @@ export default async function Page({
   params: { category: string; id: string }
   searchParams?: { [key: string]: string | string[] | undefined }
 }) {
+  console.log(params.category)
+  
+  const token = await getTokenFromCookies()
   const popularProducts = await getPopularProducts()
   const productDetail = await getProductDetail(params.category)
-  const wishlistData = await getWishlistData()
+  const wishlistData = await getWishlistData(token)
 
 
   const submitReview = async (form: FormData) => {
     "use server"
+
+    console.log("gfghtyhgvrtgfb")
     const star = form.get("star")
     const review = form.get("review")
+
     try {
       const payload = { star: star, review: review, product_id: productDetail.data.id }
+      // console.log(payload)
       await api.authorize()
       const res = await api.post(`frontend/product-review`, payload)
       revalidateTag('product-detail')
       return res
+      // console.log(res)
     } catch (error) {
       console.log(error)
     }
+
   }
+
 
   return (
     <>
@@ -62,7 +68,7 @@ export default async function Page({
           <Breadcrumbs currentPageTitle={"Product Detail"} />
         </div>
         <div className="" style={{ height: "100%" }}>
-          <BookDetails data={productDetail.data} wishlistData={wishlistData.data} />
+          <BookDetails data={productDetail.data} wishlistData={wishlistData ? wishlistData.data : []} />
           <DescReview data={productDetail.data} submit={submitReview} />
           <Faqs />
         </div>
