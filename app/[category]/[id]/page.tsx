@@ -6,6 +6,7 @@ import DescReview from "components/productDetails/descReview"
 import Faqs from "components/productDetails/faqs"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
+import { redirect } from "next/navigation"
 
 async function getPopularProducts() {
   return await api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
@@ -16,9 +17,15 @@ async function getProductDetail(category: string) {
 }
 
 async function getWishlistData() {
+ try {
   await api.authorize()
   return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
-}
+  } catch (error:any) {
+    if(error.statusText=='Unauthorized'){
+      redirect('/login')
+    }
+  }
+  }
 
 export default async function Page({
   params,
@@ -27,7 +34,6 @@ export default async function Page({
   params: { category: string; id: string }
   searchParams?: { [key: string]: string | string[] | undefined }
 }) {
-  console.log(params.category)
   const popularProducts = await getPopularProducts()
   const productDetail = await getProductDetail(params.category)
   const wishlistData = await getWishlistData()
@@ -35,25 +41,18 @@ export default async function Page({
 
   const submitReview = async (form: FormData) => {
     "use server"
-
-    console.log("gfghtyhgvrtgfb")
     const star = form.get("star")
     const review = form.get("review")
-
     try {
       const payload = { star: star, review: review, product_id: productDetail.data.id }
-      // console.log(payload)
       await api.authorize()
       const res = await api.post(`frontend/product-review`, payload)
       revalidateTag('product-detail')
       return res
-      // console.log(res)
     } catch (error) {
       console.log(error)
     }
-
   }
-
 
   return (
     <>

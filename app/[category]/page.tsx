@@ -9,8 +9,13 @@ async function getCategoryProduct() {
 }
 
 async function getWishlistData(){
-  await api.authorize()
-  return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
+  try{
+    await api.authorize()
+    return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
+  } catch(e){
+    console.log(e)
+  }
+  
 }
 
 
@@ -22,9 +27,11 @@ export default async function Page({
   searchParams?: { [key: string]: string | string[] | undefined }
 }) {
   // console.log(params.category)
+// try{
+//   const categoryProduct = await getCategoryProduct()
+//   const wishlistData = await getWishlistData()
+// }catch
 
-  const categoryProduct = await getCategoryProduct()
-  const wishlistData = await getWishlistData()
 
   const handleProductByCategory = async(category:string, sort_by:string)=> {
     "use server"
@@ -46,7 +53,7 @@ export default async function Page({
       </div>
 
       <div>
-        <Category handleProductByCategory={handleProductByCategory} category={categoryProduct.data} wishlistData={wishlistData.data} />
+        {/* <Category handleProductByCategory={handleProductByCategory} category={categoryProduct.data} wishlistData={wishlistData.data} /> */}
       </div>
     </div>
   )

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 }
 
  function getProfile() {
-  return   api.get<IProfile>("profile")
+  return api.get<IProfile>("profile")
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
