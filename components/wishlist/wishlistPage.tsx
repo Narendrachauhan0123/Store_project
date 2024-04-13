@@ -5,7 +5,7 @@ import CustomCard from "components/CustomCard"
 import Empty from "components/Empty"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import React, { useEffect, useState } from "react"
+import React from "react"
 import { toast } from "react-toastify"
 import useTokenStore from "store/token"
 import useWishlistStore from "store/wishlistStore"
@@ -13,7 +13,8 @@ import useWishlistStore from "store/wishlistStore"
 const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
   const router = useRouter()
 
-  const { token } = useTokenStore()
+  const {token} = useTokenStore.getState()
+  console.log(token)
 
   const { wishlistBooks, removeFromWishlist } = useWishlistStore((state: any) => state)
 
@@ -31,9 +32,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
     } catch (error) {
       toast.error("Something went wrong ")
     }
-
   }
-
 
   return (
     <>

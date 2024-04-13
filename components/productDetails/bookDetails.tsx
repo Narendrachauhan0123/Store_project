@@ -8,7 +8,7 @@ import { useEffect, useState } from "react"
 
 export default function BookDetails({ data, wishlistData }: any) {
 
-  // console.log(data)
+  console.log(data)
 
   const router = useRouter()
   return (
@@ -28,6 +28,7 @@ export default function BookDetails({ data, wishlistData }: any) {
                       <h1 className=" mr-3 text-xl lg:text-2xl font-semibold">{data?.name}</h1>
 
                       <WishlistFunctionality
+                        book = {data}
                         product_id={data?.id!}
                         apiData={wishlistData}
                         reload={() => router.refresh()}

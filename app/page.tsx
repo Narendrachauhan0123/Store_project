@@ -22,7 +22,6 @@ export default async function Page() {
     { img: "images/navbar.png", link: "" },
     { img: "images/navbar.png", link: "" },
     { img: "images/navbar.png", link: "" },
-    
   ]
 
   return (

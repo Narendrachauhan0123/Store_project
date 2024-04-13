@@ -127,6 +127,7 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
                 required: "Please write a message",
                 minLength: { value: 3, message: "Please enter at least 3 characters." },
               })}
+              style={{ resize: 'none' }}
             />
             {errors.review && <span className="text-red-500">Message is required</span>}
 
