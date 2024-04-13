@@ -24,6 +24,7 @@ async function getWishlistData() {
     if(error.statusText=='Unauthorized'){
       redirect('/login')
     }
+    return {data:[]}
   }
   }
 
