@@ -218,19 +218,19 @@ export const CATEGORIES = [
   },
   {
     name:"SSC",
-    link:"/ssc"
+    link:"/ssc-exam"
   },
   {
     name:"Defence",
-    link:"/defence"
+    link:"/other-defence-exams"
   },
   {
     name:"Police",
-    link:"/police"
+    link:"/other-police-exams"
   },
   {
     name:"UP Exam",
-    link:"/up-exam"
+    link:"/other-up-exams"
   },
   {
     name:"Bihar Exam",
@@ -238,11 +238,11 @@ export const CATEGORIES = [
   },
   {
     name:"Teaching Exam",
-    link:"/teaching-exam"
+    link:"/other-teaching-exams"
   },
   {
     name:"Banking Exam",
-    link:"/banking-exam"
+    link:"/other-banking-exams"
   },
   {
     name:"MP Exam",

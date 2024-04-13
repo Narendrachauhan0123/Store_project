@@ -13,3 +13,7 @@ export async function setTokenToCookies(data: string) {
 export async function getTokenFromCookies() {
   return cookies().get("token")?.value;
 }
+
+export async function removeTokenFromCookies(){
+  return  cookies().delete("token")
+}

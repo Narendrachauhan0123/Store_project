@@ -81,7 +81,7 @@ export class Api {
     }).then((res) => this.parseResponse<T>(res));
   }
 
-  async post<T>(url: string, body: object | string): Promise<T> {
+  async post<T>(url: string, body?: object | string): Promise<T> {
     return fetch(this.parseUri(url), {
       ...this.options,
       // headers: {
@@ -90,7 +90,7 @@ export class Api {
       //   ...this.options.headers
       // },
       method: "POST",
-      body: this.parseBody(body),
+      body: this.parseBody(body!),
     }).then((res) => this.parseResponse<T>(res));
   }
   async put<T>(url: string, body: object | string) {
