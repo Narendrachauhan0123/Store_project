@@ -70,7 +70,7 @@ const CartTabs = ({ popularProducts, coupenData, paymentOption, onSubmit, addres
 
   return (
     <div className="">
-      <div className="mb-8  w-full rounded-xl bg-white py-7 pl-5 font-semibold shadow-lg md:flex">
+      <div className="mb-8  w-full rounded-xl bg-white py-7 pl-5 font-semibold cart-tabs-shadow md:flex">
         {tags.map((tag, index) => (
           <React.Fragment key={index}>
             {tag}

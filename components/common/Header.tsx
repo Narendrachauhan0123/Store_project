@@ -18,6 +18,9 @@ import SearchBar from "./searchBar";
 import { LOGOUT_MENU } from "utils/constant";
 import { UpdateProfile } from "interfaces";
 import Image from "next/image";
+import api from "api/dynamic";
+import { removeTokenFromCookies } from "utils/helper";
+import { useRouter } from "next/navigation";
 
 interface IHeaderProps {
   user: UpdateProfile | undefined;
@@ -31,7 +34,9 @@ export default function Header({ user }: IHeaderProps) {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const { token } = useTokenStore();
+  const { token, removeToken } = useTokenStore();
+
+  const router = useRouter()
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {
@@ -84,9 +89,23 @@ export default function Header({ user }: IHeaderProps) {
     { name: "Logout", link: "/" },
   ];
 
-  const handleLogout = () => {
-    localStorage.removeItem("Auth_USER");
-    window.location.reload();
+  const handleLogout = async () => {
+    try {
+      if (token) {
+        console.log("token remove")
+        setDropdownOpen(false)
+        await api.authorize()
+        const res = await api.post("https://store.khanglobalstudies.com/api/auth/logout")
+        console.log({ res })
+        await removeTokenFromCookies()
+        localStorage.clear()
+        removeToken()
+        router.refresh()
+      }
+    } catch (error) {
+      console.log("error")
+    }
+
   };
 
   return (
@@ -235,7 +254,7 @@ export default function Header({ user }: IHeaderProps) {
                 <div className=" pr-5 grid items-center justify-items-center">
                   <Link
                     href="/cart"
-                    className="relative flex flex-col items-center justify-items-center"
+                    className="relative "
                   >
                     <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-4  ">
                       {books.length}
@@ -299,10 +318,7 @@ export default function Header({ user }: IHeaderProps) {
                         <div className="py-2 text-sm  ">
                           <Link
                             href="#"
-                            onClick={() => {
-                              setDropdownOpen(false);
-                              handleLogout;
-                            }}
+                            onClick={handleLogout}
                             className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
                           >
                             Logout
@@ -317,7 +333,7 @@ export default function Header({ user }: IHeaderProps) {
                       <Button
                         name="Login"
                         type="filled"
-                        className="rounded-lg sm:px-5 sm:py-1 md:px-8 md:py-1.5"
+                        className="rounded-lg sm:px-5 sm:py-1 md:px-8 md:py-1.5 font-medium"
                       />
                     </Link>
                   </div>
@@ -326,10 +342,10 @@ export default function Header({ user }: IHeaderProps) {
             </div>
           </div>
 
-         
+
         </div>
 
-       
+
       </div>
     </>
   );

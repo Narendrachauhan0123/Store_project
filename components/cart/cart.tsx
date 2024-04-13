@@ -29,14 +29,14 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
           </div>
         }
       >
-        <div className="block rounded-lg border border-indigo-100 bg-white  shadow-lg  md:mx-auto lg:flex">
+        <div className="block rounded-lg border border-indigo-100 bg-white  cart-shadow  md:mx-auto lg:flex">
           <CartBooks />
 
           <CartPrice coupenData={coupenData} setActiveTab={setActiveTab} />
         </div>
       </Empty>
 
-      <div className="mt-7 flex w-full justify-center    border-indigo-100 bg-white pb-9 ">
+      <div className="flex w-full justify-center    border-indigo-100 bg-white pb-9 ">
         <DataSectionCarousel
           id={popularProducts?.map((data: any) => data.id).toString()}
           bookData={popularProducts}
