@@ -56,7 +56,7 @@ const CheckoutPage = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
           <Button
             name="Add Address"
             type="empty"
-            className="my-3 rounded-lg px-9 py-2.5 w-auto  text-xl"
+            className="my-3 rounded-lg px-9 py-2.5 w-auto  text-xl font-semibold"
             onClick={() => setAddAddressForm(true)}
           />
         </div>

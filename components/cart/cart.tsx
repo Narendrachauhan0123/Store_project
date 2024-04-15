@@ -6,6 +6,7 @@ import useCartStore from "store/bookStore"
 import Empty from "components/Empty"
 import CartBooks from "./cartBooks"
 import CartPrice from "./cartPrice"
+import Image from "next/image"
 
 const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
   const { books } = useCartStore((state: any) => state)
@@ -17,7 +18,7 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
         EmptyComponent={
           <div>
             <div>
-              <img src="images/empty-cart.png" className="h-96 w-96 " />
+              <Image src="/images/empty-cart.png" width={384} height={384} alt = "No Book in Cart" />
             </div>
             <div className="ml-10">
               <h1 className="text-2xl font-semibold">Cart Empty</h1>

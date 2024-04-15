@@ -98,7 +98,7 @@ export default function LoginForm({ onSubmit }: any) {
                 </div>
 
                 <div className="mt-5">
-                  <Button name="Login" buttonType="submit" type="filled" className="w-full rounded-md flex items-center  justify-center" isLoading={isLoading} />
+                  <Button name="Login" buttonType="submit" type="filled" className="w-full rounded-md font-semibold flex items-center  justify-center" isLoading={isLoading} />
                 </div>
               </form>
               <div className="mx-auto mt-3">

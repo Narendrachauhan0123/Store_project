@@ -13,6 +13,7 @@ interface IReview {
 }
 
 interface ISubmitReview {
+  id:number
   star: number
   // headline: string
   review: string
@@ -44,6 +45,7 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
   } = useForm<ISubmitReview>()
 
   const submit = async (formData: FormData) => {
+
     try {
       if (token) {
         const res = await onSubmit(formData)
@@ -115,6 +117,8 @@ const SubmitReview = ({ close, onClick,  onSubmit }: IReview) => {
           </div>
 
           <div className="mt-2">
+         
+          
             <label htmlFor="textarea" className="block text-lg font-semibold">
               Type a review
             </label>

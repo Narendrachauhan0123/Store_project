@@ -4,6 +4,7 @@ import BookSections from "components/home/bookSections"
 import Carousel from "components/home/carousel"
 import Categories from "components/home/categories"
 import { ICategory, ProductCategory } from "interfaces"
+import Image from "next/image"
 
 async function getCategories() {
   return await api.get<ICategory>("frontend/product-category", {next:{revalidate: 1800}})
@@ -37,6 +38,9 @@ export default async function Page() {
       </div>
 
       <Categories categories={categories.data} />
+      {/* <div className="w-52 h-52 bg-red-200">
+      <Image src="/images/book-image.png" quality={100} alt="book" width={0} height={0} className="h-full w-full object-cover border-2 border-red-400"/>
+      </div> */}
 
       <BookSections categoryProducts={categoryProducts} />
 

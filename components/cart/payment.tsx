@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import api from "api/dynamic";
 import { IPlaceOrder } from "interfaces";
 
-import { RadioGroup } from "react-radio-group";
 
 const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
   const [selectedOption, setSelectedOption] = useState(null);
@@ -47,6 +46,7 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
         products: JSON.stringify(books),
       };
       console.log(data);
+      await api.authorize()
       const response = await api.post<IPlaceOrder>("frontend/order", data);
 
       router.push(
@@ -111,7 +111,7 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
               <button
                 className={`${
                   paymentMethod === null ? "opacity-25" : "opacity-100"
-                } affect-button ml-7 mt-8 w-9/12 rounded-md bg-indigo-800 px-3 py-2  text-lg  text-white sm:w-1/2 md:w-1/3 lg:w-4/12 xl:w-2/12`}
+                } font-semibold affect-button ml-7 mt-8 w-9/12 rounded-md bg-indigo-800 px-3 py-2  text-lg  text-white sm:w-1/2 md:w-1/3 lg:w-4/12 xl:w-2/12`}
                 onClick={handlePayment}
                 disabled={paymentMethod === null}
               >

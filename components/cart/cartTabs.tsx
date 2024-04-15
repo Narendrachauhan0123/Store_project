@@ -82,7 +82,8 @@ const CartTabs = ({ popularProducts, coupenData, paymentOption, onSubmit, addres
           </React.Fragment>
         ))}
       </div>
-
+      
+      
      
 
       <div>{tabData}</div>
