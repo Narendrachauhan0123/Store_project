@@ -147,7 +147,7 @@ const [isLoading , setIsLoading] = useState(false)
                   </div>
 
                   <div className="mt-5">
-                    <Button type="filled" name="Sign Up" className="w-full rounded-md flex items-center  justify-center" isLoading={isLoading} />
+                    <Button type="filled" name="Sign Up" className="w-full rounded-md flex items-center font-semibold justify-center" isLoading={isLoading} />
                   </div>
                 </form>
 

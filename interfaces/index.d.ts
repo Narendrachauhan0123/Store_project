@@ -528,3 +528,48 @@ export interface CoupenData{
   convert_discount: number
   currency_discount: string
 }
+
+export interface IGetOrder{
+  data:GetOrder[]
+}
+
+export interface GetOrder {
+  id: number
+  order_serial_no: string
+  user_id: number
+  total_amount_price: string
+  total_currency_price: string
+  payment_status: number
+  status: number
+  status_name: string
+  order_items: number
+  order_datetime: string
+  user: UserData
+  shipping: ShippingAddress[]
+}
+
+export interface UserData {
+  id: number
+  name: string
+  phone: string
+  email: string
+  username: string
+  balance: string
+  currency_balance: string
+  image: string
+  role_id: number
+  country_code: string
+  order: number
+  create_date: string
+  update_date: string
+}
+
+export interface ShippingAddress {
+  id: number
+  order_id: number
+  country: string
+  state: string
+  city: string
+  address: string
+  zip_code: string
+}

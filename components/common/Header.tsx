@@ -36,7 +36,7 @@ export default function Header({ user }: IHeaderProps) {
 
   const { token, removeToken } = useTokenStore();
 
-  const router = useRouter()
+  const router = useRouter();
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {
@@ -92,22 +92,25 @@ export default function Header({ user }: IHeaderProps) {
   const handleLogout = async () => {
     try {
       if (token) {
-        console.log("token remove")
-        setDropdownOpen(false)
-        await api.authorize()
-        const res = await api.post("https://store.khanglobalstudies.com/api/auth/logout")
-        console.log({ res })
-        await removeTokenFromCookies()
-        localStorage.clear()
-        removeToken()
-        router.refresh()
+        console.log("token remove");
+        setDropdownOpen(false);
+        await api.authorize();
+        const res = await api.post(
+          "https://store.khanglobalstudies.com/api/auth/logout"
+        );
+        console.log({ res });
+        await removeTokenFromCookies();
+        localStorage.clear();
+        removeToken();
+        router.refresh();
       }
     } catch (error) {
-      console.log("error")
+      console.log("error");
     }
-
   };
 
+
+  
   return (
     <>
       <div className="grid-rows grid hidden sm:block">
@@ -227,7 +230,12 @@ export default function Header({ user }: IHeaderProps) {
               )}
               <Link href="/" className="flex">
                 <div className="my-2 flex items-center justify-end text-xl md:my-0">
-                  <Image src="/images/logo.svg" alt="logo" width={150} height={150} />
+                  <Image
+                    src="/images/logo.svg"
+                    alt="logo"
+                    width={150}
+                    height={150}
+                  />
                 </div>
               </Link>
             </div>
@@ -246,24 +254,21 @@ export default function Header({ user }: IHeaderProps) {
                   <Link href="/my-wishlist">
                     <WishList />
                   </Link>
-                  <p className="header-text hidden text-[#616161] font-semibold lg:block">
+                  {/* <p className="header-text hidden text-[#616161] font-semibold lg:block">
                     My Wishlist
-                  </p>
+                  </p> */}
                 </div>
 
                 <div className=" pr-5 grid items-center justify-items-center">
-                  <Link
-                    href="/cart"
-                    className="relative "
-                  >
+                  <Link href="/cart" className="relative ">
                     <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-4  ">
                       {books.length}
                     </span>
                     <Cart />
                   </Link>
-                  <p className="header-text hidden text-[#616161] font-semibold lg:block  ">
+                  {/* <p className="header-text hidden text-[#616161] font-semibold lg:block  ">
                     My Cart
-                  </p>
+                  </p> */}
                 </div>
 
                 {token ? (
@@ -277,7 +282,9 @@ export default function Header({ user }: IHeaderProps) {
                       <div className="mr-2 flex items-center">
                         <Profile />
                       </div>
-                      <span className="text-sm text-[#020887] font-bold">{user?.name.split(" ")[0]}</span>
+                      <span className="text-sm text-[#020887] font-bold">
+                        {user?.name.split(" ")[0]}
+                      </span>
                       <div className="ml-10 text-indigo-700">
                         <DownIcon width="9" height="5" />
                       </div>
@@ -341,12 +348,10 @@ export default function Header({ user }: IHeaderProps) {
               </div>
             </div>
           </div>
-
-
         </div>
-
-
       </div>
+
+    
     </>
   );
 }

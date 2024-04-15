@@ -1,106 +1,115 @@
-"use client"
+"use client";
 
-import Breadcrumbs from "components/breadcrumb"
-import CustomCard from "components/CustomCard"
-import Empty from "components/Empty"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import React from "react"
-import { toast } from "react-toastify"
-import useTokenStore from "store/token"
-import useWishlistStore from "store/wishlistStore"
+import CustomCard from "components/CustomCard";
+import Empty from "components/Empty";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import React from "react";
+import { toast } from "react-toastify";
+import useTokenStore from "store/token";
+import useWishlistStore from "store/wishlistStore";
 
 const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
-  const router = useRouter()
+  const router = useRouter();
 
-  const {token} = useTokenStore.getState()
-  console.log(token)
+  const { token } = useTokenStore.getState();
+  console.log(token);
 
-  const { wishlistBooks, removeFromWishlist } = useWishlistStore((state: any) => state)
+  const { wishlistBooks, removeFromWishlist } = useWishlistStore(
+    (state: any) => state
+  );
 
   const handleRemoveFromWishlist = (id: number) => {
     try {
       if (token) {
-        removeWishlist(id)
-        router.refresh()
-        toast.success("Book removed from Wishlist")
+        removeWishlist(id);
+        router.refresh();
+        toast.success("Book removed from Wishlist");
       } else {
-        removeFromWishlist(id)
-        toast.success("Book removed from Wishlist")
+        removeFromWishlist(id);
+        toast.success("Book removed from Wishlist");
       }
-   
     } catch (error) {
-      toast.error("Something went wrong ")
+      toast.error("Something went wrong ");
     }
-  }
+  };
 
   return (
     <>
-     
-          <div className="mx-3 sm:mx-auto">
-            <div className="mb-10 mt-8">
-              <Breadcrumbs currentPageTitle="Wishlist" />
+      <Empty
+        isEmpty={!(token ? wishlistData?.data?.length : wishlistBooks.length)}
+        EmptyComponent={
+          <div>
+            <div>
+              <img
+                src="images/empty-wishlist.png"
+                className="w-96 h-96 "
+                alt="empty wishlist "
+              />
             </div>
-            <Empty
-              isEmpty={!(token ? wishlistData?.data?.length : wishlistBooks.length)}
-              EmptyComponent={
-                <div>
-                  <div>
-                    <img src="images/empty-wishlist.png" className="w-96 h-96 " alt="empty wishlist " />
-                  </div>
-                  <div className="ml-10">
-                    <h1 className="text-2xl font-bold">No Favorites</h1>
-                    <div className="mt-2 text-gray-500">
-                      <p>You have nothing on your list yet</p>
-                      <p>Its never too lateto change it :)</p>
-                    </div>
-                  </div>
-                </div>
-              }
-            >
-              <div className="mb-7  px-8 pb-12 pt-10 ">
-                <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
-                <div className="mb-16 mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-                  {token
-                    ? wishlistData?.data?.map((list: any) => {
-                      return (
-                        <Link key={list.id} href={`${list.slug}/product-detail?id=${list.id}`}>
-                          <CustomCard
-                            type="book"
-                            wishlist={true}
-                            category={true}
-                            book={{
-                              ...list,
-                              name: list.name,
-                            }}
-                            wishlistData={[list]}
-                            subTitle=""
-                            wishlistClick={() => handleRemoveFromWishlist(list.id)}
-                            backgroundColor="bg-white"
-                            borderStyles={{ className: "border hover:shadow-xl md:rounded-2xl rounded-3xl" }}
-                            buttonStyles={{ className: "mx-auto  mt-4 w-11/12 md:mt-0 md:w-full " }}
-                          />
-                        </Link>
-                      )
-                    })
-                    : wishlistBooks.map((list: any) => (
+            <div className="ml-10">
+              <h1 className="text-2xl font-bold">No Favorites</h1>
+              <div className="mt-2 text-gray-500">
+                <p>You have nothing on your list yet</p>
+                <p>Its never too lateto change it :)</p>
+              </div>
+            </div>
+          </div>
+        }
+      >
+        <div className="mb-7  px-8 pb-12 pt-10 ">
+          <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
+          <div className="mb-16 mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            {token
+              ? wishlistData?.data?.map((list: any) => {
+                  return (
+                    <Link
+                      key={list.id}
+                      href={`${list.slug}/product-detail?id=${list.id}`}
+                    >
                       <CustomCard
                         type="book"
-                        key={list.id}
-                        // isOpen={isOpen}
+                        wishlist={true}
                         category={true}
-                        book={list}
+                        book={{
+                          ...list,
+                          name: list.name,
+                        }}
+                        wishlistData={[list]}
+                        subTitle=""
                         wishlistClick={() => handleRemoveFromWishlist(list.id)}
                         backgroundColor="bg-white"
-                        borderStyles={{ className: "border hover:shadow-xl md:rounded-2xl rounded-3xl" }}
+                        borderStyles={{
+                          className:
+                            "border hover:shadow-xl md:rounded-2xl rounded-3xl",
+                        }}
+                        buttonStyles={{
+                          className: "mx-auto  mt-4 w-11/12 md:mt-0 md:w-full ",
+                        }}
                       />
-                    ))}
-                </div>
-              </div>
-            </Empty>
+                    </Link>
+                  );
+                })
+              : wishlistBooks.map((list: any) => (
+                  <CustomCard
+                    type="book"
+                    key={list.id}
+                    // isOpen={isOpen}
+                    category={true}
+                    book={list}
+                    wishlistClick={() => handleRemoveFromWishlist(list.id)}
+                    backgroundColor="bg-white"
+                    borderStyles={{
+                      className:
+                        "border hover:shadow-xl md:rounded-2xl rounded-3xl",
+                    }}
+                  />
+                ))}
           </div>
+        </div>
+      </Empty>
     </>
-  )
-}
+  );
+};
 
-export default WishlistPage
+export default WishlistPage;

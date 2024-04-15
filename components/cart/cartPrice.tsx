@@ -84,7 +84,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
 
 
   return (
-    <div className="xl:-5/12 relative h-full w-full sm:w-full md:w-full lg:w-5/12">
+    <div className="xl:-5/12 relative h-full w-full mx-auto sm:w-11/12 lg:w-5/12">
       <div>
         <div className="mt-7 flex justify-center font-semibold text-gray-600">
           <p>Cart Summary</p>
@@ -93,7 +93,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
           <div className="mt-4 divide-y rounded-lg bg-white p-4 ">
             <div>
               <p className="flex justify-between pb-4 text-gray-600">
-                Subtotal <span className="font-bold text-black">&#8377;{bookstotal}</span>
+                Total Price <span className="font-bold text-black">&#8377;{bookstotal}</span>
               </p>
               <p className="flex justify-between pb-4 text-gray-600">
                 Discount Code{" "}
@@ -128,7 +128,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
           <Button
             name="Place Order"
             type="filled"
-            className="mt-5 w-full rounded-lg text-lg "
+            className="mt-5 w-full rounded-lg text-lg font-semibold"
             onClick={handlePlaceOrder}
           />
         </div>

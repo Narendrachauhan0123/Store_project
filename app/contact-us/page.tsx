@@ -9,7 +9,7 @@ export default function Page() {
       <div className="mt-10 ">
         <h1 className="text-3xl font-bold ">KGS Store - Contact Us</h1>
       </div>
-      <div className="mt-12 w-11/12">
+      <div className="mt-12 w-full lg:w-11/12">
         <p>
           Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum tincidunt vivamus integer blandit ac. Sit et
           adipiscing cursus mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet enim amet consectetur

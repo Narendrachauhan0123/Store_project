@@ -8,6 +8,7 @@ import Button from "./customButton"
 import WishlistFunctionality from "./wishlistFunctionality"
 import { PopularProduct, Product, ProductData } from "interfaces"
 import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 type CardType = "avatar" | "content" | "image" | "book" | "cart"
 
@@ -126,8 +127,9 @@ export default function CustomCard(props: IProps) {
         </div>
       </div>
     ) : (
-      <div className={`${styleClass} grid justify-items-center rounded-2xl bg-[#F8F8F8] `}>
-        <img className={`${props.width}  h-${props.height}`} src={props.image} alt="Book" />
+      <div className={`${styleClass} grid justify-items-center items-center rounded-2xl bg-[#F8F8F8] `}>
+        <img className={`${props.width}  ${props.height}`} src={props.image} alt="Book" />
+        {/* <Image src={props.image!} alt="Book" width={350} height={350} style={{objectFit:"cover"}}  /> */}
       </div>
     )
   }
@@ -216,6 +218,7 @@ export default function CustomCard(props: IProps) {
       >
         <div className="relative pt-5 pb-2 bg-gray-100 lg:pb-2 lg:pt-8">
           <div className="flex justify-center ">
+
             <img
               src="/images/book-image.png"
               alt="book"

@@ -20,7 +20,7 @@ interface IBook {
 interface IBookStore {
   books: IBook[]
   pending: number[]
-  addToCart: (books: IBook) => void
+  addToCart: (books: IBook, quantity:number) => void
   removeFromCart: (id: number) => void
   incrementQuantity: (id: number) => void
   decrementQuantity: (id: number) => void
@@ -35,7 +35,7 @@ const useCartStore = create(
       books: [],
       pending: [],
 
-      addToCart: (item: IBook) => {
+      addToCart: (item: IBook, quantity:number) => {
         // console.log("item", item)
         const existingItem = get().books.find((book) => book.id === item.id)
         if (existingItem) {
@@ -45,9 +45,9 @@ const useCartStore = create(
               if (book.id == item.id) {
                 return {
                   ...book,
-                  quantity: book.quantity + 1,
-                  subtotal: (book.quantity + 1) * book.selling_price,
-                  total: (book.quantity + 1) * book.mrp_price,
+                  quantity: book.quantity + quantity,
+                  subtotal: (book.quantity + quantity) * book.selling_price,
+                  total: (book.quantity + quantity) * book.mrp_price,
                 }
               }
               return book
@@ -59,7 +59,7 @@ const useCartStore = create(
               ...state.books,
               {
                 ...item,
-                quantity: 1,
+                quantity: quantity,
                 variation_id: item.id,
                 variation_names: "",
                 total_tax: 0,
