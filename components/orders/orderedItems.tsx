@@ -5,26 +5,60 @@ import Button from "components/customButton";
 import Delivered from "components/icons/delivered";
 import DoubleTick from "components/icons/doubleTick";
 import CustomModal from "components/modal";
-import SubmitReview from "components/productDetails/submitReview";
+import SubmitReview, {
+  ISubmitReview,
+} from "components/productDetails/submitReview";
 import { GetOrder } from "interfaces";
 import Image from "next/image";
 import React, { useState } from "react";
+import InTransit from "../icons/inTransit";
+import api from "api/dynamic";
+import { toast } from "react-toastify";
 
 interface IOrderData {
-  orderData: GetOrder[]
-  onSubmit:any
+  orderData: GetOrder[];
+  onSubmit: any;
 }
 
 const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
   const [modal, setModal] = useState(false);
-  console.log(orderData)
+  const [reviewId, setReviewId] = useState<number | null>(null);
+  // console.log(orderData);
+
+  const handleSubmitReview = async (form: ISubmitReview) => {
+    console.log(form);
+    try {
+      if (form.policy === true) {
+        const payload = {
+          star: form.star,
+          review: form.review,
+          product_id: reviewId,
+        };
+        console.log(payload);
+        await api.authorize();
+        const res = await api.post(`frontend/product-review`, payload);
+        console.log(res);
+        return res;
+      } else {
+        toast.error("Checkbox should be ticked !");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <Empty
-      isEmpty={orderData.length===0}
+      isEmpty={orderData.length === 0}
       EmptyComponent={
         <div className="mt-10">
           <div>
-            <Image src="/images/no-order.png" alt="no-order placed" width={384} height={384} />
+            <Image
+              src="/images/no-order.png"
+              alt="no-order placed"
+              width={384}
+              height={384}
+            />
           </div>
           <div className="ml-10">
             <h1 className="text-2xl font-bold">No Orders</h1>
@@ -41,8 +75,8 @@ const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
             key={index}
             className="mt-8 divide-y divide-dashed rounded-lg border border-gray-300 md:px-4 lg:px-6 py-4"
           >
-            <div className="grid grid-cols-12 grid-rows-2 md:grid-rows-1 h-fit">
-              <div className="col-span-6 md:col-span-2   flex md:justify-center justify-start">
+            <div className=" grid grid-cols-12 grid-rows-1 h-fit">
+              <div className="col-span-6 sm:col-span-3 md:col-span-3   flex  justify-start">
                 <div className="w-fit px-3 md:px-0">
                   <h6 className="md:text-sm lg:text-lg xl:text-xl ">
                     Order Number
@@ -52,7 +86,7 @@ const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
                   </p>
                 </div>
               </div>
-              <div className="col-span-6 md:col-span-2  flex md:justify-center justify-end">
+              <div className="col-span-6 sm:col-span-3 md:col-span-3  flex justify-end sm:justify-start">
                 <div className="w-fit px-3 md:px-0">
                   <h6 className="lg:text-lg xl:text-xl">Total Amount</h6>
                   <p className="text-center font-semibold text-gray-600">
@@ -60,46 +94,74 @@ const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
                   </p>
                 </div>
               </div>
-              <div className="col-span-12 md:col-span-4  lg:col-span-5 xl:col-span-4 ">
-                <div className="w-fit  px-3 xl:px-0">
+              <div className="col-span-12 sm:col-span-6 md:col-span-5  lg:col-span-5 xl:col-span-4 pt-2  sm:pt-0 pb-2">
+                <div className="w-fit pl-3 pr-1  sm:px-3 xl:px-0">
                   <h6 className="text-lg  xl:text-xl">Ship To</h6>
                   <p className="md:text-sm lg:text-base font-semibold text-gray-600">
-                    {/* {order.shipping} */}
+                    {order.shipping.map(
+                      (address) =>
+                        address.address +
+                        ", " +
+                        address.city +
+                        ", " +
+                        address.state +
+                        ", " +
+                        address.country +
+                        ", " +
+                        address.zip_code
+                    )}
                   </p>
                 </div>
               </div>
-              <div className="mt-5 md:mt-0 col-span-12 md:col-span-4 lg:col-span-3 xl:col-span-4  flex md:justify-end justify-center items-center ">
-                <Button
-                  type="empty"
-                  name="Write a Product Review"
-                  className="md:text-sm h-fit w-auto xl:text-lg rounded-xl  hover:bg-indigo-900 hover:text-white px-3  xl:px-4 "
-                  onClick={() => setModal(!modal)}
-                />
-              </div>
             </div>
 
-            <div className="mt-5 md:mt-7">
-              <div className="mx-2 md:mx-0 mt-5 md:mt-10 grid grid-cols-12 grid-rows-1 ">
-                <div className="col-span-4 md:col-span-3 lg:col-span-2 xl:col-span-1 ">
-                  <Image src="/images/book-image.png" alt="book-image" width={112} height={144} />
-                  {/* <img
-                    src="images/book-image.png"
-                    alt="book-image"
-                    className="h-36 w-28"
-                  /> */}
+            {order.order_products.map((product, index) => (
+              <div key = {index} className="">
+                <div className="mt-5 col-span-12 md:col-span-4 lg:col-span-3 xl:col-span-4  flex justify-end mr-2 items-center ">
+                  <Button
+                    type="empty"
+                    name="Write a Product Review"
+                    className="md:text-sm h-fit w-auto xl:text-lg rounded-xl  hover:bg-indigo-900 hover:text-white px-3  xl:px-4 "
+                    onClick={() => {
+                      setModal(!modal);
+                      setReviewId(product.product_id);
+                    }}
+                  />
                 </div>
-                <div className="col-span-8 md:col-span-6  xl:col-span-4 ml-3 md:ml-0 lg:ml-3 self-center ">
-                  {/* <h2 className="text-2xl font-semibold">{order.bookName}</h2> */}
-                  {/* <p className="lg:w-3/5">{order.desc}</p> */}
-                </div>
-                <div className="col-span-12 mt-7 md:mt-0  md:col-span-3 lg:col-span-4  xl:col-span-7   flex items-center justify-end  mr-0 xl:mr-24">
-                  <div className="flex ">
-                    <DoubleTick />
-                    <Delivered />
+                <div className=" ">
+                  <div className="mx-2 md:mx-0 mt-5 md:mt-4 grid grid-cols-12 grid-rows-1 ">
+                    <div className="col-span-4 md:col-span-2 lg:col-span-2 xl:col-span-1 ">
+                      <Image
+                        src="/images/book-image.png"
+                        alt="book-image"
+                        width={112}
+                        height={144}
+                      />
+                    </div>
+                    <div className="col-span-8 md:col-span-6  xl:col-span-4 ml-3  lg:ml-3 self-center ">
+                      <h2 className="text-xl font-semibold">
+                        {product.product_name}
+                      </h2>
+                      <p className="lg:w-3/5">
+                        {product.short_description}
+                      </p>
+                    </div>
+                    <div className="col-span-12 mt-7 md:mt-0  md:col-span-3 lg:col-span-4  xl:col-span-7   grid items-center justify-end  mr-0 xl:mr-24">
+                      {order.status_name == "Delivered" ? (
+                        <div className="flex ">
+                          <DoubleTick />
+                          <Delivered />
+                        </div>
+                      ) : (
+                        <div>
+                          <InTransit />
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         ))}
 
@@ -109,7 +171,7 @@ const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
             <SubmitReview
               close={true}
               onClick={() => setModal(false)}
-              onSubmit={onSubmit}
+              onSubmit={handleSubmitReview}
             />
           }
         />

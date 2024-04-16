@@ -116,7 +116,7 @@ export default function AddressList({
                 ) : (
                   <div
                     key={data.id}
-                    className={`mb-7 mt-10  rounded-3xl border md:px-5 pb-8 pt-2 box-shadow hover:cursor-pointer ${isCheckout ? "md:mr-4" : ""} ${isCheckout ? (selectedAddress === data.id ? "border border-[#EFF0F6] bg-blue-100" : "bg-white") : ""
+                    className={`mb-7   rounded-3xl border md:px-5 pb-8 pt-2 box-shadow hover:cursor-pointer ${isCheckout ? "md:mr-4 " : "mt-10"} ${isCheckout ? (selectedAddress === data.id ? "border border-[#EFF0F6] bg-blue-100" : "bg-white") : ""
                       }
                         
                       }`}

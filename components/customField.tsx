@@ -73,7 +73,7 @@ const CustomField = ({
       >
         {isPhone && (
           <div className="pl-2">
-            <span className="top-2 pr-2 border-r border-gray-400">+91</span>
+            <span className="top-2 pr-2 text-[#6C7275] border-r border-gray-400">+91</span>
           </div>
         )}
         {basicInput && (
@@ -84,7 +84,7 @@ const CustomField = ({
               style={{ width: isTwoFields ? "98%" : "100%", outline: "none" }}
               defaultValue={defaultValue}
               readOnly={readonly}
-              className={`  ${isPhone ? "" : (isLogin ? "rounded-md pl-7  text-sm border border-[#8692A6] px-4 py-3" : "rounded-md border border-[#CBCBCB] text-[#6C7275] px-4 py-1.5 ")}   `}
+              className={`  ${isPhone ? "text-[#6C7275]" : (isLogin ? "rounded-md pl-7  text-sm border border-[#8692A6] px-4 py-3" : "rounded-md border border-[#CBCBCB] text-[#6C7275] px-4 py-1.5 ")}   `}
               {...register(field, validator)}
             />
 
@@ -115,7 +115,7 @@ const CustomField = ({
                 maxHeight: "10%",
                 overflowY: "auto",
               }}
-              className="  rounded-md border border-gray-300 bg-white px-4 py-2  focus:border-blue-500 focus:outline-none"
+              className="text-[#6C7275]  rounded-md border border-gray-300 bg-white px-4 py-2  focus:border-blue-500 focus:outline-none"
               {...register(field, validator)}
               defaultValue={defaultValue}
               onChange={selectOnChange}

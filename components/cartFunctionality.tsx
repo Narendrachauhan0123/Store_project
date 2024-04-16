@@ -37,7 +37,7 @@ const CartFunctionality = ({
 
   const handleAddToCart = async () => {
     addToCart(data, quantity)
-    toast.success("Book added to cart")
+    {!buyNow && toast.success("Book added to cart")}
     if (buyNow) {
       router.push("/cart")
       toast.success("Book added to cart")

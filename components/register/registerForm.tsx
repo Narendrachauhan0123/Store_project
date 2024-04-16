@@ -34,7 +34,7 @@ const [isLoading , setIsLoading] = useState(false)
   const handleOnSubmit: SubmitHandler<IRegisterForm> = async (formData: IRegisterForm) => {
     setIsLoading(true)
     try {
-      console.log(formData)
+      // console.log(formData)
       const payload = {...formData, country_code:"+91"}
       const res = await api.post<IRegister>("auth/signup/register", payload);
       console.log(res?.message)
@@ -43,19 +43,20 @@ const [isLoading , setIsLoading] = useState(false)
         router.push('/login')
         setIsLoading(false)
       }
-      if(res?.message == "The email has already been taken."){
-        toast.error("This email is already registered")
-        setIsLoading(false)
-      }
-      if(res?.message == "The phone has already been taken."){
-        toast.error("This phone number is already registered")
-        setIsLoading(false)
-      }
-      if(res?.message == "The email has already been taken. (and 1 more error)"){
-        toast.error("The email id and phone number are already registered")
-        setIsLoading(false)
-      }
     } catch (error:any) {
+      // if(res?.message == "The email has already been taken."){
+      //   toast.error("This email is already registered")
+      //   setIsLoading(false)
+      // }
+      // if(res?.message == "The phone has already been taken."){
+      //   toast.error("This phone number is already registered")
+      //   setIsLoading(false)
+      // }
+      // if(res?.message == "The email has already been taken. (and 1 more error)"){
+      //   toast.error("The email id and phone number are already registered")
+      //   setIsLoading(false)
+      // }
+      console.log(error)
       toast.error("something went wrong");
       setIsLoading(false)
     }

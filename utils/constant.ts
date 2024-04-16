@@ -68,15 +68,15 @@ export const BOOK_DETAIL_RESPONSIVE_CAROUSEL = [
   {
     breakpoint: 1401,
     settings: {
-      slidesToShow: 4,
-      slidesToScroll: 4,
+      slidesToShow: 5,
+      slidesToScroll: 5,
     },
   },
   {
-    breakpoint: 1536,
+    breakpoint: 2000,
     settings: {
-      slidesToShow: 4,
-      slidesToScroll: 4,
+      slidesToShow: 5,
+      slidesToScroll: 5,
     },
   },
 ]

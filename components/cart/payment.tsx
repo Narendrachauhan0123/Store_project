@@ -38,7 +38,6 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
         total: productAmounts.total,
         order_type: 5,
         shipping_id: address.id,
-        billing_id: address.id,
         outlet_id: address.id,
         coupon_id: 0,
         source: 5,

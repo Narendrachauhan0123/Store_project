@@ -2,6 +2,7 @@ import api from "api/dynamic";
 import Breadcrumbs from "components/breadcrumb";
 import OrderedItems from "components/orders/orderedItems";
 import OrderFilters from "components/orders/orderFilters";
+import { ISubmitReview } from "components/productDetails/submitReview";
 import { IGetOrder } from "interfaces";
 
 async function getOrders(){
@@ -17,15 +18,15 @@ async function getOrders(){
 export default async function Page() {
 
   const orders = await getOrders()
-  // console.log(orders)
+  console.log(orders)
 
 
-  const submitReview = async (form: FormData) => {
+  const submitReview = async (form: ISubmitReview) => {
     "use server";
 
-    const star = form.get("star");
-    const review = form.get("review");
-    const id = form.get("id")
+    const star = form.star;
+    const review = form.review;
+    const id = form.id
 
     try {
       const payload = {

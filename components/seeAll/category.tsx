@@ -36,7 +36,9 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
       //   }
       // );
       setIsLoading(true)
-      const res = await handleProductByCategory(filter.category, filter.sortBy)
+      const sortBy = SORT_BY.find((sort)=>sort.name === filter.sortBy)?.value
+      console.log(sortBy)
+      const res = await handleProductByCategory(filter.category, sortBy)
       console.log(res)
       setProducts(res.data.products);
       setIsLoading(false)

@@ -33,7 +33,7 @@ const MultipleItems = ({ className }: IProps) => {
           type="image"
           image={selectedImage}
           styleClass="w-full "
-          width=" xl:w-7/12 lg:w-10/12 md:w-11/12 sm:w-6/12 w-7/12"
+          width="2xl:w-5/12 xl:w-7/12 lg:w-10/12 md:w-11/12 sm:w-6/12 w-7/12"
           height="h-5/6"
         />
       </div>
@@ -48,7 +48,7 @@ const MultipleItems = ({ className }: IProps) => {
         >
           {data?.map((item, index) => (
             <div
-              className=" px-2"
+              className="  px-2"
               key={index}
               onClick={() => handleCardImage(item.image)}
             >

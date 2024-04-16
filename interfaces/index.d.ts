@@ -543,9 +543,41 @@ export interface GetOrder {
   status: number
   status_name: string
   order_items: number
+  order_products: OrderProduct[]
   order_datetime: string
   user: UserData
   shipping: ShippingAddress[]
+}
+
+export interface OrderProduct {
+  id: number
+  order_id: number
+  product_id: number
+  product_name: string
+  product_image: string
+  product_slug: string
+  category_name: string
+  short_description: string
+  description: string
+  price: string
+  currency_price: string
+  quantity: number
+  order_quantity: number
+  discount: string
+  discount_currency_price: string
+  tax: string
+  tax_currency: string
+  subtotal: string
+  total: string
+  subtotal_currency_price: string
+  total_currency_price: string
+  status: number
+  variation_names: string
+  product_user_review: boolean
+  product_user_review_id: any
+  is_refundable: boolean
+  has_variation: boolean
+  variation_id: string
 }
 
 export interface UserData {
