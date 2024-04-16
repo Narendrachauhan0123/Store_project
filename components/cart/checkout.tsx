@@ -71,10 +71,7 @@ const CheckoutPage = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
 
         {addAddressForm && (
           <AddAddress
-            onSubmit={() => {
-              onSubmit
-              closeAddForm
-            }}
+            onSubmit={onSubmit}
             isCheckout
             onClick={()=>setAddAddressForm(false)}
           isCross

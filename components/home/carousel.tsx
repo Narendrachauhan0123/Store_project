@@ -121,7 +121,7 @@ export default function Carousel({
   return (
     <div
       className={`slider-container  ${
-        multiImage ? "multi-image-width flex justify-center" : "w-full"
+        multiImage ? "multi-image-width flex justify-center mx-auto" : "w-full"
       } `}
     >
       <Slider {...settings} className={`h-full w-full  ${className}`}>

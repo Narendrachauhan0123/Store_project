@@ -1,4 +1,5 @@
 import api from "api/dynamic"
+import { SaveAddress } from "components/address/addressForm"
 import Breadcrumbs from "components/breadcrumb"
 import CartTabs from "components/cart/cartTabs"
 import { IAddress, ICoupen, IPopularProducts } from "interfaces"
@@ -46,52 +47,47 @@ export default async function Page() {
 
   // console.log(coupenData)
 
-  const onSubmit = async (form: FormData) => {
+  const onSubmit = async (form: SaveAddress) => {
     "use server"
-    // console.log("fh")
-    // console.log(form)
-    const full_name = form.get("full_name")
-    const email = form.get("email")
-    const phone = form.get("phone")
-    const address = form.get("address")
-    const country = form.get("country")
-    const zip_code = form.get("zip_code")
-    const city_code = form.get("city")
-    const state_code = form.get("state")
-
+  
+    const full_name = form.full_name
+    const email = form.email
+    const phone = form.phone
+    const address = form.address
+    const country = form.country
+    const zip_code = form.zip_code
+    const city_code = form.city
+    const state_code = form.state
+    
     const city = CITIES.find((city) => String(city.id) == city_code)
     const state = STATES.find((state) => String(state.id) == state_code)
 
-    const data = { full_name, email, phone, address, country, zip_code }
-
+    const data = {full_name, email, phone, address, country, zip_code}
+  
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
-      // console.log("payload", payload)
       await api.authorize()
       const res = await api.post<IAddress>("frontend/address", payload)
+      // console.log(res)
       revalidateTag('saved-address')
-      console.log(res.data)
-      // event.set("full_name", "");
+      return res.data
 
-      // if(res.data){
-      //   const address = await getAddress()
-      // }
     } catch (error) {
       console.log(error)
     }
   }
 
-  const onEdit = async (editForm: FormData) => {
+  const onEdit = async (editForm: SaveAddress) => {
     "use server"
-    const id = editForm.get("id")
-    const full_name = editForm.get("full_name")
-    const email = editForm.get("email")
-    const phone = editForm.get("phone")
-    const address = editForm.get("address")
-    const country = editForm.get("country")
-    const zip_code = editForm.get("zip_code")
-    const city_code = editForm.get("city")
-    const state_code = editForm.get("state")
+    const id = editForm.id
+    const full_name = editForm.full_name
+    const email = editForm.email
+    const phone = editForm.phone
+    const address = editForm.address
+    const country = editForm.country
+    const zip_code = editForm.zip_code
+    const city_code = editForm.city
+    const state_code = editForm.state
 
     const city = CITIES.find((city) => String(city.id) == city_code)
     const state = STATES.find((state) => String(state.id) == state_code)

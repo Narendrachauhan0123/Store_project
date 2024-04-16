@@ -9,6 +9,7 @@ import Mail from "../icons/mail";
 import Phone from "../icons/phone";
 import Link from "next/link";
 import { CATEGORIES, KNOW_US, USEFULL_LINKS } from "utils/constant";
+import Image from "next/image";
 
 export default function Footer() {
   const [showSubscribe, setShowSubscribe] = React.useState(true);
@@ -57,18 +58,15 @@ export default function Footer() {
         <div className="col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
           <div className="">
             <Link href='/'>
-              <img
-                src="/images/logo.png"
-                alt="logo"
-                className="mb-3 w-24 cursor-pointer"
-              />
+              <Image src="/images/logo.png" alt="logo" width={96} height={0}  className="mb-3  cursor-pointer" />
             </Link>
             <div className="w-3/4  text-white">
               Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower B,
               Sector 62, Noida, Uttar Pradesh 201309
-              <p className="my-8 flex items-center gap-2">
+              <Link  href={"mailto:enquiry@khanglobalstudies.com"}
+                      type="email" className="my-8 flex items-center cursor-pointer gap-2">
                 <Mail /> enquiry@khanglobalstudies.com
-              </p>
+              </Link>
             </div>
           </div>
 

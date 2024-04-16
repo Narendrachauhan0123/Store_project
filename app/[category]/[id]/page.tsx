@@ -4,6 +4,7 @@ import DataSectionCarousel from "components/home/dataSectionCarousel"
 import BookDetails from "components/productDetails/bookDetails"
 import DescReview from "components/productDetails/descReview"
 import Faqs from "components/productDetails/faqs"
+import { ISubmitReview } from "components/productDetails/submitReview"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
 import { redirect } from "next/navigation"
@@ -39,17 +40,17 @@ export default async function Page({
   const productDetail = await getProductDetail(params.category)
   const wishlistData = await getWishlistData(token)
 
-
-  const submitReview = async (form: FormData) => {
+console.log(productDetail)
+  const submitReview = async (form: ISubmitReview) => {
     "use server"
 
     console.log("gfghtyhgvrtgfb")
-    const star = form.get("star")
-    const review = form.get("review")
+    const star = form.star
+    const review = form.review
 
     try {
       const payload = { star: star, review: review, product_id: productDetail.data.id }
-      // console.log(payload)
+      console.log(payload)
       if(token){
         await api.authorize()
         const res = await api.post(`frontend/product-review`, payload)

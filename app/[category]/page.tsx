@@ -34,6 +34,7 @@ export default async function Page({
 
   const handleProductByCategory = async(category:string, sort_by:string)=> {
     "use server"
+    console.log(sort_by)
     try {
       const res =await api.post<ICategoryWiseProducts>(`frontend/product/category-wise-products?category=${category}`,
       {

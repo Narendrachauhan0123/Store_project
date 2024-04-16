@@ -10,11 +10,12 @@ import { CITIES, STATES, VALIDATOR } from "utils/constant";
 import AppAlert from "components/appAlert";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
+import api from "api/dynamic";
 
 interface IAddressForm {
   title: string;
   register: any;
-  handleSubmit: any
+  handleSubmit: any;
   errors: any;
   submit: any;
   defaultValue?: boolean;
@@ -22,20 +23,20 @@ interface IAddressForm {
   onClick?: () => void;
   isCheckout?: boolean;
   reset: any;
-  isCross?: boolean
+  isCross?: boolean;
 }
 
 export interface SaveAddress {
-  id?: string
-  full_name: string
-  phone: number
-  email: string
-  address: string
-  city: string
-  state: string
-  zip_code: string
-  country: string
-  country_code: number
+  id?: string;
+  full_name: string;
+  phone: number;
+  email: string;
+  address: string;
+  city: string;
+  state: string;
+  zip_code: string;
+  country: string;
+  country_code: number;
 }
 
 const AddressForm = ({
@@ -49,12 +50,12 @@ const AddressForm = ({
   defaultValue,
   onClick,
   isCheckout,
-  isCross
+  isCross,
 }: IAddressForm) => {
   const router = useRouter();
   const [filterCity, setFilterCity] = useState<number | null>(null);
   const [cities, setCities] = useState<City[]>([]);
-const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleCityChange = (event: any) => {
     const selectedCityId = parseInt(event.target.value);
@@ -66,50 +67,48 @@ const [isLoading, setIsLoading] = useState(false)
   };
 
   useEffect(() => {
-    const selectedCityId = STATES.find((state) => state.name === data?.state)?.id
+    const selectedCityId = STATES.find(
+      (state) => state.name === data?.state
+    )?.id;
     setFilterCity(selectedCityId!);
     const filteredCities = CITIES.filter((city) => {
       return city.state_id === selectedCityId;
     });
     setCities(filteredCities);
-  },[data?.state])
+  }, [data?.state]);
 
   const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmitForm: SubmitHandler<SaveAddress> = async (formData: SaveAddress) => {
-    setIsLoading(true)
-    console.log(formData)
+  const handleSubmitForm: SubmitHandler<SaveAddress> = async (
+    formData: SaveAddress
+  ) => {
+    setIsLoading(true);
+    console.log(formData);
 
     try {
       const res = await submit(formData);
-      console.log(res)
+      console.log(res);
       if (res) {
-        toast.success(defaultValue ? "Edited Address Successfully" : "Saved Address Successfully")
-        setIsLoading(false)
+        toast.success(
+          defaultValue
+            ? "Edited Address Successfully"
+            : "Saved Address Successfully"
+        );
+        setIsLoading(false);
         reset();
         router.refresh();
       }
-      if(!res){
-        console.log("NO Response")
+      if (!res) {
+        console.log("NO Response");
+        toast.error("something went wrong!");
+        setIsLoading(false);
       }
-
     } catch (error) {
       console.error("Error submitting form:", error);
-      setIsLoading(false)
-      toast.error("Something Went wrong")
+      setIsLoading(false);
+      toast.error("Something Went wrong");
     }
   };
-
-  // const {
-  //   register,
-  //   handleSubmit,
-  //   formState: { errors },
-  //   setValue,
-  //   reset,
-  // } = useForm<SaveAddress>()
-
-  // console.log(cities.find((city) => city.name === data?.city)?.id )
-  // console.log(cities)
 
   return (
     <>
@@ -117,7 +116,9 @@ const [isLoading, setIsLoading] = useState(false)
         <div className="mb-7 rounded-3xl border border-[#EFF0F6] px-0 pb-10 pt-4   box-shadow md:px-8">
           <div className="ml-5 mt-5 " style={{ width: "94%" }}>
             <div className="flex justify-between ">
-              <h3 className="mb-6 text-2xl text-[#2F2E41] font-semibold">{title}</h3>
+              <h3 className="mb-6 text-2xl text-[#2F2E41] font-semibold">
+                {title}
+              </h3>
               {isCross && (
                 <div className="text-bold mt-2 cursor-pointer">
                   <Cross height={20} width={20} onClick={onClick} />
@@ -165,7 +166,6 @@ const [isLoading, setIsLoading] = useState(false)
                     defaultValue={defaultValue && data?.phone}
                     isPhone
                     basicInput
-
                   />
                 </div>
                 <div className="w-full mt-3 md:mt-0 sm:w-1/2">
@@ -211,7 +211,6 @@ const [isLoading, setIsLoading] = useState(false)
                     defaultValue="India"
                     readonly={true}
                     basicInput
-
                   />
                 </div>
                 <div className="w-full  mt-3 md:mt-0 sm:w-1/2">
@@ -223,12 +222,13 @@ const [isLoading, setIsLoading] = useState(false)
                     errors={errors}
                     message={errors.state?.message}
                     dropdownInput={STATES}
-                    defaultValue={defaultValue && data?.state && STATES.find((state) => state.name === data?.state)?.id}
+                    defaultValue={
+                      defaultValue &&
+                      data?.state &&
+                      STATES.find((state) => state.name === data?.state)?.id
+                    }
                     selectOnChange={handleCityChange}
                   />
-
-
-
                 </div>
               </div>
 
@@ -243,10 +243,13 @@ const [isLoading, setIsLoading] = useState(false)
                     message={errors.city?.message}
                     placeholder="Town/City"
                     type="text"
-                    defaultValue={defaultValue && data?.city && CITIES.find((city) => city.name === data?.city)?.id}
+                    defaultValue={
+                      defaultValue &&
+                      data?.city &&
+                      CITIES.find((city) => city.name === data?.city)?.id
+                    }
                     dropdownInput={cities}
                   />
-
                 </div>
                 <div className="w-full sm:w-1/2">
                   <CustomField
@@ -263,8 +266,6 @@ const [isLoading, setIsLoading] = useState(false)
                   />
                 </div>
               </div>
-
-
             </div>
 
             <div>
@@ -278,7 +279,6 @@ const [isLoading, setIsLoading] = useState(false)
           </div>
         </div>
       </form>
-
     </>
   );
 };
