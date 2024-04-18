@@ -7,12 +7,22 @@ import Link from "next/link";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "utils/constant";
 import { toast } from "react-toastify";
+<<<<<<< HEAD
 import { useRouter } from "next/navigation";
 import api from "api/dynamic";
 import { ILogin } from "interfaces";
 import { setAuth as setServerAuth } from "auth/server";
 import { AuthContext } from "auth/provider";
 import { useSearchParams } from 'next/navigation'
+=======
+import { useRouter } from "next/navigation"
+import api from "api/dynamic"
+import { ILogin } from "interfaces"
+import { getTokenFromCookies, setTokenToCookies } from "utils/helper"
+import Image from "next/image"
+import { setAuth } from "auth/server";
+>>>>>>> 55f4720 (fixed some jira issues)
+
 
 export interface ILoginForm {
   email: string;
@@ -57,6 +67,7 @@ export default function LoginForm({ onSubmit }: any) {
     <div className=" flex items-center justify-center">
       <div className="mt-4 flex w-full lg:w-11/12 xl:w-9/12  items-center justify-center rounded-2xl shadow-xl">
         <div className="hidden md:block md:w-1/2">
+          {/* <Image src="/images/login.png" alt="login image" /> */}
           <img src="/images/login.png" alt="login image" />
         </div>
 

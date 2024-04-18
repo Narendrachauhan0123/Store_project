@@ -8,6 +8,7 @@ import { ISubmitReview } from "components/productDetails/submitReview"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
 import { redirect } from "next/navigation"
+import { toast } from "react-toastify"
 import { getTokenFromCookies } from "utils/helper"
 
 async function getPopularProducts() {
@@ -52,10 +53,14 @@ console.log(productDetail)
       const payload = { star: star, review: review, product_id: productDetail.data.id }
       console.log(payload)
       if(token){
-        await api.authorize()
-        const res = await api.post(`frontend/product-review`, payload)
-        revalidateTag('product-detail')
-        return res
+        if(form.policy == true){
+          await api.authorize()
+          const res = await api.post(`frontend/product-review`, payload)
+          revalidateTag('product-detail')
+          return res
+        }else{
+          alert("Checkbox should be Ticked !")
+        }
       }else{
         redirect("/login")
       }

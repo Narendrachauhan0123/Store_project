@@ -36,7 +36,7 @@ const useCartStore = create(
       pending: [],
 
       addToCart: (item: IBook, quantity:number) => {
-        // console.log("item", item)
+        console.log("item", quantity)
         const existingItem = get().books.find((book) => book.id === item.id)
         if (existingItem) {
           set((state) => ({

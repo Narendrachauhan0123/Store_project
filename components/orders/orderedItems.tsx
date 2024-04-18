@@ -143,7 +143,7 @@ const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
                         {product.product_name}
                       </h2>
                       <p className="lg:w-3/5">
-                        {product.short_description}
+                        {/* {product.short_description} */}
                       </p>
                     </div>
                     <div className="col-span-12 mt-7 md:mt-0  md:col-span-3 lg:col-span-4  xl:col-span-7   grid items-center justify-end  mr-0 xl:mr-24">

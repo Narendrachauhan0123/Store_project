@@ -86,6 +86,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
                         buttonStyles={{
                           className: "mx-auto  mt-4 w-11/12 md:mt-0 md:w-full ",
                         }}
+                        quantity={1}
                       />
                     </Link>
                   );
@@ -103,6 +104,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
                       className:
                         "border hover:shadow-xl md:rounded-2xl rounded-3xl",
                     }}
+                    quantity={1}
                   />
                 ))}
           </div>

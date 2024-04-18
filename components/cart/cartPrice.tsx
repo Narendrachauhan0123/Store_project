@@ -46,13 +46,13 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
       setCoupenDiscount(res.data.discount);
       setApplyCoupen(false);
       localStorage.setItem("COUPEN", JSON.stringify(res.data));
-      toast.success("Coupen Applied to Cart");
+      toast.success("Coupon Applied to Cart");
     } catch (error) {
       console.log(error);
       setCoupenDiscount(null);
       setApplyCoupen(false);
       localStorage.setItem("COUPEN", "s");
-      toast.error("No Coupen Applied!");
+      toast.error("No Coupon Applied!");
     }
   };
 
@@ -63,9 +63,9 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
     console.log(foundCoupon?.code);
     if (foundCoupon) {
       setSelectedCoupon(foundCoupon.code);
-      toast.success("Coupen Selected");
+      toast.success("Coupon Selected");
     } else {
-      toast.error("No Such Coupen Code Exists!");
+      toast.error("No Such Coupon Code Exists!");
     }
   };
 
@@ -157,7 +157,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
               </p>
               {coupenDiscount && (
                 <p className="flex justify-between pb-4 text-gray-600">
-                  Coupen Discount{" "}
+                  Coupon Discount{" "}
                   <span className=" text-black">
                     &#8377;{Number(coupenDiscount).toFixed(2)}
                   </span>
@@ -179,7 +179,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
               </p>
             </div>
             <p className="flex justify-between pb-3 pt-6 font-bold">
-              Total <span>&#8377;{total}</span>
+              Total Amount<span>&#8377;{total}</span>
             </p>
           </div>
           <p className="mt-4 flex items-center justify-center text-gray-700">
@@ -204,7 +204,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
             className=" rounded-xl border border-indigo-800 bg-white  pb-10"
           >
             <div className="px-4 py-2 flex  items-center justify-between ">
-              <h1 className=" flex items-center text-lg ">Apply Coupen</h1>
+              <h1 className=" flex items-center text-lg ">Apply Coupon</h1>
               <div className="cursor-pointer">
                 <Cross
                   height={10}
@@ -220,7 +220,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Enter Coupen Code"
+                placeholder="Enter Coupon Code"
                 className=" w-full rounded-lg border p-2"
               />
               <button
