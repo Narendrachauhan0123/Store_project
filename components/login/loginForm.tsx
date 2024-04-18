@@ -1,6 +1,6 @@
 "use client";
 
-import react, { useState } from "react";
+import react, { useContext, useState } from "react";
 import Button from "components/customButton";
 import CustomField from "components/customField";
 import Link from "next/link";
@@ -10,8 +10,9 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import api from "api/dynamic";
 import { ILogin } from "interfaces";
-import { getTokenFromCookies, setTokenToCookies } from "utils/helper";
-import { setAuth } from "auth/server";
+import { setAuth as setServerAuth } from "auth/server";
+import { AuthContext } from "auth/provider";
+import { useSearchParams } from 'next/navigation'
 
 export interface ILoginForm {
   email: string;
@@ -20,13 +21,14 @@ export interface ILoginForm {
 
 export default function LoginForm({ onSubmit }: any) {
   const router = useRouter();
+  const params = useSearchParams()
+
+  const [auth,setAuth] = useContext(AuthContext)
   const [isLoading, setIsLoading] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors },
-    setValue,
-    reset,
   } = useForm<ILoginForm>();
 
   const handleOnSubmit: SubmitHandler<ILoginForm> = async (
@@ -34,21 +36,18 @@ export default function LoginForm({ onSubmit }: any) {
   ) => {
     setIsLoading(true);
     try {
-      console.log(formData);
       const res = await api.post<ILogin>("auth/login", formData);
-      console.log({ res });
-      setAuth({ user: res.user, token: res.token });
+      setServerAuth({ user: res.user, token: res.token });
+      setAuth({ user: res.user, token: res.token })
       toast.success("Logged In successfully!");
-      router.push("/");
+      const redirectTo = params.get('redirect')||""
+      console.log({redirectTo})
+      router.replace("/"+ redirectTo);
+      // router.forward()
       router.refresh();
       setIsLoading(false);
-      // console.log(res.token)
-      // await setTokenToCookies(res.token)
-
-      // const token = await getTokenFromCookies()
-      // if (res.message == "Login Successfully.") {
-      // }
     } catch (error) {
+      console.log(error)
       toast.error("Please enter a valid email address or password !!");
       setIsLoading(false);
     }

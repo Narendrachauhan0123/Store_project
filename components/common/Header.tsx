@@ -1,6 +1,5 @@
 "use client";
-
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import Cross from "../icons/cross";
 import Profile from "../icons/profile";
 import DownIcon from "../icons/downIcon";
@@ -13,28 +12,32 @@ import Marquee from "react-fast-marquee";
 import Link from "next/link";
 import useCartStore from "store/bookStore";
 import Button from "components/customButton";
-import useTokenStore from "store/token";
 import SearchBar from "./searchBar";
 import { LOGOUT_MENU } from "utils/constant";
 import { UpdateProfile } from "interfaces";
 import Image from "next/image";
-import api from "api/dynamic";
-import { removeTokenFromCookies } from "utils/helper";
 import { useRouter } from "next/navigation";
+import { removeAuth } from "auth/server";
+import { useAuth } from "auth/useAuth";
+import { AuthContext } from "auth/provider";
+import { privateApi } from "api/privateApi";
+import { getAuth } from "auth";
+import { toast } from "react-toastify";
 
 interface IHeaderProps {
   user: UpdateProfile | undefined;
 }
 
-export default function Header({ user }: IHeaderProps) {
+export default function Header({  }: IHeaderProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showMarquee, setShowMarquee] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  // const auth = useAuth()
+  const [auth,setAuth] = useContext(AuthContext);
 
-  const { token, removeToken } = useTokenStore();
+  // const { token, removeToken } = useTokenStore();
 
   const router = useRouter();
 
@@ -91,25 +94,24 @@ export default function Header({ user }: IHeaderProps) {
 
   const handleLogout = async () => {
     try {
-      if (token) {
-        console.log("token remove");
+      if (auth?.token) {
+        toast.success("Please wait while Logging out",{delay:10});
         setDropdownOpen(false);
-        await api.authorize();
-        const res = await api.post(
-          "https://store.khanglobalstudies.com/api/auth/logout"
-        );
-        console.log({ res });
-        await removeTokenFromCookies();
-        localStorage.clear();
-        removeToken();
-        router.refresh();
+        const res = await privateApi("/auth/logout",{ method:'POST' })
+        localStorage.clear()
+        toast.success("Logged Out successfully!");
+        removeAuth()
+        setAuth(null)
+        router.refresh()
       }
     } catch (error) {
-      console.log("error");
+
+      console.log("error",error);
     }
   };
 
 
+  // console.log({auth},"client component")
   
   return (
     <>
@@ -147,7 +149,7 @@ export default function Header({ user }: IHeaderProps) {
                   id="menu-container"
                   className="z-50 fixed left-0 top-0 block h-screen w-4/5 transform overflow-hidden bg-white transition-transform sm:hidden"
                 >
-                  {token ? (
+                  {auth?.token ? (
                     <ul>
                       <div>
                         <img
@@ -160,10 +162,10 @@ export default function Header({ user }: IHeaderProps) {
                           <LoginProfileIcon />
                           <div className="ml-3 ">
                             <p className="text-md font-bold text-indigo-900">
-                              {user?.name}
+                              {auth.user?.name}
                             </p>
                             <span className="text-sm text-indigo-900">
-                              {user?.email}
+                              {auth.user?.email}
                             </span>
                           </div>
                         </div>
@@ -271,7 +273,7 @@ export default function Header({ user }: IHeaderProps) {
                   </p> */}
                 </div>
 
-                {token ? (
+                {auth?.token ? (
                   <div className="z-10 hidden sm:block">
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -283,7 +285,7 @@ export default function Header({ user }: IHeaderProps) {
                         <Profile />
                       </div>
                       <span className="text-sm text-[#020887] font-bold">
-                        {user?.name.split(" ")[0]}
+                        {auth.user?.name.split(" ")[0]}
                       </span>
                       <div className="ml-10 text-indigo-700">
                         <DownIcon width="9" height="5" />
@@ -350,8 +352,6 @@ export default function Header({ user }: IHeaderProps) {
           </div>
         </div>
       </div>
-
-    
     </>
   );
 }

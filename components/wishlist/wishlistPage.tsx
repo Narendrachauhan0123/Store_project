@@ -7,16 +7,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { toast } from "react-toastify";
-import useTokenStore from "store/token";
 import useWishlistStore from "store/wishlistStore";
 
 const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
   const router = useRouter();
   const auth = useAuth()
-  console.log("auth client side",auth)
 
-  const { token } = useTokenStore.getState();
-  console.log(token);
+  // const { token } = useTokenStore.getState();
 
   const { wishlistBooks, removeFromWishlist } = useWishlistStore(
     (state: any) => state
@@ -24,7 +21,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
 
   const handleRemoveFromWishlist = (id: number) => {
     try {
-      if (token) {
+      if (auth?.token) {
         removeWishlist(id);
         router.refresh();
         toast.success("Book removed from Wishlist");
@@ -40,7 +37,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
   return (
     <>
       <Empty
-        isEmpty={!(token ? wishlistData?.data?.length : wishlistBooks.length)}
+        isEmpty={!(auth?.token ? wishlistData?.data?.length : wishlistBooks.length)}
         EmptyComponent={
           <div>
             <div>
@@ -63,7 +60,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
         <div className="mb-7  px-8 pb-12 pt-10 ">
           <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
           <div className="mb-16 mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-            {token
+            {auth?.token
               ? wishlistData?.data?.map((list: any) => {
                   return (
                     <Link

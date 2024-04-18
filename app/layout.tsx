@@ -29,7 +29,6 @@ export default async function RootLayout({
   // }
 
   const auth = await getAuth();
-  console.log({ auth });
 
   return (
     <html lang="en">

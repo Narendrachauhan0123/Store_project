@@ -5,8 +5,8 @@ export async function authenticatedRequest() {
   const headers: HeadersInit = {
     accept: "application/json",
   };
+
   const auth = await getAuth();
-  console.log("auth inside routes",auth)
   if (auth?.token) {
     headers.Authorization = `Bearer ${auth.token}`;
   }
