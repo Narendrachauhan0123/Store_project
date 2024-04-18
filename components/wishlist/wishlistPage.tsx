@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuth } from "auth/useAuth";
 import CustomCard from "components/CustomCard";
 import Empty from "components/Empty";
 import Link from "next/link";
@@ -11,6 +12,8 @@ import useWishlistStore from "store/wishlistStore";
 
 const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
   const router = useRouter();
+  const auth = useAuth()
+  console.log("auth client side",auth)
 
   const { token } = useTokenStore.getState();
   console.log(token);

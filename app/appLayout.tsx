@@ -10,14 +10,15 @@ import api from "api/dynamic"
 import useTokenStore from "store/token"
 import Footer from "components/common/Footer"
 import Header from "components/common/Header"
-import { IProfile } from "interfaces"
+// import { IProfile } from "interfaces"
 import nProgress from "nprogress"
 import "styles/.nProgress.css";
+import { IUser } from "auth/provider"
 
 interface IProp{
   children:any
   tokenValue:any
-  user:IProfile | null
+  user?:IUser
 }
 
 export default function AppLayout({children, tokenValue, user}:IProp) {
@@ -69,7 +70,7 @@ console.log(tokenValue)
 
   return (
     <div className="font-family">
-      <div className="w-full">{!isLogin && !isRegister && <Header user={user?.data} />}</div>
+      <div className="w-full">{!isLogin && !isRegister && <Header user={user} />}</div>
       <React.StrictMode>
         <div className="mx-auto mt-3 w-full md:mt-3 lg:mt-8 lg:w-10/12 xl:mt-8  ">{children}</div>
       </React.StrictMode>

@@ -1,46 +1,46 @@
-import { Metadata } from "next"
-import AppLayout from "./appLayout"
-import "styles/tailwind.css"
+import { Metadata } from "next";
+import AppLayout from "./appLayout";
+import "styles/tailwind.css";
 import "styles/.nProgress.css";
-import { cookies } from "next/headers"
-import api from "api/dynamic"
-import { IProfile } from "interfaces"
-import { revalidateTag } from "next/cache"
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
-import { getTokenFromCookies } from "utils/helper";
+import { getAuth } from "auth";
+import { AuthProvider } from "auth/provider";
 
 export const metadata: Metadata = {
   title: "KGS STORE",
   description: "KGS STORE",
-}
+};
 
- function getProfile() {
-  return api.get<IProfile>("profile")
-}
+//  function getProfile() {
+//   return api.get<IProfile>("profile")
+// }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const token = await getTokenFromCookies()
-  
-  let profileData = null
-  // console.log({value})
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  // const token = await getTokenFromCookies()
+  // let profileData = null
+  // if (token) {
+  //   await api.authorize()
+  //   profileData = await  getProfile()
+  // }
 
-
-  if (token) {
-    await api.authorize()
-    profileData = await  getProfile()
-  }
-
-  // console.log({ profileData })
-
-
+  const auth = await getAuth();
+  console.log({ auth });
 
   return (
     <html lang="en">
       <body>
-        <AppLayout user={profileData} tokenValue={token}>{children}</AppLayout>
-        <ToastContainer />
+        <AuthProvider value={auth}>
+          <AppLayout user={auth?.user} tokenValue={auth?.token}>
+            {children}
+          </AppLayout>
+          <ToastContainer />
+        </AuthProvider>
       </body>
     </html>
-  )
+  );
 }

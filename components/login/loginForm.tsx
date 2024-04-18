@@ -1,55 +1,58 @@
-"use client"
+"use client";
 
-import react, { useState } from "react"
-import Button from "components/customButton"
-import CustomField from "components/customField"
-import Link from "next/link"
-import { SubmitHandler, useForm } from "react-hook-form"
-import { VALIDATOR } from "utils/constant"
+import react, { useState } from "react";
+import Button from "components/customButton";
+import CustomField from "components/customField";
+import Link from "next/link";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { VALIDATOR } from "utils/constant";
 import { toast } from "react-toastify";
-import { useRouter } from "next/navigation"
-import api from "api/dynamic"
-import { ILogin } from "interfaces"
-import { getTokenFromCookies, setTokenToCookies } from "utils/helper"
-
+import { useRouter } from "next/navigation";
+import api from "api/dynamic";
+import { ILogin } from "interfaces";
+import { getTokenFromCookies, setTokenToCookies } from "utils/helper";
+import { setAuth } from "auth/server";
 
 export interface ILoginForm {
-  email: string
-  password: string
+  email: string;
+  password: string;
 }
 
 export default function LoginForm({ onSubmit }: any) {
-  const router = useRouter()
-  const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors },
     setValue,
     reset,
-  } = useForm<ILoginForm>()
+  } = useForm<ILoginForm>();
 
-  const handleOnSubmit: SubmitHandler<ILoginForm> = async (formData: ILoginForm) => {
-    setIsLoading(true)
+  const handleOnSubmit: SubmitHandler<ILoginForm> = async (
+    formData: ILoginForm
+  ) => {
+    setIsLoading(true);
     try {
-      console.log(formData)
+      console.log(formData);
       const res = await api.post<ILogin>("auth/login", formData);
-      console.log(res)
+      console.log({ res });
+      setAuth({ user: res.user, token: res.token });
+      toast.success("Logged In successfully!");
+      router.push("/");
+      router.refresh();
+      setIsLoading(false);
       // console.log(res.token)
-      await setTokenToCookies(res.token)
+      // await setTokenToCookies(res.token)
 
-      const token = await getTokenFromCookies()
-      if (res.message == "Login Successfully." && token ) {
-        toast.success("Logged In successfully!");
-        router.push("/")
-        setIsLoading(false)
-      }
-
+      // const token = await getTokenFromCookies()
+      // if (res.message == "Login Successfully.") {
+      // }
     } catch (error) {
       toast.error("Please enter a valid email address or password !!");
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
     <div className=" flex items-center justify-center">
@@ -63,7 +66,9 @@ export default function LoginForm({ onSubmit }: any) {
             <div className="w-full">
               <div>
                 <h1 className="mb-4 text-2xl font-bold">Welcome Back!</h1>
-                <p className="text-gray-500">Continue with your mobile number to login/register!</p>
+                <p className="text-gray-500">
+                  Continue with your mobile number to login/register!
+                </p>
               </div>
               <form onSubmit={handleSubmit(handleOnSubmit)}>
                 <div className="mt-12 text-[#696F79]">
@@ -98,7 +103,13 @@ export default function LoginForm({ onSubmit }: any) {
                 </div>
 
                 <div className="mt-5">
-                  <Button name="Login" buttonType="submit" type="filled" className="w-full rounded-md font-semibold flex items-center  justify-center" isLoading={isLoading} />
+                  <Button
+                    name="Login"
+                    buttonType="submit"
+                    type="filled"
+                    className="w-full rounded-md font-semibold flex items-center  justify-center"
+                    isLoading={isLoading}
+                  />
                 </div>
               </form>
               <div className="mx-auto mt-3">
@@ -114,5 +125,5 @@ export default function LoginForm({ onSubmit }: any) {
         </div>
       </div>
     </div>
-  )
+  );
 }
