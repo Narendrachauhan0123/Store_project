@@ -2,18 +2,10 @@ import api from "api/dynamic";
 import { privateApi } from "api/privateApi";
 import Breadcrumbs from "components/breadcrumb";
 import WishlistPage from "components/wishlist/wishlistPage";
-import { IWishlist, RemoveWishlist } from "interfaces";
-import { revalidateTag } from "next/cache";
+import {  RemoveWishlist } from "interfaces";
 
 async function getWishlistData() {
   return privateApi('/frontend/product/wishlist-products',{cache:'no-store'})
-  // if (!token) {
-  //   return null;
-  // }
-  // await api.authorize();
-  // return api.get<IWishlist>("frontend/product/wishlist-products", {
-  //   cache: "no-store",
-  // });
 }
 
 export default async function Page() {

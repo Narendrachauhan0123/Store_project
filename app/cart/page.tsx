@@ -4,7 +4,6 @@ import Breadcrumbs from "components/breadcrumb"
 import CartTabs from "components/cart/cartTabs"
 import { IAddress, ICoupen, IPopularProducts } from "interfaces"
 import { revalidateTag } from "next/cache"
-import { redirect } from "next/navigation"
 import { CITIES, STATES } from "utils/constant"
 
 async function getPopularProducts() {
@@ -124,3 +123,9 @@ export default async function Page() {
     </div>
   )
 }
+
+// export default function Page(){
+//   return(
+//     <h1>ygy</h1>
+//   )
+// }

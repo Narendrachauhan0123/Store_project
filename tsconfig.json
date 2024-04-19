@@ -25,6 +25,6 @@
       }
     ]
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.mjs", "jest.config.js", ".next/types/**/*.ts", "components/home/navbarCarousel.tsx", "pages/[category]/product-detail/[id]/index.tsx", "tailwind.config.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.mjs", "jest.config.js", ".next/types/**/*.ts", "components/home/navbarCarousel.tsx", "pages/[category]/product-detail/[id]/index.tsx", "tailwind.config.js", "next.config.js"],
   "exclude": ["node_modules"]
 }

@@ -16,11 +16,10 @@ import api from "api/dynamic";
 import { toast } from "react-toastify";
 
 interface IOrderData {
-  orderData: GetOrder[];
-  onSubmit: any;
+  orderData: GetOrder[] | undefined;
 }
 
-const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
+const OrderedItems = ({ orderData }: IOrderData) => {
   const [modal, setModal] = useState(false);
   const [reviewId, setReviewId] = useState<number | null>(null);
   // console.log(orderData);
@@ -49,7 +48,7 @@ const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
 
   return (
     <Empty
-      isEmpty={orderData.length === 0}
+      isEmpty={orderData?.length === 0}
       EmptyComponent={
         <div className="mt-10">
           <div>
@@ -70,99 +69,109 @@ const OrderedItems = ({ orderData, onSubmit }: IOrderData) => {
       }
     >
       <div>
-        {orderData.map((order, index) => (
+        {orderData?.map((order, index) => (
           <div
             key={index}
             className="mt-8 divide-y divide-dashed rounded-lg border border-gray-300 md:px-4 lg:px-6 py-4"
           >
-            <div className=" grid grid-cols-12 grid-rows-1 h-fit">
-              <div className="col-span-6 sm:col-span-3 md:col-span-3   flex  justify-start">
+            <div className=" grid grid-cols-12  h-fit">
+              <div className="col-span-12 justify-center flex sm:block sm:col-span-4 md:col-span-6 ">
                 <div className="w-fit px-3 md:px-0">
                   <h6 className="md:text-sm lg:text-lg xl:text-xl ">
                     Order Number
                   </h6>
                   <p className="text-center font-semibold text-gray-600">
-                    {order.order_serial_no}
+                    {"#" + order.order_serial_no}
                   </p>
                 </div>
               </div>
-              <div className="col-span-6 sm:col-span-3 md:col-span-3  flex justify-end sm:justify-start">
-                <div className="w-fit px-3 md:px-0">
-                  <h6 className="lg:text-lg xl:text-xl">Total Amount</h6>
-                  <p className="text-center font-semibold text-gray-600">
-                    &#8377;{order.total_amount_price}
-                  </p>
+              <div className="mt-2 sm:mt-0 col-span-12 sm:col-span-8 md:col-span-6 grid grid-cols-12">
+                <div className=" col-span-5  sm:col-span-5 md:col-span-4 ">
+                  <div className="w-fit px-3 md:px-0">
+                    <h6 className="lg:text-lg xl:text-xl">Total Amount</h6>
+                    <p className="text-center font-semibold text-gray-600">
+                      &#8377;{order.total_amount_price}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="col-span-12 sm:col-span-6 md:col-span-5  lg:col-span-5 xl:col-span-4 pt-2  sm:pt-0 pb-2">
-                <div className="w-fit pl-3 pr-1  sm:px-3 xl:px-0">
-                  <h6 className="text-lg  xl:text-xl">Ship To</h6>
-                  <p className="md:text-sm lg:text-base font-semibold text-gray-600">
-                    {order.shipping.map(
-                      (address) =>
-                        address.address +
-                        ", " +
-                        address.city +
-                        ", " +
-                        address.state +
-                        ", " +
-                        address.country +
-                        ", " +
-                        address.zip_code
-                    )}
-                  </p>
+                <div className="col-span-7 sm:col-span-7 md:col-span-8  0 sm:pt-0 pb-2">
+                  <div className=" ">
+                    <h6 className="text-lg  xl:text-xl">Ship To</h6>
+                    <p className="text-sm lg:text-base font-semibold text-gray-600">
+                      {order.shipping.map(
+                        (address) =>
+                          address.address +
+                          ", " +
+                          address.city +
+                          ", " +
+                          address.state +
+                          ", " +
+                          address.country +
+                          ", " +
+                          address.zip_code
+                      )}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
             {order.order_products.map((product, index) => (
-              <div key = {index} className="">
-                <div className="mt-5 col-span-12 md:col-span-4 lg:col-span-3 xl:col-span-4  flex justify-end mr-2 items-center ">
-                  <Button
-                    type="empty"
-                    name="Write a Product Review"
-                    className="md:text-sm h-fit w-auto xl:text-lg rounded-xl  hover:bg-indigo-900 hover:text-white px-3  xl:px-4 "
-                    onClick={() => {
-                      setModal(!modal);
-                      setReviewId(product.product_id);
-                    }}
-                  />
-                </div>
+              <div key={index} className="">
                 <div className=" ">
                   <div className="mx-2 md:mx-0 mt-5 md:mt-4 grid grid-cols-12 grid-rows-1 ">
-                    <div className="col-span-4 md:col-span-2 lg:col-span-2 xl:col-span-1 ">
-                      <Image
-                        src="/images/book-image.png"
-                        alt="book-image"
-                        width={112}
-                        height={144}
-                      />
+                    <div className="col-span-12 sm:col-span-6 grid grid-cols-12">
+                      <div className="col-span-3 sm:col-span-4 md:col-span-3 xl:col-span-2 ">
+                        <Image
+                          src="/images/book-image.png"
+                          alt="book-image"
+                          width={0}
+                          height={0}
+                          className="w-60 h-40 xl:w-40 xl:h-36 2xl:w-28 2xl:h-36"
+                        />
+                      </div>
+                      <div className=" col-span-9 sm:col-span-8 md:col-span-9 xl:col-span-8 ml-3  lg:ml-3  ">
+                        <h2 className="text-xl font-semibold order-book-name">
+                          {product.product_name}
+                        </h2>
+                        <p className="order-book-name mt-2 w-10/12">
+                          {product.short_description}
+                        </p>
+                        <p className=" mt-2 font-semibold text-[#797979]">
+                          Quantity -
+                        </p>
+                      </div>
                     </div>
-                    <div className="col-span-8 md:col-span-6  xl:col-span-4 ml-3  lg:ml-3 self-center ">
-                      <h2 className="text-xl font-semibold">
-                        {product.product_name}
-                      </h2>
-                      <p className="lg:w-3/5">
-                        {/* {product.short_description} */}
-                      </p>
-                    </div>
-                    <div className="col-span-12 mt-7 md:mt-0  md:col-span-3 lg:col-span-4  xl:col-span-7   grid items-center justify-end  mr-0 xl:mr-24">
-                      {order.status_name == "Delivered" ? (
-                        <div className="flex ">
-                          <DoubleTick />
-                          <Delivered />
-                        </div>
-                      ) : (
-                        <div>
-                          <InTransit />
-                        </div>
-                      )}
+                    <div className=" mt-2 sm:mt-0 col-span-12 sm:col-span-6 grid grid-cols-12  mr-0 xl:mr-24 items-center  justify-end">
+                      <div className=" col-span-4 sm:col-span-12 md:col-span-6  flex md:justify-end justify-center  ">
+                        {order.status_name == "Delivered" ? (
+                          <div className="flex ">
+                            <DoubleTick />
+                            <Delivered />
+                          </div>
+                        ) : (
+                          <div>
+                            <InTransit />
+                          </div>
+                        )}
+                      </div>
+                      <div className=" col-span-8 sm:col-span-12  md:col-span-6 flex md:justify-end justify-center ">
+                        <Button
+                          type="empty"
+                          name="Write a Product Review"
+                          className="md:text-sm h-fit w-auto xl:text-lg rounded-xl  hover:bg-indigo-900 hover:text-white px-3  xl:px-4 "
+                          onClick={() => {
+                            setModal(!modal);
+                            setReviewId(product.product_id);
+                          }}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             ))}
-          </div>
+          </div>  
         ))}
 
         <CustomModal
