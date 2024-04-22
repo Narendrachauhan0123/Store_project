@@ -1,6 +1,8 @@
 "use client";
 
 import api from "api/dynamic";
+import { privateApi } from "api/privateApi";
+import { body } from "api/request";
 import Button from "components/customButton";
 import Cross from "components/icons/cross";
 import SafePayment from "components/icons/safePayment";
@@ -38,9 +40,9 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
   const handleCoupen = async () => {
     try {
       console.log(selectedCoupon);
-      const res = await api.post<ICoupenData>(
+      const [res] = await privateApi<ICoupenData>(
         "frontend/coupon/coupon-checking",
-        { total: bookstotal, code: selectedCoupon }
+        body({ total: bookstotal, code: selectedCoupon }), {method:'POST'}
       );
       console.log(res.data);
       setCoupenDiscount(res.data.discount);

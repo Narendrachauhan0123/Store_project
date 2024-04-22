@@ -12,21 +12,11 @@ export const metadata: Metadata = {
   description: "KGS STORE",
 };
 
-//  function getProfile() {
-//   return api.get<IProfile>("profile")
-// }
-
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // const token = await getTokenFromCookies()
-  // let profileData = null
-  // if (token) {
-  //   await api.authorize()
-  //   profileData = await  getProfile()
-  // }
 
   const auth = await getAuth();
 

@@ -29,12 +29,6 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
 
   const handleLoadProduct = async () => {
     try {
-      // const res = await api.post<ICategoryWiseProducts>(
-      //   `frontend/product/category-wise-products?category=${filter.category}`,
-      //   {
-      //     sort_by: filter.sortBy,
-      //   }
-      // );
       setIsLoading(true)
       const sortBy = SORT_BY.find((sort)=>sort.name === filter.sortBy)?.value
       console.log(sortBy)

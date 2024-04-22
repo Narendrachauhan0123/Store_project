@@ -7,6 +7,8 @@ import Empty from "components/Empty";
 import { useRouter } from "next/navigation";
 import api from "api/dynamic";
 import { IPlaceOrder } from "interfaces";
+import { privateApi } from "api/privateApi";
+import { body } from "api/request";
 
 
 const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
@@ -45,8 +47,7 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
         products: JSON.stringify(books),
       };
       console.log(data);
-      await api.authorize()
-      const response = await api.post<IPlaceOrder>("frontend/order", data);
+      const [response] = await privateApi<IPlaceOrder>("frontend/order", body(data), {method:'POST'});
 
       router.push(
         `https://store.khanglobalstudies.com/payment/${paymentMethod.slug}/pay/${response.data.id}`

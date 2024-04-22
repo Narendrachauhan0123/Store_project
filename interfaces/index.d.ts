@@ -98,9 +98,9 @@ export interface Address {
   longitude: any
 }
 
-// export interface IProfile {
-//   data: UpdateProfile
-// }
+export interface IProfile {
+  data: UpdateProfile
+}
 
 export interface UpdateProfile {
   id: number

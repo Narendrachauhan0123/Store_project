@@ -1,4 +1,5 @@
 import api from "api/dynamic"
+import { privateApi } from "api/privateApi"
 import AppCards from "components/home/appCards"
 import BookSections from "components/home/bookSections"
 import Carousel from "components/home/carousel"
@@ -7,16 +8,16 @@ import { ICategory, ProductCategory } from "interfaces"
 import Image from "next/image"
 
 async function getCategories() {
-  return await api.get<ICategory>("frontend/product-category", {next:{revalidate: 1800}})
+  return privateApi<ICategory>("frontend/product-category", {next:{revalidate: 1800}})
 }
 
 async function getCategoryProducts() {
-  return await api.get<ProductCategory>("frontend/product-category/product", {next:{revalidate: 1800}})
+  return privateApi<ProductCategory>("frontend/product-category/product", {next:{revalidate: 1800}})
 }
 
 export default async function Page() {
-  const categories = await getCategories()
-  const categoryProducts = await getCategoryProducts()
+  const [categories] = await getCategories()
+  const [categoryProducts] = await getCategoryProducts()
 
   const bannerImages = [
     { img: "images/navbar.png", link: "" },
@@ -31,17 +32,14 @@ export default async function Page() {
         <Carousel numberOfItems={1} numberItemScroll={1} leftArrow="white" rightArrow="white">
           {bannerImages.map((banner, index) => (
             <div className="w-full" key={index}>
-              <img className="w-full" src={banner.img} />
+              <Image src={banner.img} alt="banner-image" width={0} height={0} className="w-full"  />
             </div>
           ))}
         </Carousel>
       </div>
 
       <Categories categories={categories.data} />
-      {/* <div className="w-52 h-52 bg-red-200">
-      <Image src="/images/book-image.png" quality={100} alt="book" width={0} height={0} className="h-full w-full object-cover border-2 border-red-400"/>
-      </div> */}
-
+  
       <BookSections categoryProducts={categoryProducts} />
 
       <AppCards />

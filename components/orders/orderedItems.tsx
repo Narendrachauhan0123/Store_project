@@ -14,6 +14,8 @@ import React, { useState } from "react";
 import InTransit from "../icons/inTransit";
 import api from "api/dynamic";
 import { toast } from "react-toastify";
+import { privateApi } from "api/privateApi";
+import { body } from "api/request";
 
 interface IOrderData {
   orderData: GetOrder[] | undefined;
@@ -34,8 +36,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
           product_id: reviewId,
         };
         console.log(payload);
-        await api.authorize();
-        const res = await api.post(`frontend/product-review`, payload);
+        const [res] = await privateApi(`frontend/product-review`, body(payload), {method:'POST'});
         console.log(res);
         return res;
       } else {

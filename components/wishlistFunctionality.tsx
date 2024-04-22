@@ -8,6 +8,8 @@ import useWishlistStore from "store/wishlistStore"
 import api from "api/dynamic"
 import { toast } from "react-toastify"
 import useTokenStore from "store/token"
+import { privateApi } from "api/privateApi"
+import { body } from "api/request"
 
 interface IAddWishlist {
   product_id: number
@@ -36,12 +38,10 @@ const WishlistFunctionality = ({ product_id, apiData, reload, book }: IAddWishli
         const existingWishlistItem = apiData.find((wishlist: any) => wishlist.id === id)
         console.log(existingWishlistItem)
         if (existingWishlistItem) {
-          await api.authorize()
-          await api.post("frontend/wishlist/toggle", { product_id: id, toggle: false })
+          await privateApi("frontend/wishlist/toggle", body({ product_id: id, toggle: false }), {method:'POST'})
           toast.success("Book removed from wishlist")
         } else {
-          await api.authorize()
-          await api.post("frontend/wishlist/toggle", { product_id: id, toggle: true })
+          await privateApi("frontend/wishlist/toggle", body({ product_id: id, toggle: true }), {method:'POST'})
           toast.success("Book added to wishlist")
         }
         reload()

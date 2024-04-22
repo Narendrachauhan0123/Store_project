@@ -13,6 +13,8 @@ import { ILogin } from "interfaces";
 import { setAuth as setServerAuth } from "auth/server";
 import { AuthContext } from "auth/provider";
 import { useSearchParams } from 'next/navigation'
+import { privateApi } from "api/privateApi";
+import { body } from "api/request";
 
 
 export interface ILoginForm {
@@ -37,7 +39,7 @@ export default function LoginForm({ onSubmit }: any) {
   ) => {
     setIsLoading(true);
     try {
-      const res = await api.post<ILogin>("auth/login", formData);
+      const [res] = await privateApi<ILogin>("auth/login", body(formData), {method:'POST'});
       await setServerAuth({ user: res.user, token: res.token });
       setAuth({ user: res.user, token: res.token })
       toast.success("Logged In successfully!");
