@@ -24,6 +24,7 @@ type TProp = {
   styleClass?: string;
   unerlineImage?: boolean;
   headingStyle?: string;
+  children:any
 };
 
 const DataSectionCarousel = ({
@@ -33,7 +34,7 @@ const DataSectionCarousel = ({
   subHeading,
   slug = "/",
   styleClass = "w-full mt-7 ",
-  unerlineImage,
+  children,
   headingStyle,
 }: TProp) => {
   const swiperRef = useRef<SwiperClass | null>(null);
@@ -60,27 +61,28 @@ const DataSectionCarousel = ({
 
   return (
     <div className={styleClass}>
-      <div className=" mx-7 flex justify-between sm:mx-0 ">
-        <h1 className={`mt-5 md:mt-8 ${headingStyle}`}>
+      <div className=" flex justify-between items-center py-1 ">
+        <h1 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
           {heading}
-          {unerlineImage && <Image src="/images/underline.png" height={155} width={155} alt="banner-image" />}
         </h1>
-      </div>
-
-      <div className="mt-5 md:mt-8 flex ">
-        <div
-          className="mr-4 flex cursor-pointer  items-center "
-          onClick={goPrev}
-        >
-          <PrevArrow className="h-4 w-4 md:h-6 md:w-6" />
+        <div className="flex mr-2 justify-between items-center gap-1">
+          <div onClick={goPrev} >
+            <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+          </div>
+          <div onClick={goNext} >
+            <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+          </div>
         </div>
 
+      </div>
+
+      <div className="mt-5 md:mt-8 flex w-10/12 mx-auto">
         <Swiper
           onSwiper={(swiper: any) => (swiperRef.current = swiper)}
-          slidesPerView={2.5}
+          slidesPerView={2}
           breakpoints={{
             576: {
-              slidesPerView: 1.75,
+              slidesPerView: 2,
               spaceBetween: 10,
             },
             768: {
@@ -92,11 +94,11 @@ const DataSectionCarousel = ({
               spaceBetween: 30,
             },
             1200: {
-              slidesPerView: 3.5,
+              slidesPerView: 3,
               spaceBetween: 35,
             },
             1401: {
-              slidesPerView: 3.5,
+              slidesPerView: 3,
               spaceBetween: 40,
             },
             1601: {
@@ -104,19 +106,14 @@ const DataSectionCarousel = ({
               spaceBetween: 50,
             },
             1800: {
-              slidesPerView: 4.5,
+              slidesPerView: 4,
               spaceBetween: 50,
             },
           }}
           spaceBetween={10}
           freeMode={true}
-          pagination={{
-            clickable: true,
-            
-        
-          }}
           modules={[FreeMode, Pagination]}
-          className="mySwiper  w-full"
+          className="mySwiper w-full"
           style={{ paddingBottom: 25 }}
         >
           {bookData && (
@@ -125,7 +122,7 @@ const DataSectionCarousel = ({
                 <SwiperSlide>
                   <Link href={`/${book.slug}/product-detail?id=${book.id}`}>
                     <div>
-                      <CustomCard
+                      {/* <CustomCard
                         type="book"
                         subTitle={subHeading}
                         book={book}
@@ -134,7 +131,8 @@ const DataSectionCarousel = ({
                           className: "border  md:rounded-xl rounded-3xl ",
                         }}
                         className="box-shadow"
-                      />
+                      /> */}
+                      {children}
                     </div>
                   </Link>
                 </SwiperSlide>
@@ -142,15 +140,13 @@ const DataSectionCarousel = ({
             ))
           ) }
         </Swiper>
-        <div className="ml-4 flex cursor-pointer items-center" onClick={goNext}>
-          <NextArrow className="h-4 w-4 md:h-6 md:w-6" />
-        </div>
+       
       </div>
       <Link
         href={slug}
         className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
       >
-        View All <ViewArrow />{" "}
+        View All
       </Link>
     </div>
   );

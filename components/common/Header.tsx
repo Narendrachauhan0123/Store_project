@@ -23,19 +23,21 @@ import { AuthContext } from "auth/provider";
 import { privateApi } from "api/privateApi";
 import { getAuth } from "auth";
 import { toast } from "react-toastify";
+import Location from "../icons/location";
+import Offers from "../icons/offers";
 
 interface IHeaderProps {
   user: UpdateProfile | undefined;
 }
 
-export default function Header({  }: IHeaderProps) {
+export default function Header({}: IHeaderProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showMarquee, setShowMarquee] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   // const auth = useAuth()
-  const [auth,setAuth] = useContext(AuthContext);
+  const [auth, setAuth] = useContext(AuthContext);
   // console.log(auth?.token)
 
   // const { token, removeToken } = useTokenStore();
@@ -96,50 +98,46 @@ export default function Header({  }: IHeaderProps) {
   const handleLogout = async () => {
     try {
       if (auth?.token) {
-        toast.success("Please wait while Logging out",{delay:10});
+        toast.success("Please wait while Logging out", { delay: 10 });
         setDropdownOpen(false);
-        const res = await privateApi("auth/logout",{ method:'POST' })
-        localStorage.clear()
+        const res = await privateApi("auth/logout", { method: "POST" });
+        localStorage.clear();
         toast.success("Logged Out successfully!");
-        removeAuth()
-        setAuth(null)
-        router.refresh()
+        removeAuth();
+        setAuth(null);
+        router.refresh();
       }
     } catch (error) {
-
-      console.log("error",error);
+      console.log("error", error);
     }
   };
 
-
   // console.log({auth},"client component")
-  
+
   return (
     <>
-      <div className="grid-rows grid hidden sm:block">
-        {showMarquee && (
-          <div className="grid grid-cols-12 bg-[#EEEEEE] text-center">
-            <Marquee direction="left" className="col-span-11">
-              <div>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                Debitis illum voluptatem perferendis
-              </div>
-            </Marquee>
-            <div className="col-span-1 flex cursor-pointer items-center justify-end pr-4 font-bold">
-              <Cross
-                onClick={() => setShowMarquee(false)}
-                height={10}
-                width={10}
-              />
+      <div className=" bg-[#F5F5F5]  py-1">
+        <div className="w-10/12 mx-auto flex justify-between">
+          <div>
+            <p className="text-[#666666] ">Welcome to KGS Store</p>
+          </div>
+          <div className="flex  divide-[#D9D9D9]  divide-x-2">
+            <div className="flex items-center mr-4">
+              <Location />
+              <p className="text-[#666666] ml-2">Deliver to 423651</p>
+            </div>
+            <div className="flex items-center px-2">
+              <Offers />
+              <p className="text-[#666666] ml-2">All Offers</p>
             </div>
           </div>
-        )}
+        </div>
       </div>
 
-      <div className=" grid-rows grid">
-        <div className=" flex  items-center bg-white header-shadow md:h-28">
-          <div className="mx-3 lg:mx-auto grid w-full grid-cols-12  lg:w-10/12 ">
-            <div className="col-start-1 col-end-5 flex sm:col-start-1  sm:col-end-3">
+      <div className=" grid-rows grid border-[#C2C2C2] border-b-2">
+        <div className=" flex  items-center bg-white py-2.5">
+          <div className=" w-10/12 flex mx-auto justify-between">
+            <div className="">
               <div className="mr-2 flex items-center justify-items-end sm:hidden">
                 <div onClick={() => setMenuOpen(true)}>
                   <Hamburger />
@@ -242,36 +240,14 @@ export default function Header({  }: IHeaderProps) {
                 </div>
               </Link>
             </div>
+            <div className="flex items-center">
+              <SearchBar />
 
-            <SearchBar />
-
-            <div className=" col-start-10 col-end-13 ml-8 self-center  sm:col-start-8 sm:col-end-13 md:col-start-9 md:col-end-13 lg:col-start-9 lg:col-end-13 xl:col-start-10 xl:col-end-13">
-              <div className="flex justify-end  px-0 ">
+              <div className="mx-4">
                 <div className="flex items-center pr-3 sm:hidden">
                   <div>
                     <MobileSearch />
                   </div>
-                </div>
-
-                <div className="grid  items-center justify-items-center pr-3 md:pr-4 lg:pr-6">
-                  <Link href="/my-wishlist">
-                    <WishList />
-                  </Link>
-                  {/* <p className="header-text hidden text-[#616161] font-semibold lg:block">
-                    My Wishlist
-                  </p> */}
-                </div>
-
-                <div className=" pr-5 grid items-center justify-items-center">
-                  <Link href="/cart" className="relative ">
-                    <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-4  ">
-                      {books.length}
-                    </span>
-                    <Cart />
-                  </Link>
-                  {/* <p className="header-text hidden text-[#616161] font-semibold lg:block  ">
-                    My Cart
-                  </p> */}
                 </div>
 
                 {auth?.token ? (
@@ -280,7 +256,7 @@ export default function Header({  }: IHeaderProps) {
                       onClick={() => setDropdownOpen(!dropdownOpen)}
                       type="button"
                       ref={buttonRef}
-                      className="flex items-center rounded-lg  border border-[#DBDDFF] bg-white px-2 py-2"
+                      className="flex items-center rounded-lg  bg-[#F2F3FF] px-2.5 py-2.5"
                     >
                       <div className="mr-2 flex items-center">
                         <Profile />
@@ -295,13 +271,16 @@ export default function Header({  }: IHeaderProps) {
                     {dropdownOpen && (
                       <div
                         ref={dropdownRef}
-                        className="absolute w-44 divide-y divide-gray-100 rounded-lg bg-white shadow"
+                        className="z-40 absolute w-36 divide-y divide-gray-100 rounded-lg bg-white shadow"
                       >
                         <div className="py-2 text-sm">
                           <Link
                             href="/my-profile"
-                            onClick={() => {console.log("clicked");setDropdownOpen(false)}}
-                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
+                            onClick={() => {
+                              console.log("clicked");
+                              setDropdownOpen(false);
+                            }}
+                            className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
                           >
                             My Profile
                           </Link>
@@ -310,7 +289,7 @@ export default function Header({  }: IHeaderProps) {
                           <Link
                             href="/saved-addresses"
                             onClick={() => setDropdownOpen(false)}
-                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
+                            className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
                           >
                             Saved Address
                           </Link>
@@ -320,7 +299,7 @@ export default function Header({  }: IHeaderProps) {
                           <Link
                             href="/my-orders"
                             onClick={() => setDropdownOpen(false)}
-                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
+                            className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
                           >
                             My Orders
                           </Link>
@@ -329,7 +308,7 @@ export default function Header({  }: IHeaderProps) {
                           <Link
                             href="#"
                             onClick={handleLogout}
-                            className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
+                            className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
                           >
                             Logout
                           </Link>
@@ -348,6 +327,30 @@ export default function Header({  }: IHeaderProps) {
                     </Link>
                   </div>
                 )}
+              </div>
+
+              <div className="divide-x divide-[#D9D9D9] flex ml-3">
+                <div className="mr-4">
+                  <Link href="/my-wishlist" className="flex items-center">
+                    <WishList />
+                    <p className="ml-1 text-[#616161] text-base font-semibold ">
+                      My Wishlist
+                    </p>
+                  </Link>
+                </div>
+
+                <div className="pl-5">
+                  <Link href="/cart" className="relative flex items-center">
+                    <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-3 ">
+                      {books.length}
+                    </span>
+                    <Cart />
+
+                    <p className="ml-2 text-[#616161] font-semibold text-base  ">
+                      My Cart
+                    </p>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

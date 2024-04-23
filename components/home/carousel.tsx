@@ -114,7 +114,7 @@ export default function Carousel({
           backgroundColor: "#D9D9D9",
         }}
         className="mx-0 mt-3 w-2 h-2 rounded-3xl hover"
-      ></div>
+      />
     ),
     responsive: responsive,
   };
