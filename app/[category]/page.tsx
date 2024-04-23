@@ -1,4 +1,6 @@
 import api from "api/dynamic"
+import { privateApi } from "api/privateApi"
+import { body } from "api/request"
 import Breadcrumbs from "components/breadcrumb"
 import Category from "components/seeAll/category"
 import { ICategory, ICategoryWiseProducts, IWishlist } from "interfaces"
@@ -6,15 +8,12 @@ import { revalidateTag } from "next/cache"
 import { getTokenFromCookies } from "utils/helper"
 
 async function getCategoryProduct() {
-  return await api.get<ICategory>("frontend/product-category", {next:{revalidate:1800}})
+  return privateApi<ICategory>("frontend/product-category", {next:{revalidate:1800}})
 }
 
-async function getWishlistData(token: string | undefined) {
-  if (!token) {
-    return null; 
-  }
-  await api.authorize()
-  return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
+async function getWishlistData() {
+ 
+  return privateApi<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
 }
 
 
@@ -27,19 +26,19 @@ export default async function Page({
 }) {
   console.log(params.category)
 
-  const token = await getTokenFromCookies()
-  const categoryProduct = await getCategoryProduct()
-  const wishlistData = await getWishlistData(token)
+  const [categoryProduct] = await getCategoryProduct()
+  const [wishlistData] = await getWishlistData()
 
 
   const handleProductByCategory = async(category:string, sort_by:string)=> {
     "use server"
     console.log(sort_by)
+     
     try {
-      const res =await api.post<ICategoryWiseProducts>(`frontend/product/category-wise-products?category=${category}`,
-      {
+      const res =await privateApi<ICategoryWiseProducts>(`frontend/product/category-wise-products?category=${category}`,
+      body({
         sort_by: sort_by,
-      })
+      }), {method:'POST'})
       console.log({res})
       return res
     } catch (error) {

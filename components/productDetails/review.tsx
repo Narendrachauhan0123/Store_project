@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Star from "../icons/star";
 import CustomCard from "components/CustomCard";
-import { RATING, REVIEWS } from "utils/constant";
+import { RATING } from "utils/constant";
 import { PopularProduct, Review as Reviews } from "interfaces";
 
 type TReview = {
@@ -11,7 +11,8 @@ type TReview = {
 const Review = (data: TReview) => {
   const [viewAllReviews, setViewAllReviews] = useState(false);
   const [userReviews, setUserReviews] = useState<Reviews[]>([])
-  console.log(data.data.reviews.map((review) => review))
+
+  console.log(data, "data")
 
   useEffect(() => {
     setUserReviews(data.data.reviews)
@@ -23,7 +24,7 @@ const Review = (data: TReview) => {
           <h2 className="text-3xl font-semibold">Reviews</h2>
           <div className="w-full ">
             <div className="mt-7 block">
-              {userReviews.map((review, index) => {
+              {userReviews.slice().reverse().map((review, index) => {
                 return (
                   <div key={index} className=" w-full">
                     <CustomCard
@@ -97,7 +98,7 @@ const Review = (data: TReview) => {
               </div>
             </div>
             <div className="grid w-full grid-rows-2 gap-2 mt-5 xl:mt-8 2xl:mt-5">
-              {userReviews.slice(0, 2).map((review, index) => {
+              {userReviews.slice(-2).reverse().map((review, index) => {
                 return (
                   <div key={index} >
                     <CustomCard

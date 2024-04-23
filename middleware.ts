@@ -9,9 +9,8 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(new URL('/login?redirect='+request.nextUrl.pathname.replace('/',''), request.url))
     }
     return NextResponse.next()
-//   return NextResponse.redirect(new URL('/home', request.url))
 }
  
 export const config = {
-  matcher: '/my-wishlist',
+  matcher: ['/my-wishlist', '/my-orders', '/my-profile', '/saved-addresses'],
 }

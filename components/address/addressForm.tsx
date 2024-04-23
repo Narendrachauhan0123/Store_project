@@ -56,7 +56,7 @@ const AddressForm = ({
   const [filterCity, setFilterCity] = useState<number | null>(null);
   const [cities, setCities] = useState<City[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [defCity, setDefCity] = useState<Number>();
+  // const [defCity, setDefCity] = useState<Number>();
 
   const handleCityChange = (event: any) => {
     const selectedCityId = parseInt(event.target.value);
@@ -68,9 +68,9 @@ const AddressForm = ({
   };
 
   useEffect(() => {
-    setDefCity(
-      cities.length && cities?.find((city) => city.name === data?.city)?.id
-    );
+    // setDefCity(
+    //   cities.length && cities?.find((city) => city.name === data?.city)?.id
+    // );
     const selectedCityId = STATES.find(
       (state) => state.name === data?.state
     )?.id;
@@ -82,7 +82,7 @@ const AddressForm = ({
   }, [data?.state, cities]);
 
   const formRef = useRef<HTMLFormElement>(null);
-  console.log({ defCity });
+  // console.log({ defCity });
 
 
   const handleSubmitForm: SubmitHandler<SaveAddress> = async (
@@ -117,7 +117,7 @@ const AddressForm = ({
   };
 
   const selectedCities = cities.find((city) => city.name === data?.city);
-  console.log(data);
+  // console.log(data);
   // console.log(cities);
   // console.log(data?.city);
   // console.log(cities.find((city) => city.name === data?.city)?.id);
@@ -257,10 +257,10 @@ const AddressForm = ({
                     placeholder="Town/City"
                     type="text"
                     defaultValue={
-                      defCity
-                      // defaultValue &&
-                      // cities.length &&
-                      // cities.find((city) => city.name == data?.city)?.id
+                      // defCity
+                      defaultValue &&
+                      cities.length &&
+                      cities.find((city) => city.name == data?.city)?.id
                     }
                     dropdownInput={cities}
                     dropdownPlaceholder="Select City"

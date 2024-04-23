@@ -1,4 +1,8 @@
 import api from "api/dynamic"
+import { privateApi } from "api/privateApi"
+import { body } from "api/request"
+import { getAuth } from "auth"
+import { useAuth, useToken } from "auth/useAuth"
 import Breadcrumbs from "components/breadcrumb"
 import DataSectionCarousel from "components/home/dataSectionCarousel"
 import BookDetails from "components/productDetails/bookDetails"
@@ -8,22 +12,17 @@ import { ISubmitReview } from "components/productDetails/submitReview"
 import { IPopularProducts, IProductDetail, IWishlist } from "interfaces"
 import { revalidateTag } from "next/cache"
 import { redirect } from "next/navigation"
-import { getTokenFromCookies } from "utils/helper"
 
 async function getPopularProducts() {
-  return await api.get<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
+  return privateApi<IPopularProducts>("frontend/product/popular-products", {next:{revalidate:1800}})
 }
 
 async function getProductDetail(category: string) {
-  return await api.get<IProductDetail>(`frontend/product/show/${category}`, {next:{revalidate:1800, tags:['product-detail']}})
+  return privateApi<IProductDetail>(`frontend/product/show/${category}`, {next:{revalidate:1800, tags:['product-detail']}})
 }
 
-async function getWishlistData(token: string | undefined) {
-  if (!token) {
-    return null; 
-  }
-  await api.authorize()
-  return await api.get<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
+async function getWishlistData() {
+  return privateApi<IWishlist>("frontend/product/wishlist-products", {cache:'no-store'})
 }
 
 export default async function Page({
@@ -35,12 +34,13 @@ export default async function Page({
 }) {
   console.log(params.category)
   
-  const token = await getTokenFromCookies()
-  const popularProducts = await getPopularProducts()
-  const productDetail = await getProductDetail(params.category)
-  const wishlistData = await getWishlistData(token)
-
-console.log(productDetail)
+  const [popularProducts] = await getPopularProducts()
+  const [productDetail] = await getProductDetail(params.category)
+  const [wishlistData] = await getWishlistData()
+  const auth = await getAuth()
+  console.log(auth?.token, "auth")
+ 
+// console.log(productDetail)
   const submitReview = async (form: ISubmitReview) => {
     "use server"
 
@@ -51,21 +51,23 @@ console.log(productDetail)
     try {
       const payload = { star: star, review: review, product_id: productDetail.data.id }
       console.log(payload)
-      if(token){
-        await api.authorize()
-        const res = await api.post(`frontend/product-review`, payload)
-        revalidateTag('product-detail')
-        return res
+      
+      if(auth?.token){
+        if(form.policy == true){
+          const res = await privateApi(`frontend/product-review`,body(payload), {method:'POST'})
+          revalidateTag('product-detail')
+          return res
+        }else{
+          alert("Checkbox should be Ticked !")
+        }
       }else{
         redirect("/login")
       }
-      // console.log(res)
     } catch (error) {
       console.log(error)
     }
 
   }
-
 
   return (
     <>

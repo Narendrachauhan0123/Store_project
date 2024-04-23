@@ -36,6 +36,7 @@ export default function Header({  }: IHeaderProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   // const auth = useAuth()
   const [auth,setAuth] = useContext(AuthContext);
+  // console.log(auth?.token)
 
   // const { token, removeToken } = useTokenStore();
 
@@ -97,7 +98,7 @@ export default function Header({  }: IHeaderProps) {
       if (auth?.token) {
         toast.success("Please wait while Logging out",{delay:10});
         setDropdownOpen(false);
-        const res = await privateApi("/auth/logout",{ method:'POST' })
+        const res = await privateApi("auth/logout",{ method:'POST' })
         localStorage.clear()
         toast.success("Logged Out successfully!");
         removeAuth()
@@ -299,7 +300,7 @@ export default function Header({  }: IHeaderProps) {
                         <div className="py-2 text-sm">
                           <Link
                             href="/my-profile"
-                            onClick={() => setDropdownOpen(false)}
+                            onClick={() => {console.log("clicked");setDropdownOpen(false)}}
                             className="block px-4 py-2 hover:bg-[#E7EBFC] hover:mx-3 hover:rounded-lg"
                           >
                             My Profile

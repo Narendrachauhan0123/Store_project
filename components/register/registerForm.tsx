@@ -10,6 +10,8 @@ import { VALIDATOR } from "utils/constant"
 import {  toast } from "react-toastify";
 import { IRegister } from "interfaces"
 import api from "api/dynamic"
+import { privateApi } from "api/privateApi"
+import { body } from "api/request"
 
 export interface IRegisterForm {
   name: string
@@ -36,7 +38,7 @@ const [isLoading , setIsLoading] = useState(false)
     try {
       // console.log(formData)
       const payload = {...formData, country_code:"+91"}
-      const res = await api.post<IRegister>("auth/signup/register", payload);
+      const [res] = await privateApi<IRegister>("auth/signup/register", body(payload), {method:'POST'});
       console.log(res?.message)
       if (res?.status==true) {
         toast.success("Registered successfully!");

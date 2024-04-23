@@ -15,4 +15,4 @@ export async function authenticatedRequest() {
   };
 }
 
-export const privateApi = createRequest("https://store.khanglobalstudies.com/api", authenticatedRequest);
+export const privateApi = createRequest("https://store.khanglobalstudies.com/api/", authenticatedRequest);

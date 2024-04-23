@@ -1,25 +1,20 @@
 import api from "api/dynamic"
+import { privateApi } from "api/privateApi"
+import { body } from "api/request"
 import AddAddress from "components/address/addAddress"
 import { SaveAddress } from "components/address/addressForm"
 import AddressList from "components/address/addressList"
 import Breadcrumbs from "components/breadcrumb"
 import { IAddress } from "interfaces"
 import { revalidateTag } from "next/cache"
-import { redirect } from "next/navigation"
 import { CITIES, STATES } from "utils/constant"
 
 async function getAddress() {
-  try {
-    await api.authorize()
-    return await api.get<IAddress>("frontend/address", {next:{tags:['saved-address']}})
-  } catch (error) {
-    redirect("/login")
-  }
- 
+  return privateApi<IAddress>("frontend/address", {next:{tags:['saved-address']}})
 }
 
 export default async function Page() {
-  const address = await getAddress()
+  const [address] = await getAddress()
 
   // console.log(address)
 
@@ -42,8 +37,7 @@ export default async function Page() {
   
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
-      await api.authorize()
-      const res = await api.post<IAddress>("frontend/address", payload)
+      const [res] = await privateApi<IAddress>("frontend/address", body(payload), {method:'POST'})
       // console.log(res)
       revalidateTag('saved-address')
       return res.data
@@ -73,8 +67,7 @@ export default async function Page() {
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
       // console.log(payload)
-      await api.authorize()
-      const res = await api.put(`frontend/address/${id}`, payload)
+      const [res] = await privateApi(`frontend/address/${id}`, body(payload), {method:'PUT'})
       // console.log(res)
       revalidateTag('saved-address')
       return res
@@ -87,8 +80,7 @@ export default async function Page() {
   const onDelete = async(id:number) => {
     "use server"
     try {
-      await api.authorize()
-      const res = api.delete(`frontend/address/${id}`)
+      const [res] = await privateApi(`frontend/address/${id}`, {method:'DELETE'})
       revalidateTag('saved-address')
       return res
     } catch (error) {

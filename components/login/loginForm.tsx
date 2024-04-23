@@ -13,6 +13,10 @@ import { ILogin } from "interfaces";
 import { setAuth as setServerAuth } from "auth/server";
 import { AuthContext } from "auth/provider";
 import { useSearchParams } from 'next/navigation'
+import { privateApi } from "api/privateApi";
+import { body } from "api/request";
+
+
 
 export interface ILoginForm {
   email: string;
@@ -36,8 +40,8 @@ export default function LoginForm({ onSubmit }: any) {
   ) => {
     setIsLoading(true);
     try {
-      const res = await api.post<ILogin>("auth/login", formData);
-      setServerAuth({ user: res.user, token: res.token });
+      const [res] = await privateApi<ILogin>("auth/login", body(formData), {method:'POST'});
+      await setServerAuth({ user: res.user, token: res.token });
       setAuth({ user: res.user, token: res.token })
       toast.success("Logged In successfully!");
       const redirectTo = params.get('redirect')||""
@@ -57,6 +61,7 @@ export default function LoginForm({ onSubmit }: any) {
     <div className=" flex items-center justify-center">
       <div className="mt-4 flex w-full lg:w-11/12 xl:w-9/12  items-center justify-center rounded-2xl shadow-xl">
         <div className="hidden md:block md:w-1/2">
+          {/* <Image src="/images/login.png" alt="login image" /> */}
           <img src="/images/login.png" alt="login image" />
         </div>
 

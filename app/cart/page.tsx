@@ -1,19 +1,19 @@
-import api from "api/dynamic"
+import { privateApi } from "api/privateApi"
+import { body } from "api/request"
 import { SaveAddress } from "components/address/addressForm"
 import Breadcrumbs from "components/breadcrumb"
 import CartTabs from "components/cart/cartTabs"
 import { IAddress, ICoupen, IPopularProducts } from "interfaces"
 import { revalidateTag } from "next/cache"
-import { redirect } from "next/navigation"
 import { CITIES, STATES } from "utils/constant"
 
 async function getPopularProducts() {
-  return await api.get<IPopularProducts>("frontend/product/popular-products", { next: { revalidate: 1800 } })
+  return privateApi<IPopularProducts>("frontend/product/popular-products", { next: { revalidate: 1800 } })
 }
 
 async function getCoupen() {
   try {
-    return await api.get<ICoupen>("frontend/coupon", { next: { revalidate: 1800 } })
+    return privateApi<ICoupen>("frontend/coupon", { next: { revalidate: 1800 } })
   } catch (error:any) {
     return null
   }
@@ -21,8 +21,7 @@ async function getCoupen() {
 
 async function getPaymentOption() {
   try {
-    await api.authorize()
-    return await api.get("frontend/payment-gateway?status=5", { next: { revalidate: 1800 } })
+    return privateApi("frontend/payment-gateway?status=5", { next: { revalidate: 1800 } })
   } catch (error:any) {
     return null
   }
@@ -31,8 +30,7 @@ async function getPaymentOption() {
 async function getAddress() {
 
   try {
-    await api.authorize()
-    return await api.get<IAddress>("frontend/address", { next: { tags: ['saved-address'] } })
+    return privateApi<IAddress>("frontend/address", { next: { tags: ['saved-address'] } })
   } catch (error:any) {
     return null
   }
@@ -40,7 +38,7 @@ async function getAddress() {
 }
 
 export default async function Page() {
-  const popularProducts = await getPopularProducts()
+  const [popularProducts] = await getPopularProducts()
   const coupenData = await getCoupen()
   const paymentOption = await getPaymentOption()
   const address = await getAddress()
@@ -66,8 +64,7 @@ export default async function Page() {
   
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
-      await api.authorize()
-      const res = await api.post<IAddress>("frontend/address", payload)
+      const [res] = await privateApi<IAddress>("frontend/address", body(payload), {method:'POST'})
       // console.log(res)
       revalidateTag('saved-address')
       return res.data
@@ -96,8 +93,7 @@ export default async function Page() {
     try {
       const payload = { ...data, country_code: "+91", city: city?.name, state: state?.name }
       // console.log(payload)
-      await api.authorize()
-      const res = await api.put(`frontend/address/${id}`, payload)
+      const [res] = await privateApi(`frontend/address/${id}`, body(payload), {method:'POST'})
       console.log(res)
       revalidateTag('saved-address')
       return res
@@ -114,7 +110,7 @@ export default async function Page() {
       <div>
         <CartTabs
           onSubmit={onSubmit}
-          addressData={address?address.data:[]}
+          addressData={address?address[0].data:[]}
           onEdit={onEdit}
           popularProducts={popularProducts.data}
           coupenData={coupenData}

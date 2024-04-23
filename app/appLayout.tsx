@@ -10,7 +10,6 @@ import api from "api/dynamic"
 import useTokenStore from "store/token"
 import Footer from "components/common/Footer"
 import Header from "components/common/Header"
-// import { IProfile } from "interfaces"
 import nProgress from "nprogress"
 import "styles/.nProgress.css";
 import { IUser } from "auth/provider"

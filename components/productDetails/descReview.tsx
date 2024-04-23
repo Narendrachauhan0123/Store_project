@@ -19,6 +19,8 @@ const DescReview = ({ data, submit }: TDescReview) => {
   };
 
   console.log(data.reviews.length)
+  
+  
 
   return (
     <div className="mt-15 ">
