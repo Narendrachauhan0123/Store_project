@@ -4,7 +4,7 @@ import GlobalSection from "components/globalSection";
 import AppCards from "components/home/appCards";
 import BookSections from "components/home/bookSections";
 import Carousel from "components/home/carousel";
-import Categories from "components/home/categories";
+import CategoriesSection from "components/home/categories";
 import { ICategory, ProductCategory } from "interfaces";
 import Image from "next/image";
 
@@ -20,9 +20,15 @@ async function getCategoryProducts() {
   });
 }
 
+// async function getWishlistData() {
+//   return privateApi('frontend/product/wishlist-products',{cache:'no-store'})
+// }
+
 export default async function Page() {
   const [categories] = await getCategories();
   const [categoryProducts] = await getCategoryProducts();
+  // console.log(categoryProducts)
+  // const [wishlistData] = await getWishlistData();
 
   const bannerImages = [
     { img: "images/navbar.png", link: "" },
@@ -55,7 +61,7 @@ export default async function Page() {
       </div>
 
       <GlobalSection>
-        <Categories categories={categories.data} />
+        <CategoriesSection categories={categories.data} />
       </GlobalSection>
 
       <GlobalSection className="mt-20">

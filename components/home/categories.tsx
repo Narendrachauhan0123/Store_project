@@ -8,7 +8,7 @@ import { CATEGORY_RESPONSIVE_CAROUSEL } from "utils/constant";
 import Carousel from "./carousel";
 import GlobalCarousel from "components/globalCarousel";
 
-export default function Categories({ categories }: any) {
+export default function CategoriesSection({ categories }: any) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -17,10 +17,7 @@ export default function Categories({ categories }: any) {
 
   return (
     <>
-      <Empty
-        isEmpty={!categories?.length}
-        EmptyComponent={<img src="images/no-data.png" className="h-96 w-96" />}
-      >
+    
         <div className="flex justify-center ">
           {/* <Carousel
               numberOfItems={6}
@@ -45,7 +42,7 @@ export default function Categories({ categories }: any) {
               ))}
             </Carousel> */}
 
-          <GlobalCarousel
+          {/* <GlobalCarousel
             numberOfItems={6}
             numberItemScroll={6}
             
@@ -64,9 +61,9 @@ export default function Categories({ categories }: any) {
                 />
               </Link>
             ))}
-          </GlobalCarousel>
+          </GlobalCarousel> */}
         </div>
-      </Empty>
+      
     </>
   );
 }

@@ -4,7 +4,7 @@ import Cross from "../icons/cross";
 import Profile from "../icons/profile";
 import DownIcon from "../icons/downIcon";
 import Hamburger from "../icons/hamburger";
-import WishList from "../icons/wishlistIcon";
+import WishList from "../icons/wishlist/wishlistIcon";
 import LoginProfileIcon from "../icons/loginProfileIcon";
 import MobileSearch from "../icons/mobileSearch";
 import Cart from "../icons/cart";

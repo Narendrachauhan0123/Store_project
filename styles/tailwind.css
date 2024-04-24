@@ -6,25 +6,28 @@
 
 @layer base {
   html {
-    font-family: "Urbanist"!important;
+    font-family: "Urbanist" !important;
   }
 }
 
-.review-font{
-  font-family:"Manrope" !important;
+
+.review-font {
+  font-family: "Manrope" !important;
 }
 
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
+
 input[type="number"] {
-    -moz-appearance: textfield;
+  -moz-appearance: textfield;
 }
 
 @layer components {
-  .mySwiper > .swiper-pagination,
+
+  .mySwiper>.swiper-pagination,
   .swiper-pagination-clickable,
   .swiper-pagination-horizontal {
     margin-bottom: -14px !important;
@@ -32,9 +35,9 @@ input[type="number"] {
     /* position: relative; */
     /* z-index: auto; */
   }
-  
 
-  .cart-inline > svg {
+
+  .cart-inline>svg {
     display: inline;
     margin-right: 5px;
   }
@@ -44,6 +47,7 @@ input[type="number"] {
       width: 45%;
     }
   }
+
   @media only screen and (min-width: 500px) and (max-width: 640px) {
     .cart-button {
       width: 40%;
@@ -68,6 +72,7 @@ input[type="number"] {
     font-weight: 700;
     font-size: 18px;
   }
+
   @media only screen and (max-width: 500px) {
     .tab.active {
       font-size: 15px;
@@ -86,6 +91,7 @@ input[type="number"] {
       font-size: 10px;
     }
   }
+
   @media only screen and (min-width: 1450px) {
     .header-text {
       font-size: 12px;
@@ -100,52 +106,59 @@ input[type="number"] {
     .discount-text {
       font-size: 9px;
     }
-    .category-text{
+
+    .category-text {
       font-size: 9px;
     }
-  
+
   }
 
   @media only screen and (min-width: 576px) and (max-width: 992px) {
     .smaller-text {
       font-size: 13px;
     }
-    .category-text{
+
+    .category-text {
       font-size: 12px;
     }
-  
+
   }
+
   @media only screen and (min-width: 992px) and (max-width: 1024px) {
     .smaller-text {
       font-size: 14px;
     }
-    .category-text{
+
+    .category-text {
       font-size: 13px;
     }
-  
+
   }
 
   @media only screen and (min-width: 1024px) and (max-width: 1200px) {
     .smaller-text {
       font-size: 16px;
     }
-    .category-text{
+
+    .category-text {
       font-size: 12px;
     }
-  
+
   }
+
   @media only screen and (min-width: 1200px) {
     .smaller-text {
       font-size: 16px;
     }
-    .category-text{
+
+    .category-text {
       font-size: 14px;
     }
-  
+
   }
 
 
-  .category-swiper > .swiper-wrapper {
+  .category-swiper>.swiper-wrapper {
     justify-content: center;
   }
 
@@ -154,6 +167,7 @@ input[type="number"] {
       opacity: 0;
       transform: translateY(-50%);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -168,7 +182,7 @@ input[type="number"] {
     text-overflow: ellipsis;
   }
 
-  .order-book-name{
+  .order-book-name {
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -195,7 +209,7 @@ input[type="number"] {
   width: 28px !important;
 }
 
-div > .slick-dots{
+div>.slick-dots {
   position: absolute;
   margin-bottom: 50px;
 }
@@ -236,6 +250,7 @@ div > .slick-dots{
     width: 49%;
   }
 }
+
 @media only screen and (max-width: 639px) {
   .user-name-field {
     width: 100%;
@@ -269,11 +284,11 @@ div > .slick-dots{
   overflow: auto;
 }
 
-.multi-image-width{
+.multi-image-width {
   width: 96%;
 }
 
-.book-detail-height{
+.book-detail-height {
   max-height: 10% !important;
 }
 
@@ -282,24 +297,38 @@ div > .slick-dots{
   box-shadow: 0px 5px 14px 0px rgba(8, 15, 52, 0.02);
 }
 
-.header-shadow{
-  box-shadow:  0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+.header-shadow {
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
-.product-detail-shadow{
+.product-detail-shadow {
   box-shadow: 0px 5px 14px 0px rgba(8, 15, 52, 0.04);
 }
 
-.cart-shadow{
+.cart-shadow {
   box-shadow: 0px 5px 14px 0px rgba(8, 15, 52, 0.04);
 }
 
-.cart-tabs-shadow{
+.cart-tabs-shadow {
   box-shadow: 0px 2px 2px 0px rgba(112, 110, 107, 0.30);
 }
 
-.svgArrowColor:hover > path{
+.svgArrowColor:hover>path {
   fill: white !important;
+}
+
+.card-onhover {
+  &:hover{
+    h3 , p{
+      color: black;
+    }
+   .saveprice-onhover{
+    color: #249B3E;
+   }
+   .viewdetail-button, .card-functions{
+    display: flex;
+   }
+  }
 }
 
 /* box-shadow: 0px 46px 18px rgba(0, 0, 0, 0.01), 0px 26px 16px rgba(0, 0, 0, 0.05), 0px 12px 12px rgba(0, 0, 0, 0.09), 0px 3px 6px rgba(0, 0, 0, 0.1); */

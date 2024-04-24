@@ -4,6 +4,7 @@ import BookCard from "components/cards/bookCard";
 import DataSectionCarousel from "./dataSectionCarousel";
 
 export default function BookSections({ categoryProducts }: any) {
+  console.log(categoryProducts);
   return (
     <>
       <div>
@@ -21,12 +22,15 @@ export default function BookSections({ categoryProducts }: any) {
                   subHeading={section.name}
                   bookData={section.products}
                 >
-                  <BookCard
-                    bookSubtitle="UPSC"
-                    bookTitle="UPSC"
-                    mrp_price="66"
-                    selling_price="67"
-                  />
+                  {(book) => (
+                    <BookCard
+                      bookSubtitle={section.name}
+                      bookTitle={book.name}
+                      mrp_price={book.mrp_price}
+                      selling_price={book.selling_price}
+                      data={book}
+                    />
+                  )}
                 </DataSectionCarousel>
               );
             })}

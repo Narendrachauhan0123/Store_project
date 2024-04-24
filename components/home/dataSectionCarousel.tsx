@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { ReactNode, useRef } from "react";
 import ViewArrow from "components/icons/viewArrow";
 import PrevArrow from "components/icons/navigation-arrow/prevArrow";
 import NextArrow from "components/icons/navigation-arrow/nextArrow";
@@ -24,19 +24,20 @@ type TProp = {
   styleClass?: string;
   unerlineImage?: boolean;
   headingStyle?: string;
-  children:any
+  children: (book: any) => React.ReactNode;
+
 };
 
-const DataSectionCarousel = ({
+const DataSectionCarousel: React.FC<TProp>  = ({
   id,
   bookData,
   heading,
   subHeading,
   slug = "/",
   styleClass = "w-full mt-7 ",
-  children,
   headingStyle,
-}: TProp) => {
+  children
+}) => {
   const swiperRef = useRef<SwiperClass | null>(null);
 
   const goNext = () => {
@@ -65,15 +66,14 @@ const DataSectionCarousel = ({
         <h1 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
           {heading}
         </h1>
-        <div className="flex mr-2 justify-between items-center gap-1">
-          <div onClick={goPrev} >
+        <div className="flex mr-2 justify-between items-center gap-4">
+          <div onClick={goPrev} className="cursor-pointer">
             <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
           </div>
-          <div onClick={goNext} >
+          <div onClick={goNext} className="cursor-pointer">
             <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
           </div>
         </div>
-
       </div>
 
       <div className="mt-5 md:mt-8 flex w-10/12 mx-auto">
@@ -116,31 +116,18 @@ const DataSectionCarousel = ({
           className="mySwiper w-full"
           style={{ paddingBottom: 25 }}
         >
-          {bookData && (
+          {bookData &&
             bookData?.map((book) => (
               <div key={book.id}>
                 <SwiperSlide>
                   <Link href={`/${book.slug}/product-detail?id=${book.id}`}>
-                    <div>
-                      {/* <CustomCard
-                        type="book"
-                        subTitle={subHeading}
-                        book={book}
-                        backgroundColor="bg-white"
-                        borderStyles={{
-                          className: "border  md:rounded-xl rounded-3xl ",
-                        }}
-                        className="box-shadow"
-                      /> */}
-                      {children}
-                    </div>
+                  <div>{children(book)}</div>
+
                   </Link>
                 </SwiperSlide>
               </div>
-            ))
-          ) }
+            ))}
         </Swiper>
-       
       </div>
       <Link
         href={slug}
