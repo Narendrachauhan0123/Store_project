@@ -1,0 +1,39 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import AddressForm from "./addressForm";
+
+export interface SaveAddress {
+  full_name: string;
+  phone: number;
+  email: string;
+  address: string;
+  city: string;
+  state: string;
+  zip_code: string;
+  country: string;
+  country_code: number;
+}
+
+export default function AddAddress({ onSubmit, isCross, onClick }: any) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    reset,
+  } = useForm<SaveAddress>();
+
+  return (
+    <AddressForm
+      errors={errors}
+      handleSubmit={handleSubmit}
+      register={register}
+      reset={reset}
+      title="Add Delivery Address"
+      submit={onSubmit}
+      isCross={isCross}
+      onClick={onClick}
+    />
+  );
+}
