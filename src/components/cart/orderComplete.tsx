@@ -1,6 +1,6 @@
 import React from "react";
-import CompletedIcon from "../../../public/icons/completed";
-import Button from "src/components/customButton";
+import { CompletedIcon } from "@Icons/index";
+import Button from "@components/customButton";
 
 const OrderComplete = () => {
   const toggleToHomePage = () => {

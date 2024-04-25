@@ -1,4 +1,3 @@
-import api from "@api/dynamic";
 import { privateApi } from "@api/privateApi";
 import GlobalSection from "@components/globalSection";
 import AppCards from "@components/home/appCards";

@@ -1,8 +1,8 @@
 "use client";
 
+import Search from "@Icons/search";
 import api from "@api/dynamic";
 import { privateApi } from "@api/privateApi";
-import Search from "public/icons/search";
 import { ISearch } from "@interfaces/index";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
@@ -29,7 +29,7 @@ const SearchBar = () => {
   const handleSearch = async (e: any) => {
     try {
       const [res] = await privateApi<ISearch>(
-        `frontend/product?name=${e.target.value}`,
+        `frontend/product?name=${e.target.value}`
       );
       // console.log("Search Results:", res.data)
 

@@ -1,7 +1,5 @@
 import CustomCard from "@components/CustomCard";
-import { Android, Apple } from "public/icons";
-import RightArrow from "public/icons/navigation-arrow/rightArrow";
-import SubscribeTick from "public/icons/subscribeTick";
+import { Android, Apple, RightArrow, SubscribeTick } from "public/icons";
 
 export default function AppCards() {
   return (

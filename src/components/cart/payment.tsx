@@ -5,7 +5,6 @@ import useOrderStore from "@store/order";
 import useCartStore from "@store/bookStore";
 import Empty from "@components/Empty";
 import { useRouter } from "next/navigation";
-import api from "@api/dynamic";
 import { IPlaceOrder } from "@interfaces/index";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";

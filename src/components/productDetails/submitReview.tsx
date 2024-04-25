@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Cross from "public/icons/cross";
+import { Cross } from "@Icons/index";
 import { SubmitHandler, useForm } from "react-hook-form";
 import Button from "@components/customButton";
 import { useRouter } from "next/navigation";
@@ -44,7 +44,7 @@ const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
   } = useForm<ISubmitReview>();
 
   const submit: SubmitHandler<ISubmitReview> = async (
-    formData: ISubmitReview,
+    formData: ISubmitReview
   ) => {
     try {
       if (token) {

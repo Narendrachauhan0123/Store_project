@@ -1,4 +1,3 @@
-import api from "@api/dynamic";
 import { privateApi } from "@api/privateApi";
 import Breadcrumbs from "@components/breadcrumb";
 import OrderedItems from "@components/orders/orderedItems";

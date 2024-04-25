@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import DownIcon from "../../public/icons/downIcon";
+import {DownIcon} from "@Icons/index";
 
 interface IDropdown {
   title: any;

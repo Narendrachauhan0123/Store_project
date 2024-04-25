@@ -2,9 +2,9 @@
 
 import { PopularProduct } from "@interfaces/index";
 import React, { useState } from "react";
-import ProductDesc from "./productDesc";
-import Review from "./review";
-import SubmitReview from "./submitReview";
+import ProductDesc from "@components/productDetails/productDesc";
+import Review from "@components/productDetails/review";
+import SubmitReview from "@components/productDetails/submitReview";
 
 type TDescReview = {
   data: PopularProduct;

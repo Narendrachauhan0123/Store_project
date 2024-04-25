@@ -1,13 +1,6 @@
 "use client";
 import React, { useContext, useEffect, useRef, useState } from "react";
-import Cross from "../../../public/icons/cross";
-import Profile from "../../../public/icons/profile";
-import DownIcon from "../../../public/icons/downIcon";
-import Hamburger from "../../../public/icons/hamburger";
-import WishList from "../../../public/icons/wishlist/wishlistIcon";
-import LoginProfileIcon from "../../../public/icons/loginProfileIcon";
-import MobileSearch from "../../../public/icons/mobileSearch";
-import Cart from "../../../public/icons/cart";
+
 import Marquee from "react-fast-marquee";
 import Link from "next/link";
 import useCartStore from "@store/bookStore";
@@ -23,8 +16,18 @@ import { AuthContext } from "@auth/provider";
 import { privateApi } from "@api/privateApi";
 import { getAuth } from "@auth/index";
 import { toast } from "react-toastify";
-import Location from "../../../public/icons/location";
-import Offers from "../../../public/icons/offers";
+import {
+  Cart,
+  Cross,
+  DownIcon,
+  Hamburger,
+  Location,
+  LoginProfileIcon,
+  MobileSearch,
+  Offers,
+  Profile,
+  WishList,
+} from "@Icons/index";
 
 interface IHeaderProps {
   user: UpdateProfile | undefined;

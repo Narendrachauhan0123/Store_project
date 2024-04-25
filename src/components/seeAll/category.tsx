@@ -1,6 +1,6 @@
 "use client";
 import CustomCard from "@components/CustomCard";
-import { CategoryWiseProducts, ICategoryWiseProducts } from "@interfaces/index";
+import { CategoryWiseProducts } from "@interfaces/index";
 import React, { useEffect, useState } from "react";
 import Empty from "@components/Empty";
 import { LANGUAGE, SORT_BY } from "@utils/constant";

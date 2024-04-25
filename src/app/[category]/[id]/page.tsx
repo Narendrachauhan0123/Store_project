@@ -1,8 +1,6 @@
-import api from "@api/dynamic";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import { getAuth } from "@auth/index";
-import { useAuth, useToken } from "@auth/useAuth";
 import Breadcrumbs from "@components/breadcrumb";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import BookDetails from "@components/productDetails/bookDetails";

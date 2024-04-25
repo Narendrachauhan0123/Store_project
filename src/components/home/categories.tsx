@@ -1,15 +1,7 @@
 "use client";
-
-import CustomCard from "@components/CustomCard";
-import Empty from "@components/Empty";
-import Link from "next/link";
-import { useEffect, useState } from "react";
 import { CATEGORY_RESPONSIVE_CAROUSEL } from "@utils/constant";
-import Carousel from "./carousel";
-import GlobalCarousel from "@components/globalCarousel";
-import GlobalSection from "@components/globalSection";
 import CategoryCard from "@components/cards/categoryCard";
-import DataSectionCarousel from "./dataSectionCarousel";
+import DataSectionCarousel from "@components/home/dataSectionCarousel";
 
 export default function CategoriesSection({ categories }: any) {
   console.log(categories);

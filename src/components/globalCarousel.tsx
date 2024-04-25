@@ -1,8 +1,7 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Slider from "react-slick";
-import PrevArrow from "../../public/icons/navigation-arrow/prevArrow";
-import NextArrow from "../../public/icons/navigation-arrow/nextArrow";
+import { PrevArrow, NextArrow } from "@Icons/index";
 
 interface ICarouselvalue {
   children: React.ReactNode;

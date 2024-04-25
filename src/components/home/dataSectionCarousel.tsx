@@ -1,19 +1,12 @@
 "use client";
 
-import React, { ReactNode, useRef } from "react";
-import ViewArrow from "public/icons/viewArrow";
-import PrevArrow from "public/icons/navigation-arrow/prevArrow";
-import NextArrow from "public/icons/navigation-arrow/nextArrow";
+import React, { useRef } from "react";
+import { PrevArrow, NextArrow } from "@Icons/index";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/free-mode";
-import "swiper/css/pagination";
 import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
-import CustomCard from "@components/CustomCard";
 import { ProductData } from "@interfaces/index";
-import Image from "next/image";
 
 type TProp = {
   id?: string;
@@ -23,9 +16,9 @@ type TProp = {
   bookData?: ProductData[];
   styleClass?: string;
   unerlineImage?: boolean;
-  breakpoints: any;
+  breakpoints?: any;
   headingStyle?: string;
-  children: (book?: any) => React.ReactNode;
+  children?: (book?: any) => React.ReactNode;
 };
 
 const DataSectionCarousel: React.FC<TProp> = ({

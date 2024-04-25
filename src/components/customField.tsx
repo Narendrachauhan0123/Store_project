@@ -1,6 +1,5 @@
-import React, { ReactElement, ReactNode, useState } from "react";
-import { FieldError, RegisterOptions } from "react-hook-form";
-import Lock from "../../public/icons/lock";
+import React, { ReactElement, useState } from "react";
+import { Lock } from "@Icons/index";
 
 interface IField {
   title: string;
@@ -54,7 +53,7 @@ const CustomField = ({
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
     const input = document.querySelector(
-      'input[type="password"]',
+      'input[type="password"]'
     ) as HTMLInputElement;
     if (input) {
       input.type = showPassword ? "password" : "text";
@@ -68,8 +67,8 @@ const CustomField = ({
           hideLabel
             ? "hidden"
             : isLogin
-              ? "block text-sm text-[#696F79] font-medium"
-              : "block text-xs font-bold text-[#6C7275]"
+            ? "block text-sm text-[#696F79] font-medium"
+            : "block text-xs font-bold text-[#6C7275]"
         }`}
       >
         {title}
@@ -105,8 +104,8 @@ const CustomField = ({
                 isPhone
                   ? "text-[#6C7275]"
                   : isLogin
-                    ? "rounded-md pl-7  text-sm border border-[#8692A6] px-4 py-3"
-                    : "rounded-md border border-[#CBCBCB] text-[#6C7275] px-4 py-1.5 "
+                  ? "rounded-md pl-7  text-sm border border-[#8692A6] px-4 py-3"
+                  : "rounded-md border border-[#CBCBCB] text-[#6C7275] px-4 py-1.5 "
               }   `}
               {...register(field, validator)}
             />

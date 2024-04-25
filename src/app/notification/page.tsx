@@ -1,7 +1,7 @@
 import React from "react";
 import Breadcrumbs from "@components/breadcrumb";
-import Cross from "public/icons/cross";
 import { NOTIFICATIONS } from "@utils/constant";
+import Cross from "@Icons/cross";
 
 export default async function Page() {
   return (

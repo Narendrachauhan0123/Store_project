@@ -1,6 +1,6 @@
 "use client";
 
-import react, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import Button from "@components/customButton";
 import CustomField from "@components/customField";
 import Link from "next/link";
@@ -8,7 +8,6 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
-import api from "@api/dynamic";
 import { ILogin } from "@interfaces/index";
 import { setAuth as setServerAuth } from "@auth/server";
 import { AuthContext } from "@auth/provider";
@@ -34,7 +33,7 @@ export default function LoginForm({ onSubmit }: any) {
   } = useForm<ILoginForm>();
 
   const handleOnSubmit: SubmitHandler<ILoginForm> = async (
-    formData: ILoginForm,
+    formData: ILoginForm
   ) => {
     setIsLoading(true);
     try {

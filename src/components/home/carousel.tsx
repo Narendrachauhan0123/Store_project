@@ -2,14 +2,15 @@
 
 import React from "react";
 import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import PrevArrow from "public/icons/navigation-arrow/prevArrow";
-import NextArrow from "public/icons/navigation-arrow/nextArrow";
-import RoundPrev from "public/icons/navigation-arrow/roundPrev";
-import RoundNext from "public/icons/navigation-arrow/roundNext";
-import MultiImagePrevArrow from "public/icons/navigation-arrow/multiImagePrevArrow";
-import MultiImageNextArrow from "public/icons/navigation-arrow/multiImageNextArrow";
+
+import {
+  PrevArrow,
+  NextArrow,
+  RoundPrev,
+  RoundNext,
+  MultiImagePrevArrow,
+  MultiImageNextArrow,
+} from "@Icons/index";
 
 function SampleNextArrow(props: any) {
   const { className, style, onClick, rightArrow } = props;

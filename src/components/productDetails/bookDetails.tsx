@@ -1,10 +1,10 @@
 "use client";
 
 import WishlistFunctionality from "@components/wishlistFunctionality";
-import { usePathname, useRouter } from "next/navigation";
-import MultipleItems from "./multiImageCarousel";
-import PriceDetails from "./priceDetails";
-import Share from "../../../public/icons/share";
+import { useRouter } from "next/navigation";
+import { Share } from "@Icons/index";
+import MultipleItems from "@components/productDetails/multiImageCarousel";
+import PriceDetails from "@components/productDetails/priceDetails";
 import { toast } from "react-toastify";
 import { useUrl } from "nextjs-current-url";
 

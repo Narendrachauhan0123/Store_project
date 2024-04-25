@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FAQS } from "@utils/constant";
-import FaqsList from "./faqsList";
+import FaqsList from "@components/productDetails/faqsList";
 
 export default function Faqs() {
   const [openFaq, setOpenFaq] = useState(FAQS[0]?.name);

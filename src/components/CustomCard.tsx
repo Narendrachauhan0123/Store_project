@@ -1,14 +1,13 @@
 "use client";
 
 import React from "react";
-import Delete from "../../public/icons/delete";
+import { Delete } from "@Icons/index";
 import ReactStarRatings from "react-star-ratings";
-import CartFunctionality from "./cartFunctionality";
-import Button from "./customButton";
-import WishlistFunctionality from "./wishlistFunctionality";
+import CartFunctionality from "@components/cartFunctionality";
+import Button from "@components/customButton";
+import WishlistFunctionality from "@components/wishlistFunctionality";
 import { PopularProduct, Product, ProductData } from "@interfaces/index";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 
 type CardType = "avatar" | "content" | "image" | "book" | "cart";
 
@@ -202,7 +201,7 @@ export default function CustomCard(props: IProps) {
               Save - &#8377;{" "}
               {Number(
                 parseInt((props.book as Product)?.mrp_price) -
-                  parseInt((props.book as Product).selling_price),
+                  parseInt((props.book as Product).selling_price)
               ).toFixed(2)}
             </p>
           </div>

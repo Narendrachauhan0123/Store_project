@@ -1,7 +1,7 @@
 export const AUTH_KEY = "Auth-Key";
 
 import clientCookies from "js-cookie";
-import { Auth } from "./provider";
+import { Auth } from "@auth/provider";
 
 async function getCookie(name: string) {
   if (typeof document === "undefined") {

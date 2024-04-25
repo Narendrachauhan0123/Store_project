@@ -2,7 +2,7 @@
 
 import React, { ReactElement } from "react";
 import { useRouter } from "next/navigation";
-import Button from "./customButton";
+import Button from "@components/customButton";
 import useCartStore from "@store/bookStore";
 import { toast } from "react-toastify";
 

@@ -1,6 +1,5 @@
 import React, { ReactElement } from "react";
-import Loader from "./loader";
-import NewLoader from "./new-loader";
+import NewLoader from "@components/new-loader";
 
 interface IButton {
   name: string;

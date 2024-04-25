@@ -4,6 +4,7 @@ import CustomCard from "@components/CustomCard";
 import Carousel from "@components/home/carousel";
 import React, { useState } from "react";
 import { BOOK_DETAIL_RESPONSIVE_CAROUSEL } from "@utils/constant";
+import { BookImage } from "@Image/index";
 
 interface IProps {
   className?: string;
@@ -11,13 +12,13 @@ interface IProps {
 
 const MultipleItems = ({ className }: IProps) => {
   const data = [
-    { image: "/images/book-image.png" },
-    { image: "/images/book-image.png" },
-    { image: "/images/book-image.png" },
-    { image: "/images/book-image.png" },
-    { image: "/images/book-image.png" },
-    { image: "/images/book-image.png" },
-    { image: "/images/book-image.png" },
+    { image: BookImage },
+    { image: BookImage },
+    { image: BookImage },
+    { image: BookImage },
+    { image: BookImage },
+    { image: BookImage },
+    { image: BookImage },
   ];
 
   const [selectedImage, setSelectedImage] = useState(data[0]?.image);

@@ -1,16 +1,19 @@
 import React from "react";
-import Facebook from "../../../public/icons/social-media/facebook";
-import Instagram from "../../../public/icons/social-media/instagram";
-import Twitter from "../../../public/icons/social-media/twitter";
-import Linkedin from "../../../public/icons/social-media/linkedin";
-import Youtube from "../../../public/icons/social-media/youtube";
-import Telegram from "../../../public/icons/social-media/telegram";
-import Mail from "../../../public/icons/mail";
-import Phone from "../../../public/icons/phone";
 import Link from "next/link";
 import { CATEGORIES, KNOW_US, USEFULL_LINKS } from "@utils/constant";
 import Image from "next/image";
 import { LogoImage } from "public/images";
+
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+  Telegram,
+  Twitter,
+  Youtube,
+} from "@Icons/index";
 
 export default function Footer() {
   const [showSubscribe, setShowSubscribe] = React.useState(true);

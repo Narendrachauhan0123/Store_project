@@ -4,8 +4,8 @@ import React from "react";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import useCartStore from "@store/bookStore";
 import Empty from "@components/Empty";
-import CartBooks from "./cartBooks";
-import CartPrice from "./cartPrice";
+import CartBooks from "@components/cart/cartBooks";
+import CartPrice from "@components/cart/cartPrice";
 import Image from "next/image";
 
 const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {

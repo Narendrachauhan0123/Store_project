@@ -31,7 +31,10 @@
       "@interfaces/*": ["src/interfaces/*"],
       "@store/*": ["src/store/*"],
       "@utils/*": ["src/utils/*"],
-      "@styles/*": ["src/styles/*"]
+      "@styles/*": ["src/styles/*"],
+      "@Image/*": ["public/images/*"],
+      "@Icons/*": ["public/icons/*"],
+      "@app/*": ["src/app/*"]
     }
   },
   "include": [

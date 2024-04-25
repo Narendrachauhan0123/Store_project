@@ -1,8 +1,14 @@
 import "@styles/globals.css";
 import "@styles/.nProgress.css";
-import { Metadata } from "next";
-import AppLayout from "./appLayout";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import "react-toastify/dist/ReactToastify.css";
+import "swiper/css";
+import "swiper/css/free-mode";
+import "swiper/css/pagination";
+
+import { Metadata } from "next";
+import AppLayout from "@app/appLayout";
 import { ToastContainer } from "react-toastify";
 import { getAuth } from "@auth/index";
 import { AuthProvider } from "@auth/provider";

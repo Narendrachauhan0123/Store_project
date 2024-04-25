@@ -1,5 +1,4 @@
 import React from "react";
-import { Metadata } from "next";
 import Link from "next/link";
 
 type TBreadcrumb = {
@@ -8,24 +7,6 @@ type TBreadcrumb = {
 
 export default function Breadcrumbs({ currentPageTitle }: TBreadcrumb) {
   return (
-    //   <Breadcrumb
-    //   separator=">"
-    //   items={[
-    //     {
-    //       title: 'Home',
-    //       href:'/',
-    //     },
-    //     // {
-    //     //   title: 'Store',
-    //     //   href: '/cart',
-    //     // },
-    //     {
-    //       title: `${currentPageTitle}`,
-    //     },
-    //   ]}
-    //   className='text-black'
-    // />
-
     <>
       <div
         className="flex items-center space-x-1 text-sm text-gray-500"

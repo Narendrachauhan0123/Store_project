@@ -1,18 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import AddressForm from "./addressForm";
-import DisplayAddress from "./displayAddress";
+import AddressForm from "@components/address/addressForm";
+import DisplayAddress from "@components/address/displayAddress";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { SaveAddress } from "./addAddress";
-import Empty from "../Empty";
-import Bin from "../../../public/icons/bin";
-import Edit from "../../../public/icons/edit";
-import AppDialog from "../appDialog";
-import AppAlert from "../appAlert";
-import api from "@api/dynamic";
-import { revalidateTag } from "next/cache";
+import { SaveAddress } from "@components/address/addAddress";
+import Empty from "@components/Empty";
+import { Bin, Edit } from "@Icons/index";
+import AppDialog from "@components/appDialog";
+import AppAlert from "@components/appAlert";
 import { toast } from "react-toastify";
 
 export default function AddressList({

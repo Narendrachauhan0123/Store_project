@@ -1,6 +1,6 @@
 import React from "react";
-import CustomCard from "./CustomCard";
-import FailedIcon from "../../public/icons/failed";
+import CustomCard from "@components/CustomCard";
+import {FailedIcon} from "@Icons/index";
 
 const Error = () => {
   const text =

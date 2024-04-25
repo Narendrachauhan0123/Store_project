@@ -1,11 +1,8 @@
 "use client";
-
-import api from "@api/dynamic";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import Button from "@components/customButton";
-import Cross from "public/icons/cross";
-import SafePayment from "public/icons/safePayment";
+import { Cross, SafePayment } from "@Icons/index";
 import { ICoupenData } from "@interfaces/index";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -42,7 +39,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
       const [res] = await privateApi<ICoupenData>(
         "frontend/coupon/coupon-checking",
         body({ total: bookstotal, code: selectedCoupon }),
-        { method: "POST" },
+        { method: "POST" }
       );
       setCoupenDiscount(res.data.discount);
       setApplyCoupen(false);
@@ -59,7 +56,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
 
   const handleCheckCoupen = () => {
     const foundCoupon = coupenData.data.find(
-      (coupon: any) => coupon.code === inputValue,
+      (coupon: any) => coupon.code === inputValue
     );
     if (foundCoupon) {
       setSelectedCoupon(foundCoupon.code);
@@ -73,7 +70,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
     .reduce(
       (sum: any, item: any) =>
         sum + (item.quantity || 1) * Number(item.mrp_price),
-      0,
+      0
     )
     .toFixed(2);
 
@@ -241,7 +238,7 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
                       checked={selectedCoupon === data.code}
                       onChange={() =>
                         setSelectedCoupon((prevState) =>
-                          prevState === data.code ? null : data.code,
+                          prevState === data.code ? null : data.code
                         )
                       }
                       className="mr-2 "

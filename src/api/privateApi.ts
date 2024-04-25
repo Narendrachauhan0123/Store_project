@@ -1,5 +1,5 @@
 import { getAuth } from "@auth/index";
-import { createRequest } from "./request";
+import { createRequest } from "@api/request";
 
 export async function authenticatedRequest() {
   const headers: HeadersInit = {
@@ -17,5 +17,5 @@ export async function authenticatedRequest() {
 
 export const privateApi = createRequest(
   "https://store.khanglobalstudies.com/api/",
-  authenticatedRequest,
+  authenticatedRequest
 );

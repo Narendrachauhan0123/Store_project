@@ -2,10 +2,7 @@
 
 import ReactStarRatings from "react-star-ratings";
 import CartFunctionality from "@components/cartFunctionality";
-import DownArrow from "public/icons/navigation-arrow/downArrow";
-import UpArrow from "public/icons/navigation-arrow/upArrow";
-import ReverseCart from "public/icons/reverseCart";
-import Tick from "public/icons/tick";
+import { DownArrow, UpArrow, ReverseCart, Tick } from "@Icons/index";
 import { useState } from "react";
 import { LANGUAGE } from "@utils/constant";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import AddressForm from "./addressForm";
+import AddressForm from "@components/address/addressForm";
 
 export interface SaveAddress {
   full_name: string;

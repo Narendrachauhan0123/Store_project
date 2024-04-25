@@ -2,8 +2,7 @@
 
 import Empty from "@components/Empty";
 import Button from "@components/customButton";
-import Delivered from "public/icons/delivered";
-import DoubleTick from "public/icons/doubleTick";
+import { Delivered, DoubleTick, InTransit } from "@Icons/index";
 import CustomModal from "@components/modal";
 import SubmitReview, {
   ISubmitReview,
@@ -11,8 +10,6 @@ import SubmitReview, {
 import { GetOrder } from "@interfaces/index";
 import Image from "next/image";
 import React, { useState } from "react";
-import InTransit from "../../../public/icons/inTransit";
-import api from "@api/dynamic";
 import { toast } from "react-toastify";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
@@ -36,7 +33,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
         const [res] = await privateApi(
           `frontend/product-review`,
           body(payload),
-          { method: "POST" },
+          { method: "POST" }
         );
         return res;
       } else {
@@ -109,7 +106,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
                           ", " +
                           address.country +
                           ", " +
-                          address.zip_code,
+                          address.zip_code
                       )}
                     </p>
                   </div>

@@ -1,4 +1,3 @@
-import api from "@api/dynamic";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import AddAddress from "@components/address/addAddress";

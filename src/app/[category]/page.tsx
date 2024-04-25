@@ -1,11 +1,8 @@
-import api from "@api/dynamic";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import Breadcrumbs from "@components/breadcrumb";
 import Category from "@components/seeAll/category";
 import { ICategory, ICategoryWiseProducts, IWishlist } from "@interfaces/index";
-import { revalidateTag } from "next/cache";
-import { getTokenFromCookies } from "@utils/helper";
 
 async function getCategoryProduct() {
   return privateApi<ICategory>("frontend/product-category", {
@@ -38,7 +35,7 @@ export default async function Page({
         body({
           sort_by: sort_by,
         }),
-        { method: "POST" },
+        { method: "POST" }
       );
       return res;
     } catch (error) {

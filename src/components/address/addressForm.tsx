@@ -2,16 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Cross from "../../../public/icons/cross";
-import CustomField from "../customField";
-import Button from "../customButton";
-import { Address, City } from "@interfaces/index";
+import CustomField from "@components/customField";
+import Button from "@components/customButton";
+import { City } from "@interfaces/index";
 import { CITIES, STATES, VALIDATOR } from "@utils/constant";
-import AppAlert from "@components/appAlert";
-import { SubmitHandler, useForm } from "react-hook-form";
+import { SubmitHandler } from "react-hook-form";
 import { toast } from "react-toastify";
-import api from "@api/dynamic";
-
+import { Cross } from "@Icons/index";
 interface IAddressForm {
   title: string;
   register: any;
@@ -72,7 +69,7 @@ const AddressForm = ({
     //   cities.length && cities?.find((city) => city.name === data?.city)?.id
     // );
     const selectedCityId = STATES.find(
-      (state) => state.name === data?.state,
+      (state) => state.name === data?.state
     )?.id;
     setFilterCity(selectedCityId!);
     const filteredCities = CITIES.filter((city) => {
@@ -84,7 +81,7 @@ const AddressForm = ({
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmitForm: SubmitHandler<SaveAddress> = async (
-    formData: SaveAddress,
+    formData: SaveAddress
   ) => {
     setIsLoading(true);
 
@@ -94,7 +91,7 @@ const AddressForm = ({
         toast.success(
           defaultValue
             ? "Edited Address Successfully"
-            : "Saved Address Successfully",
+            : "Saved Address Successfully"
         );
         setIsLoading(false);
         reset();

@@ -1,6 +1,6 @@
 import React from "react";
-import SuccessIcon from "../../public/icons/success";
-import CustomCard from "./CustomCard";
+import { SuccessIcon } from "@Icons/index";
+import CustomCard from "@components/CustomCard";
 
 const Success = () => {
   const text =

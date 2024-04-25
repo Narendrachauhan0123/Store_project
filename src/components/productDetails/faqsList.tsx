@@ -1,6 +1,6 @@
 import React from "react";
-import DownIcon from "public/icons/downIcon";
-import CustomCard from "src/components/CustomCard";
+import { DownIcon } from "@Icons/index";
+import CustomCard from "@components/CustomCard";
 
 type TFaqs = {
   name: string;

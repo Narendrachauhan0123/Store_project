@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Cart from "./cart";
-import CheckoutPage from "./checkout";
-import PaymentPage from "./payment";
-import OrderComplete from "./orderComplete";
+import Cart from "@components/cart/cart";
+import CheckoutPage from "@components/cart/checkout";
+import PaymentPage from "@components/cart/payment";
+import OrderComplete from "@components/cart/orderComplete";
 
 const CartTabs = ({
   popularProducts,
@@ -82,14 +82,14 @@ const CartTabs = ({
           activeTab === index + 1
             ? "#2E3192"
             : visited.includes(index + 1)
-              ? "rgba(36, 155, 62, 1)"
-              : "#E1E2FF",
+            ? "rgba(36, 155, 62, 1)"
+            : "#E1E2FF",
         color:
           activeTab === index + 1
             ? "#FFFFFF"
             : visited.includes(index + 1)
-              ? "white"
-              : "#2E3192",
+            ? "white"
+            : "#2E3192",
       }}
     >
       {tab.heading}

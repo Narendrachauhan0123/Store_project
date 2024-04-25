@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Star from "../../../public/icons/star";
+import { Star } from "@Icons/index";
 import CustomCard from "@components/CustomCard";
 import { RATING } from "@utils/constant";
 import { PopularProduct, Review as Reviews } from "@interfaces/index";

@@ -1,9 +1,6 @@
 import React from "react";
-import CartFunctionality from "@components/cartFunctionality";
-import WishlistFunctionality from "@components/wishlistFunctionality";
 import Image from "next/image";
-import CartWithBackground from "../../../public/icons/cartWithBackground";
-import BookWishlist from "public/icons/wishlist/bookWishlist";
+import { CartWithBackground } from "@Icons/index";
 
 interface IBookCard {
   bookTitle: string;
