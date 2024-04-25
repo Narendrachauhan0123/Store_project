@@ -52,8 +52,20 @@ import PrevArrow from "@Icons/navigation-arrow/prevArrow";
 import DownIcon from "@Icons/downIcon";
 import BannerRightArrow from "@Icons/navigation-arrow/bannerRightArrow";
 import BannerLeftArrow from "@Icons/navigation-arrow/bannerLeftArrow";
+import BestSeller from "@Icons/bestseller"
+import BundleDeals from "@Icons/bundleDeal"
+import FlashSales from "@Icons/flashSales"
+import QualityContent from "@Icons/qualityContent"
+import AffordablePrices from "@Icons/affordablePrices"
+import FastDelivery from "@Icons/fastDelivery"
 
 export {
+  FastDelivery,
+  AffordablePrices,
+  QualityContent,
+  FlashSales,
+  BundleDeals,
+  BestSeller,
   DownIcon,
   DownArrow,
   UpArrow,

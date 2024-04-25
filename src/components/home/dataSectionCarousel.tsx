@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { PrevArrow, NextArrow } from "@Icons/index";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
 import { ProductData } from "@interfaces/index";
+import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 
 type TProp = {
   id?: string;
@@ -55,20 +56,24 @@ const DataSectionCarousel: React.FC<TProp> = ({
     }
   };
 
+  console.log(window.innerWidth)
+  console.log(breakpoints)
+
+
   return (
     <div className={styleClass}>
       <div className=" flex justify-between items-center py-1 ">
         <h1 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
           {heading}
         </h1>
-        <div className="flex mr-2 justify-between items-center gap-4">
-          <div onClick={goPrev} className="cursor-pointer">
-            <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+          <div className="flex mr-2 justify-between items-center gap-4">
+            <div onClick={goPrev} className="cursor-pointer">
+              <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+            </div>
+            <div onClick={goNext} className="cursor-pointer">
+              <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+            </div>
           </div>
-          <div onClick={goNext} className="cursor-pointer">
-            <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
-          </div>
-        </div>
       </div>
 
       <div className="mt-5 md:mt-8 flex w-10/12 mx-auto">

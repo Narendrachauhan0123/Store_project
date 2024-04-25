@@ -227,6 +227,10 @@ div > .slick-dots {
   display: none;
 }
 
+::-webkit-scrollbar{
+  display: none;
+}
+
 @media only screen and (min-width: 768px) and (max-width: 1023px) {
   .language_dropdown {
     left: 43%;
@@ -323,4 +327,9 @@ div > .slick-dots {
       display: flex;
     }
   }
+}
+
+
+.footer-shadow{
+  box-shadow: 0px 8px 25px rgba(13, 10, 44, 0.06);
 }

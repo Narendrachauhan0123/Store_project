@@ -4,6 +4,8 @@ import AppCards from "@components/home/appCards";
 import BookSections from "@components/home/bookSections";
 import Carousel from "@components/home/carousel";
 import CategoriesSection from "@components/home/categoriesSection";
+import FooterSection from "@components/home/footerSection";
+import SpecialOffers from "@components/home/specialOffers";
 import { ICategory, ProductCategory } from "@interfaces/index";
 import Image from "next/image";
 
@@ -36,7 +38,7 @@ export default async function Page() {
   ];
 
   return (
-    <div className="mt-3">
+    <div className="mt-3 hideScrollbar">
       <div className="px-10">
         <Carousel
           numberOfItems={1}
@@ -65,6 +67,14 @@ export default async function Page() {
       <GlobalSection className="mt-16">
         <BookSections categoryProducts={categoryProducts} />
       </GlobalSection>
+
+      <GlobalSection className="mt-32">
+        <SpecialOffers />
+      </GlobalSection>
+
+      <div className="mt-48">
+          <FooterSection />
+      </div>
 
       <AppCards />
     </div>

@@ -12,8 +12,8 @@ const CategoryCard = ({ image, title, height, width }: IImage) => {
   return (
     <div>
       {title ? (
-        <div>
-          <div className="flex justify-center">
+        <div className="w-full h-full">
+          <div className="flex justify-center ">
             <Image src={image} alt="category logo" width={0} height={0} className="w-full"  />
           </div>
           <div className="text-center bg-white mt-6">

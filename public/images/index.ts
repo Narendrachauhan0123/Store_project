@@ -22,8 +22,14 @@ const Ssc = "/images/book-type/ssc.png";
 const StatePsc = "/images/book-type/state-psc.png";
 const Uppsc = "/images/book-type/uppsc.png";
 const Upsc = "/images/book-type/upsc.png";
+const FooterPhone = "/images/footerPhone.png"
+const AppStore = "/images/appStore.png"
+const PlayStore = "/images/playStore.png"
 
 export {
+  PlayStore,
+  AppStore,
+  FooterPhone,
   ICiCi,
   LogoImage,
   Avenue,

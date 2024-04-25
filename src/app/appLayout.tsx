@@ -71,10 +71,10 @@ export default function AppLayout({ children, tokenValue, user }: IProp) {
   }, [searchParams]);
 
   return (
-    <div className="font-family">
+    <div className="font-family ">
       <div className="w-full">
         {!isLogin && !isRegister && <Header user={user} />}
-        <CategoryHeader />
+        {/* <CategoryHeader /> */}
       </div>
       <React.StrictMode>
         <div className="">{children}</div>
