@@ -4,12 +4,9 @@ import React from "react";
 import Slider from "react-slick";
 
 import {
-  PrevArrow,
-  NextArrow,
-  RoundPrev,
-  RoundNext,
-  MultiImagePrevArrow,
-  MultiImageNextArrow,
+ 
+  BannerRightArrow,
+  BannerLeftArrow,
 } from "@Icons/index";
 
 function SampleNextArrow(props: any) {
@@ -24,23 +21,9 @@ function SampleNextArrow(props: any) {
       }}
       onClick={onClick}
     >
-      {rightArrow === "white" && (
-        <div className="absolute top-0 right-8 md:right-10">
-          <RoundNext className="h-3 w-3 md:h-5 md:w-5" />
-        </div>
-      )}
-
-      {rightArrow === "grey" && (
-        <div className="absolute top-0 right-4 md:right-[.65rem] lg:right-2 xl:right-0">
-          <NextArrow className="h-4 w-4 md:h-5 md:w-5 lg:h-6 lg:w-6" />
-        </div>
-      )}
-
-      {rightArrow === "black" && (
-        <div className="absolute top-0 right-2">
-          <MultiImageNextArrow />
-        </div>
-      )}
+      <div className="absolute top-0 right-8 md:right-12">
+        <BannerRightArrow />
+      </div>
     </div>
   );
 }
@@ -57,23 +40,9 @@ function SamplePrevArrow(props: any) {
       }}
       onClick={onClick}
     >
-      {leftArrow === "white" && (
-        <div className="absolute top-0 left-8 md:left-10">
-          <RoundPrev className="h-3 w-3 md:h-5 md:w-5" />
-        </div>
-      )}
-
-      {leftArrow === "grey" && (
-        <div className="absolute top-0 left-4 md:left-[.65rem] lg:left-2 xl:left-0">
-          <PrevArrow className="h-4 w-4 md:h-5 md:w-5 lg:h-6 lg:w-6" />
-        </div>
-      )}
-
-      {leftArrow === "black" && (
-        <div className="absolute top-0 left-[.65rem] lg:left-2 xl:left-1">
-          <MultiImagePrevArrow />
-        </div>
-      )}
+      <div className="absolute top-0 left-8 md:left-12">
+        <BannerLeftArrow />
+      </div>
     </div>
   );
 }

@@ -50,6 +50,9 @@ import RoundPrev from "@Icons/navigation-arrow/roundPrev";
 import MultiImagePrevArrow from "@Icons/navigation-arrow/multiImagePrevArrow";
 import PrevArrow from "@Icons/navigation-arrow/prevArrow";
 import DownIcon from "@Icons/downIcon";
+import BannerRightArrow from "@Icons/navigation-arrow/bannerRightArrow";
+import BannerLeftArrow from "@Icons/navigation-arrow/bannerLeftArrow";
+
 export {
   DownIcon,
   DownArrow,
@@ -103,4 +106,6 @@ export {
   Edit,
   FailedIcon,
   Hamburger,
+  BannerRightArrow,
+  BannerLeftArrow,
 };

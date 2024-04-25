@@ -3,7 +3,7 @@ import GlobalSection from "@components/globalSection";
 import AppCards from "@components/home/appCards";
 import BookSections from "@components/home/bookSections";
 import Carousel from "@components/home/carousel";
-import CategoriesSection from "@components/home/categories";
+import CategoriesSection from "@components/home/categoriesSection";
 import { ICategory, ProductCategory } from "@interfaces/index";
 import Image from "next/image";
 
@@ -62,7 +62,7 @@ export default async function Page() {
         <CategoriesSection categories={categories.data} />
       </GlobalSection>
 
-      <GlobalSection className="mt-20">
+      <GlobalSection className="mt-16">
         <BookSections categoryProducts={categoryProducts} />
       </GlobalSection>
 

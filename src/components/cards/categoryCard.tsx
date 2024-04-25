@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 
 interface IImage {
@@ -13,17 +14,18 @@ const CategoryCard = ({ image, title, height, width }: IImage) => {
       {title ? (
         <div>
           <div className="flex justify-center">
-            <img src={image} />
+            <Image src={image} alt="category logo" width={0} height={0} className="w-full"  />
           </div>
-          <div className="text-center bg-white">
-            <p className="font-semibold category-text">{title}</p>
+          <div className="text-center bg-white mt-6">
+            <p className="font-medium text-base">{title}</p>
           </div>
         </div>
       ) : (
         <div
           className={` grid justify-items-center items-center rounded-2xl bg-[#F8F8F8] `}
         >
-          <img className={`${width}  ${height}`} src={image} alt="Book" />
+          <Image className={`${width}  ${height}`} src={image} alt="Book" height={0} width={0} />
+
           {/* <Image src={props.image!} alt="Book" width={350} height={350} style={{objectFit:"cover"}}  /> */}
         </div>
       )}
