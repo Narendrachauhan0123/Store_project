@@ -1,0 +1,64 @@
+"use client";
+
+import React, { ReactElement } from "react";
+import { useRouter } from "next/navigation";
+import Button from "@components/customButton";
+import useCartStore from "@store/bookStore";
+import { toast } from "react-toastify";
+
+interface ICartItem {
+  id: number;
+  quantity?: number;
+  data: any;
+  buttonName: string;
+  icon?: ReactElement;
+  className?: string;
+  buyNow?: boolean;
+  buttonType: string;
+  isOnClick?: boolean;
+  notClickable?: boolean;
+}
+
+const CartFunctionality = ({
+  id,
+  quantity,
+  buttonName,
+  icon,
+  data,
+  className,
+  buyNow = false,
+  buttonType,
+  isOnClick,
+  notClickable,
+}: ICartItem) => {
+  const router = useRouter();
+
+  const { addToCart } = useCartStore((state: any) => state);
+
+  const handleAddToCart = async () => {
+    addToCart(data, quantity);
+    {
+      !buyNow && toast.success("Book added to cart");
+    }
+    if (buyNow) {
+      router.push("/cart");
+      toast.success("Book added to cart");
+    }
+    localStorage.setItem("ACTIVE_TAB", "1");
+  };
+
+  return (
+    <>
+      <Button
+        notClickable={notClickable}
+        type={buttonType}
+        name={buttonName}
+        icon={icon}
+        onClick={isOnClick ? handleAddToCart : undefined}
+        className={className}
+      />
+    </>
+  );
+};
+
+export default CartFunctionality;

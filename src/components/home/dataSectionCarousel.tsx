@@ -1,0 +1,112 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { PrevArrow, NextArrow } from "@Icons/index";
+import Link from "next/link";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode, Pagination } from "swiper/modules";
+import { Swiper as SwiperClass } from "swiper";
+import { ProductData } from "@interfaces/index";
+import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
+
+type TProp = {
+  id?: string;
+  heading?: string;
+  slug?: string;
+  subHeading?: any;
+  bookData?: ProductData[];
+  styleClass?: string;
+  unerlineImage?: boolean;
+  breakpoints?: any;
+  headingStyle?: string;
+  children?: (book?: any) => React.ReactNode;
+};
+
+const DataSectionCarousel: React.FC<TProp> = ({
+  id,
+  bookData,
+  heading,
+  subHeading,
+  breakpoints,
+  unerlineImage,
+  slug = "/",
+  styleClass = "w-full mt-7 ",
+  headingStyle,
+  children,
+}) => {
+  const swiperRef = useRef<SwiperClass | null>(null);
+
+  const goNext = () => {
+    if (swiperRef.current && swiperRef.current.slideNext) {
+      if (swiperRef.current.isEnd) {
+        swiperRef.current.slideTo(0);
+      } else {
+        swiperRef.current.slideNext();
+      }
+    }
+  };
+
+  const goPrev = () => {
+    if (swiperRef.current && swiperRef.current.slidePrev) {
+      if (swiperRef.current.isBeginning) {
+        swiperRef.current.slideTo(swiperRef.current.slides.length - 1);
+      } else {
+        swiperRef.current.slidePrev();
+      }
+    }
+  };
+
+  console.log(window.innerWidth)
+  console.log(breakpoints)
+
+
+  return (
+    <div className={styleClass}>
+      <div className=" flex justify-between items-center py-1 ">
+        <h1 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
+          {heading}
+        </h1>
+          <div className="flex mr-2 justify-between items-center gap-4">
+            <div onClick={goPrev} className="cursor-pointer">
+              <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+            </div>
+            <div onClick={goNext} className="cursor-pointer">
+              <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+            </div>
+          </div>
+      </div>
+
+      <div className="mt-5 md:mt-8 flex w-10/12 mx-auto">
+        <Swiper
+          onSwiper={(swiper: any) => (swiperRef.current = swiper)}
+          slidesPerView={2}
+          breakpoints={breakpoints}
+          spaceBetween={10}
+          freeMode={true}
+          modules={[FreeMode, Pagination]}
+          className="mySwiper w-full"
+          style={{ paddingBottom: 25 }}
+        >
+          {bookData &&
+            bookData?.map((book) => (
+              <div key={book.id}>
+                <SwiperSlide>
+                  <Link href={`/${book.slug}/product-detail?id=${book.id}`}>
+                    <div>{children!(book)}</div>
+                  </Link>
+                </SwiperSlide>
+              </div>
+            ))}
+        </Swiper>
+      </div>
+      <Link
+        href={slug}
+        className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
+      >
+        View All
+      </Link>
+    </div>
+  );
+};
+
+export default DataSectionCarousel;

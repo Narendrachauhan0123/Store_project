@@ -1,0 +1,57 @@
+const ICiCi = "/images/icici.png";
+const Avenue = "/images/avenue.png";
+const BookImage = "/images/book-image.png";
+const EmptyCart = "/images/empty-cart.png";
+const EmptyWishlist = "/images/empty-wishlist.png";
+const KgsStore = "/images/kgs-store.png";
+const LoginImage = "/images/login.png";
+const LoginBanner = "/images/loginBanner.png";
+const LogoImage = "/images/logo.png";
+const LogoutBanner = "/images/logoutBanner.png";
+const LogoutImage = "/images/logoutImage.png";
+const Navbar = "/images/navbar.png";
+const NoData = "/images/no-data.png";
+const NoOrder = "/images/no-order.png";
+const PayTm = "/images/paytm.png";
+const PhonePe = "/images/phonepe.png";
+const RazorPay = "/images/razorpay.png";
+const UnderLine = "/images/underline.png";
+const Bpsc = "/images/book-type/bpsc.png";
+const Mppsc = "/images/book-type/mppsc.png";
+const Ssc = "/images/book-type/ssc.png";
+const StatePsc = "/images/book-type/state-psc.png";
+const Uppsc = "/images/book-type/uppsc.png";
+const Upsc = "/images/book-type/upsc.png";
+const FooterPhone = "/images/footerPhone.png"
+const AppStore = "/images/appStore.png"
+const PlayStore = "/images/playStore.png"
+
+export {
+  PlayStore,
+  AppStore,
+  FooterPhone,
+  ICiCi,
+  LogoImage,
+  Avenue,
+  BookImage,
+  EmptyCart,
+  EmptyWishlist,
+  KgsStore,
+  LoginImage,
+  LoginBanner,
+  LogoutBanner,
+  LogoutImage,
+  Navbar,
+  NoData,
+  NoOrder,
+  PayTm,
+  PhonePe,
+  RazorPay,
+  UnderLine,
+  Bpsc,
+  Mppsc,
+  Ssc,
+  StatePsc,
+  Uppsc,
+  Upsc,
+};

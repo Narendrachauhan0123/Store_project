@@ -17,14 +17,37 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "baseUrl": ".",
-    "types": ["node","jest" , "@testing-library/jest-dom",  "react"],
+    "baseUrl": "./",
+    "types": ["node", "jest", "@testing-library/jest-dom", "react"],
     "plugins": [
       {
         "name": "next"
       }
-    ]
+    ],
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@api/*": ["src/api/*"],
+      "@auth/*": ["src/auth/*"],
+      "@interfaces/*": ["src/interfaces/*"],
+      "@store/*": ["src/store/*"],
+      "@utils/*": ["src/utils/*"],
+      "@styles/*": ["src/styles/*"],
+      "@Image/*": ["public/images/*"],
+      "@Icons/*": ["public/icons/*"],
+      "@app/*": ["src/app/*"]
+    }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.mjs", "jest.config.js", ".next/types/**/*.ts", "components/home/navbarCarousel.tsx", "pages/[category]/product-detail/[id]/index.tsx", "tailwind.config.js", "next.config.js"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.mjs",
+    "jest.config.js",
+    ".next/types/**/*.ts",
+    "src/components/home/navbarCarousel.tsx",
+    "pages/[category]/product-detail/[id]/index.tsx",
+    "tailwind.config.js",
+    "next.config.js"
+  ],
   "exclude": ["node_modules"]
 }
