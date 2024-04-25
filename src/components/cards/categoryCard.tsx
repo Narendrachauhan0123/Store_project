@@ -1,10 +1,10 @@
 import React from "react";
 
 interface IImage {
-  title: string;
+  title?: string;
   image: string;
-  width: string;
-  height: string;
+  width?: string;
+  height?: string;
 }
 
 const CategoryCard = ({ image, title, height, width }: IImage) => {

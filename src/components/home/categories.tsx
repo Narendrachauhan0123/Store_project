@@ -7,17 +7,16 @@ import { useEffect, useState } from "react";
 import { CATEGORY_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import Carousel from "./carousel";
 import GlobalCarousel from "@components/globalCarousel";
+import GlobalSection from "@components/globalSection";
+import CategoryCard from "@components/cards/categoryCard";
+import DataSectionCarousel from "./dataSectionCarousel";
 
 export default function CategoriesSection({ categories }: any) {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    setIsLoading(false);
-  }, [categories]);
+  console.log(categories);
 
   return (
     <>
-      <div className="flex justify-center ">
+      <div>
         {/* <Carousel
               numberOfItems={6}
               numberItemScroll={6}
@@ -61,6 +60,20 @@ export default function CategoriesSection({ categories }: any) {
               </Link>
             ))}
           </GlobalCarousel> */}
+
+        <DataSectionCarousel
+          id={categories.id!}
+          heading={"Browse by Categories "}
+          bookData={categories}
+          breakpoints={CATEGORY_RESPONSIVE_CAROUSEL}
+        >
+          {(book) => (
+            <CategoryCard
+              image="/images/book-type/upsc.png"
+              title={book.name}
+            />
+          )}
+        </DataSectionCarousel>
       </div>
     </>
   );

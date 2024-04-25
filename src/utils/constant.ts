@@ -1,85 +1,96 @@
-export const CATEGORY_RESPONSIVE_CAROUSEL = [
-  {
-    breakpoint: 576,
-    settings: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
+export const CATEGORY_RESPONSIVE_CAROUSEL = {
+  576: {
+    slidesPerView: 2,
+    spaceBetween: 10,
   },
-  {
-    breakpoint: 768,
-    settings: {
-      slidesToShow: 4,
-      slidesToScroll: 4,
-    },
+  768: {
+    slidesPerView: 3,
+    spaceBetween: 20,
   },
-  {
-    breakpoint: 992,
-    settings: {
-      slidesToShow: 5,
-      slidesToScroll: 5,
-    },
+  992: {
+    slidesPerView: 4,
+    spaceBetween: 30,
   },
-  {
-    breakpoint: 1200,
-    settings: {
-      slidesToShow: 5,
-      slidesToScroll: 5,
-    },
+  1200: {
+    slidesPerView: 4,
+    spaceBetween: 35,
   },
-  {
-    breakpoint: 1401,
-    settings: {
-      slidesToShow: 6,
-      slidesToScroll: 6,
-    },
+  1401: {
+    slidesPerView: 5,
+    spaceBetween: 40,
   },
-];
+  1601: {
+    slidesPerView: 6,
+    spaceBetween: 50,
+  },
+  1800: {
+    slidesPerView: 8,
+    spaceBetween: 40,
+  },
+}
 
-export const BOOK_DETAIL_RESPONSIVE_CAROUSEL = [
-  {
-    breakpoint: 576,
-    settings: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
+export const BOOK_DETAIL_RESPONSIVE_CAROUSEL = {
+  576: {
+    slidesPerView: 2,
+    spaceBetween: 10,
   },
-  {
-    breakpoint: 767,
-    settings: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
+  768: {
+    slidesPerView: 3,
+    spaceBetween: 20,
   },
-  {
-    breakpoint: 992,
-    settings: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
+  992: {
+    slidesPerView: 3,
+    spaceBetween: 30,
   },
-  {
-    breakpoint: 1200,
-    settings: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
+  1200: {
+    slidesPerView: 3,
+    spaceBetween: 35,
   },
-  {
-    breakpoint: 1401,
-    settings: {
-      slidesToShow: 5,
-      slidesToScroll: 5,
-    },
+  1401: {
+    slidesPerView: 3,
+    spaceBetween: 40,
   },
-  {
-    breakpoint: 2000,
-    settings: {
-      slidesToShow: 5,
-      slidesToScroll: 5,
-    },
+  1601: {
+    slidesPerView: 4,
+    spaceBetween: 50,
   },
-];
+  1800: {
+    slidesPerView: 4,
+    spaceBetween: 50,
+  },
+}
+
+export const BOOK_SECTION_RESPONSIVE_CAROUSEL = 
+  {
+    576: {
+      slidesPerView: 2,
+      spaceBetween: 10,
+    },
+    768: {
+      slidesPerView: 3,
+      spaceBetween: 20,
+    },
+    992: {
+      slidesPerView: 3,
+      spaceBetween: 30,
+    },
+    1200: {
+      slidesPerView: 3,
+      spaceBetween: 35,
+    },
+    1401: {
+      slidesPerView: 3,
+      spaceBetween: 40,
+    },
+    1601: {
+      slidesPerView: 4,
+      spaceBetween: 50,
+    },
+    1800: {
+      slidesPerView: 4,
+      spaceBetween: 50,
+    },
+  }
 
 export const LOGOUT_MENU = [
   { name: "Login", link: "/login" },

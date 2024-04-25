@@ -1,7 +1,8 @@
 "use client";
 
 import BookCard from "@components/cards/bookCard";
-import DataSectionCarousel from "./dataSectionCarousel";
+import DataSectionCarousel from "@components/home/dataSectionCarousel";
+import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 
 export default function BookSections({ categoryProducts }: any) {
   return (
@@ -13,13 +14,13 @@ export default function BookSections({ categoryProducts }: any) {
             .map((section: any, index: any) => {
               return (
                 <DataSectionCarousel
-                  unerlineImage
                   key={section.id}
                   id={section.id!.toString()}
                   slug={section.slug}
                   heading={"Popular " + section.name}
                   subHeading={section.name}
                   bookData={section.products}
+                  breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
                 >
                   {(book) => (
                     <BookCard

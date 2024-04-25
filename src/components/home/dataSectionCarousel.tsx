@@ -23,8 +23,9 @@ type TProp = {
   bookData?: ProductData[];
   styleClass?: string;
   unerlineImage?: boolean;
+  breakpoints: any;
   headingStyle?: string;
-  children?: (book: any) => React.ReactNode;
+  children: (book?: any) => React.ReactNode;
 };
 
 const DataSectionCarousel: React.FC<TProp> = ({
@@ -32,6 +33,8 @@ const DataSectionCarousel: React.FC<TProp> = ({
   bookData,
   heading,
   subHeading,
+  breakpoints,
+  unerlineImage,
   slug = "/",
   styleClass = "w-full mt-7 ",
   headingStyle,
@@ -79,36 +82,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
         <Swiper
           onSwiper={(swiper: any) => (swiperRef.current = swiper)}
           slidesPerView={2}
-          breakpoints={{
-            576: {
-              slidesPerView: 2,
-              spaceBetween: 10,
-            },
-            768: {
-              slidesPerView: 3,
-              spaceBetween: 20,
-            },
-            992: {
-              slidesPerView: 3,
-              spaceBetween: 30,
-            },
-            1200: {
-              slidesPerView: 3,
-              spaceBetween: 35,
-            },
-            1401: {
-              slidesPerView: 3,
-              spaceBetween: 40,
-            },
-            1601: {
-              slidesPerView: 4,
-              spaceBetween: 50,
-            },
-            1800: {
-              slidesPerView: 4,
-              spaceBetween: 50,
-            },
-          }}
+          breakpoints={breakpoints}
           spaceBetween={10}
           freeMode={true}
           modules={[FreeMode, Pagination]}
