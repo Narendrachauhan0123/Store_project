@@ -16,10 +16,10 @@ const Review = (data: TReview) => {
     setUserReviews(data.data.reviews);
   }, [data.data.reviews]);
   return (
-    <div className="rounded-lg  border border-[#EFF0F6] product-detail-shadow">
+    <div className="rounded-lg  ">
       {viewAllReviews ? (
-        <div className="pt-12 px-10 review-height hideScrollbar">
-          <h2 className="text-3xl font-semibold">Reviews</h2>
+        <div className="px-10 review-height hideScrollbar">
+          <h2 className="text-2xl font-semibold mb-10 mt-12">Reviews</h2>
           <div className="w-full ">
             <div className="mt-7 block">
               {userReviews
@@ -54,8 +54,8 @@ const Review = (data: TReview) => {
           </div>
         </div>
       ) : (
-        <div className="pt-12 mx-auto px-5 lg;px-10 lg:mx-0">
-          <h2 className="text-2xl font-bold md:text-3xl">Reviews</h2>
+        <div className=" mx-auto px-5">
+          <h2 className="text-2xl font-semibold mb-10 mt-12">Reviews</h2>
           <div className="grid h-full md:grid-cols-2 gap-4">
             <div className="mt-5  xl:mt-8 2xl:mt-5 rounded-xl border border-[#E3E3E3] py-24 xl:py-20 w-full ">
               <div className="items-center py-8 sm:flex">

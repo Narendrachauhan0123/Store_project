@@ -6,9 +6,10 @@ interface IImage {
   image: string;
   width?: string;
   height?: string;
+  className?:string
 }
 
-const CategoryCard = ({ image, title, height, width }: IImage) => {
+const ImageCard = ({ image, title, height, width, className }: IImage) => {
   return (
     <div>
       {title ? (
@@ -22,15 +23,14 @@ const CategoryCard = ({ image, title, height, width }: IImage) => {
         </div>
       ) : (
         <div
-          className={` grid justify-items-center items-center rounded-2xl bg-[#F8F8F8] `}
-        >
-          <Image className={`${width}  ${height}`} src={image} alt="Book" height={0} width={0} />
+          className={`  rounder  ${className} w-1/2`}
 
-          {/* <Image src={props.image!} alt="Book" width={350} height={350} style={{objectFit:"cover"}}  /> */}
+        >
+          <Image className={`${width} ${height}  `} src={image} alt="Book" height={0} width={0} />
         </div>
       )}
     </div>
   );
 };
 
-export default CategoryCard;
+export default ImageCard;

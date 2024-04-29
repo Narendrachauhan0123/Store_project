@@ -2,12 +2,16 @@ import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import { getAuth } from "@auth/index";
 import Breadcrumbs from "@components/breadcrumb";
+import BookCard from "@components/cards/bookCard";
+import GlobalSection from "@components/globalSection";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import BookDetails from "@components/productDetails/bookDetails";
 import DescReview from "@components/productDetails/descReview";
+import DiscoverStore from "@components/productDetails/discoverStore";
 import Faqs from "@components/productDetails/faqs";
 import { ISubmitReview } from "@components/productDetails/submitReview";
 import { IPopularProducts, IProductDetail, IWishlist } from "@interfaces/index";
+import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -59,7 +63,7 @@ export default async function Page({
           const res = await privateApi(
             `frontend/product-review`,
             body(payload),
-            { method: "POST" },
+            { method: "POST" }
           );
           revalidateTag("product-detail");
           return res;
@@ -76,19 +80,46 @@ export default async function Page({
 
   return (
     <>
-      <div className="mx-3 lg:mx-auto ">
-        <div className="mb-10 mt-8">
-          <Breadcrumbs currentPageTitle={"Product Detail"} />
-        </div>
-        <div className="" style={{ height: "100%" }}>
+      <div className="mb-10 mt-8">
+        <Breadcrumbs currentPageTitle={"Product Detail"} />
+      </div>
+      <div className="" style={{ height: "100%" }}>
+        <GlobalSection>
           <BookDetails
             data={productDetail.data}
             wishlistData={wishlistData ? wishlistData.data : []}
           />
-          <DescReview data={productDetail.data} submit={submitReview} />
-          <Faqs />
-        </div>
-        {popularProducts && (
+        </GlobalSection>
+        <DescReview data={productDetail.data} submit={submitReview} />
+        {/* <Faqs /> */}
+
+        <GlobalSection className="mt-28">
+          <DiscoverStore />
+        </GlobalSection>
+
+        <GlobalSection>
+          <DataSectionCarousel
+            id={popularProducts?.data.map((data) => data.id).toString()}
+            subHeading={popularProducts.data.map(
+              (data) => data.product_category?.name
+            )}
+            slug="popular-products"
+            heading={"Recently Viewed"}
+            bookData={popularProducts?.data}
+            breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
+          >
+            {(book) => (
+              <BookCard
+                bookTitle={book.name}
+                mrp_price={book.mrp_price}
+                selling_price={book.selling_price}
+                data={book}
+              />
+            )}
+          </DataSectionCarousel>
+        </GlobalSection>
+
+        {/* {popularProducts && (
           <div className="mt-10  pb-7 ">
             <DataSectionCarousel
               id={popularProducts?.data.map((data) => data.id).toString()}
@@ -101,7 +132,7 @@ export default async function Page({
               headingStyle="md:pl-10 text-2xl  font-semibold  "
             />
           </div>
-        )}
+        )} */}
       </div>
     </>
   );

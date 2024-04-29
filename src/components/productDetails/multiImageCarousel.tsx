@@ -1,10 +1,8 @@
 "use client";
 
-import CustomCard from "@components/CustomCard";
-import Carousel from "@components/home/carousel";
 import React, { useState } from "react";
-import { BOOK_DETAIL_RESPONSIVE_CAROUSEL } from "@utils/constant";
-import { BookImage } from "@Image/index";
+import { BookImage, BookImage1 } from "@Image/index";
+import Image from "next/image";
 
 interface IProps {
   className?: string;
@@ -12,13 +10,9 @@ interface IProps {
 
 const MultipleItems = ({ className }: IProps) => {
   const data = [
+    { image: BookImage1 },
     { image: BookImage },
-    { image: BookImage },
-    { image: BookImage },
-    { image: BookImage },
-    { image: BookImage },
-    { image: BookImage },
-    { image: BookImage },
+    { image: BookImage1 },
   ];
 
   const [selectedImage, setSelectedImage] = useState(data[0]?.image);
@@ -28,40 +22,37 @@ const MultipleItems = ({ className }: IProps) => {
   };
 
   return (
-    <div className="h-full flex flex-col md:gap-0 sm:gap-6 gap-8">
-      <div className=" h-3/4">
-        <CustomCard
-          type="image"
-          image={selectedImage}
-          styleClass="w-full "
-          width="2xl:w-5/12 xl:w-7/12 lg:w-10/12 md:w-11/12 sm:w-6/12 w-7/12"
-          height="h-5/6"
-        />
-      </div>
-      <div className=" h-1/4 ">
-        <Carousel
-          multiImage
-          numberOfItems={4}
-          numberItemScroll={4}
-          responsive={BOOK_DETAIL_RESPONSIVE_CAROUSEL}
-          leftArrow="black"
-          rightArrow="black"
-        >
-          {data?.map((item, index) => (
-            <div
-              className="  px-2"
-              key={index}
-              onClick={() => handleCardImage(item.image)}
-            >
-              <CustomCard
-                type="image"
-                image={item.image}
-                width="w-4/12 md:w-6/12 lg:w-8/12"
-                styleClass="py-3 cursor-pointer"
+    <div className="h-full flex flex-row gap-6  w-full">
+      <div className=" flex flex-col gap-3 w-1/3">
+        {data.map((book, index) => (
+          <div
+            key={index}
+            onClick={() => handleCardImage(book.image)}
+            className="bg-[#EDEDED] py-6 h-full"
+          >
+            <div className="rounded w-1/2 flex items-center justify-center align-middle mx-auto cursor-pointer">
+              <Image
+                className="w-full "
+                src={book.image}
+                alt="Book"
+                height={0}
+                width={0}
               />
             </div>
-          ))}
-        </Carousel>
+          </div>
+        ))}
+      </div>
+
+      <div className=" h-full bg-blue-200 w-2/3">
+        <div className="h-full bg-[#EDEDED] rounded ">
+          <Image
+            className="w-full h-full p-10"
+            src={selectedImage!}
+            alt="Book"
+            height={0}
+            width={0}
+          />
+        </div>
       </div>
     </div>
   );

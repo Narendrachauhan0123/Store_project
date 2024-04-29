@@ -131,39 +131,66 @@ export interface IProductDetail {
 }
 
 export interface PopularProduct {
-  id: number;
-  name: string;
-  slug: string;
-  mrp_price: number;
-  buying_price: string;
-  selling_price: string;
-  variation_price: string;
-  discount: number;
-  discount_percentage: number;
-  flash_sale: boolean;
-  is_offer: boolean;
-  rating_star: string;
-  rating_star_count: number;
-  image: string;
-  images: any[];
-  taxes: Tax[];
-  reviews: Review[];
-  review_average: string;
-  videos: any[];
-  seo: any;
-  wishlist: boolean;
-  details: string;
-  shipping_and_return: any;
-  category_slug: string;
-  unit: string;
-  stock: number;
-  sku: string;
-  shipping: Shipping;
-  subtotal: number;
-  total: number;
-  variation_id: number;
-  variation_names: string;
-  total_tax: number;
+  id: number
+  name: string
+  published_year: string
+  slug: string
+  mrp_price: number
+  buying_price: string
+  variations: Variation[]
+  product_details: IDetails[]
+  specifications: any[]
+  selling_price: string
+  variation_price: string
+  description: string
+  offer_discount: number
+  offer_discount_percentage: number
+  discount: number
+  flash_sale: boolean
+  is_offer: boolean
+  review_average: string
+  rating_star: string
+  total_tax: number
+  rating_star_count: number
+  image: any
+  images: any[]
+  taxes: Tax[]
+  reviews: Review[]
+  videos: any[]
+  seo: Seo
+  wishlist: boolean
+  details: string
+  shipping_and_return: any
+  category_slug: string
+  unit: string
+  stock: number
+  sku: string
+  shipping: Shipping
+}
+export interface Seo {
+  id: number
+  product_id: number
+  title: string
+  description: string
+  meta_keyword: string
+  thumb: string
+  cover: string
+}
+
+export interface IDetails {
+  id: number
+  product_length: string
+  product_breadth: string
+  product_height: string
+  product_weight: string
+  pac_length: string
+  pac_breadth: string
+  pac_height: string
+  pac_weight: string
+  hsn_code: string
+  material: string
+  age_group: string
+  country_of_origin: string
 }
 
 export interface Tax {

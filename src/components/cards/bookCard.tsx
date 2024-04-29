@@ -4,7 +4,7 @@ import { CartWithBackground } from "@Icons/index";
 
 interface IBookCard {
   bookTitle: string;
-  bookSubtitle: string;
+  bookSubtitle?: string;
   mrp_price: string;
   selling_price: string;
   data: any;

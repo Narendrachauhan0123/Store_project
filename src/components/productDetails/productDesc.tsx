@@ -1,20 +1,18 @@
 "use client";
 
-import CustomCard from "@components/CustomCard";
 import React from "react";
 
 const ProductDesc = (data: any) => {
   return (
-    <div className="rounded-lg  border border-[#EFF0F6] px-10 pt-16 pb-10 product-detail-shadow">
+    <div className="rounded-lg   pl-5 ">
       {data && (
-        <CustomCard
-          type="content"
-          heading="Product Description"
-          headingStyles={{ className: " text-2xl md:text-3xl font-semibold" }}
-          content={data?.data.details}
-          className="font-medium"
-          width="11/12"
-        />
+        <div className="w-10/12">
+          <h1 className="text-2xl font-semibold mb-10 mt-12">
+            Product Description
+          </h1>
+
+          <p className=" mb-5">{data?.data.details}</p>
+        </div>
       )}
     </div>
   );

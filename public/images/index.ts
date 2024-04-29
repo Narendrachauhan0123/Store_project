@@ -25,8 +25,10 @@ const Upsc = "/images/book-type/upsc.png";
 const FooterPhone = "/images/footerPhone.png"
 const AppStore = "/images/appStore.png"
 const PlayStore = "/images/playStore.png"
+const BookImage1 = "/images/book-image1.png"
 
 export {
+  BookImage1,
   PlayStore,
   AppStore,
   FooterPhone,

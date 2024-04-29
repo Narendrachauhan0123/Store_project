@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import GlobalSection from "./globalSection";
 
 type TBreadcrumb = {
   currentPageTitle: any;
@@ -7,7 +8,7 @@ type TBreadcrumb = {
 
 export default function Breadcrumbs({ currentPageTitle }: TBreadcrumb) {
   return (
-    <>
+    <GlobalSection>
       <div
         className="flex items-center space-x-1 text-sm text-gray-500"
         style={{
@@ -33,6 +34,6 @@ export default function Breadcrumbs({ currentPageTitle }: TBreadcrumb) {
           </>
         )}
       </div>
-    </>
+    </GlobalSection>
   );
 }

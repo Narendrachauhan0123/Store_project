@@ -56,8 +56,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
     }
   };
 
-  console.log(window.innerWidth)
-  console.log(breakpoints)
+  // console.log(breakpoints)
 
 
   return (
