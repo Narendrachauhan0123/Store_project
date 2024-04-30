@@ -16,11 +16,11 @@ export default function BookDetails({ data, wishlistData }: any) {
     <>
       <div className="">
         <div className="mb-10 lg:mb-20 flex gap-8">
-          <div className=" w-2/5">
+          <div className=" " style={{width:"45%"}}>
             <MultipleItems />
           </div>
 
-          <div className=" w-3/5">
+          <div className=" " style={{width:"55%"}}>
             {data && (
               <div>
                 <div className="mt-10 md:mt-0">
@@ -40,26 +40,6 @@ export default function BookDetails({ data, wishlistData }: any) {
 
                 <PriceDetails data={data} wishlistData={wishlistData} />
 
-                {/* <div className="mt-12 overflow-hidden rounded-lg p-10 box-shadow ">
-                  <h2 className="mb-4 text-2xl font-bold">Product Detail</h2>
-                  <p>
-                    <span className="font-semibold text-lg">Publisher : </span>{" "}
-                    Khan Global Studies
-                  </p>
-                  <p>
-                    <span className="font-bold">Publication Year : </span>
-                    {data.published_year}
-                  </p>
-                  <p>
-                    <span className="font-semibold text-lg">
-                      No of Books :{" "}
-                    </span>
-                    {data?.stock}
-                  </p>
-                  <p>
-                    <span className="font-semibold text-lg ">Language : </span>
-                  </p>
-                </div> */}
               </div>
             )}
           </div>

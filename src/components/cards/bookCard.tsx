@@ -1,25 +1,37 @@
 import React from "react";
 import Image from "next/image";
 import { CartWithBackground } from "@Icons/index";
+import Link from "next/link";
+import recentlyViewedStore from "@store/recentlyViewed";
 
 interface IBookCard {
   bookTitle: string;
-  bookSubtitle?: string;
-  mrp_price: string;
+  mrp_price: string | number;
   selling_price: string;
-  data: any;
+  book?: any;
+  slug: string;
+  id: number;
 }
 
 const BookCard = ({
-  bookSubtitle,
   bookTitle,
   mrp_price,
   selling_price,
-  data,
+  book,
+  slug,
+  id,
 }: IBookCard) => {
+
+  const { addToViewed } = recentlyViewedStore((state: any) => state);
+
+  const handleAddToView = (data: any) => {
+    addToViewed(data);
+  };
+
   return (
     <div
       className={`card-onhover rounded-xl  overflow-hidden hover:border border-[#2E3192]`}
+      
     >
       <div className="relative  bg-[#F6F7FB] ">
         <div className="absolute items-center p-1.5 hidden card-functions">
@@ -41,20 +53,20 @@ const BookCard = ({
         </div>
 
         <div className="viewdetail-button hidden absolute  justify-center w-full bottom-3">
-          <button className="text-white bg-[#08D15F] rounded-xl py-1.5 px-2.5 text-xs font-medium">
-            View Details
-          </button>
+          <Link href={`/${slug}/product-detail?id=${id}`} onClick={()=> handleAddToView(book)}>
+            <button className="text-white bg-[#08D15F] rounded-xl py-1.5 px-2.5 text-xs font-medium">
+              View Details
+            </button>
+          </Link>
         </div>
       </div>
-      <div className=" border-b  border-l border-r border-[#EAEAEA] rounded-bl-xl rounded-br-xl ">
+      <div className="px-3 border-b  border-l border-r border-[#EAEAEA] rounded-bl-xl rounded-br-xl ">
         <div className="pt-4 pb-3">
-          <h3 className=" book-card-name text-center font-bold text-xl text-[#2E3192]">
+          <h3 className="line-clamp-3 font-bold text-base text-[#2E3192] min-h-[4rem]">
             {bookTitle}
           </h3>
-          <p className=" book-card-name text-center font-medium text-lg text-[#2E3192] hover:text-[#000000] py-2">
-            {bookSubtitle}
-          </p>
-          <div className=" flex items-center justify-center  ">
+
+          <div className=" flex items-center  mt-2 ">
             <p className="font-normal text-[#151875] text-sm ">
               &#8377;{Number(selling_price)}
             </p>

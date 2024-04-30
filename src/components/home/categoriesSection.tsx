@@ -1,4 +1,5 @@
 "use client";
+
 import { CATEGORY_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import ImageCard from "@components/cards/imageCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
@@ -16,7 +17,7 @@ export default function CategoriesSection({ categories }: any) {
           bookData={categories}
           breakpoints={CATEGORY_RESPONSIVE_CAROUSEL}
         >
-          {(book) => <ImageCard image={Upsc} title={book.name} />}
+          {(book) => <ImageCard image={Upsc} title={book.name} slug={book.slug} />}
         </DataSectionCarousel>
       </div>
     </>

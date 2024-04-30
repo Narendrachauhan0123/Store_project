@@ -58,21 +58,20 @@ const DataSectionCarousel: React.FC<TProp> = ({
 
   // console.log(breakpoints)
 
-
   return (
     <div className={styleClass}>
       <div className=" flex justify-between items-center py-1 ">
         <h1 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
           {heading}
         </h1>
-          <div className="flex mr-2 justify-between items-center gap-4">
-            <div onClick={goPrev} className="cursor-pointer">
-              <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
-            </div>
-            <div onClick={goNext} className="cursor-pointer">
-              <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
-            </div>
+        <div className="flex mr-2 justify-between items-center gap-4">
+          <div onClick={goPrev} className="cursor-pointer">
+            <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
           </div>
+          <div onClick={goNext} className="cursor-pointer">
+            <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
+          </div>
+        </div>
       </div>
 
       <div className="mt-5 md:mt-8 flex w-10/12 mx-auto">
@@ -90,9 +89,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
             bookData?.map((book) => (
               <div key={book.id}>
                 <SwiperSlide>
-                  <Link href={`/${book.slug}/product-detail?id=${book.id}`}>
-                    <div>{children!(book)}</div>
-                  </Link>
+                  <div className="cursor-pointer">{children!(book)}</div>
                 </SwiperSlide>
               </div>
             ))}

@@ -5,6 +5,7 @@ import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 
 export default function BookSections({ categoryProducts }: any) {
+
   return (
     <>
       <div>
@@ -24,11 +25,12 @@ export default function BookSections({ categoryProducts }: any) {
                 >
                   {(book) => (
                     <BookCard
-                      bookSubtitle={section.name}
                       bookTitle={book.name}
                       mrp_price={book.mrp_price}
                       selling_price={book.selling_price}
-                      data={book}
+                      book={book}
+                      slug={book.slug}
+                      id={book.id}
                     />
                   )}
                 </DataSectionCarousel>

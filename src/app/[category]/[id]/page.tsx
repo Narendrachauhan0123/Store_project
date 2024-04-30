@@ -2,16 +2,13 @@ import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import { getAuth } from "@auth/index";
 import Breadcrumbs from "@components/breadcrumb";
-import BookCard from "@components/cards/bookCard";
 import GlobalSection from "@components/globalSection";
-import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import BookDetails from "@components/productDetails/bookDetails";
 import DescReview from "@components/productDetails/descReview";
 import DiscoverStore from "@components/productDetails/discoverStore";
-import Faqs from "@components/productDetails/faqs";
+import RecentlyViewed from "@components/productDetails/recentlyViewed";
 import { ISubmitReview } from "@components/productDetails/submitReview";
 import { IPopularProducts, IProductDetail, IWishlist } from "@interfaces/index";
-import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -97,42 +94,9 @@ export default async function Page({
           <DiscoverStore />
         </GlobalSection>
 
-        <GlobalSection>
-          <DataSectionCarousel
-            id={popularProducts?.data.map((data) => data.id).toString()}
-            subHeading={popularProducts.data.map(
-              (data) => data.product_category?.name
-            )}
-            slug="popular-products"
-            heading={"Recently Viewed"}
-            bookData={popularProducts?.data}
-            breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
-          >
-            {(book) => (
-              <BookCard
-                bookTitle={book.name}
-                mrp_price={book.mrp_price}
-                selling_price={book.selling_price}
-                data={book}
-              />
-            )}
-          </DataSectionCarousel>
+        <GlobalSection className="my-32">
+          <RecentlyViewed products={popularProducts} />
         </GlobalSection>
-
-        {/* {popularProducts && (
-          <div className="mt-10  pb-7 ">
-            <DataSectionCarousel
-              id={popularProducts?.data.map((data) => data.id).toString()}
-              subHeading={popularProducts.data.map(
-                (data) => data.product_category?.name,
-              )}
-              bookData={popularProducts?.data}
-              heading="Popular Books"
-              slug="popular-products"
-              headingStyle="md:pl-10 text-2xl  font-semibold  "
-            />
-          </div>
-        )} */}
       </div>
     </>
   );

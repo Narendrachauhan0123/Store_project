@@ -56,7 +56,7 @@ export default function DropDown({
             </div>
           )}
           <span className="xl:text-md lg:text-sm ">{title}</span>
-          <div className="ml-7 text-indigo-700 md:ml-10 lg:ml-2">
+          <div className="ml-7 text-indigo-700 md:ml-10 lg:ml-10">
             <DownIcon width="9" height="5" />
           </div>
         </>
