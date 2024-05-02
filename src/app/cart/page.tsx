@@ -47,7 +47,7 @@ async function getCoupen() {
 
 export default async function Page() {
   const [popularProducts] = await getPopularProducts();
-  // const [coupenData] = await getCoupen();
+  const [coupenData] = await getCoupen();
   // const [paymentOption] = await getPaymentOption();
   // const [address] = await getAddress();
 
@@ -137,7 +137,7 @@ export default async function Page() {
       </div> */}
 
       <GlobalSection>
-        <Cart />
+        <Cart coupenData={coupenData} popularProducts={popularProducts.data} />
       </GlobalSection>
     </div>
   );

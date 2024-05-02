@@ -20,12 +20,27 @@ const DisplayAddress = ({
   isCheckout,
 }: IShowAddress) => {
   return (
-    <div className={`${isCheckout ? "" : "md:px-7"}`}>
+    <div className={`${isCheckout ? "" : "md:mx-7"}`}>
       <div className="mb-6  flex justify-between items-center ">
-        <h3 className=" md:text-xl lg:text-xl text-2xl  font-semibold  ">
-          Saved Addresses
-        </h3>
-        <div className="">
+        <div className="flex items-center justify-between w-full" >
+          <input
+            type="checkbox"
+            id={`checkbox-${data.id}`}
+            className="h-5 w-5 rounded text-white bg-[#19D16F] focus:ring-[#19D16F] "
+            // onChange={() => handleSelect(data.id)}
+            // checked={selectedIds.includes(data.id)}
+          />
+
+          {isCheckout && (
+            <div
+              className="flex cursor-pointer "
+              onClick={editOnclick}
+            >
+              {editIcon}
+            </div>
+          )}
+        </div>
+        <div>
           {!isCheckout && (
             <div className=" flex items-center justify-center ">
               <div

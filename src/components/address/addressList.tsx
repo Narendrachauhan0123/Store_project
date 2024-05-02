@@ -93,7 +93,7 @@ export default function AddressList({
           <div
             className={`${
               isCheckout
-                ? "mb-5  grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3"
+                ? "mb-5 grid grid-cols-2 gap-6"
                 : ""
             }`}
           >
@@ -118,7 +118,7 @@ export default function AddressList({
               ) : (
                 <div
                   key={data.id}
-                  className={`mb-7   rounded-3xl border md:px-5 pb-8 pt-2 box-shadow hover:cursor-pointer ${
+                  className={`mb-7   rounded-3xl border px-3 pb-8 pt-2 box-shadow hover:cursor-pointer ${
                     isCheckout ? "md:mr-4 " : "mt-10"
                   } ${
                     isCheckout

@@ -61,8 +61,10 @@ import FastDelivery from "@Icons/fastDelivery"
 import Delivery from "@Icons/delivery"
 import ReturnPolicy from "@Icons/returnPolicy"
 import NeedHelp from "@Icons/needHelp"
+import CartCross from "@Icons/cartCross"
 
 export {
+  CartCross,
   NeedHelp,
   ReturnPolicy,
   Delivery,
