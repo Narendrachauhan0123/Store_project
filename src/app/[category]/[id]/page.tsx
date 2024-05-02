@@ -95,7 +95,7 @@ export default async function Page({
         </GlobalSection>
 
         <GlobalSection className="my-32">
-          <RecentlyViewed products={popularProducts} />
+          <RecentlyViewed />
         </GlobalSection>
       </div>
     </>

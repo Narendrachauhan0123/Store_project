@@ -1,8 +1,8 @@
-import { PopularProduct } from "@interfaces/index";
+import { PopularProduct, ProductDetail } from "@interfaces/index";
 import React from "react";
 
 interface IData {
-  data: PopularProduct;
+  data: ProductDetail;
 }
 
 const Details = ({ data }: IData) => {

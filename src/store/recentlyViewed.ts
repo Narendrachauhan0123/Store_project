@@ -15,11 +15,18 @@ const recentlyViewedStore = create(
       recentlyViewed: [],
       addToViewed: (book, id) => {
         const arrayLength = get().recentlyViewed.length;
-        const existingBook = get().recentlyViewed.find(
+        const existingBookIndex = get().recentlyViewed.findIndex(
           (data) => data.id === id
         );
         console.log(arrayLength);
-        if (existingBook) {
+        if (existingBookIndex !== -1) {
+          set((state) => {
+            const newArr = [...state.recentlyViewed];
+            newArr.splice(existingBookIndex, 1)
+            newArr.push(book)
+            return { recentlyViewed: newArr };
+          });
+        } else {
           if (arrayLength === 10) {
             set((state) => ({
               recentlyViewed: [...state.recentlyViewed.slice(1), book],

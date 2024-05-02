@@ -1,6 +1,6 @@
 "use client";
 
-import { PopularProduct } from "@interfaces/index";
+import { PopularProduct, ProductDetail } from "@interfaces/index";
 import React, { useState } from "react";
 import ProductDesc from "@components/productDetails/productDesc";
 import Review from "@components/productDetails/review";
@@ -8,7 +8,7 @@ import SubmitReview from "@components/productDetails/submitReview";
 import Details from "./details";
 
 type TDescReview = {
-  data: PopularProduct;
+  data: ProductDetail;
   submit: any;
 };
 

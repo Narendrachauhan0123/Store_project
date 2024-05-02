@@ -70,7 +70,7 @@ export default async function Page({
       </div>
 
       <GlobalSection className="my-32">
-          <RecentlyViewed products={popularProducts} />
+          <RecentlyViewed  />
         </GlobalSection>
     </div>
   );

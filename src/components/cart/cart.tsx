@@ -13,7 +13,6 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
   const { books } = useCartStore((state: any) => state);
 
   return (
-    <GlobalSection>
       <div>
         <Empty
           isEmpty={!books.length}
@@ -54,7 +53,6 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
         />
       </div> */}
       </div>
-    </GlobalSection>
   );
 };
 
