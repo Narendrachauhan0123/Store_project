@@ -2,10 +2,11 @@ import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import { getAuth } from "@auth/index";
 import Breadcrumbs from "@components/breadcrumb";
-import DataSectionCarousel from "@components/home/dataSectionCarousel";
+import GlobalSection from "@components/globalSection";
 import BookDetails from "@components/productDetails/bookDetails";
 import DescReview from "@components/productDetails/descReview";
-import Faqs from "@components/productDetails/faqs";
+import DiscoverStore from "@components/productDetails/discoverStore";
+import RecentlyViewed from "@components/productDetails/recentlyViewed";
 import { ISubmitReview } from "@components/productDetails/submitReview";
 import { IPopularProducts, IProductDetail, IWishlist } from "@interfaces/index";
 import { revalidateTag } from "next/cache";
@@ -59,7 +60,7 @@ export default async function Page({
           const res = await privateApi(
             `frontend/product-review`,
             body(payload),
-            { method: "POST" },
+            { method: "POST" }
           );
           revalidateTag("product-detail");
           return res;
@@ -76,32 +77,26 @@ export default async function Page({
 
   return (
     <>
-      <div className="mx-3 lg:mx-auto ">
-        <div className="mb-10 mt-8">
-          <Breadcrumbs currentPageTitle={"Product Detail"} />
-        </div>
-        <div className="" style={{ height: "100%" }}>
+      <div className="mb-10 mt-8">
+        <Breadcrumbs currentPageTitle={"Product Detail"} />
+      </div>
+      <div className="" style={{ height: "100%" }}>
+        <GlobalSection>
           <BookDetails
             data={productDetail.data}
             wishlistData={wishlistData ? wishlistData.data : []}
           />
-          <DescReview data={productDetail.data} submit={submitReview} />
-          <Faqs />
-        </div>
-        {popularProducts && (
-          <div className="mt-10  pb-7 ">
-            <DataSectionCarousel
-              id={popularProducts?.data.map((data) => data.id).toString()}
-              subHeading={popularProducts.data.map(
-                (data) => data.product_category?.name,
-              )}
-              bookData={popularProducts?.data}
-              heading="Popular Books"
-              slug="popular-products"
-              headingStyle="md:pl-10 text-2xl  font-semibold  "
-            />
-          </div>
-        )}
+        </GlobalSection>
+        <DescReview data={productDetail.data} submit={submitReview} />
+        {/* <Faqs /> */}
+
+        <GlobalSection className="mt-28">
+          <DiscoverStore />
+        </GlobalSection>
+
+        <GlobalSection className="my-32">
+          <RecentlyViewed products={popularProducts} />
+        </GlobalSection>
       </div>
     </>
   );

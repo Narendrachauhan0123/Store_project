@@ -45,9 +45,9 @@ async function getAddress() {
 
 export default async function Page() {
   const [popularProducts] = await getPopularProducts();
-  const coupenData = await getCoupen();
-  const paymentOption = await getPaymentOption();
-  const address = await getAddress();
+  const [coupenData] = await getCoupen();
+  const [paymentOption] = await getPaymentOption();
+  const [address] = await getAddress();
 
   const onSubmit = async (form: SaveAddress) => {
     "use server";
@@ -119,14 +119,14 @@ export default async function Page() {
   };
 
   return (
-    <div className="mx-3 lg:mx-auto ">
+    <div className="">
       <div className="mb-10 mt-8">
         <Breadcrumbs currentPageTitle=" My Cart" />
       </div>
       <div>
         <CartTabs
           onSubmit={onSubmit}
-          addressData={address ? address[0].data : []}
+          addressData={address ? address.data : []}
           onEdit={onEdit}
           popularProducts={popularProducts.data}
           coupenData={coupenData}

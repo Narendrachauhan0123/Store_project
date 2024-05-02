@@ -126,7 +126,7 @@ export default function Header({}: IHeaderProps) {
               <Location />
               <p className="text-[#666666] ml-2">Deliver to 423651</p>
             </div>
-            <div className="flex items-center px-2">
+            <div className="flex items-center pl-2">
               <Offers />
               <p className="text-[#666666] ml-2">All Offers</p>
             </div>

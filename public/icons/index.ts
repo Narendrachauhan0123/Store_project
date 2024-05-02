@@ -58,8 +58,14 @@ import FlashSales from "@Icons/flashSales"
 import QualityContent from "@Icons/qualityContent"
 import AffordablePrices from "@Icons/affordablePrices"
 import FastDelivery from "@Icons/fastDelivery"
+import Delivery from "@Icons/delivery"
+import ReturnPolicy from "@Icons/returnPolicy"
+import NeedHelp from "@Icons/needHelp"
 
 export {
+  NeedHelp,
+  ReturnPolicy,
+  Delivery,
   FastDelivery,
   AffordablePrices,
   QualityContent,

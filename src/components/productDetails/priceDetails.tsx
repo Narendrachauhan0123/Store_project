@@ -2,9 +2,13 @@
 
 import ReactStarRatings from "react-star-ratings";
 import CartFunctionality from "@components/cartFunctionality";
-import { DownArrow, UpArrow, ReverseCart, Tick } from "@Icons/index";
+import { DownArrow, UpArrow, ReverseCart, Tick, Share } from "@Icons/index";
 import { useState } from "react";
 import { LANGUAGE } from "@utils/constant";
+import WishlistFunctionality from "@components/wishlistFunctionality";
+import { toast } from "react-toastify";
+import { useUrl } from "nextjs-current-url";
+import { useRouter } from "next/navigation";
 
 export default function PriceDetails(data: any) {
   const [selectedTag, setSelectedTag] = useState("Hindi");
@@ -22,48 +26,65 @@ export default function PriceDetails(data: any) {
     }
   };
 
+  const { href: currentUrl } = useUrl() ?? {};
+  const router = useRouter();
+
+  const handleShareClick = async () => {
+    try {
+      const url = currentUrl;
+      await navigator.clipboard.writeText(url!);
+
+      toast.success("URL copied to clipboard");
+    } catch (error) {
+      toast.error("Error copying URL");
+    }
+  };
+
+  console.log(data);
+
   return (
     <>
-      <div className="mt-5 flex  items-center">
+      <div className="mt-3 flex  items-center">
         <ReactStarRatings
           rating={4}
           starRatedColor="#E9A426"
           starEmptyColor="#C4C4C4"
           numberOfStars={5}
-          starDimension="20px"
+          starDimension="15px"
           starSpacing="2px"
         />
-        <p className="pl-5 text-[#A2A6B0] font-normal pt-1">
-          Reviews({data?.data.reviews.length})
+        <p className="pl-2 text-[#151875] font-normal pt-1 text-base">
+          ({data?.data.reviews.length})
         </p>
-      </div>
 
-      <div className="mt-5 flex">
-        <div className="mr-7 flex items-center">
-          <p className="mr-2 text-[#666] opacity-80 font-semibold text-lg line-through">
-            <span>&#8377;</span>
-            {Number(data?.data.mrp_price).toFixed(2)}
-          </p>
-          <p className="font-bold text-xl">
-            &#8377;{Number(data?.data.selling_price).toFixed(2)}
-          </p>
-        </div>
         {data?.data.stock > 0 ? (
-          <div className="mt-2 flex items-center  justify-center rounded bg-blue-50 p-1 pl-2 lg:w-1/4  xl:w-1/5 ">
+          <div className="mt-2 ml-4 flex items-center  justify-center rounded-lg bg-blue-50 px-3 py-1 w-fit ">
             <div className="flex items-center ">
               <Tick />
             </div>
-            <span className="pl-2 text-[#78A962] font-normal ">in stock</span>
+            <span className="pl-2 text-[#78A962] font-medium ">in stock</span>
           </div>
         ) : (
-          <div className="mt-2  w-1/4 rounded bg-blue-50 p-1 text-center md:w-1/3  lg:w-1/4  ">
+          <div className="mt-2 ml-4 px-3 py-1 w-fit  rounded bg-blue-50  text-center   ">
             <div className="  text-red-500 ">out of stock</div>
           </div>
         )}
       </div>
+
+      <div className="mt-5 flex">
+        <div className="mr-7 flex items-center">
+          <p className="mr-2 text-[#666] opacity-70 font-extrabold text-lg line-through">
+            <span>&#8377;</span>
+            {Number(data?.data.mrp_price).toFixed(2)}
+          </p>
+          <p className="font-extrabold text-xl">
+            &#8377;{Number(data?.data.selling_price).toFixed(2)}
+          </p>
+        </div>
+      </div>
       <div>
         {data?.data.stock > 0 ? (
-          <div className="mt-7 sm:flex">
+          <div className="mt-5 sm:flex">
             <div className="flex">
               <p className="flex items-center font-bold">Quantity</p>
               <div className="ml-6 flex rounded-md bg-blue-50 px-4 py-2">
@@ -120,42 +141,44 @@ export default function PriceDetails(data: any) {
         ) : null}
       </div>
 
-      {data?.data.stock > 0 ? (
-        <div className="mt-12">
-          <CartFunctionality
-            buttonName="Buy Now"
-            className="rounded-md px-4 py-3 font-bold sm:w-2/5 md:w-5/12 lg:w-2/5 xl:w-1/3"
-            buttonType="filled"
-            data={data?.data}
-            id={data?.data?.id!}
-            quantity={quantity}
-            buyNow={true}
-            isOnClick
-          />
+      <div className="">
+        {data?.data.stock > 0 && (
+          <div className="mt-12 flex">
+            <CartFunctionality
+              buttonName="Buy Now"
+              className="rounded-md px-4 py-2 font-bold w-1/3"
+              buttonType="filled"
+              data={data?.data}
+              id={data?.data?.id!}
+              quantity={quantity}
+              buyNow={true}
+              isOnClick
+            />
 
-          <CartFunctionality
-            buttonName="Add to Cart"
-            icon={<ReverseCart />}
-            className="ml-3 px-4 py-2.5 rounded-md sm:w-2/5 md:w-5/12 lg:w-2/5 xl:w-1/3"
-            buttonType="empty"
-            data={data?.data}
-            id={data?.data?.id!}
-            quantity={quantity}
-            isOnClick
-          />
-        </div>
-      ) : (
-        <div className="mt-12 flex  justify-center">
-          <CartFunctionality
-            buttonName="Out of Stock"
-            className="w-full sm:w-2/3 rounded-md  px-4 py-3   font-bold text-white opacity-50"
-            data={data?.data}
-            buttonType="filled"
-            id={data?.data?.id!}
-            notClickable
-          />
-        </div>
-      )}
+            <CartFunctionality
+              buttonName="Add to Cart"
+              className="ml-3 px-4 py-2 rounded-md w-1/3"
+              buttonType="empty"
+              data={data?.data}
+              id={data?.data?.id!}
+              quantity={quantity}
+              isOnClick
+            />
+
+            <div className="flex justify-between items-center ml-5">
+              {/* <WishlistFunctionality
+                        book={data}
+                        product_id={data?.id!}
+                        apiData={wishlistData}
+                        reload={() => router.refresh()}
+                      /> */}
+              <div className="ml-2 cursor-pointer" onClick={handleShareClick}>
+                <Share />
+              </div>
+            </div>
+          </div>
+        ) }
+      </div>
     </>
   );
 }
