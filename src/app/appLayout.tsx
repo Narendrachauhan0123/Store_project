@@ -14,6 +14,7 @@ import Header from "@components/common/Header";
 import nProgress from "nprogress";
 import { IUser } from "@auth/provider";
 import CategoryHeader from "@components/categoryHeader";
+import recentlyViewedStore from "@store/recentlyViewed";
 
 interface IProp {
   children: any;
@@ -35,6 +36,7 @@ export default function AppLayout({ children, tokenValue, user }: IProp) {
     useApiCartStore.persist.rehydrate();
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
+    recentlyViewedStore.persist.rehydrate()
     const { wishlistPending, removeWishlistFromPending } =
       useWishlistStore.getState();
     const { token } = useTokenStore.getState();
@@ -74,7 +76,7 @@ export default function AppLayout({ children, tokenValue, user }: IProp) {
     <div className="font-family ">
       <div className="w-full">
         {!isLogin && !isRegister && <Header user={user} />}
-        {/* <CategoryHeader /> */}
+        {/* {!isLogin && !isRegister && <CategoryHeader />} */}
       </div>
       <React.StrictMode>
         <div className="">{children}</div>

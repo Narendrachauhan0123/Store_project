@@ -25,7 +25,7 @@ const BookCard = ({
   const { addToViewed } = recentlyViewedStore((state: any) => state);
 
   const handleAddToView = (data: any) => {
-    addToViewed(data);
+    addToViewed(data, id);
   };
 
   return (

@@ -29,10 +29,10 @@ export default function CartBooks() {
   };
 
   return (
-    <div className="w-full sm:w-11/12  mx-auto lg:w-7/12 xl:w-7/12">
+    <div className="">
       <div className="">
-        <div className=" mt-7 hidden px-4 pl-8 font-semibold text-gray-600 sm:flex lg:pl-4 xl:ml-4">
-          <p className="w-6/12 pl-5 ">Product</p>
+        <div className=" mt-7 hidden  font-semibold text-gray-600 sm:flex ">
+          <p className="w-6/12 ">Product</p>
           <p className="grid w-2/12 justify-items-center ">Quantity</p>
           <p className="grid w-2/12 justify-items-center ">Price</p>
           <p className="grid w-2/12 justify-items-center ">Subtotal</p>
@@ -58,7 +58,7 @@ export default function CartBooks() {
                   id={data.id}
                   incrementOnclick={() => incrementQuantity(data.id)}
                   decrementOnclick={() => decrementQuantity(data.id)}
-                  styleClass="p-4 ml-2 mr-2 lg:ml-3 xl:ml-8 mt-2.5"
+                  // styleClass="p-4 ml-2 mr-2 lg:ml-3 xl:ml-8 mt-2.5"
                   borderStyles={{
                     className: "border border-gray-200 rounded-lg",
                   }}
