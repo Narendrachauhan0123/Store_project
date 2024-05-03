@@ -6,6 +6,8 @@ import Button from "@components/customButton";
 import AddressList from "@components/address/addressList";
 import AddAddress from "@components/address/addAddress";
 import { toast } from "react-toastify";
+import CartBooks from "./cartBooks";
+import CartPrice from "./cartPrice";
 
 interface FormData {
   full_name: string;
@@ -20,7 +22,7 @@ interface FormData {
   policy: any;
 }
 
-const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
+const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData, coupenData }: any) => {
   const [isChecked, setIsChecked] = useState(null);
   const [addAddressForm, setAddAddressForm] = useState(false);
   const [isOtp, setISOtp] = useState(false);
@@ -49,48 +51,9 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
   };
 
   return (
-    // <div className="mx-auto">
-    //   <div>
-    //     <div className="mb-6 flex justify-between ">
-    //       <h1 className="flex items-center text-3xl text-gray-800">Checkout</h1>
-    //       <Button
-    //         name="Add Address"
-    //         type="empty"
-    //         className="my-3 rounded-lg px-9 py-2.5 w-auto  text-xl font-semibold"
-    //         onClick={() => setAddAddressForm(true)}
-    //       />
-    //     </div>
-
-    //     <AddressList
-    //       onAddressClick={handleSelectAddress}
-    //       addressData={addressData}
-    //       onEdit={onEdit}
-    //       selectedAddress={isChecked}
-    //       isCheckout
-    //     />
-
-    //     {addAddressForm && (
-    //       <AddAddress
-    //         onSubmit={onSubmit}
-    //         isCheckout
-    //         onClick={() => setAddAddressForm(false)}
-    //         isCross
-    //       />
-    //     )}
-    //     <div>
-    //       <Button
-    //         name="Save and Pay"
-    //         type="filled"
-    //         className="my-3 rounded-lg px-9 text-xl w-auto"
-    //         onClick={handleAddress}
-    //       />
-    //     </div>
-    //   </div>
-    // </div>
-
-    <div className="flex flex-row ">
-      <div className="w-3/5 px-6 py-8">
-        <h1 className="text-[#1D3178] text-xl font-semibold">
+    <div className="flex flex-row gap-8">
+      <div className="w-3/5 px-10 py-8 bg-[#F8F8FD] mb-96">
+        <h1 className="text-[#1D3178] text-2xl font-semibold">
           Contact Information
         </h1>
 
@@ -99,7 +62,7 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
             <input
               type="tel"
               placeholder="mobile number"
-              className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] text-lg font-semibold  outline-none px-2 py-1.5"
+              className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
             />
 
             <div className="absolute right-0 bottom-2">
@@ -107,7 +70,7 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
                 type="filled"
                 name="Send OTP"
                 className="py-2 px-4 rounded-md"
-                onClick={() => setISOtp(true)}
+                onClick={handleAddress}
               />
             </div>
           </div>
@@ -115,7 +78,7 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
             <input
               type="tel"
               placeholder="Enter OTP"
-              className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] text-lg font-semibold  outline-none px-2 py-1.5"
+              className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
             />
 
             {isOtp && (
@@ -143,13 +106,9 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
         </div>
 
         <div className="mt-12">
-          <h1 className="text-[#1D3178] text-xl font-semibold">
+          <h1 className="text-[#1D3178] text-2xl font-semibold">
             Saved Address
           </h1>
-
-          <p className="mt-7 text-[#8A91AB] text-md font-medium">
-            Select from the saved Address{" "}
-          </p>
 
           <AddressList
             onAddressClick={handleSelectAddress}
@@ -160,7 +119,15 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData }: any) => {
           />
         </div>
       </div>
-      <div className="w-2/5"></div>
+      <div className="w-2/5">
+        <div>
+          <CartBooks isCheckout />
+        </div>
+
+        <div className="mt-8">
+          <CartPrice coupenData={coupenData} setActiveTab={setActiveTab} isCheckout />
+        </div>
+      </div>
     </div>
   );
 };

@@ -4,7 +4,7 @@ import { SaveAddress } from "@components/address/addressForm";
 import Breadcrumbs from "@components/breadcrumb";
 import Checkout from "@components/cart/checkout";
 import GlobalSection from "@components/globalSection";
-import { IAddress } from "@interfaces/index";
+import { IAddress, ICoupen } from "@interfaces/index";
 import { CITIES, STATES } from "@utils/constant";
 import { revalidateTag } from "next/cache";
 import React from "react";
@@ -15,12 +15,26 @@ async function getAddress() {
       next: { tags: ["saved-address"] },
     });
   } catch (error: any) {
-    return null;
+    console.log({error})
+    return [];
+    
+  }
+}
+
+async function getCoupen() {
+  try {
+    return privateApi<ICoupen>("frontend/coupon", {
+      next: { revalidate: 1800 },
+    });
+  } catch (error: any) {
+    console.log({error})
+    return [];
   }
 }
 
 const CheckoutPage = async () => {
   const [address] = await getAddress();
+  const [coupenData] = await getCoupen();
 
   const onSubmit = async (form: SaveAddress) => {
     "use server";
@@ -97,11 +111,12 @@ const CheckoutPage = async () => {
         <Breadcrumbs currentPageTitle="My Cart" />
       </div>
 
-      <GlobalSection className="w-11/12 pl-10">
+      <GlobalSection className="w-9/12  ">
         <Checkout
           onSubmit={onSubmit}
           addressData={address ? address.data : []}
           onEdit={onEdit}
+          coupenData={coupenData}
         />
       </GlobalSection>
     </div>

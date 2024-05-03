@@ -20,6 +20,8 @@ type TProp = {
   breakpoints?: any;
   headingStyle?: string;
   children?: (book?: any) => React.ReactNode;
+  childrenStyles?:string
+  isCheckout?:boolean
 };
 
 const DataSectionCarousel: React.FC<TProp> = ({
@@ -33,6 +35,8 @@ const DataSectionCarousel: React.FC<TProp> = ({
   styleClass = "w-full mt-7 ",
   headingStyle,
   children,
+  childrenStyles,
+  isCheckout
 }) => {
   const swiperRef = useRef<SwiperClass | null>(null);
 
@@ -74,7 +78,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
         </div>
       </div>
 
-      <div className="mt-5 md:mt-8 flex w-10/12 mx-auto">
+      <div className={`mt-5 md:mt-8 flex w-10/12 mx-auto ${childrenStyles}`}>
         <Swiper
           onSwiper={(swiper: any) => (swiperRef.current = swiper)}
           slidesPerView={2}
@@ -95,12 +99,12 @@ const DataSectionCarousel: React.FC<TProp> = ({
             ))}
         </Swiper>
       </div>
-      <Link
+      {!isCheckout && <Link
         href={slug}
         className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
       >
         View All
-      </Link>
+      </Link>}
     </div>
   );
 };

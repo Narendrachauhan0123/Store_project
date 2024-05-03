@@ -9,7 +9,7 @@ import { IPlaceOrder } from "@interfaces/index";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 
-const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
+const Payment = ({ setActiveTab, paymentOption }: any) => {
   const [selectedOption, setSelectedOption] = useState(null);
 
   const handleOptionChange = (e: any) => {
@@ -60,7 +60,7 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
 
   return (
     <div className="mx-auto mt-12  pb-40">
-      <div className="mb-12 rounded-lg border border-gray-300 pb-20 px-2 md:px-0 md:pl-7 pt-10">
+      <div className="mb-12 pb-20 px-2 md:px-0 md:pl-7 pt-10">
         <h2 className="text-xl font-semibold text-indigo-900 ">
           Choose your Payment Option
         </h2>
@@ -71,7 +71,7 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
           }
         >
           <div className="mt-6 w-full md:w-4/5   pb-60">
-            <div className=" md:ml-7">
+            <div className=" ">
               <div>
                 {paymentOption?.data.map((paymentList: any, index: any) => (
                   <div
@@ -108,7 +108,7 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
             <button
               className={`${
                 paymentMethod === null ? "opacity-25" : "opacity-100"
-              } font-semibold affect-button ml-7 mt-8 w-9/12 rounded-md bg-indigo-800 px-3 py-2  text-lg  text-white sm:w-1/2 md:w-1/3 lg:w-4/12 xl:w-2/12`}
+              } font-semibold affect-button  mt-8 w-9/12 rounded-md bg-indigo-800 px-3 py-2  text-lg  text-white sm:w-1/2 md:w-1/3 lg:w-4/12 xl:w-2/12`}
               onClick={handlePayment}
               disabled={paymentMethod === null}
             >
@@ -121,4 +121,4 @@ const PaymentPage = ({ setActiveTab, paymentOption }: any) => {
   );
 };
 
-export default PaymentPage;
+export default Payment;

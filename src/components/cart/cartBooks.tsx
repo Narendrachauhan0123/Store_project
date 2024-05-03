@@ -11,7 +11,11 @@ import CartCross from "@Icons/cartCross";
 import Button from "@components/customButton";
 import Link from "next/link";
 
-export default function CartBooks({isCheckout}: any) {
+interface ICart{
+  isCheckout?:boolean
+}
+
+export default function CartBooks({isCheckout}: ICart) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -46,7 +50,7 @@ export default function CartBooks({isCheckout}: any) {
           <p className="flex  justify-center w-3/12 ">Quantity</p>
           <p className="flex  justify-center w-2/12 ">Subtotal</p>
         </div>}
-        <div className=" mt-8">
+        <div className={`${isCheckout ? "mt-0" :  "mt-8"}`}>
           {books.map((data: any, index: number) => {
             const cartItem = books.find((item: any) => item.id === data.id);
             const quantity = cartItem ? cartItem.quantity : 0;
@@ -58,7 +62,7 @@ export default function CartBooks({isCheckout}: any) {
             return (
               <div key={data.id} className="">
                 <div className="flex flex-row">
-                  <div className="flex w-5/12">
+                  <div className={`flex ${isCheckout? "w-8/12" : "w-5/12"}`}>
                     <div className="relative">
                       <Image
                         src="/images/book-image.png"
@@ -110,7 +114,7 @@ export default function CartBooks({isCheckout}: any) {
                     </div>
                   </div>}
 
-                  <div className="flex items-center justify-center w-2/12 ">
+                  <div className={`flex items-center justify-center ${isCheckout ?  "w-4/12": "w-2/12"} `}>
                     <p className="font-semibold text-[#15245E]">
                       &#8377;{Number(subtotal).toFixed(2)}
                     </p>

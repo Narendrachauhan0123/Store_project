@@ -65,39 +65,50 @@ export const BOOK_DETAIL_RESPONSIVE_CAROUSEL = {
     slidesPerView: 4,
     spaceBetween: 50,
   },
-}
+};
 
-export const BOOK_SECTION_RESPONSIVE_CAROUSEL = 
-  {
-    576: {
-      slidesPerView: 2,
-      spaceBetween: 10,
-    },
-    768: {
-      slidesPerView: 3,
-      spaceBetween: 20,
-    },
-    992: {
-      slidesPerView: 3,
-      spaceBetween: 30,
-    },
-    1200: {
-      slidesPerView: 3,
-      spaceBetween: 35,
-    },
-    1401: {
-      slidesPerView: 3,
-      spaceBetween: 40,
-    },
-    1601: {
-      slidesPerView: 4,
-      spaceBetween: 50,
-    },
-    1800: {
-      slidesPerView: 4,
-      spaceBetween: 50,
-    },
-  }
+export const CART_ADDRESS_RESPONSIVE_CAROUSEL = {
+  576: {
+    slidesPerView: 1,
+    spaceBetween: 10,
+  },
+
+  992: {
+    slidesPerView: 2,
+    spaceBetween: 40,
+  },
+};
+
+export const BOOK_SECTION_RESPONSIVE_CAROUSEL = {
+  576: {
+    slidesPerView: 2,
+    spaceBetween: 10,
+  },
+  768: {
+    slidesPerView: 3,
+    spaceBetween: 20,
+  },
+  992: {
+    slidesPerView: 3,
+    spaceBetween: 30,
+  },
+  1200: {
+    slidesPerView: 3,
+    spaceBetween: 35,
+  },
+  1401: {
+    slidesPerView: 3,
+    spaceBetween: 40,
+  },
+  1601: {
+    slidesPerView: 4,
+    spaceBetween: 50,
+  },
+  1800: {
+    slidesPerView: 4,
+    spaceBetween: 50,
+  },
+};
 
 export const LOGOUT_MENU = [
   { name: "Login", link: "/login" },

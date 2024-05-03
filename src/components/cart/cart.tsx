@@ -50,7 +50,7 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
       </Empty>
 
       <div className="my-60">
-      <DataSectionCarousel
+        <DataSectionCarousel
           id={popularProducts?.map((data: any) => data.id).toString()}
           subHeading={popularProducts.map(
             (data: any) => data.product_category?.name
