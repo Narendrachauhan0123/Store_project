@@ -1,6 +1,7 @@
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import Breadcrumbs from "@components/breadcrumb";
+import GlobalSection from "@components/globalSection";
 import WishlistPage from "@components/wishlist/wishlistPage";
 import { RemoveWishlist } from "@interfaces/index";
 
@@ -32,12 +33,12 @@ export default async function Page() {
         <Breadcrumbs currentPageTitle="My Wishlist" />
       </div>
 
-      <div>
+      <GlobalSection>
         <WishlistPage
           wishlistData={wishlistData}
           removeWishlist={removeWishlist}
         />
-      </div>
+      </GlobalSection>
     </div>
   );
 }

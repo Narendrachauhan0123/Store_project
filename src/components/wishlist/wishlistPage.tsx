@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import React from "react";
 import { toast } from "react-toastify";
 import useWishlistStore from "@store/wishlistStore";
+import Image from "next/image";
 
 const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
   const router = useRouter();
@@ -43,9 +44,11 @@ const WishlistPage = ({ wishlistData, removeWishlist }: any) => {
         EmptyComponent={
           <div>
             <div>
-              <img
+              <Image
                 src="images/empty-wishlist.png"
                 className="w-96 h-96 "
+                width={0}
+                height={0}
                 alt="empty wishlist "
               />
             </div>

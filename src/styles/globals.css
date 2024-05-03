@@ -69,6 +69,17 @@ input[type="number"] {
     font-size: 24px;
   }
 
+.dropdown-menu{
+  display: none;
+}
+
+.menu-heading:hover
+  .dropdown-menu{
+    display: block;
+    top:52px
+  }
+  
+
   @media only screen and (max-width: 500px) {
     .tab.active {
       font-size: 15px;
@@ -334,3 +345,5 @@ div > .slick-dots {
 .footer-shadow{
   box-shadow: 0px 8px 25px rgba(13, 10, 44, 0.06);
 }
+
+

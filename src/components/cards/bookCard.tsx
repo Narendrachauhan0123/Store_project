@@ -30,7 +30,7 @@ const BookCard = ({
 
   return (
     <div
-      className={`card-onhover rounded-xl  overflow-hidden hover:border border-[#2E3192]`}
+      className={`card-onhover rounded-xl border border-transparent overflow-hidden hover:border-[#2E3192]`}
       
     >
       <div className="relative  bg-[#F6F7FB] ">

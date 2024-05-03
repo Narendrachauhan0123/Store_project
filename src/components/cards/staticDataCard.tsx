@@ -11,7 +11,7 @@ interface ICard {
 
 const StaticDataCard = ({ content, title, icon, width, link }: ICard) => {
   return (
-    <div className="rounded-lg bg-[#F8F8F8]">
+    <div className="rounded-lg bg-[#F8F8F8] min-h-[17rem]">
       <div className={`${width} py-8 text-center mx-auto`}>
         <div className="flex justify-center">{icon}</div>
         <h1 className="my-3 text-[#2E3192] text-2xl font-black">{title}</h1>
