@@ -141,7 +141,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
             <Button
               name="Save"
               type="filled"
-              className="mt-4 rounded-lg font-semibold   px-8 text-2xl flex justify-center items-center"
+              className="mt-4 rounded-lg font-semibold py-2.5  px-8 text-2xl flex justify-center items-center"
               isLoading={isLoading}
             />
           </div>

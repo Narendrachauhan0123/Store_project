@@ -7,6 +7,7 @@ import Breadcrumbs from "@components/breadcrumb";
 import { IAddress } from "@interfaces/index";
 import { revalidateTag } from "next/cache";
 import { CITIES, STATES } from "@utils/constant";
+import GlobalSection from "@components/globalSection";
 
 async function getAddress() {
   return privateApi<IAddress>("frontend/address", {
@@ -44,7 +45,7 @@ export default async function Page() {
       const [res] = await privateApi<IAddress>(
         "frontend/address",
         body(payload),
-        { method: "POST" },
+        { method: "POST" }
       );
       revalidateTag("saved-address");
       return res.data;
@@ -104,22 +105,24 @@ export default async function Page() {
         <Breadcrumbs currentPageTitle="Saved Address" />
       </div>
 
-      <div>
-        <div className="mb-6 flex justify-between ">
-          <h1 className="flex items-center text-3xl sm:text-2xl md:text-2xl font-semibold text-[#2F2E41]">
-            Saved Addresses
-          </h1>
-        </div>
+      <GlobalSection>
+        <div>
+          <div className="mb-6 flex justify-between ">
+            <h1 className="flex items-center text-3xl sm:text-2xl md:text-2xl font-semibold text-[#2F2E41]">
+              Saved Addresses
+            </h1>
+          </div>
 
-        <AddAddress onSubmit={onSubmit} />
-        <AddressList
-          isCross
-          showEditAddress
-          addressData={address.data}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
-      </div>
+          <AddAddress onSubmit={onSubmit} />
+          <AddressList
+            isCross
+            showEditAddress
+            addressData={address.data}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        </div>
+      </GlobalSection>
     </div>
   );
 }

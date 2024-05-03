@@ -1,6 +1,7 @@
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import Breadcrumbs from "@components/breadcrumb";
+import GlobalSection from "@components/globalSection";
 import ProfileForm, { IProfileData } from "@components/profile/profileForm";
 import { IProfile } from "@interfaces/index";
 import { revalidateTag } from "next/cache";
@@ -37,7 +38,9 @@ export default async function Page() {
         <Breadcrumbs currentPageTitle="Profile" />
       </div>
 
-      <ProfileForm data={profileData.data} onSubmit={profileSubmit} />
+      <GlobalSection>
+        <ProfileForm data={profileData.data} onSubmit={profileSubmit} />
+      </GlobalSection>
     </div>
   );
 }

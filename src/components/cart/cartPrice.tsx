@@ -10,8 +10,13 @@ import { toast } from "react-toastify";
 import useCartStore from "@store/bookStore";
 import useOrderStore from "@store/order";
 import useTokenStore from "@store/token";
+import Link from "next/link";
 
-export default function CartPrice({ setActiveTab, coupenData }: any) {
+export default function CartPrice({
+  setActiveTab,
+  coupenData,
+  isCheckout,
+}: any) {
   const [inputValue, setInputValue] = useState("");
   const [applyCoupen, setApplyCoupen] = useState(false);
   const [coupenDiscount, setCoupenDiscount] = useState<number | null>(null);
@@ -96,19 +101,15 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
   ).toFixed(2);
 
   const handlePlaceOrder = () => {
-    if (token) {
-      const items = {
-        subtotal: bookstotal,
-        discount: discount,
-        tax: tax,
-        shipping_charge: shipping_charges,
-        total: total,
-      };
-      addAmountDetail(items);
-      setActiveTab(2);
-    } else {
-      router.push("/login");
-    }
+    const items = {
+      subtotal: bookstotal,
+      discount: discount,
+      tax: tax,
+      shipping_charge: shipping_charges,
+      total: total,
+    };
+    addAmountDetail(items);
+    // setActiveTab(2);
   };
 
   const couponPanelRef = useRef<HTMLDivElement>(null);
@@ -128,72 +129,91 @@ export default function CartPrice({ setActiveTab, coupenData }: any) {
   }, []);
 
   return (
-    <div className="xl:-5/12 relative h-full w-full mx-auto sm:w-11/12 lg:w-5/12">
+    <div className="  relative ">
       <div>
-        <div className="mt-7 flex justify-center font-semibold text-gray-600">
-          <p>Cart Summary</p>
-        </div>
-        <div className="mb-12 ml-2 mr-2 mt-2.5 rounded-lg bg-gray-50 px-9 pb-12 pt-3 lg:mr-2 xl:mr-10">
-          <div className="mt-4 divide-y rounded-lg bg-white p-4 ">
-            <div>
-              <p className="flex justify-between pb-4 text-gray-600">
-                Total Price{" "}
-                <span className="font-bold text-black">
-                  &#8377;{bookstotal}
-                </span>
-              </p>
-              <p className="flex justify-between pb-4 text-gray-600">
-                Discount Code{" "}
-                <button
-                  onClick={() => setApplyCoupen(true)}
-                  className=" text-blue-500"
-                >
-                  {selectedCoupon ? selectedCoupon : "Apply"}
-                </button>
-              </p>
-              {coupenDiscount && (
-                <p className="flex justify-between pb-4 text-gray-600">
-                  Coupon Discount{" "}
-                  <span className=" text-black">
-                    &#8377;{Number(coupenDiscount).toFixed(2)}
-                  </span>
-                </p>
-              )}
-
-              <p className="flex justify-between pb-4 text-gray-600">
-                Discount to amount{" "}
-                <span className=" text-black">&#8377;{discount}</span>
-              </p>
-              <p className="flex justify-between pb-4 text-gray-600">
-                Tax <span className=" text-black">{tax}</span>
-              </p>
-              <p className="flex justify-between pb-4 text-gray-600">
-                Shipping Charges{" "}
-                <span className=" text-black">
-                  {shipping_charges === 0 ? "Free" : shipping_charges}
-                </span>
-              </p>
-            </div>
-            <p className="flex justify-between pb-3 pt-6 font-bold">
-              Total Amount<span>&#8377;{total}</span>
-            </p>
+        {!isCheckout && (
+          <div className=" text-[#1D3178] text-xl font-semibold text-center">
+            <p>Cart Summary</p>
           </div>
-          <p className="mt-4 flex items-center justify-center text-gray-700">
-            <SafePayment /> Safe and secure payments
+        )}
+        <div className={`px-8 bg-[#F4F4FC] mt-8 pt-8 rounded-md ${isCheckout ? "w-full" : "w-10/12 mx-auto"} `}>
+          <p className="flex justify-between ">
+            <span className="text-[#1D3178] text-lg font-medium">
+              Subtotals
+            </span>
+            <span className="font-semibold text-[#15245E] text-md">
+              &#8377;{bookstotal}
+            </span>
           </p>
-          <Button
-            name="Place Order"
-            type="filled"
-            className="mt-5 w-full rounded-lg text-lg font-semibold"
-            onClick={handlePlaceOrder}
-          />
+          <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
+          <p className="flex justify-between ">
+            <span className="text-[#1D3178] text-lg font-medium">
+              Discount Code
+            </span>
+            <button
+              onClick={() => setApplyCoupen(true)}
+              className=" font-semibold text-[#15245E] text-md"
+            >
+              {selectedCoupon ? selectedCoupon : "Apply"}
+            </button>
+          </p>
+          <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
+          {coupenDiscount && (
+            <div>
+              <p className="flex justify-between ">
+                <span className="text-[#1D3178] text-lg font-medium">
+                  Coupon Discount
+                </span>
+                <span className=" font-semibold text-[#15245E] text-md">
+                  &#8377;{Number(coupenDiscount).toFixed(2)}
+                </span>
+              </p>
+              <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
+            </div>
+          )}
+
+          <p className="flex justify-between ">
+            <span className="text-[#1D3178] text-lg font-medium">Tax</span>{" "}
+            <span className=" font-semibold text-[#15245E] text-md">{tax}</span>
+          </p>
+          <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
+          <p className="flex justify-between ">
+            <span className="text-[#1D3178] text-lg font-medium">
+              Shipping Charges
+            </span>
+            <span className=" font-semibold text-[#15245E] text-md">
+              {shipping_charges === 0 ? "Free" : shipping_charges}
+            </span>
+          </p>
+          <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
+          <p className="flex justify-between  ">
+            <span className="text-[#1D3178] text-lg font-medium">Totals</span>
+            <span className="font-semibold text-[#15245E] text-md">
+              &#8377;{total}
+            </span>
+          </p>
+          <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
+          <p className="mt-6 flex items-center justify-center ">
+            <SafePayment />{" "}
+            <span className="ml-1 text-[#8A91AB] text-sm">
+              Shipping & taxes calculated at checkout
+            </span>
+          </p>
+          <Link href={isCheckout ? "/cart/payment" : "/cart/checkout"}>
+            <Button
+              name="Proceed To Checkout"
+              type="filled"
+              className="mt-5 py-3 mb-8 w-full rounded-lg text-lg font-bold"
+              onClick={!isCheckout && handlePlaceOrder}
+            />
+          </Link>
         </div>
       </div>
 
       {applyCoupen && (
         <div
           ref={couponPanelRef}
-          className="absolute !h-full left-0 right-0 top-16 mx-auto w-full transition-transform sm:w-7/12 md:w-1/2 lg:w-10/12"
+          className="absolute !h-full left-0 right-0 top-16 mx-auto w-10/12 transition-transform "
         >
           <div
             style={{ height: "80%" }}

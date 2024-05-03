@@ -123,7 +123,7 @@ export interface IWishlist {
 }
 
 export interface IPopularProducts {
-  data: Product[];
+  data: PopularProduct[];
 }
 
 export interface PopularProduct{
@@ -278,7 +278,7 @@ export interface ProductData {
   variation_price?: string;
   mrp_price?: string;
   status?: number;
-  order?: number;
+  order?: number;Product
   can_purchasable?: number;
   show_stock_out?: number;
   maximum_purchase_quantity?: number;
@@ -298,7 +298,7 @@ export interface ProductData {
   creator_id?: any;
   editor_type?: any;
   editor_id?: any;
-  deleted_at?: any;
+  deleted_at?: any;Product
   created_at?: string;
   updated_at?: string;
 }
