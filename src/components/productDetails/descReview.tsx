@@ -1,18 +1,16 @@
 "use client";
 
-import { PopularProduct, ProductDetail } from "@interfaces/index";
+import {  ProductDetail } from "@interfaces/index";
 import React, { useState } from "react";
 import ProductDesc from "@components/productDetails/productDesc";
 import Review from "@components/productDetails/review";
-import SubmitReview from "@components/productDetails/submitReview";
 import Details from "./details";
 
 type TDescReview = {
   data: ProductDetail;
-  submit: any;
 };
 
-const DescReview = ({ data, submit }: TDescReview) => {
+const DescReview = ({ data }: TDescReview) => {
   const [activeTab, setActiveTab] = useState("1");
   const handleTabChange = (key: any) => {
     setActiveTab(key);
