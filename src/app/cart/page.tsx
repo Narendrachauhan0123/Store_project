@@ -21,7 +21,8 @@ async function getCoupen() {
       next: { revalidate: 1800 },
     });
   } catch (error: any) {
-    return null;
+    console.log({error})
+    return [];
   }
 }
 
