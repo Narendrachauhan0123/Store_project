@@ -8,7 +8,7 @@ interface IShowAddress {
   showEditAddress?: boolean;
   data?: any;
   isCheckout?: boolean;
-  isChecked?:number 
+  isChecked?: number;
 }
 
 const DisplayAddress = ({
@@ -19,7 +19,7 @@ const DisplayAddress = ({
   editIcon,
   showEditAddress,
   isCheckout,
-  isChecked
+  isChecked,
 }: IShowAddress) => {
   return (
     <div className={`${isCheckout ? "" : "md:mx-7"}`}>
@@ -35,7 +35,13 @@ const DisplayAddress = ({
               />
             </div>
 
-            <div className="flex cursor-pointer " onClick={editOnclick}>
+            <div
+              className="flex cursor-pointer "
+              onClick={(e) => {
+                e.preventDefault();
+                editOnclick && editOnclick();
+              }}
+            >
               {editIcon}
             </div>
           </div>

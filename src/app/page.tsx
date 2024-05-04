@@ -28,6 +28,7 @@ async function getCategoryProducts() {
 export default async function Page() {
   const [categories] = await getCategories();
   const [categoryProducts] = await getCategoryProducts();
+  console.log(categoryProducts)
   // const [wishlistData] = await getWishlistData();
 
   const bannerImages = [

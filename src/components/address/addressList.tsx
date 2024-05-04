@@ -159,24 +159,6 @@ export default function AddressList({
               })}
             </div>
           </Empty>
-        ) : addressData?.find((data: any) => data.id === editAdd) ? (
-          <div className="mt-3">
-            <AddressForm
-              errors={editError}
-              handleSubmit={handleEditSubmit}
-              register={editRegister}
-              reset={editReset}
-              title="Edit Delivery Address"
-              submit={handleOnEdit}
-              defaultValue={true}
-              data={addressData?.find((data: any) => data.id === editAdd)}
-              isCross={isCross ? true : false}
-              onClick={() => {
-                setEditAdd(null);
-                editReset();
-              }}
-            />
-          </div>
         ) : (
           <div>
             <DataSectionCarousel
@@ -200,7 +182,7 @@ export default function AddressList({
                     data={data}
                     editIcon={<Edit />}
                     showEditAddress={showEditAddress}
-                    editOnclick={() => setEditAdd(data.id)}
+                    editOnclick={() => router.push("/saved-addresses")}
                     isCheckout={isCheckout ? true : false}
                     isChecked={isChecked!}
                   />
