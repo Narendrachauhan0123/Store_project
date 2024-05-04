@@ -1,6 +1,5 @@
-export default function Cross({ onClick, width, height }) {
+export default function Cross({  width, height }) {
   return (
-    <div onClick={onClick}>
       <svg
         width={width}
         height={height}
@@ -21,6 +20,5 @@ export default function Cross({ onClick, width, height }) {
           strokeLinejoin="round"
         />
       </svg>
-    </div>
   );
 }

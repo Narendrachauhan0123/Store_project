@@ -4,9 +4,11 @@ import GlobalSection from "./globalSection";
 
 type TBreadcrumb = {
   currentPageTitle: any;
+  category?: any
+  subCategory?:any
 };
 
-export default function Breadcrumbs({ currentPageTitle }: TBreadcrumb) {
+export default function Breadcrumbs({ currentPageTitle, category,subCategory }: TBreadcrumb) {
   return (
     <GlobalSection>
       <div
@@ -27,12 +29,40 @@ export default function Breadcrumbs({ currentPageTitle }: TBreadcrumb) {
         >
           Home
         </Link>
+        {category?.name && (
+          <>
+            <span>{">"}</span>
+            <Link
+              href={`/${category.url}`}
+              className={
+                "text-gray-500 font-light hover:bg-gray-100 hover:rounded-lg hover:px-2 py-4"
+              }
+            >
+              {category?.name}
+            </Link>
+          </>
+        )}
+        {subCategory?.name && (
+          <>
+            <span>{">"}</span>
+            <Link
+              href={`/${subCategory.url}`}
+              className={
+                "text-gray-500 font-light hover:bg-gray-100 hover:rounded-lg hover:px-2 py-4"
+              }
+            >
+              {subCategory?.name}
+            </Link>
+          </>
+        )}
         {currentPageTitle && (
           <>
             <span>{">"}</span>
             <span className={"text-black font-light "}>{currentPageTitle}</span>
           </>
         )}
+
+        {/* {checkout && } */}
       </div>
     </GlobalSection>
   );

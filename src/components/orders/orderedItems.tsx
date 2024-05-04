@@ -157,7 +157,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
                         <Button
                           type="empty"
                           name="Write a Product Review"
-                          className="md:text-sm h-fit w-auto xl:text-lg rounded-xl  hover:bg-indigo-900 hover:text-white px-3  xl:px-4 "
+                          className="md:text-sm h-fit w-auto xl:text-lg rounded-xl  hover:bg-indigo-900 hover:text-white px-3 py-4 xl:px-4 "
                           onClick={() => {
                             setModal(!modal);
                             setReviewId(product.product_id);

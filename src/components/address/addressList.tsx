@@ -15,17 +15,25 @@ import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { CART_ADDRESS_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import Button from "@components/customButton";
 import Link from "next/link";
+import { Address } from "@interfaces/index";
+
+interface IAddress {
+  addressData: Address[];
+  onEdit: any;
+  onDelete?: any;
+  isCheckout?: boolean;
+  isCross?: boolean;
+  showEditAddress?: any;
+}
 
 export default function AddressList({
   addressData,
   onEdit,
   onDelete,
-  onAddressClick,
-  selectedAddress,
   isCheckout,
   isCross,
   showEditAddress,
-}: any) {
+}: IAddress) {
   const [editAdd, setEditAdd] = useState<number | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
@@ -65,7 +73,6 @@ export default function AddressList({
   };
 
   const handleDeleteAddress = async (id: number) => {
-    setIsLoading(true);
     try {
       const response = await onDelete(id);
       if (response) {
@@ -79,11 +86,17 @@ export default function AddressList({
     }
   };
 
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    setIsLoading(false);
-  }, [addressData]);
+  const [isChecked, setIsChecked] = useState(null);
+  const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
+  const handleSelectAddress = (id: any, address: any) => {
+    if (isChecked === id) {
+      setIsChecked(null);
+      setSelectedAddress(null);
+    } else {
+      setIsChecked(id);
+      setSelectedAddress(address);
+    }
+  };
 
   return (
     <>
@@ -122,15 +135,13 @@ export default function AddressList({
                     className={`mb-7   rounded-3xl border px-3 pb-8 pt-2 box-shadow hover:cursor-pointer ${
                       isCheckout ? "md:mr-4 " : "mt-10"
                     } ${
-                      isCheckout
-                        ? selectedAddress === data.id
-                          ? "border border-[#EFF0F6] bg-blue-100"
-                          : "bg-white"
-                        : ""
+                      isChecked === data.id
+                        ? "border border-[#EFF0F6] bg-blue-800"
+                        : "bg-white"
                     }
                         
                       }`}
-                    onClick={() => isCheckout && onAddressClick(data.id)}
+                    onClick={() => handleSelectAddress(data.id, data)}
                   >
                     <div className="mx-5 md:mx-0 mt-5">
                       <DisplayAddress
@@ -163,13 +174,17 @@ export default function AddressList({
               isCheckout
             >
               {(data) => (
-                <div className="bg-[#F4F4FC] px-4 pt-5 pb-20 rounded-md">
+                <div
+                  className="bg-[#F4F4FC] px-4 pt-5 pb-20 rounded-md"
+                  onClick={() => handleSelectAddress(data.id, data)}
+                >
                   <DisplayAddress
                     data={data}
                     editIcon={<Edit />}
                     showEditAddress={showEditAddress}
-                    editOnclick={() => setEditAdd(data.id)}
+                    editOnclick={() => router.push("/saved-addresses")}
                     isCheckout={isCheckout ? true : false}
+                    isChecked={isChecked!}
                   />
                 </div>
               )}
@@ -185,14 +200,16 @@ export default function AddressList({
                     <input
                       type="text"
                       placeholder="First Name"
-                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1]  text-lg font-semibold  outline-none px-2 py-1.5"
+                      value={selectedAddress?.full_name.split(" ")[0] || ""}
+                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                     />
                   </div>
                   <div className="w-1/2">
                     <input
                       type="text"
-                      placeholder="Last Name"
-                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1]  text-lg font-semibold  outline-none px-2 py-1.5"
+                      placeholder="Last Name(Optional)"
+                      value={selectedAddress?.full_name.split(" ")[1] || ""}
+                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                     />
                   </div>
                 </div>
@@ -201,7 +218,8 @@ export default function AddressList({
                   <input
                     type="text"
                     placeholder="Address"
-                    className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1]  text-lg font-semibold  outline-none px-2 py-1.5"
+                    value={selectedAddress?.address.split(" ")[0] || ""}
+                    className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                   />
                 </div>
 
@@ -209,7 +227,8 @@ export default function AddressList({
                   <input
                     type="text"
                     placeholder="Appartment, etc (optional)"
-                    className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1]  text-lg font-semibold  outline-none px-2 py-1.5"
+                    value={selectedAddress?.address.split(" ")[1] || ""}
+                    className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                   />
                 </div>
 
@@ -217,7 +236,8 @@ export default function AddressList({
                   <input
                     type="text"
                     placeholder="City"
-                    className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1]  text-lg font-semibold  outline-none px-2 py-1.5"
+                    value={selectedAddress?.city || ""}
+                    className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                   />
                 </div>
 
@@ -226,23 +246,25 @@ export default function AddressList({
                     <input
                       type="text"
                       placeholder="State"
-                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1]  text-lg font-semibold  outline-none px-2 py-1.5"
+                      value={selectedAddress?.state || ""}
+                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                     />
                   </div>
                   <div className="w-1/2">
                     <input
                       type="number"
                       placeholder="Postal Code"
-                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1]  text-lg font-semibold  outline-none px-2 py-1.5"
+                      value={selectedAddress?.zip_code || ""}
+                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                     />
                   </div>
                 </div>
 
-                <Link href='/cart/payment' >
+                <Link href="/cart/payment">
                   <Button
                     type="filled"
                     name="Continue Shopping"
-                    className="px-10 py-4 rounded-md text-lg mt-16"
+                    className="px-10 py-4 rounded-md text-lg mt-16 font-medium"
                   />
                 </Link>
               </form>

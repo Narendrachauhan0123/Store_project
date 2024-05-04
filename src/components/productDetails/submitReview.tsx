@@ -71,7 +71,9 @@ const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
               <h2 className="text-2xl md:text-3xl font-bold">Write a review</h2>
               <span className="cursor-pointer">
                 {close ? (
-                  <Cross onClick={onClick} height={16} width={16} />
+                  <div onClick={onClick}>
+                    <Cross height={16} width={16} />
+                  </div>
                 ) : null}
               </span>
             </div>
@@ -168,7 +170,7 @@ const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
               <Button
                 name="Submit Review"
                 type="filled"
-                className="mt-2 w-full font-bold rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-4/12 xl:w-3/12 "
+                className="mt-2 w-full font-bold rounded-md px-12 py-4 sm:mt-0  sm:w-5/12 lg:w-4/12 xl:w-4/12 "
               />
             </div>
           </div>
