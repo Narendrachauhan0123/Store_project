@@ -346,4 +346,10 @@ div > .slick-dots {
   box-shadow: 0px 8px 25px rgba(13, 10, 44, 0.06);
 }
 
+.sample-button-shadow:hover{
+  box-shadow: 0px 4px 4px 0px #00000026;
+  text-shadow: 0px 4px 4px 0px #00000026;
+
+}
+
 

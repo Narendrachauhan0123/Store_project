@@ -14,7 +14,7 @@ type TProp = {
   heading?: string;
   slug?: string;
   subHeading?: any;
-  bookData?: ProductData[];
+  bookData?: any;
   styleClass?: string;
   unerlineImage?: boolean;
   breakpoints?: any;
@@ -90,7 +90,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
           style={{ paddingBottom: 25 }}
         >
           {bookData &&
-            bookData?.map((book) => (
+            bookData?.map((book:any) => (
               <div key={book.id}>
                 <SwiperSlide>
                   <div className="cursor-pointer">{children!(book)}</div>

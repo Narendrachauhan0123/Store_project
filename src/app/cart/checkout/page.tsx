@@ -108,7 +108,7 @@ const CheckoutPage = async () => {
   return (
     <div className="">
       <div className="mb-10 mt-8">
-        <Breadcrumbs currentPageTitle="My Cart" />
+        <Breadcrumbs category={{ name: "My Cart", url: "cart" }} currentPageTitle="Shipping" />
       </div>
 
       <GlobalSection className="w-9/12  ">

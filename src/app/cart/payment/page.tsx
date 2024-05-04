@@ -22,7 +22,7 @@ const PaymentPage = async() => {
   return (
     <div className="">
     <div className="mb-10 mt-8">
-      <Breadcrumbs currentPageTitle="Payment" />
+      <Breadcrumbs category={{ name: "My Cart", url: "cart" }} subCategory={{name:"Shipping", url:"cart/checkout"}} currentPageTitle="Payment" />
     </div>
 
     <GlobalSection className='w-6/12'>

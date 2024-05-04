@@ -2,13 +2,22 @@
 
 import ReactStarRatings from "react-star-ratings";
 import CartFunctionality from "@components/cartFunctionality";
-import { DownArrow, UpArrow, ReverseCart, Tick, Share } from "@Icons/index";
+import {
+  DownArrow,
+  UpArrow,
+  ReverseCart,
+  Tick,
+  Share,
+  MultiImagePrevArrow,
+} from "@Icons/index";
 import { useState } from "react";
 import { LANGUAGE } from "@utils/constant";
 import WishlistFunctionality from "@components/wishlistFunctionality";
 import { toast } from "react-toastify";
 import { useUrl } from "nextjs-current-url";
 import { useRouter } from "next/navigation";
+import Button from "@components/customButton";
+import CustomModal from "@components/modal";
 
 export default function PriceDetails(data: any) {
   const [selectedTag, setSelectedTag] = useState("Hindi");
@@ -40,11 +49,13 @@ export default function PriceDetails(data: any) {
     }
   };
 
-  console.log(data);
+  // console.log(data);
+
+  const [showSample, setShowSample] = useState(false);
 
   return (
     <>
-      <div className="mt-3 flex  items-center">
+      <div className="mt-4 flex  items-center">
         <ReactStarRatings
           rating={4}
           starRatedColor="#E9A426"
@@ -57,15 +68,22 @@ export default function PriceDetails(data: any) {
           ({data?.data.reviews.length})
         </p>
 
+        <Button
+          type="empty"
+          name="Read Sample"
+          className="px-7 py-2 rounded-xl mx-6 sample-button-shadow"
+          onClick={() => setShowSample(true)}
+        />
+
         {data?.data.stock > 0 ? (
-          <div className="mt-2 ml-4 flex items-center  justify-center rounded-lg bg-blue-50 px-3 py-1 w-fit ">
+          <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2  w-fit ">
             <div className="flex items-center ">
               <Tick />
             </div>
             <span className="pl-2 text-[#78A962] font-medium ">in stock</span>
           </div>
         ) : (
-          <div className="mt-2 ml-4 px-3 py-1 w-fit  rounded bg-blue-50  text-center   ">
+          <div className=" px-5 py-2 w-fit  rounded-lg bg-blue-50    ">
             <div className="  text-red-500 ">out of stock</div>
           </div>
         )}
@@ -177,8 +195,28 @@ export default function PriceDetails(data: any) {
               </div>
             </div>
           </div>
-        ) }
+        )}
       </div>
+
+      <CustomModal
+        show={showSample}
+        data={
+          <div style={{ height: "100%" }}>
+            <div className="flex p-4 cursor-pointer items-center" onClick={() => setShowSample(false)}>
+              <MultiImagePrevArrow />
+              <p className="text-lg text-gray-700 pl-1">Back to Store</p>
+            </div>
+            <div className="border-b border-gray-200"></div>
+            <div  style={{ height: "calc(100% - 40px)" }}>
+              <iframe
+                src="https://s3.ap-northeast-1.wasabisys.com/kgs/ncert/English/Class-6/Geography/lesson-8.pdf"
+                className="w-full h-full"
+              ></iframe>
+            </div>
+          </div>
+        }
+        className="w-9/12 h-5/6"
+      />
     </>
   );
 }

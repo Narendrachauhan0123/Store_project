@@ -43,7 +43,9 @@ const Button = ({
       {type === "empty" && (
         <button
           onClick={onClick}
-          className={`affect-button cart-inline cart-button border border-indigo-800      font-bold text-indigo-800 ${className}`}
+          // className={`affect-button cart-inline cart-button border border-indigo-800  font-bold text-indigo-800 ${className}`}
+          className={` border border-indigo-800  font-bold text-indigo-800 ${className}`}
+
         >
           {icon}
           {name}

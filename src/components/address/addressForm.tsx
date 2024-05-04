@@ -120,8 +120,8 @@ const AddressForm = ({
                 {title}
               </h3>
               {isCross && (
-                <div className="text-bold mt-2 cursor-pointer">
-                  <Cross height={20} width={20} onClick={onClick} />
+                <div className="text-bold mt-2 cursor-pointer"  onClick={onClick}>
+                  <Cross height={20} width={20} />
                 </div>
               )}
             </div>

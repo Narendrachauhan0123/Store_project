@@ -22,33 +22,16 @@ interface FormData {
   policy: any;
 }
 
-const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData, coupenData }: any) => {
-  const [isChecked, setIsChecked] = useState(null);
-  const [addAddressForm, setAddAddressForm] = useState(false);
+const Checkout = ({
+  setActiveTab,
+  onEdit,
+  onSubmit,
+  addressData,
+  coupenData,
+}: any) => {
   const [isOtp, setISOtp] = useState(false);
 
-  const handleSelectAddress = (id: any) => {
-    if (isChecked) {
-      setIsChecked(null);
-    } else {
-      setIsChecked(id);
-    }
-  };
-
   const { addAddressDetails } = useOrderStore((state: any) => state);
-
-  const handleAddress = () => {
-    if (isChecked) {
-      addAddressDetails({ id: isChecked });
-      setActiveTab(3);
-    } else {
-      toast.error("Please select a delivery address to proceed");
-    }
-  };
-
-  const closeAddForm = () => {
-    setAddAddressForm(false);
-  };
 
   return (
     <div className="flex flex-row gap-8">
@@ -69,8 +52,8 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData, coupenData }: a
               <Button
                 type="filled"
                 name="Send OTP"
-                className="py-2 px-4 rounded-md"
-                onClick={handleAddress}
+                className="py-2 px-4 rounded-md font-medium"
+                onClick={() => setISOtp(true)}
               />
             </div>
           </div>
@@ -86,7 +69,7 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData, coupenData }: a
                 <Button
                   type="filled"
                   name="Verify OTP"
-                  className="py-2 px-4 rounded-md"
+                  className="py-2 px-4 rounded-md font-medium"
                 />
               </div>
             )}
@@ -110,13 +93,7 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData, coupenData }: a
             Saved Address
           </h1>
 
-          <AddressList
-            onAddressClick={handleSelectAddress}
-            addressData={addressData}
-            onEdit={onEdit}
-            selectedAddress={isChecked}
-            isCheckout
-          />
+          <AddressList addressData={addressData} onEdit={onEdit} isCheckout isCross />
         </div>
       </div>
       <div className="w-2/5">
@@ -125,7 +102,11 @@ const Checkout = ({ setActiveTab, onEdit, onSubmit, addressData, coupenData }: a
         </div>
 
         <div className="mt-8">
-          <CartPrice coupenData={coupenData} setActiveTab={setActiveTab} isCheckout />
+          <CartPrice
+            coupenData={coupenData}
+            setActiveTab={setActiveTab}
+            isCheckout
+          />
         </div>
       </div>
     </div>
