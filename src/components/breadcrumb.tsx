@@ -10,7 +10,7 @@ type TBreadcrumb = {
 
 export default function Breadcrumbs({ currentPageTitle, category,subCategory }: TBreadcrumb) {
   return (
-    <GlobalSection>
+    <GlobalSection className="px-3 lg:px-0">
       <div
         className="flex items-center space-x-1 text-sm text-gray-500"
         style={{

@@ -71,12 +71,12 @@ export default function PriceDetails(data: any) {
         <Button
           type="empty"
           name="Read Sample"
-          className="px-7 py-2 rounded-xl mx-6 sample-button-shadow"
+          className=" px-7 py-2 rounded-lg mx-4 md:mx-1 lg:mx-6 sample-button-shadow text-xs lg:text-base"
           onClick={() => setShowSample(true)}
         />
 
         {data?.data.stock > 0 ? (
-          <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2  w-fit ">
+          <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
             <div className="flex items-center ">
               <Tick />
             </div>
@@ -88,6 +88,8 @@ export default function PriceDetails(data: any) {
           </div>
         )}
       </div>
+
+
 
       <div className="mt-5 flex">
         <div className="mr-7 flex items-center">

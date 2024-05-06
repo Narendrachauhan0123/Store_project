@@ -25,14 +25,14 @@ const DiscoverStore = () => {
 
   return (
     <div>
-        <div className="w-7/12 text-center mx-auto ">
+        <div className="w-11/12 md:w-7/12 text-center mx-auto ">
           <h1 className="text-[#3D2F2F] font-bold text-4xl ">Discover Store</h1>
           <p className="text-black text-xl opacity-60 mt-5">
           Explore our wide range of books and experience the joy of reading.
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-6 mt-16">
+        <div className="grid md:grid-cols-3 grid-cols-1 gap-6 mt-16">
           {DISCOVER_STORE.map((offers, index) => (
             <div key={index} className="col-span-1">
               <StaticDataCard

@@ -64,19 +64,19 @@ const CategoryHeader = () => {
 
   return (
     <div className="border-b border-[#A6A6A6] ">
-      <GlobalSection className="">
-        <div className="flex  w-full  justify-center mx-auto ">
+      <GlobalSection className=" w-fit">
+        <div className="flex  justify-center mx-auto " >
           {category.map((category, index) => (
-            <div key={index} className="relative mx-12  menu-heading py-3">
+            <div key={index} className="relative mx-4 lg:ml-4 xl:mx-6 2xl:mx-11   menu-heading py-3">
               <div>
                 {category.parentName === "Home" ? (
                   <Link href={category.link!}>
-                    <h2 className="text-[#232323] text-xl font-medium ">
+                    <h2 className="text-[#232323] text-xs lg:text-sm xl:text-base font-medium ">
                       {category.parentName}
                     </h2>
                   </Link>
                 ) : (
-                  <h2 className="text-[#232323] text-xl font-medium  cursor-pointer ">
+                  <h2 className="text-[#232323] text-xs  lg:text-sm xl:text-base font-medium  cursor-pointer ">
                     {category.parentName}
                   </h2>
                 )}

@@ -68,17 +68,17 @@ const DataSectionCarousel: React.FC<TProp> = ({
         <h1 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
           {heading}
         </h1>
-        <div className="flex mr-2 justify-between items-center gap-4">
-          <div onClick={goPrev} className="cursor-pointer">
+        <div className="flex  justify-between items-center gap-2 md:gap-4">
+          <div onClick={goPrev} className="cursor-pointer w-7 md:w-10">
             <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
           </div>
-          <div onClick={goNext} className="cursor-pointer">
+          <div onClick={goNext} className="cursor-pointer w-7 md:w-10">
             <NextArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
           </div>
         </div>
       </div>
 
-      <div className={`mt-5 md:mt-8 flex w-10/12 mx-auto ${childrenStyles}`}>
+      <div className={`mt-5 md:mt-8 flex w-full px-3 lg:px-0 lg:w-10/12 lg:mx-auto ${childrenStyles}`}>
         <Swiper
           onSwiper={(swiper: any) => (swiperRef.current = swiper)}
           slidesPerView={2}

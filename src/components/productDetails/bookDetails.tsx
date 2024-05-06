@@ -15,17 +15,17 @@ export default function BookDetails({ data, wishlistData }: any) {
   return (
     <>
       <div className="">
-        <div className="mb-10 lg:mb-20 flex gap-8">
-          <div className=" " style={{width:"45%"}}>
+        <div className="mb-10 lg:mb-20 md:flex gap-3 lg:gap-8">
+          <div className="md:w-1/2 lg::w-5/12 " >
             <MultipleItems />
           </div>
 
-          <div className=" " style={{width:"55%"}}>
+          <div className=" md:w-1/2 lg:w-7/12" >
             {data && (
               <div>
                 <div className="mt-10 md:mt-0">
                   <div className="flex ">
-                    <h1 className="text-3xl font-semibold text-[#0D134E]">
+                    <h1 className="text-xl lg:text-3xl font-semibold text-[#0D134E]">
                       {data?.name}
                     </h1>
                   </div>

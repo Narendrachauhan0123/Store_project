@@ -14,6 +14,7 @@ import { AuthContext } from "@auth/provider";
 import { useSearchParams } from "next/navigation";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import Image from "next/image";
 
 export interface ILoginForm {
   email: string;
@@ -59,7 +60,7 @@ export default function LoginForm({ onSubmit }: any) {
       <div className="mt-4 flex w-full lg:w-11/12 xl:w-9/12  items-center justify-center rounded-2xl shadow-xl">
         <div className="hidden md:block md:w-1/2">
           {/* <Image src="/images/login.png" alt="login image" /> */}
-          <img src="/images/login.png" alt="login image" />
+          <Image src="/images/login.png" alt="login image" className="w-full" width={0} height={0} />
         </div>
 
         <div className="flex  w-11/12 md:w-1/2 items-center justify-center">
@@ -108,7 +109,7 @@ export default function LoginForm({ onSubmit }: any) {
                     name="Login"
                     buttonType="submit"
                     type="filled"
-                    className="w-full rounded-md font-semibold flex items-center  justify-center"
+                    className="w-full rounded-md font-semibold flex items-center py-2.5  justify-center"
                     isLoading={isLoading}
                   />
                 </div>

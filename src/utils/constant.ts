@@ -1,32 +1,32 @@
 export const CATEGORY_RESPONSIVE_CAROUSEL = {
-  576: {
-    slidesPerView: 2,
-    slidesPerGroup: 2,
+  300: {
+    slidesPerView: 3,
+    slidesPerGroup: 3,
     spaceBetween: 10,
   },
   768: {
-    slidesPerView: 3,
-    slidesPerGroup: 3,
+    slidesPerView: 5,
+    slidesPerGroup: 5,
     spaceBetween: 20,
   },
   992: {
-    slidesPerView: 4,
-    slidesPerGroup: 4,
-    spaceBetween: 30,
+    slidesPerView: 6,
+    slidesPerGroup: 6,
+    spaceBetween: 40,
   },
   1200: {
-    slidesPerView: 4,
-    slidesPerGroup: 4,
+    slidesPerView: 6,
+    slidesPerGroup: 6,
     spaceBetween: 35,
   },
   1401: {
-    slidesPerView: 5,
-    slidesPerGroup: 5,
+    slidesPerView: 7,
+    slidesPerGroup: 7,
     spaceBetween: 40,
   },
   1601: {
-    slidesPerView: 6,
-    slidesPerGroup: 6,
+    slidesPerView: 8,
+    slidesPerGroup: 8,
     spaceBetween: 50,
   },
   1800: {
@@ -80,16 +80,16 @@ export const CART_ADDRESS_RESPONSIVE_CAROUSEL = {
 };
 
 export const BOOK_SECTION_RESPONSIVE_CAROUSEL = {
-  576: {
-    slidesPerView: 2,
+  300: {
+    slidesPerView: 1.5,
     spaceBetween: 10,
   },
   768: {
-    slidesPerView: 3,
+    slidesPerView: 2.5,
     spaceBetween: 20,
   },
   992: {
-    slidesPerView: 3,
+    slidesPerView: 2.5,
     spaceBetween: 30,
   },
   1200: {

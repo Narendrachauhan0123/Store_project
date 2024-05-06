@@ -3,11 +3,7 @@
 import React from "react";
 import Slider from "react-slick";
 
-import {
- 
-  BannerRightArrow,
-  BannerLeftArrow,
-} from "@Icons/index";
+import { BannerRightArrow, BannerLeftArrow } from "@Icons/index";
 
 function SampleNextArrow(props: any) {
   const { className, style, onClick, rightArrow } = props;
@@ -21,7 +17,7 @@ function SampleNextArrow(props: any) {
       }}
       onClick={onClick}
     >
-      <div className="absolute top-0 right-8 md:right-12">
+      <div className="absolute top-0 right-3 md:right-6 w-3 md:w-5">
         <BannerRightArrow />
       </div>
     </div>
@@ -40,7 +36,7 @@ function SamplePrevArrow(props: any) {
       }}
       onClick={onClick}
     >
-      <div className="absolute top-0 left-8 md:left-12">
+      <div className="absolute top-0 left-8 md:left-10 w-3 md:w-4">
         <BannerLeftArrow />
       </div>
     </div>
@@ -89,11 +85,7 @@ export default function Carousel({
     responsive: responsive,
   };
   return (
-    <div
-      className={`slider-container  ${
-        multiImage ? "multi-image-width flex justify-center mx-auto" : "w-full"
-      } `}
-    >
+    <div className="slider-container w-full">
       <Slider {...settings} className={`h-full w-full  ${className}`}>
         {children}
       </Slider>

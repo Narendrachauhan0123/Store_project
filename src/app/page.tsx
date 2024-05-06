@@ -28,7 +28,7 @@ async function getCategoryProducts() {
 export default async function Page() {
   const [categories] = await getCategories();
   const [categoryProducts] = await getCategoryProducts();
-  console.log(categoryProducts)
+  console.log(categoryProducts);
   // const [wishlistData] = await getWishlistData();
 
   const bannerImages = [
@@ -40,7 +40,7 @@ export default async function Page() {
 
   return (
     <div className="mt-3 hideScrollbar">
-      <div className="px-10">
+      <div className="px-3  lg:px-10 ">
         <Carousel
           numberOfItems={1}
           numberItemScroll={1}
@@ -61,23 +61,23 @@ export default async function Page() {
         </Carousel>
       </div>
 
-      <GlobalSection>
+      <GlobalSection className="px-3 lg:px-0">
         <CategoriesSection categories={categories.data} />
       </GlobalSection>
 
-      <GlobalSection className="mt-16">
+      <GlobalSection className="mt-16 px-3 lg:px-0">
         <BookSections categoryProducts={categoryProducts} />
       </GlobalSection>
 
-      <GlobalSection className="mt-32">
+      <GlobalSection className="mt-32 px-3 lg:px-0">
         <SpecialOffers />
       </GlobalSection>
 
-      <div className="mt-48">
-          <FooterSection />
-      </div>
-
       <AppCards />
+
+      <div className="mt-48 ">
+        <FooterSection />
+      </div>
     </div>
   );
 }
