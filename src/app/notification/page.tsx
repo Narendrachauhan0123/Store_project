@@ -28,7 +28,7 @@ export default async function Page() {
                 </div>
               </div>
               <div className="mt-4 cursor-pointer">
-                <Cross height={10} width={10} onClick="" />
+                <Cross height={10} width={10}  />
               </div>
             </div>
           ))}

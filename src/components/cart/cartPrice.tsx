@@ -136,7 +136,11 @@ export default function CartPrice({
             <p>Cart Summary</p>
           </div>
         )}
-        <div className={`px-8 bg-[#F4F4FC] mt-8 pt-8 rounded-md ${isCheckout ? "w-full" : "w-10/12 mx-auto"} `}>
+        <div
+          className={`px-8 bg-[#F4F4FC] mt-8 pt-8 rounded-md ${
+            isCheckout ? "w-full" : "w-10/12 mx-auto"
+          } `}
+        >
           <p className="flex justify-between ">
             <span className="text-[#1D3178] text-lg font-medium">
               Subtotals
@@ -221,12 +225,11 @@ export default function CartPrice({
           >
             <div className="px-4 py-2 flex  items-center justify-between ">
               <h1 className=" flex items-center text-lg ">Apply Coupon</h1>
-              <div className="cursor-pointer">
-                <Cross
-                  height={10}
-                  width={10}
-                  onClick={() => setApplyCoupen(false)}
-                />
+              <div
+                className="cursor-pointer"
+                onClick={() => setApplyCoupen(false)}
+              >
+                <Cross height={10} width={10} />
               </div>
             </div>
             <hr className=" border-t border-gray-300" />

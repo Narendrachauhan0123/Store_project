@@ -169,12 +169,11 @@ export default function Header({}: IHeaderProps) {
                           </div>
                         </div>
 
-                        <div className=" absolute top-2 right-2">
-                          <Cross
-                            height={10}
-                            width={10}
-                            onClick={() => setMenuOpen(false)}
-                          />
+                        <div
+                          className=" absolute top-2 right-2"
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          <Cross height={10} width={10} />
                         </div>
                       </div>
                       <div className="p-5">
