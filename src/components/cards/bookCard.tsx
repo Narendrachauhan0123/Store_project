@@ -21,7 +21,6 @@ const BookCard = ({
   slug,
   id,
 }: IBookCard) => {
-
   const { addToViewed } = recentlyViewedStore((state: any) => state);
 
   const handleAddToView = (data: any) => {
@@ -30,52 +29,56 @@ const BookCard = ({
 
   return (
     <div
-      className={`card-onhover rounded-xl border border-transparent overflow-hidden hover:border-[#2E3192]`}
-      
+      className="px-3 lg:px-0"
     >
-      <div className="relative  bg-[#F6F7FB] ">
-        <div className="absolute items-center p-1.5 hidden card-functions">
-          <div className="mr-1">
-            <CartWithBackground />
-            {/* <CartFunctionality  /> */}
+      <div className="border border-transparent hover:border-[#2E3192] rounded-xl card-onhover   overflow-hidden">
+        <div className="relative  bg-[#F6F7FB] ">
+          <div className="absolute items-center p-1.5 hidden card-functions">
+            <div className="mr-1">
+              <CartWithBackground />
+              {/* <CartFunctionality  /> */}
+            </div>
+            {/* <h1 className="text-black">h,j</h1> */}
+            {/* <WishlistFunctionality  /> */}
           </div>
-          {/* <h1 className="text-black">h,j</h1> */}
-          {/* <WishlistFunctionality  /> */}
-        </div>
-        <div className="flex justify-center pt-5 pb-2 lg:pb-4 lg:pt-7">
-          <Image
-            src="/images/book-image.png"
-            alt="book"
-            width={0}
-            height={0}
-            className="w-24 h-28 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-52 2xl:w-40"
-          />
-        </div>
+          <div className="flex justify-center pt-5 pb-2 lg:pb-4 lg:pt-7">
+            <Image
+              src="/images/book-image.png"
+              alt="book"
+              width={0}
+              height={0}
+              className="w-24 h-28 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-52 2xl:w-40"
+            />
+          </div>
 
-        <div className="viewdetail-button hidden absolute  justify-center w-full bottom-3">
-          <Link href={`/${slug}/product-detail?id=${id}`} onClick={()=> handleAddToView(book)}>
-            <button className="text-white bg-[#08D15F] rounded-xl py-1.5 px-2.5 text-xs font-medium">
-              View Details
-            </button>
-          </Link>
+          <div className="viewdetail-button hidden absolute  justify-center w-full bottom-3">
+            <Link
+              href={`/${slug}/product-detail?id=${id}`}
+              onClick={() => handleAddToView(book)}
+            >
+              <button className="text-white bg-[#08D15F] rounded-xl py-1.5 px-2.5 text-xs font-medium">
+                View Details
+              </button>
+            </Link>
+          </div>
         </div>
-      </div>
-      <div className="px-3 border-b  border-l border-r border-[#EAEAEA] rounded-bl-xl rounded-br-xl ">
-        <div className="pt-4 pb-3">
-          <h3 className="line-clamp-3 font-bold text-base text-[#2E3192] min-h-[4rem]">
-            {bookTitle}
-          </h3>
+        <div className="px-3 border-b  border-l border-r border-[#EAEAEA] rounded-bl-xl rounded-br-xl ">
+          <div className="pt-4 pb-3">
+            <h3 className="line-clamp-3 font-bold text-sm md:text-base text-[#2E3192] min-h-[3.5rem] md:min-h-[4.5rem]">
+              {bookTitle}
+            </h3>
 
-          <div className=" flex items-center  mt-2 ">
-            <p className="font-normal text-[#151875] text-sm ">
-              &#8377;{Number(selling_price)}
-            </p>
-            <p className=" text-[#757575] text-sm font-normal line-through px-3">
-              &#8377;{Number(mrp_price)}
-            </p>
-            <p className="saveprice-onhover text-[#249B3E] text-sm font-medium">
-              Save - &#8377;{Number(mrp_price) - Number(selling_price!)}
-            </p>
+            <div className=" flex items-center  mt-2 ">
+              <p className="font-normal text-[#151875] text-sm ">
+                &#8377;{Number(selling_price)}
+              </p>
+              <p className=" text-[#757575] text-sm font-normal line-through px-3">
+                &#8377;{Number(mrp_price)}
+              </p>
+              <p className="saveprice-onhover text-[#249B3E] text-sm font-medium">
+                Save - &#8377;{Number(mrp_price) - Number(selling_price!)}
+              </p>
+            </div>
           </div>
         </div>
       </div>

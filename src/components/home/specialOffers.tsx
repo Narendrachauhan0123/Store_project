@@ -43,7 +43,7 @@ const SpecialOffers = () => {
   return (
     <div>
       <div>
-        <div className="w-7/12 text-center mx-auto ">
+        <div className="w-11/12 lg:w-8/12 xl:w-7/12 text-center mx-auto ">
           <h1 className="text-[#3D2F2F] font-bold text-4xl ">Special Offers</h1>
           <p className="text-black text-xl opacity-60 mt-5">
             Highlights any ongoing promotions, discounts, or special deals on
@@ -52,7 +52,7 @@ const SpecialOffers = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-6 mt-16">
+        <div className="grid md:grid-cols-3 grid-cols-1 gap-6 mt-16">
           {SPECIAL_OFFERS.map((offers, index) => (
             <div key={index} className="col-span-1">
               <StaticDataCard
@@ -60,6 +60,7 @@ const SpecialOffers = () => {
                 content={offers.content}
                 icon={offers.icon}
                 width="w-10/12"
+                className=" min-h-[19em]"
               />
             </div>
           ))}
@@ -67,7 +68,7 @@ const SpecialOffers = () => {
       </div>
 
       <div className="mt-40">
-        <div className="w-7/12 text-center mx-auto ">
+        <div className="w-10/12 lg:w-7/12 text-center mx-auto ">
           <h1 className="text-[#3D2F2F] font-bold text-4xl ">
             Discover Our Store
           </h1>
@@ -76,14 +77,15 @@ const SpecialOffers = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-6 mt-16">
+        <div className="grid md:grid-cols-3 grid-cols-1 gap-6 mt-16">
           {DISCOVER_STORE.map((store, index) => (
             <div key={index} className="col-span-1">
               <StaticDataCard
                 title={store.title}
                 content={store.content}
                 icon={store.icon}
-                width="w-8/12"
+                width="w-10/12 xl:w-8/12"
+                className=" min-h-[19rem] xl:min-h-[17rem]"
               />
             </div>
           ))}

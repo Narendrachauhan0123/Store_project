@@ -19,6 +19,7 @@ export default function BookSections({ categoryProducts }: any) {
                   id={section.id!.toString()}
                   slug={section.slug}
                   heading={"Popular " + section.name}
+                  headingStyle="text-lg md:text-2xl"
                   subHeading={section.name}
                   bookData={section.products}
                   breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}

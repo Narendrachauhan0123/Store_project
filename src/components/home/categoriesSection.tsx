@@ -10,7 +10,7 @@ export default function CategoriesSection({ categories }: any) {
 
   return (
     <>
-      <div>
+      <div >
         <DataSectionCarousel
           id={categories.id!}
           heading={"Browse by Categories "}

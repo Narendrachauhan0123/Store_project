@@ -5,7 +5,7 @@ interface ISection {
   className?: string;
 }
 const GlobalSection = ({ children, className }: ISection) => {
-  return <div className={`w-10/12 mx-auto ${className}`}>{children}</div>;
+  return <div className={`w-full lg:px-0 lg:w-10/12 lg:mx-auto ${className}`}>{children}</div>;
 };
 
 export default GlobalSection;

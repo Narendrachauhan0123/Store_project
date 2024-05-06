@@ -19,7 +19,7 @@ const FooterSection = () => {
 
       {/* Content */}
       <div className="order-1 mx-4 lg:relative lg:mx-0 md:mx-0 sm:mx-0 lg:order-1 lg:flex lg:justify-center lg:items-center">
-        <div className="lg:px-12 md:px-10 sm:px-10">
+        <div className="lg:px-12 md:px-10 sm:px-10 pb-2">
           <p className="text-5xl font-semibold mb-4 leading-[1.2]">
             The most trusted learning platform on your phone
           </p>
@@ -47,7 +47,7 @@ const FooterSection = () => {
               </button>
             
             </div>
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-4 items-center ">
               <Link
                 href={
                   "https://apps.apple.com/in/app/khan-global-studies/id6446599376"

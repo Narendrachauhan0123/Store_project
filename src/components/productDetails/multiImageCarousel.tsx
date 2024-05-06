@@ -28,7 +28,7 @@ const MultipleItems = ({ className }: IProps) => {
           <div
             key={index}
             onClick={() => handleCardImage(book.image)}
-            className="bg-[#EDEDED] py-6 h-full"
+            className="bg-[#EDEDED] py-8 xl:py-6 h-full"
           >
             <div className="rounded w-1/2 flex items-center justify-center align-middle mx-auto cursor-pointer">
               <Image
@@ -43,8 +43,8 @@ const MultipleItems = ({ className }: IProps) => {
         ))}
       </div>
 
-      <div className=" h-full bg-blue-200 w-2/3">
-        <div className="h-full bg-[#EDEDED] rounded ">
+      <div className="   w-2/3">
+        <div className="!h-full bg-[#EDEDED] rounded ">
           <Image
             className="w-full h-full p-10"
             src={selectedImage!}

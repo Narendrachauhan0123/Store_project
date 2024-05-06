@@ -18,8 +18,8 @@ const DescReview = ({ data }: TDescReview) => {
 
   return (
     <div className="mt-15 bg-[#F9F8FE]">
-      <div className="w-10/12 mx-auto pt-12 pb-32">
-        <div className="text-sm md:text-lg font-medium text-center  text-[#5F5F5F] mb-6">
+      <div className="w-full px-3 lg:px-0 lg:w-10/12 lg:mx-auto pt-12 pb-32">
+        <div className="text-xs md:text-lg font-medium text-center  text-[#5F5F5F] mb-6">
           <ul className="flex flex-wrap">
             <li className="md:me-2">
               <div

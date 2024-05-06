@@ -54,7 +54,7 @@ export default async function Page({
   //         );
   //         revalidateTag("product-detail");
   //         return res;
-  //       } else {
+  //       } else {mb-0 md:mb-10 xl:mb-0
   //         alert("Checkbox should be Ticked !");
   //       }
   //     } else {
@@ -71,7 +71,7 @@ export default async function Page({
         <Breadcrumbs currentPageTitle={"Product Detail"} />
       </div>
       <div className="" style={{ height: "100%" }}>
-        <GlobalSection>
+        <GlobalSection className="px-3 lg:px-0">
           <BookDetails
             data={productDetail.data}
             wishlistData={wishlistData ? wishlistData.data : []}
@@ -80,11 +80,11 @@ export default async function Page({
         <DescReview data={productDetail.data} />
         {/* <Faqs /> */}
 
-        <GlobalSection className="mt-28">
+        <GlobalSection className="mt-20 lg:mt-28 px-3 lg:px-0">
           <DiscoverStore />
         </GlobalSection>
 
-        <GlobalSection className="my-32">
+        <GlobalSection className="my-32 px-3 lg:px-0">
           <RecentlyViewed />
         </GlobalSection>
       </div>
