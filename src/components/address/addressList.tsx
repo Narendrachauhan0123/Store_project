@@ -175,7 +175,7 @@ export default function AddressList({
             >
               {(data) => (
                 <div
-                  className="bg-[#F4F4FC] px-4 pt-5 pb-20 rounded-md"
+                  className="bg-[#F4F4FC] px-4 pt-5 pb-20  rounded-md"
                   onClick={() => handleSelectAddress(data.id, data)}
                 >
                   <DisplayAddress
@@ -264,7 +264,8 @@ export default function AddressList({
                   <Button
                     type="filled"
                     name="Continue Shopping"
-                    className="px-10 py-4 rounded-md text-lg mt-16 font-medium"
+                    className="px-10 py-4 rounded-md text-lg w-fit mt-16 font-medium"
+                    // onClick={}
                   />
                 </Link>
               </form>

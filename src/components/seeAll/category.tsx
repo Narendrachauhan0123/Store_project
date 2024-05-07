@@ -92,7 +92,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                     <h1 className=" text-lg font-semibold text-gray-800  sm:text-2xl ">
                       Popular {getCategoryTitle()} Books
                     </h1>
-                    <div className="flex justify-between">
+                    <div className="sm:flex justify-between mt-5 lg:mt-0">
                       <div className="w-auto ">
                         <DropDown
                           title={filter.lang}
@@ -105,7 +105,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                           }}
                         />
                       </div>
-                      <div className="w-auto mx-5">
+                      <div className="w-auto sm:mx-5 sm:mt-0 mt-4">
                         {
                           <DropDown
                             title={getCategoryTitle()}
@@ -121,7 +121,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                         }
                       </div>
 
-                      <div className="w-auto">
+                      <div className="w-auto sm:mt-0 mt-4">
                         <DropDown
                           title={
                             <>
@@ -140,7 +140,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                     </div>
                   </div>
 
-                  <div className=" mt-8 w-10/12 mx-auto grid grid-cols-2 gap-x-14 gap-y-20 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+                  <div className=" mt-8 w-full  grid grid-cols-2 gap-x-4 sm:gap-x-14 gap-y-20 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 ">
                     {products?.map((book, index) => (
                       <Link
                         key={index}
@@ -153,6 +153,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                           book={book}
                           slug={book.slug}
                           id={book.id}
+                          rating={Number(book.review_average)}
                         />
                       </Link>
                     ))}

@@ -31,7 +31,7 @@ export default async function Page() {
         <Breadcrumbs currentPageTitle=" My Cart" />
       </div>
 
-      <GlobalSection>
+      <GlobalSection className="px-3">
         <Cart coupenData={coupenData} popularProducts={popularProducts.data} />
       </GlobalSection>
     </div>

@@ -111,7 +111,7 @@ const CheckoutPage = async () => {
         <Breadcrumbs category={{ name: "My Cart", url: "cart" }} currentPageTitle="Shipping" />
       </div>
 
-      <GlobalSection className="w-9/12  ">
+      <GlobalSection className="px-3">
         <Checkout
           onSubmit={onSubmit}
           addressData={address ? address.data : []}

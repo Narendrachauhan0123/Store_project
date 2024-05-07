@@ -14,7 +14,7 @@ const OrderComplete = () => {
   };
 
   return (
-    <div className="">
+    <div className="w-full sm:w-9/12 xl:w-5/12  mx-auto">
       <div className="grid justify-items-center">
         <div className="my-5">
           <CompletedIcon />
@@ -33,7 +33,7 @@ const OrderComplete = () => {
           <Button
             type="filled"
             name="Continue Shopping"
-            className="px-12 py-3 rounded-md text-lg mt-8"
+            className="px-12 py-3 rounded-md w-fit text-lg mt-8"
             onClick={toggleToHomePage}
           />
         </div>

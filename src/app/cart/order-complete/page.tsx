@@ -10,7 +10,7 @@ const OrderCompletePage = () => {
         <Breadcrumbs currentPageTitle="Order Complete" />
       </div>
 
-      <GlobalSection className="w-5/12 mt-10 mb-96">
+      <GlobalSection className="mt-10 mb-96">
         <OrderComplete />
       </GlobalSection>
     </div>

@@ -6,7 +6,7 @@ import Carousel from "@components/home/carousel";
 import CategoriesSection from "@components/home/categoriesSection";
 import FooterSection from "@components/home/footerSection";
 import SpecialOffers from "@components/home/specialOffers";
-import { ICategory, ProductCategory } from "@interfaces/index";
+import { ICategory,  ProductCategory } from "@interfaces/index";
 import Image from "next/image";
 
 async function getCategories() {
@@ -28,7 +28,7 @@ async function getCategoryProducts() {
 export default async function Page() {
   const [categories] = await getCategories();
   const [categoryProducts] = await getCategoryProducts();
-  console.log(categoryProducts);
+  // console.log(categoryProducts);
   // const [wishlistData] = await getWishlistData();
 
   const bannerImages = [

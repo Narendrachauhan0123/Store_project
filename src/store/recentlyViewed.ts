@@ -1,12 +1,12 @@
 "use client";
 
-import { PopularProduct } from "@interfaces/index";
+import {  ProductData } from "@interfaces/index";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 interface IRecentlyViewed {
-  recentlyViewed: PopularProduct[];
-  addToViewed: (item: PopularProduct, id: number) => void;
+  recentlyViewed: ProductData[];
+  addToViewed: (item: ProductData, id: number) => void;
 }
 
 const recentlyViewedStore = create(

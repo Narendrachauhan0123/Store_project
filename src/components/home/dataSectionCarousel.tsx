@@ -78,7 +78,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
         </div>
       </div>
 
-      <div className={`mt-5 md:mt-8 flex w-full px-3 lg:px-0 lg:w-10/12 lg:mx-auto ${childrenStyles}`}>
+      <div className={`mt-5 md:mt-8 flex w-full  ${childrenStyles}`}>
         <Swiper
           onSwiper={(swiper: any) => (swiperRef.current = swiper)}
           slidesPerView={2}

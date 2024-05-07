@@ -301,6 +301,10 @@ export interface ProductData {
   deleted_at?: any;Product
   created_at?: string;
   updated_at?: string;
+  short_description?:string;
+  moq?:number;
+  average_rating?:string;
+  reviews?:Review[]
 }
 
 export interface Medum {

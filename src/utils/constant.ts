@@ -68,12 +68,12 @@ export const BOOK_DETAIL_RESPONSIVE_CAROUSEL = {
 };
 
 export const CART_ADDRESS_RESPONSIVE_CAROUSEL = {
-  576: {
+  300: {
     slidesPerView: 1,
     spaceBetween: 10,
   },
 
-  992: {
+  1200: {
     slidesPerView: 2,
     spaceBetween: 40,
   },

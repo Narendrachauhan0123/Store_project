@@ -1,12 +1,10 @@
 "use client";
 
 import AppDialog from "@components/appDialog";
-import CustomCard from "@components/CustomCard";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import useCartStore from "@store/bookStore";
 import Image from "next/image";
-import Delete from "@Icons/delete";
 import CartCross from "@Icons/cartCross";
 import Button from "@components/customButton";
 import Link from "next/link";
@@ -44,7 +42,7 @@ export default function CartBooks({isCheckout}: ICart) {
   return (
     <div className="">
       <div className="">
-        {!isCheckout && <div className="  text-[#1D3178] text-xl font-semibold  flex flex-row">
+        {!isCheckout && <div className="  text-[#1D3178] text-sm sm:text-base xl:text-xl font-semibold  flex flex-row">
           <p className="w-5/12 ">Product</p>
           <p className="flex  justify-center w-2/12 ">Price</p>
           <p className="flex  justify-center w-3/12 ">Quantity</p>
@@ -67,7 +65,7 @@ export default function CartBooks({isCheckout}: ICart) {
                       <Image
                         src="/images/book-image.png"
                         alt="book-image"
-                        className="min-w-24 max-w-24 rounded-lg"
+                        className="min-w-16 max-w-16  sm:min-w-20 sm:max-w-20 xl:min-w-24 xl:max-w-24 rounded-lg"
                         width={0}
                         height={0}
                       />
@@ -79,23 +77,23 @@ export default function CartBooks({isCheckout}: ICart) {
                       </div>}
                     </div>
                     <div className="ml-4 w-fit">
-                      <h2 className="text-md  line-clamp-3 font-medium mt-2">
+                      <h2 className="text-xs sm:text-sm xl:text-base  line-clamp-3 font-medium sm:mt-2">
                         {data.name}
                       </h2>
 
-                      <p className="mt-3 text-[#A1A8C1] text-sm font-normal">
+                      <p className="mt-3 text-[#A1A8C1] text-xs sm:text-sm font-normal">
                         Language : Hindi
                       </p>
                     </div>
                   </div>
 
                   {!isCheckout && <div className="flex items-center justify-center  w-2/12 ">
-                    <p className="text-[#666666] font-semibold text-md line-through">
+                    <p className="text-[#666666] font-semibold text-sm sm:text-base line-through">
                       &#8377;{Number(data.selling_price).toFixed(2)}
                     </p>
                   </div>}
                   {!isCheckout && <div className="flex items-center justify-center w-3/12 ">
-                    <div className="flex items-center px-4 py-1 border border-gray-300 rounded-lg justify-items-center lg:px-2 xl:px-4">
+                    <div className="flex items-center px-2 sm:px-4 py-1 border border-gray-300 rounded-lg justify-items-center lg:px-2 xl:px-4">
                       <span
                         className="mr-2 font-bold text-gray-900 cursor-pointer"
                         onClick={() => decrementQuantity(data.id)}
@@ -115,7 +113,7 @@ export default function CartBooks({isCheckout}: ICart) {
                   </div>}
 
                   <div className={`flex items-center justify-center ${isCheckout ?  "w-4/12": "w-2/12"} `}>
-                    <p className="font-semibold text-[#15245E]">
+                    <p className="text-sm sm:text-base font-semibold text-[#15245E]">
                       &#8377;{Number(subtotal).toFixed(2)}
                     </p>
                   </div>
@@ -136,14 +134,14 @@ export default function CartBooks({isCheckout}: ICart) {
         </div>
 
         {!isCheckout && <div className="flex justify-between mt-7 w-full ">
-          <Link href="/" className="w-2/12">
-            <Button type="empty" name="Back to Store" className="w-full py-2 rounded-md text-base font-normal" />
+          <Link href="/" className="w-4/12 sm:w-3/12 xl:w-2/12">
+            <Button type="empty" name="Back to Store" className="w-full py-2 rounded-xl text-sm sm:text-base font-normal" />
           </Link>
 
           <Button
             type="empty"
             name="Clear Cart"
-            className="py-2 w-2/12  rounded-md text-base font-normal"
+            className="py-2 w-4/12  sm:w-3/12 xl:w-2/12 rounded-xl text-sm sm:text-base font-normal"
             onClick={handleClearCart}
           />
         </div>}

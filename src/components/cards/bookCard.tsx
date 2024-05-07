@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CartWithBackground } from "@Icons/index";
 import Link from "next/link";
 import recentlyViewedStore from "@store/recentlyViewed";
+import ReactStarRatings from "react-star-ratings";
 
 interface IBookCard {
   bookTitle: string;
@@ -11,6 +12,7 @@ interface IBookCard {
   book?: any;
   slug: string;
   id: number;
+  rating: number;
 }
 
 const BookCard = ({
@@ -20,6 +22,7 @@ const BookCard = ({
   book,
   slug,
   id,
+  rating,
 }: IBookCard) => {
   const { addToViewed } = recentlyViewedStore((state: any) => state);
 
@@ -28,9 +31,7 @@ const BookCard = ({
   };
 
   return (
-    <div
-      className="px-3 lg:px-0"
-    >
+    <div className="">
       <div className="border border-transparent hover:border-[#2E3192] rounded-xl card-onhover   overflow-hidden">
         <div className="relative  bg-[#F6F7FB] ">
           <div className="absolute items-center p-1.5 hidden card-functions">
@@ -47,7 +48,7 @@ const BookCard = ({
               alt="book"
               width={0}
               height={0}
-              className="w-24 h-28 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-52 2xl:w-40"
+              className="w-28 h-36 sm:h-20 sm:w-20 md:h-40 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-52 2xl:w-40"
             />
           </div>
 
@@ -67,6 +68,17 @@ const BookCard = ({
             <h3 className="line-clamp-3 font-bold text-sm md:text-base text-[#2E3192] min-h-[3.5rem] md:min-h-[4.5rem]">
               {bookTitle}
             </h3>
+
+            <div className="my-3">
+              <ReactStarRatings
+                rating={rating}
+                starRatedColor="#E9A426"
+                starEmptyColor="#C4C4C4"
+                numberOfStars={5}
+                starDimension="15px"
+                starSpacing="2px"
+              />
+            </div>
 
             <div className=" flex items-center  mt-2 ">
               <p className="font-normal text-[#151875] text-sm ">
