@@ -7,9 +7,9 @@ import Empty from "@components/Empty";
 import CartBooks from "@components/cart/cartBooks";
 import CartPrice from "@components/cart/cartPrice";
 import Image from "next/image";
-import GlobalSection from "@components/globalSection";
 import BookCard from "@components/cards/bookCard";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
+import { PopularProduct } from "@interfaces/index";
 
 const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
   const { books } = useCartStore((state: any) => state);
@@ -38,12 +38,12 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
           </div>
         }
       >
-        <div className="  bg-white  mx-auto  w-11/12 flex flex-row pt-7 gap-8">
-          <div className="w-3/5 ">
+        <div className="  bg-white  w-full lg:flex lg:flex-row pt-7 gap-8">
+          <div className="w-full sm:w-10/12 mx-auto lg:w-3/5 ">
             <CartBooks />
           </div>
 
-          <div className="w-2/5 ">
+          <div className="w-full sm:w-10/12 mx-auto lg:w-2/5 lg:mt-0 mt-10 ">
             <CartPrice coupenData={coupenData} setActiveTab={setActiveTab} />
           </div>
         </div>
@@ -59,15 +59,17 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
           bookData={popularProducts}
           breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
         >
-          {({ name, mrp_price, selling_price, slug, id }) => (
-            <BookCard
-              bookTitle={name}
-              mrp_price={mrp_price}
-              selling_price={selling_price}
-              slug={slug}
-              id={id}
-            />
-          )}
+          {(book : PopularProduct) => (
+                    <BookCard
+                      bookTitle={book.name!}
+                      mrp_price={book.mrp_price!}
+                      selling_price={book.selling_price!}
+                      book={book}
+                      slug={book.slug!}
+                      id={book.id}
+                      rating={Number(book.review_average!) || 0}
+                    />
+                  )}
         </DataSectionCarousel>
       </div>
     </div>

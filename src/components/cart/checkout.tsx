@@ -34,8 +34,8 @@ const Checkout = ({
   const { addAddressDetails } = useOrderStore((state: any) => state);
 
   return (
-    <div className="flex flex-row gap-8">
-      <div className="w-3/5 px-10 py-8 bg-[#F8F8FD] mb-96">
+    <div className="lg:flex lg:flex-row gap-8">
+      <div className="w-full sm:w-11/12 sm:mx-auto lg:w-3/5 px-10 py-8 bg-[#F8F8FD] lg:mb-96">
         <h1 className="text-[#1D3178] text-2xl font-semibold">
           Contact Information
         </h1>
@@ -52,7 +52,7 @@ const Checkout = ({
               <Button
                 type="filled"
                 name="Send OTP"
-                className="py-2 px-4 rounded-md font-medium"
+                className="py-2 px-4 w-fit rounded-md font-medium"
                 onClick={() => setISOtp(true)}
               />
             </div>
@@ -80,7 +80,7 @@ const Checkout = ({
               type="checkbox"
               id="checkbox"
               checked
-              className="h-5 w-5 rounded  text-white bg-[#19D16F] focus:ring-[#19D16F] "
+              className="h-5 sm:w-5 w-10 rounded  text-white bg-[#19D16F] focus:ring-[#19D16F] "
             />
             <span className="ml-2 text-md font-medium text-[#8A91AB]">
               Keep me up to date on news and exclusive offers
@@ -96,7 +96,7 @@ const Checkout = ({
           <AddressList addressData={addressData} onEdit={onEdit} isCheckout isCross />
         </div>
       </div>
-      <div className="w-2/5">
+      <div className="w-full sm:w-11/12 sm:mx-auto lg:w-2/5  my-10 lg:my-0">
         <div>
           <CartBooks isCheckout />
         </div>

@@ -2,9 +2,14 @@
 
 import BookCard from "@components/cards/bookCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
+import { ProductCategoryData, ProductData } from "@interfaces/index";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 
-export default function BookSections({ categoryProducts }: any) {
+interface IProducts{
+  categoryProducts: ProductCategoryData[]
+}
+
+export default function BookSections({ categoryProducts }: IProducts  ) {
 
   return (
     <>
@@ -24,14 +29,15 @@ export default function BookSections({ categoryProducts }: any) {
                   bookData={section.products}
                   breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
                 >
-                  {(book) => (
+                  {(book : ProductData) => (
                     <BookCard
-                      bookTitle={book.name}
-                      mrp_price={book.mrp_price}
-                      selling_price={book.selling_price}
+                      bookTitle={book.name!}
+                      mrp_price={book.mrp_price!}
+                      selling_price={book.selling_price!}
                       book={book}
-                      slug={book.slug}
+                      slug={book.slug!}
                       id={book.id}
+                      rating={Number(book.average_rating!)}
                     />
                   )}
                 </DataSectionCarousel>

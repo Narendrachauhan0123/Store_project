@@ -138,7 +138,7 @@ export default function CartPrice({
         )}
         <div
           className={`px-8 bg-[#F4F4FC] mt-8 pt-8 rounded-md ${
-            isCheckout ? "w-full" : "w-10/12 mx-auto"
+            isCheckout ? "w-full" : "w-full"
           } `}
         >
           <p className="flex justify-between ">

@@ -117,7 +117,7 @@ export default function Header({}: IHeaderProps) {
   return (
     <>
       <div className=" bg-[#F5F5F5]  py-1">
-        <div className="w-full px-3 md:w-10/12 md:mx-auto flex justify-between">
+        <div className="w-full px-3 md:px-0 md:w-10/12 md:mx-auto flex justify-between">
           <div>
             <p className="text-[#666666] text-xs md:text-lg">
               Welcome to KGS Store

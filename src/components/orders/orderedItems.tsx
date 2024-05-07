@@ -83,8 +83,8 @@ const OrderedItems = ({ orderData }: IOrderData) => {
                   </p>
                 </div>
               </div>
-              <div className="mt-2 sm:mt-0 col-span-12 sm:col-span-8 md:col-span-6 grid grid-cols-12">
-                <div className=" col-span-5  sm:col-span-5 md:col-span-4 ">
+              <div className="mt-3 sm:mt-0 col-span-12 sm:col-span-8 md:col-span-6 grid grid-cols-12">
+                <div className="mt-1 sm:mt-0 col-span-5  sm:col-span-5 md:col-span-4 ">
                   <div className="w-fit px-3 md:px-0">
                     <h6 className="lg:text-lg xl:text-xl">Total Amount</h6>
                     <p className="text-center font-semibold text-gray-600">

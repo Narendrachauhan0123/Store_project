@@ -175,7 +175,7 @@ export default function AddressList({
             >
               {(data) => (
                 <div
-                  className="bg-[#F4F4FC] px-4 pt-5 pb-20 rounded-md"
+                  className="bg-[#F4F4FC] px-4 pt-5 pb-20  rounded-md"
                   onClick={() => handleSelectAddress(data.id, data)}
                 >
                   <DisplayAddress
@@ -216,20 +216,31 @@ export default function AddressList({
 
                 <div className="mt-10">
                   <input
-                    type="text"
-                    placeholder="Address"
-                    value={selectedAddress?.address.split(" ")[0] || ""}
+                    type="number"
+                    placeholder="Phone Number"
+                    value={selectedAddress?.phone || ""}
                     className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
                   />
                 </div>
 
-                <div className="mt-10">
-                  <input
-                    type="text"
-                    placeholder="Appartment, etc (optional)"
-                    value={selectedAddress?.address.split(" ")[1] || ""}
-                    className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-                  />
+                <div className="mt-10 flex flex-row gap-8">
+                  <div className="w-1/2">
+                    <input
+                      type="text"
+                      placeholder="Address"
+                      value={selectedAddress?.address.split(" ")[0] || ""}
+                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+                    />
+                  </div>
+
+                  <div className="w-1/2">
+                    <input
+                      type="text"
+                      placeholder="Appartment, etc (optional)"
+                      value={selectedAddress?.address.split(" ")[1] || ""}
+                      className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-10">
@@ -260,11 +271,23 @@ export default function AddressList({
                   </div>
                 </div>
 
+                <label htmlFor="checkbox" className="mt-8 flex items-center">
+                  <input
+                    type="checkbox"
+                    id="checkbox"
+                    className="h-5 sm:w-5 w-10 rounded  text-white bg-[#19D16F] focus:ring-[#19D16F] "
+                  />
+                  <span className="ml-2 text-md font-medium text-[#8A91AB]">
+                    Save Address and Checkout
+                  </span>
+                </label>
+
                 <Link href="/cart/payment">
                   <Button
                     type="filled"
                     name="Continue Shopping"
-                    className="px-10 py-4 rounded-md text-lg mt-16 font-medium"
+                    className="px-10 py-4 rounded-md text-lg w-fit mt-16 font-medium"
+                    // onClick={}
                   />
                 </Link>
               </form>
