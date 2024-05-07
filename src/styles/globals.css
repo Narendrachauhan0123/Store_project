@@ -69,13 +69,15 @@ input[type="number"] {
     font-size: 24px;
   }
 
-  .dropdown-menu {
-    display: none;
-  }
+  @media only screen and (min-width: 768px) {
+    .dropdown-menu {
+      display: none;
+    }
 
-  .menu-heading:hover .dropdown-menu {
-    display: block;
-    top: 52px;
+    .menu-heading:hover .dropdown-menu {
+      display: block;
+      top: 52px;
+    }
   }
 
   @media only screen and (max-width: 500px) {
@@ -220,7 +222,6 @@ input[type="number"] {
     margin-bottom: 50px;
   }
 }
-
 
 .slick-dots li {
   width: fit-content !important;

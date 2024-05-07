@@ -65,7 +65,7 @@ export default async function Page() {
         <CategoriesSection categories={categories.data} />
       </GlobalSection>
 
-      <GlobalSection className="mt-16 px-3 lg:px-0">
+      <GlobalSection className="mt-8 md:mt-16 px-3 lg:px-0">
         <BookSections categoryProducts={categoryProducts} />
       </GlobalSection>
 

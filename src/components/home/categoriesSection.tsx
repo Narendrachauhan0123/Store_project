@@ -6,7 +6,7 @@ import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { Upsc } from "@Image/index";
 
 export default function CategoriesSection({ categories }: any) {
-  console.log(categories);
+  // console.log(categories);
 
   return (
     <>
