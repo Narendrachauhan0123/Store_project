@@ -23,7 +23,7 @@ export default function BookSections({ categoryProducts }: IProducts  ) {
                   key={section.id}
                   id={section.id!.toString()}
                   slug={section.slug}
-                  heading={"Popular " + section.name}
+                  heading={ section.name}
                   headingStyle="text-lg md:text-2xl"
                   subHeading={section.name}
                   bookData={section.products}

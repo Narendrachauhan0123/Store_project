@@ -126,40 +126,40 @@ export default function AddressList({
 
   const [isSaveAddress, setIsSaveAddress] = useState(false);
 
-  const { addAddressDetails } = useOrderStore((state: any) => state);
+  // const { addAddressDetails } = useOrderStore((state: any) => state);
 
-  const handleAddressSubmit: SubmitHandler<FormData> = async (
-    formData: FormData
-  ) => {
-    // console.log(formData);
-    const payload = {
-      full_name: formData.first_name! + formData.last_name,
-      phone: formData.phone,
-      address: formData.address + formData.apartment,
-      city: formData.city,
-      state: formData.state,
-      zip_code: formData.zip_code,
-    };
+  // const handleAddressSubmit: SubmitHandler<FormData> = async (
+  //   formData: FormData
+  // ) => {
+  //   // console.log(formData);
+  //   const payload = {
+  //     full_name: formData.first_name! + formData.last_name,
+  //     phone: formData.phone,
+  //     address: formData.address + formData.apartment,
+  //     city: formData.city,
+  //     state: formData.state,
+  //     zip_code: formData.zip_code,
+  //   };
 
-    // console.log(payload);
-    if (isSaveAddress && selectedAddress == null) {
-      const [res] = await privateApi<Address>(
-        "frontend/address",
-        body(payload),
-        { method: "POST" }
-      );
-      // console.log(res);
-      if(res){
-        addAddressDetails(res.id)
-        toast.success("Address Saved Successfully")
-        router.push("/cart/payment")
-      }
-    } else {
-      const add = addressData.find((data)=>data.id === selectedAddress?.id)?.id
-      addAddressDetails(add)
-      router.push("/cart/payment")
-    }
-  };
+  //   // console.log(payload);
+  //   if (isSaveAddress && selectedAddress == null) {
+  //     const [res] = await privateApi<Address>(
+  //       "frontend/address",
+  //       body(payload),
+  //       { method: "POST" }
+  //     );
+  //     // console.log(res);
+  //     if(res){
+  //       addAddressDetails(res.id)
+  //       toast.success("Address Saved Successfully")
+  //       router.push("/cart/payment")
+  //     }
+  //   } else {
+  //     const add = addressData.find((data)=>data.id === selectedAddress?.id)?.id
+  //     addAddressDetails(add)
+  //     router.push("/cart/payment")
+  //   }
+  // };
 
   return (
     <>
@@ -255,7 +255,7 @@ export default function AddressList({
               </DataSectionCarousel>
             )}
 
-            <div className="mt-12">
+            {/* <div className="mt-12">
               <h1 className="text-[#1D3178] text-2xl font-semibold">
                 Shipping Address
               </h1>
@@ -414,7 +414,7 @@ export default function AddressList({
                     className="px-10 py-4 rounded-md text-lg w-fit mt-16 font-medium"
                   />
               </form>
-            </div>
+            </div> */}
           </div>
         )}
 

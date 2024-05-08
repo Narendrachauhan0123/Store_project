@@ -38,7 +38,6 @@ const DiscoverStore = () => {
               <StaticDataCard
                 title={offers.title}
                 icon={offers.icon}
-                link={offers.link}
                 width="w-10/12"
               />
             </div>
