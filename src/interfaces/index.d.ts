@@ -662,3 +662,8 @@ export interface ShippingAddress {
   address: string;
   zip_code: string;
 }
+
+export interface ILoginOtp{
+  status:boolean
+  message:string
+}

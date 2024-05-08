@@ -157,6 +157,13 @@ export const VALIDATOR = {
       message: "Please enter a 10-digit phone number.",
     },
   },
+  otp: {
+    required: "Please input correct OTP number!",
+    pattern: {
+      value: /^[0-9]{4}$/, 
+      message: "Please input a 4-digit OTP",
+    },
+  },
   email: {
     required: "Please input your email address!",
     pattern: {

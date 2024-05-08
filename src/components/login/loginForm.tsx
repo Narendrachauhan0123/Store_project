@@ -21,7 +21,7 @@ export interface ILoginForm {
   password: string;
 }
 
-export default function LoginForm({ onSubmit }: any) {
+export default function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
 

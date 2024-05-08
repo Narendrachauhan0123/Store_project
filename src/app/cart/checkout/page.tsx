@@ -6,13 +6,14 @@ import Checkout from "@components/cart/checkout";
 import GlobalSection from "@components/globalSection";
 import { IAddress, ICoupen } from "@interfaces/index";
 import { CITIES, STATES } from "@utils/constant";
+import { getTokenFromCookies } from "@utils/helper";
 import { revalidateTag } from "next/cache";
 import React from "react";
 
 async function getAddress() {
   try {
     return privateApi<IAddress>("frontend/address", {
-      next: { tags: ["saved-address"] },
+      cache:"no-store",
     });
   } catch (error: any) {
     console.log({error})
@@ -23,6 +24,8 @@ async function getAddress() {
 
 async function getCoupen() {
   try {
+    const token = await getTokenFromCookies()
+    if(!token) return []
     return privateApi<ICoupen>("frontend/coupon", {
       next: { revalidate: 1800 },
     });
@@ -34,6 +37,7 @@ async function getCoupen() {
 
 const CheckoutPage = async () => {
   const [address] = await getAddress();
+  console.log({address})
   const [coupenData] = await getCoupen();
 
   const onSubmit = async (form: SaveAddress) => {
@@ -66,6 +70,7 @@ const CheckoutPage = async () => {
         { method: "POST" }
       );
       revalidateTag("saved-address");
+      console.log(res.data)
       return res.data;
     } catch (error) {
       console.log(error);
