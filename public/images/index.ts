@@ -27,6 +27,7 @@ const AppStore = "/images/appStore.png"
 const PlayStore = "/images/playStore.png"
 const BookImage1 = "/images/book-image1.png"
 const OfferBanner = "/images/offer-banner.png"
+const OfferBanner2 = "/images/offer-banner-2.png"
 const Offer1 = "/images/offer-1.png"
 const Offer2 = "/images/offer-2.png"
 const Offer3 = "/images/offer-3.png"
@@ -35,6 +36,7 @@ export {
   Offer1,
   Offer2,
   Offer3,
+  OfferBanner2,
   OfferBanner,
   BookImage1,
   PlayStore,

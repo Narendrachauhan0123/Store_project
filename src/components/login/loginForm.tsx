@@ -58,9 +58,9 @@ export default function LoginForm() {
   return (
     <div className=" flex items-center justify-center">
       <div className="mt-4 flex w-full lg:w-11/12 xl:w-9/12  items-center justify-center rounded-2xl shadow-xl">
-        <div className="hidden md:block md:w-1/2">
+        <div className="hidden md:block md:w-1/2" style={{height:"100%"}}>
           {/* <Image src="/images/login.png" alt="login image" /> */}
-          <Image src="/images/login.png" alt="login image" className="w-full" width={0} height={0} />
+          <Image src="/images/login.png" alt="login image" className="w-11/12" width={0} height={0} />
         </div>
 
         <div className="flex  w-11/12 md:w-1/2 items-center justify-center">
