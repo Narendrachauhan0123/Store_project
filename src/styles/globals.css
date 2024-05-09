@@ -69,7 +69,7 @@ input[type="number"] {
     font-size: 24px;
   }
 
-  @media only screen and (min-width: 768px) {
+  @media only screen and (min-width: 1100px) {
     .dropdown-menu {
       display: none;
     }
@@ -77,6 +77,16 @@ input[type="number"] {
     .menu-heading:hover .dropdown-menu {
       display: block;
       top: 52px;
+    }
+  }
+  @media only screen and (max-width: 1100px) {
+    .dropdown-menu {
+      display: none;
+    }
+
+    .menu-heading:hover .dropdown-menu {
+      display: block;
+      top: 43px;
     }
   }
 

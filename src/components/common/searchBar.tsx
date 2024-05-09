@@ -42,7 +42,7 @@ const SearchBar = () => {
 
   return (
     <>
-      <div ref={searcRef} className="hidden md:block">
+      <div ref={searcRef} className="hidden sm:block">
         <div className="py-2.5 pl-3 lg:pr-12 xl:pr-40 flex items-center bg-[#F2F3FF]  rounded-lg  ">
           <div className="ml-1 mr-2 sm:text-gray-400">
             <Search />
