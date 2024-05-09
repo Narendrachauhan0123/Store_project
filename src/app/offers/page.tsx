@@ -42,9 +42,9 @@ const Offers = async () => {
         />
       </div>
 
-      {/* <GlobalSection className="px-3 lg:px-0">
+      <GlobalSection className="px-3 lg:px-0">
           <CategoriesSection categories={categories.data} />
-        </GlobalSection> */}
+        </GlobalSection>
 
       <GlobalSection className="mt-16">
         <div className=" grid grid-cols-3 gap-12">
@@ -95,9 +95,9 @@ const Offers = async () => {
         />
       </GlobalSection>
 
-      {/* <GlobalSection className="mt-16 ">
+      <GlobalSection className="mt-16 ">
         <RecentlyViewed />
-      </GlobalSection> */}
+      </GlobalSection>
       <GlobalSection className="mt-32 px-3 lg:px-0">
         <SpecialOffers />
       </GlobalSection>
