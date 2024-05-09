@@ -5,7 +5,9 @@ import React from "react";
 
 const PopularOffers = () => {
   return (
-    <DataSectionCarousel
+    <div>
+
+    {/* <DataSectionCarousel
       key={section.id}
       id={section.id!.toString()}
       slug={section.slug}
@@ -26,7 +28,8 @@ const PopularOffers = () => {
           rating={Number(book.average_rating!)}
         />
       )}
-    </DataSectionCarousel>
+    </DataSectionCarousel> */}
+    </div>
   );
 };
 

@@ -36,7 +36,7 @@ interface FormData {
 interface IAddressData {
   addressData: Address[];
   onEdit: any;
-  onSubmit: any;
+  onSubmit?: any;
   onDelete?: any;
   isCheckout?: boolean;
   isCross?: boolean;
