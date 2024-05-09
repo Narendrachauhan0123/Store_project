@@ -345,13 +345,6 @@ input[type="number"] {
 
 .card-onhover {
   &:hover {
-    h3,
-    p {
-      color: black;
-    }
-    .saveprice-onhover {
-      color: #249b3e;
-    }
     .viewdetail-button,
     .card-functions {
       display: flex;

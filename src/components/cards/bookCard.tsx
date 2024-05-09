@@ -12,7 +12,7 @@ interface IBookCard {
   book?: any;
   slug: string;
   id: number;
-  rating: number;
+  rating?: number;
 }
 
 const BookCard = ({

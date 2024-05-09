@@ -77,38 +77,38 @@ const CheckoutPage = async () => {
     }
   };
 
-  const onEdit = async (editForm: SaveAddress) => {
-    "use server";
-    const id = editForm.id;
-    const full_name = editForm.full_name;
-    const email = editForm.email;
-    const phone = editForm.phone;
-    const address = editForm.address;
-    const country = editForm.country;
-    const zip_code = editForm.zip_code;
-    const city_code = editForm.city;
-    const state_code = editForm.state;
+  // const onEdit = async (editForm: SaveAddress) => {
+  //   "use server";
+  //   const id = editForm.id;
+  //   const full_name = editForm.full_name;
+  //   const email = editForm.email;
+  //   const phone = editForm.phone;
+  //   const address = editForm.address;
+  //   const country = editForm.country;
+  //   const zip_code = editForm.zip_code;
+  //   const city_code = editForm.city;
+  //   const state_code = editForm.state;
 
-    const city = CITIES.find((city) => String(city.id) == city_code);
-    const state = STATES.find((state) => String(state.id) == state_code);
+  //   const city = CITIES.find((city) => String(city.id) == city_code);
+  //   const state = STATES.find((state) => String(state.id) == state_code);
 
-    const data = { full_name, email, phone, address, country, zip_code };
-    try {
-      const payload = {
-        ...data,
-        country_code: "+91",
-        city: city?.name,
-        state: state?.name,
-      };
-      const [res] = await privateApi(`frontend/address/${id}`, body(payload), {
-        method: "POST",
-      });
-      revalidateTag("saved-address");
-      return res;
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //   const data = { full_name, email, phone, address, country, zip_code };
+  //   try {
+  //     const payload = {
+  //       ...data,
+  //       country_code: "+91",
+  //       city: city?.name,
+  //       state: state?.name,
+  //     };
+  //     const [res] = await privateApi(`frontend/address/${id}`, body(payload), {
+  //       method: "POST",
+  //     });
+  //     revalidateTag("saved-address");
+  //     return res;
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   return (
     <div className="">
@@ -120,7 +120,7 @@ const CheckoutPage = async () => {
         <Checkout
           onSubmit={onSubmit}
           addressData={address ? address.data : []}
-          onEdit={onEdit}
+          // onEdit={onEdit}
           coupenData={coupenData}
         />
       </GlobalSection>

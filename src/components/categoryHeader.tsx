@@ -94,7 +94,7 @@ const CategoryHeader = () => {
                 )}
               </div>
 
-              <div
+             {category.products &&  <div
                 className="absolute z-40  divide-y divide-solid divide-[#EBEBEB]  bg-white rounded-lg w-full py-1.5  transition-opacity duration-300 dropdown-menu"
                 style={{ maxWidth: "10.5rem",   boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)"  }}
                 
@@ -110,7 +110,7 @@ const CategoryHeader = () => {
                     </Link>
                   </div>
                 ))}
-              </div>
+              </div>}
             </div>
           ))}
         </div>

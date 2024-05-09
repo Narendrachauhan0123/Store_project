@@ -143,6 +143,7 @@ export interface PopularProduct{
   rating_star_count: number
   wishlist: boolean
   mrp_price: number
+  reviews:Review[]
   taxes: Tax[]
   buying_price: string
   selling_price: any

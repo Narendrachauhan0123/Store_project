@@ -1,34 +1,38 @@
+"use client"
+
 import BookCard from "@components/cards/bookCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
-import Image from "next/image";
+import { PopularProduct } from "@interfaces/index";
+import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import React from "react";
 
-const PopularOffers = () => {
+interface IOffer {
+  offers: PopularProduct[];
+}
+
+const PopularOffers = ({ offers }: IOffer) => {
   return (
     <div>
-
-    {/* <DataSectionCarousel
-      key={section.id}
-      id={section.id!.toString()}
-      slug={section.slug}
-      heading={section.name}
-      headingStyle="text-lg md:text-2xl"
-      subHeading={section.name}
-      bookData={section.products}
-      breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
-    >
-      {(book: ProductData) => (
-        <BookCard
-          bookTitle={book.name!}
-          mrp_price={book.mrp_price!}
-          selling_price={book.selling_price!}
-          book={book}
-          slug={book.slug!}
-          id={book.id}
-          rating={Number(book.average_rating!)}
-        />
-      )}
-    </DataSectionCarousel> */}
+      <DataSectionCarousel
+        id={offers?.map((data: any) => data.id).toString()}
+        subHeading={offers.map((data: any) => data.product_category?.name)}
+        heading={"Popular Offers"}
+        headingStyle="text-lg md:text-2xl"
+        bookData={offers}
+        breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
+      >
+        {(book: PopularProduct) => (
+          <BookCard
+            bookTitle={book.name!}
+            mrp_price={book.mrp_price!}
+            selling_price={book.selling_price!}
+            book={book}
+            slug={book.slug!}
+            id={book.id}
+            rating={Number(book.review_average!)}
+          />
+        )}
+      </DataSectionCarousel>
     </div>
   );
 };
