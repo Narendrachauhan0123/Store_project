@@ -70,7 +70,7 @@ export default async function Page() {
       </GlobalSection>
 
       <GlobalSection className="mt-32 px-3 lg:px-0">
-        <SpecialOffers />
+        <SpecialOffers isDiscover />
       </GlobalSection>
 
       <AppCards />
