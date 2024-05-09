@@ -84,7 +84,7 @@ const Offers = async () => {
           <PopularOffers />
       </GlobalSection> */}
 
-      <GlobalSection className="h-full">
+      <GlobalSection className="h-full mt-20">
         <Image
           src={OfferBanner2}
           alt="Offer Banner"
