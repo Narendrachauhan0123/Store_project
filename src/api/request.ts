@@ -74,7 +74,7 @@ export function createRequest<X>(
     const response = await fetch(finalURL, init);
     const body = await (onResponse ?? parseResponse<T>)(response);
     if (!response.ok) {
-      throw new RequestError(init, response, body);
+      // throw  new Error( "asdkfldsjf");
     }
     return [body as T, response] as const;
   };

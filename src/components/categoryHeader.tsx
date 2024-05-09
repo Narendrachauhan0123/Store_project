@@ -11,7 +11,6 @@ const CategoryHeader = () => {
 
   const { windowSize } = useWindowSize();
 
-  console.log(windowSize.width);
   useEffect(() => {
     setWindowWidth(windowSize.width);
   }, []);

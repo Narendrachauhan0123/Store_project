@@ -128,6 +128,8 @@ export default function CartPrice({
     };
   }, []);
 
+  const { address } = useOrderStore((state: any) => state);
+
   return (
     <div className="  relative ">
       <div>
@@ -203,7 +205,15 @@ export default function CartPrice({
               Shipping & taxes calculated at checkout
             </span>
           </p>
-          <Link href={isCheckout ? "/cart/payment" : "/cart/checkout"}>
+          <Link
+            href={
+              isCheckout
+                ? address.id !== null
+                  ? "/cart/payment"
+                  : ""
+                : "/cart/checkout"
+            }
+          >
             <Button
               name="Proceed To Checkout"
               type="filled"
