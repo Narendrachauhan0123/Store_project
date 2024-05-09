@@ -13,7 +13,7 @@ import FooterSection from "@components/home/footerSection";
 import SpecialOffers from "@components/home/specialOffers";
 import PopularOffers from "@components/offers/popularOffers";
 import RecentlyViewed from "@components/productDetails/recentlyViewed";
-import { ICategory } from "@interfaces/index";
+import { ICategory, IPopularProducts, PopularProduct } from "@interfaces/index";
 import Image from "next/image";
 import React from "react";
 
@@ -23,8 +23,18 @@ async function getCategories() {
   });
 }
 
+async function getOffers(){
+  return privateApi<IPopularProducts>("frontend/product/offer-products", {
+    next:{revalidate:1800}
+  })
+}
+
 const Offers = async () => {
   const [categories] = await getCategories();
+  const [offers] = await getOffers()
+
+  console.log(Offers)
+
   return (
     <div className="">
       <div className="mb-10 mt-8">
@@ -80,9 +90,9 @@ const Offers = async () => {
         </div>
       </GlobalSection>
 
-      {/* <GlobalSection className="mt-16">
-          <PopularOffers />
-      </GlobalSection> */}
+      <GlobalSection className="mt-16">
+          <PopularOffers offers={offers.data} />
+      </GlobalSection>
 
       <GlobalSection className="h-full mt-20">
         <Image

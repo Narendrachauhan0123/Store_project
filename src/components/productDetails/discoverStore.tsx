@@ -39,6 +39,7 @@ const DiscoverStore = () => {
                 title={offers.title}
                 icon={offers.icon}
                 width="w-10/12"
+                className='py-16'
               />
             </div>
           ))}
