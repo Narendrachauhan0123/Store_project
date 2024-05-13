@@ -2,14 +2,15 @@
 
 import BookCard from "@components/cards/bookCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
-import { ProductCategoryData, ProductData } from "@interfaces/index";
+import { PopularProduct, ProductCategoryData, ProductData } from "@interfaces/index";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 
 interface IProducts{
   categoryProducts: ProductCategoryData[]
+  wishlistData:PopularProduct[]
 }
 
-export default function BookSections({ categoryProducts }: IProducts  ) {
+export default function BookSections({ categoryProducts, wishlistData }: IProducts  ) {
 
   return (
     <>
@@ -38,6 +39,7 @@ export default function BookSections({ categoryProducts }: IProducts  ) {
                       slug={book.slug!}
                       id={book.id}
                       rating={Number(book.average_rating!)}
+                      apiData={wishlistData}
                     />
                   )}
                 </DataSectionCarousel>

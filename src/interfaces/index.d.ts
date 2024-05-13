@@ -119,7 +119,7 @@ export interface UpdateProfile {
 }
 
 export interface IWishlist {
-  data: Product[];
+  data: PopularProduct[];
 }
 
 export interface IPopularProducts {
