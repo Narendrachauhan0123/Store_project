@@ -120,10 +120,12 @@ export default function Header({}: IHeaderProps) {
 
   const handlePin = async () => {
     const [res] = await privateApi<IAddress>("frontend/address");
-    const findPin = res.data.find((id) => id.id == defaultAddId)
+    // console.log(res.data)
+    const findPin = res.data.find((id) => id.id === defaultAddId)
     // console.log(findPin?.zip_code)
     setPin(findPin?.zip_code!);
   };
+
   useEffect(() => {
     handlePin();
   }, [defaultAddId]);
