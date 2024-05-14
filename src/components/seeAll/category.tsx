@@ -30,6 +30,11 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
     setFilter((filter) => ({ ...filter, pathname }));
   }, [pathname]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+
   const handleLoadProduct = async () => {
     try {
       setIsLoading(true);
@@ -105,7 +110,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                           }}
                         />
                       </div>
-                      <div className="w-auto sm:mx-5 sm:mt-0 mt-4">
+                      <div className="w-auto sm:mx-5 sm:mt-0 mt-4 min-w-[10rem]">
                         {
                           <DropDown
                             title={getCategoryTitle()}

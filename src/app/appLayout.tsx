@@ -72,6 +72,11 @@ export default function AppLayout({ children, tokenValue, user }: IProp) {
     nProgress.done();
   }, [searchParams]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+
   return (
     <div className="font-family ">
       <div className="w-full">

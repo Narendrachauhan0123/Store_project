@@ -30,6 +30,8 @@ const Checkout = ({
   addressData,
   coupenData,
 }: any) => {
+
+  
   const [isOtp, setISOtp] = useState(false);
 
   
