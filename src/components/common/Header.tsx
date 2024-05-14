@@ -110,25 +110,26 @@ export default function Header({}: IHeaderProps) {
   };
 
   const [pin, setPin] = useState<string | null>(null);
-  const [defaultAddId, setdefaultAddId] = useState<number | null>(null);
-
-  useEffect(() => {
-    const getAdd = localStorage.getItem("DEFAULT-ADDRESS");
-    // console.log(getAdd)
-    setdefaultAddId(Number(getAdd));
-  }, []);
 
   const handlePin = async () => {
-    const [res] = await privateApi<IAddress>("frontend/address");
-    // console.log(res.data)
-    const findPin = res.data.find((id) => id.id === defaultAddId)
-    // console.log(findPin?.zip_code)
-    setPin(findPin?.zip_code!);
+    const getAdd = localStorage.getItem("DEFAULT-ADDRESS");
+    console.log(getAdd);
+    const [res] = await privateApi<IAddress>("frontend/address", {
+      next: { tags: ["saved-address"] },
+    });
+    console.log(res.data);
+    const findPin = res.data.find((id) => id.id === Number(getAdd));
+    console.log(findPin?.zip_code);
+    if (findPin) {
+      setPin(findPin?.zip_code!);
+    } else {
+      setPin(null);
+    }
   };
-
+  console.log(pin);
   useEffect(() => {
     handlePin();
-  }, [defaultAddId]);
+  }, []);
 
   // console.log(pin)
 
@@ -142,7 +143,7 @@ export default function Header({}: IHeaderProps) {
             </p>
           </div>
           <div className="flex  divide-[#D9D9D9]  divide-x-2">
-            {(auth?.token && pin) &&  (
+            {auth?.token && pin && (
               <div className="flex items-center mr-4">
                 <Location />
                 <p className="text-[#666666] ml-2 text-xs md:text-lg">

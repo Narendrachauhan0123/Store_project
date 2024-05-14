@@ -668,3 +668,4 @@ export interface ILoginOtp{
   status:boolean
   message:string
 }
+

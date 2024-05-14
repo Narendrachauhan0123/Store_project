@@ -1,9 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import useOrderStore from "@store/order";
 import Button from "@components/customButton";
-import AddressList from "@components/address/addressList";
 import { toast } from "react-toastify";
 import CartBooks from "./cartBooks";
 import CartPrice from "./cartPrice";

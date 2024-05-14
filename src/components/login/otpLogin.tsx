@@ -2,9 +2,13 @@
 
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import { setAuth, setAuth as setServerAuth } from "@auth/server";
+import Button from "@components/customButton";
+import { ILogin, ILoginOtp } from "@interfaces/index";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 const OtpLogin = () => {
   const router = useRouter();
@@ -28,22 +32,25 @@ const OtpLogin = () => {
   };
 
   const generateOTP = async () => {
-    setOtpGenerate(true);
-
+    // console.log(mobileNumber);
     try {
-      const res = await privateApi(
+      const [res] = await privateApi<ILoginOtp>(
         "auth/signup/otp-phone",
-        body({ phone: Number(mobileNumber) }),
+        body({ phone: mobileNumber }),
         { method: "POST" }
       );
-      //   console.log(res)
-      //   if (res.status == 200 || 201) {
-      //     setOtpGenerate(true)
-      //   }
+      console.log(res);
+
+      if (res.status == true) {
+        toast.success(res.message);
+        setOtpGenerate(true);
+      }
     } catch (error) {
       console.log(error);
     }
   };
+
+  
 
   const handleOtpInputChange = (index: any, value: any) => {
     const newOtpInputs = [...otpInputs];
@@ -55,16 +62,20 @@ const OtpLogin = () => {
 
   const login = async () => {
     try {
-      const otpNumber = Number(otpInputs.join(""));
-      const res = await privateApi(
+      const otpNumber = otpInputs.join("");
+    
+      const [res] = await privateApi<ILogin>(
         "auth/signup/verify-phone",
-        body({ phone: Number(mobileNumber), otp: otpNumber }),
+        body({ phone: mobileNumber, token: otpNumber }),
         { method: "POST" }
       );
-      //   if (res.status == 200 || 201) {
-      //     setOtpGenerate(false);
-      //     router.push("/");
-      //   }
+      console.log(res)
+      if (res.token) {
+        await setServerAuth({ user: res.user, token: res.token });
+        setAuth({ user: res.user, token: res.token });
+        toast.success(res.message);
+        router.push('/')
+      }
     } catch (error) {
       console.log(error);
     }
@@ -134,20 +145,19 @@ const OtpLogin = () => {
             )}
             <div className="my-10">
               {optGenerate ? (
-                <button
-                  className="w-full rounded-xl bg-indigo-900 py-4 font-semibold text-white cursor-pointer"
+                <Button
+                  name="Login"
+                  type="filled"
                   onClick={login}
-                  disabled={otpError}
-                >
-                  Login
-                </button>
+                  className="rounded-xl py-4 w-full font-semibold"
+                />
               ) : (
-                <button
-                  className="w-full rounded-xl bg-indigo-900 py-4 font-semibold text-white cursor-pointer"
+                <Button
+                  name="Generate OTP"
+                  type="filled"
                   onClick={generateOTP}
-                >
-                  Generate OTP
-                </button>
+                  className="rounded-xl py-4 w-full font-semibold"
+                />
               )}
             </div>
           </div>

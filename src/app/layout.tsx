@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   description: "KGS STORE",
 };
 
+
 export default async function RootLayout({
   children,
 }: {
