@@ -168,12 +168,12 @@ export default function CustomCard(props: IProps) {
             }}
             className="absolute top-0 right-0 px-2 py-1 cursor-pointer md:text-md smaller-text md:px-3 md:py-2 lg:px-2 lg:py-2 lg:text-lg "
           >
-            <WishlistFunctionality
+            {/* <WishlistFunctionality
               book={props.book}
               product_id={props.book?.id!}
               apiData={props.wishlistData}
               reload={() => router.refresh()}
-            />
+            /> */}
           </div>
         </div>
         <div className="px-4 py-2">
