@@ -139,7 +139,7 @@ const OtpLogin = () => {
                   onClick={login}
                   disabled={otpError}
                 >
-                  Sign Up
+                  Login
                 </button>
               ) : (
                 <button

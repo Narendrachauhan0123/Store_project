@@ -15,6 +15,7 @@ import { body } from "@api/request";
 import { ILogin, ILoginOtp } from "@interfaces/index";
 import { setAuth, setAuth as setServerAuth } from "@auth/server";
 import { useRouter } from "next/navigation";
+import CheckoutAddress from "@components/address/checkoutAddress";
 
 
 interface ILoginForm {
@@ -177,13 +178,14 @@ const Checkout = ({
               Saved Address
             </h1>
 
-            <AddressList
+            {/* <AddressList
               addressData={addressData}
               onSubmit={onSubmit}
               onEdit={onEdit}
               isCheckout
               isCross
-            />
+            /> */}
+            <CheckoutAddress addressData={addressData} isCheckout />
           </div>
         )}
       </div>
