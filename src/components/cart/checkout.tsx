@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useOrderStore from "@store/order";
 import Button from "@components/customButton";
 import AddressList from "@components/address/addressList";
@@ -16,7 +16,9 @@ import { ILogin, ILoginOtp } from "@interfaces/index";
 import { setAuth, setAuth as setServerAuth } from "@auth/server";
 import { useRouter } from "next/navigation";
 import CheckoutAddress from "@components/address/checkoutAddress";
-
+import CustomModal from "@components/modal";
+import PhoneTick from "@Icons/phoneTick";
+import Cross from "@Icons/cross";
 
 interface ILoginForm {
   phone: string;
@@ -30,12 +32,10 @@ const Checkout = ({
   addressData,
   coupenData,
 }: any) => {
-
-  
   const [isOtp, setISOtp] = useState(false);
 
-  
   const [mobile, setMobile] = useState("");
+  const [showModal, setShowModal] = useState(false);
   const router = useRouter();
 
   const {
@@ -80,13 +80,22 @@ const Checkout = ({
     if (res.token) {
       await setServerAuth({ user: res.user, token: res.token });
       setAuth({ user: res.user, token: res.token });
-      toast.success("Logged In successfully!");
-      window.location.reload();
+      setShowModal(true);
+     
     } else {
       toast.error("The Code is Invalid!");
     }
     // console.log(res);
   };
+
+  useEffect(() => {
+    if (showModal) {
+      setTimeout(() => {
+        setShowModal(false);
+        window.location.reload()
+      }, 5000);
+    }
+  }, [showModal]);
 
   return (
     <div className="lg:flex lg:flex-row gap-8">
@@ -173,6 +182,33 @@ const Checkout = ({
                 </span>
               </label>
             </form>
+
+            <CustomModal
+              show={showModal}
+              data={
+                <div className=" w-full">
+                  <div className="w-full">
+                    <div
+                      onClick={() => setShowModal(false)}
+                      className="text-[#AAAAAA] cursor-pointer flex justify-end py-5 px-3"
+                    >
+                      <Cross height={15} width={15} />
+                    </div>
+                    <div className="py-10 flex justify-center w-4/12 mx-auto">
+                      <div className="grid justify-items-center text-center">
+                        <PhoneTick />
+                        <h1 className="text-3xl text-[#575757] font-bold mt-6">
+                          Phone Number Verified
+                        </h1>
+                        <p className="mt-3 text-lg text-[#444444]">
+                          You will be redirected to the main page in few minutes
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            />
           </div>
         ) : (
           <div className="">
