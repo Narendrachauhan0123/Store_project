@@ -6,7 +6,7 @@ import Carousel from "@components/home/carousel";
 import CategoriesSection from "@components/home/categoriesSection";
 import FooterSection from "@components/home/footerSection";
 import SpecialOffers from "@components/home/specialOffers";
-import { ICategory,  ProductCategory } from "@interfaces/index";
+import { ICategory,  IWishlist,  ProductCategory } from "@interfaces/index";
 import Image from "next/image";
 
 async function getCategories() {
@@ -21,15 +21,15 @@ async function getCategoryProducts() {
   });
 }
 
-// async function getWishlistData() {
-//   return privateApi('frontend/product/wishlist-products',{cache:'no-store'})
-// }
+async function getWishlistData() {
+  return privateApi<IWishlist>('frontend/product/wishlist-products',{cache:'no-store'})
+}
 
 export default async function Page() {
   const [categories] = await getCategories();
   const [categoryProducts] = await getCategoryProducts();
   // console.log(categoryProducts);
-  // const [wishlistData] = await getWishlistData();
+  const [wishlistData] = await getWishlistData();
 
   const bannerImages = [
     { img: "images/navbar.png", link: "" },
@@ -66,7 +66,7 @@ export default async function Page() {
       </GlobalSection>
 
       <GlobalSection className="mt-8 md:mt-16 px-3 lg:px-0">
-        <BookSections categoryProducts={categoryProducts} />
+        <BookSections categoryProducts={categoryProducts} wishlistData={wishlistData.data}  />
       </GlobalSection>
 
       <GlobalSection className="mt-32 px-3 lg:px-0">

@@ -9,6 +9,7 @@ interface IShowAddress {
   data?: any;
   isCheckout?: boolean;
   isChecked?: number;
+  isDefault?:boolean
 }
 
 const DisplayAddress = ({
@@ -20,10 +21,11 @@ const DisplayAddress = ({
   showEditAddress,
   isCheckout,
   isChecked,
+  isDefault
 }: IShowAddress) => {
   return (
-    <div className={`${isCheckout ? "" : "md:mx-7"}`}>
-      <div className="mb-6  flex justify-between items-center ">
+    <div className={`${isCheckout ? "" : "md:mx-4 "}`}>
+      <div className="mb-6  ">
         {isCheckout ? (
           <div className="flex items-center justify-between w-full">
             <div>
@@ -69,7 +71,7 @@ const DisplayAddress = ({
       </div>
 
       <div>
-        <h2 className="text-xl font-semibold">{data.full_name}</h2>
+        <h2 className="text-xl font-semibold">{data.full_name}{isDefault && <span className="text-sm text-[#D3D3D3] ml-3">(Default)</span>}</h2>
         <p className="text-lg font-medium my-2">
           {data.address + " ,  "} <br /> {data.city + " , "}{" "}
           {data.state + " , "} <br /> {"India , " + data.zip_code}{" "}

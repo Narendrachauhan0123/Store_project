@@ -120,7 +120,10 @@ const AddressForm = ({
                 {title}
               </h3>
               {isCross && (
-                <div className="text-bold mt-2 cursor-pointer"  onClick={onClick}>
+                <div
+                  className="text-bold mt-2 cursor-pointer"
+                  onClick={onClick}
+                >
                   <Cross height={20} width={20} />
                 </div>
               )}
@@ -164,7 +167,6 @@ const AddressForm = ({
                     placeholder="Phone Number"
                     type="number"
                     defaultValue={defaultValue && data?.phone}
-                    isPhone
                     basicInput
                   />
                 </div>
@@ -200,21 +202,6 @@ const AddressForm = ({
               <div className="mt-3 sm:flex" style={{ width: "100%" }}>
                 <div className=" mr-4 w-full sm:w-1/2">
                   <CustomField
-                    title="COUNTRY"
-                    register={register}
-                    field="country"
-                    validator={VALIDATOR.country}
-                    errors={errors}
-                    message={errors.country?.message}
-                    placeholder="Country"
-                    type="text"
-                    defaultValue="India"
-                    readonly={true}
-                    basicInput
-                  />
-                </div>
-                <div className="w-full  mt-3 md:mt-0 sm:w-1/2">
-                  <CustomField
                     title="STATE"
                     register={register}
                     field="state"
@@ -231,10 +218,7 @@ const AddressForm = ({
                     dropdownPlaceholder="Select State"
                   />
                 </div>
-              </div>
-
-              <div className="mt-4 sm:flex" style={{ width: "100%" }}>
-                <div className=" mr-4 w-full sm:w-1/2">
+                <div className="w-full  mt-3 md:mt-0 sm:w-1/2">
                   <CustomField
                     title="TOWN / CITY"
                     register={register}
@@ -254,7 +238,10 @@ const AddressForm = ({
                     dropdownPlaceholder="Select City"
                   />
                 </div>
-                <div className="w-full sm:w-1/2">
+              </div>
+
+              <div className="mt-4 sm:flex" style={{ width: "100%" }}>
+                <div className="w-full ">
                   <CustomField
                     title="ZIP CODE"
                     register={register}

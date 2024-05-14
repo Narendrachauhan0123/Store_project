@@ -1,9 +1,17 @@
 import React from "react";
 import Image from "next/image";
-import { CartWithBackground } from "@Icons/index";
+import {
+  BookWishlist,
+  CartWithBackground,
+  WishList,
+  WishlistEmpty,
+} from "@Icons/index";
 import Link from "next/link";
 import recentlyViewedStore from "@store/recentlyViewed";
 import ReactStarRatings from "react-star-ratings";
+import useCartStore from "@store/bookStore";
+import { toast } from "react-toastify";
+import WishlistFunctionality from "@components/wishlistFunctionality";
 
 interface IBookCard {
   bookTitle: string;
@@ -13,6 +21,7 @@ interface IBookCard {
   slug: string;
   id: number;
   rating?: number;
+  apiData?: any[];
 }
 
 const BookCard = ({
@@ -23,6 +32,7 @@ const BookCard = ({
   slug,
   id,
   rating,
+  apiData,
 }: IBookCard) => {
   const { addToViewed } = recentlyViewedStore((state: any) => state);
 
@@ -30,17 +40,23 @@ const BookCard = ({
     addToViewed(data, id);
   };
 
+  const { addToCart } = useCartStore((state: any) => state);
+
+  const handleAddToCart = async () => {
+    addToCart(book, 1);
+    toast.success("Book added to cart");
+  };
+
   return (
     <div className="">
       <div className="border border-transparent hover:border-[#2E3192] rounded-xl card-onhover   overflow-hidden">
         <div className="relative  bg-[#F6F7FB] ">
           <div className="absolute items-center p-1.5 hidden card-functions">
-            <div className="mr-1">
+            <div className="mr-1" onClick={handleAddToCart}>
               <CartWithBackground />
-              {/* <CartFunctionality  /> */}
             </div>
-            {/* <h1 className="text-black">h,j</h1> */}
-            {/* <WishlistFunctionality  /> */}
+           
+            <WishlistFunctionality product_id={id} apiData={apiData} />
           </div>
           <div className="flex justify-center pt-5 pb-2 lg:pb-4 lg:pt-7">
             <Image

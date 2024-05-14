@@ -1,20 +1,17 @@
 "use client";
 import React, { useContext, useEffect, useRef, useState } from "react";
 
-import Marquee from "react-fast-marquee";
 import Link from "next/link";
 import useCartStore from "@store/bookStore";
 import Button from "@components/customButton";
 import SearchBar from "./searchBar";
 import { LOGOUT_MENU } from "@utils/constant";
-import { UpdateProfile } from "@interfaces/index";
+import { IAddress, UpdateProfile } from "@interfaces/index";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { removeAuth } from "@auth/server";
-import { useAuth } from "@auth/useAuth";
 import { AuthContext } from "@auth/provider";
 import { privateApi } from "@api/privateApi";
-import { getAuth } from "@auth/index";
 import { toast } from "react-toastify";
 import {
   Cart,
@@ -41,8 +38,6 @@ export default function Header({}: IHeaderProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   // const auth = useAuth()
   const [auth, setAuth] = useContext(AuthContext);
-
-  // const { token, removeToken } = useTokenStore();
 
   const router = useRouter();
 
@@ -114,6 +109,27 @@ export default function Header({}: IHeaderProps) {
     }
   };
 
+  const [pin, setPin] = useState<string | null>(null);
+  const [defaultAddId, setdefaultAddId] = useState<number | null>(null);
+
+  useEffect(() => {
+    const getAdd = localStorage.getItem("DEFAULT-ADDRESS");
+    // console.log(getAdd)
+    setdefaultAddId(Number(getAdd));
+  }, []);
+
+  const handlePin = async () => {
+    const [res] = await privateApi<IAddress>("frontend/address");
+    const findPin = res.data.find((id) => id.id == defaultAddId)
+    // console.log(findPin?.zip_code)
+    setPin(findPin?.zip_code!);
+  };
+  useEffect(() => {
+    handlePin();
+  }, [defaultAddId]);
+
+  // console.log(pin)
+
   return (
     <>
       <div className=" bg-[#F5F5F5]  py-1">
@@ -124,17 +140,22 @@ export default function Header({}: IHeaderProps) {
             </p>
           </div>
           <div className="flex  divide-[#D9D9D9]  divide-x-2">
-            <div className="flex items-center mr-4">
-              <Location />
-              <p className="text-[#666666] ml-2 text-xs md:text-lg">
-                Deliver to 423651
-              </p>
-            </div>
+            {(auth?.token && pin) &&  (
+              <div className="flex items-center mr-4">
+                <Location />
+                <p className="text-[#666666] ml-2 text-xs md:text-lg">
+                  Deliver to {pin}
+                </p>
+              </div>
+            )}
             <div className="flex items-center pl-2">
               <Offers />
-              <p className="text-[#666666] ml-2 text-xs md:text-lg">
+              <Link
+                href="/offers"
+                className="text-[#666666] ml-2 text-xs md:text-lg"
+              >
                 All Offers
-              </p>
+              </Link>
             </div>
           </div>
         </div>
