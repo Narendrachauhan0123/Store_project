@@ -11,14 +11,7 @@ import { Bin, Edit } from "@Icons/index";
 import AppDialog from "@components/appDialog";
 import AppAlert from "@components/appAlert";
 import { toast } from "react-toastify";
-import DataSectionCarousel from "@components/home/dataSectionCarousel";
-import { CART_ADDRESS_RESPONSIVE_CAROUSEL, VALIDATOR } from "@utils/constant";
-import Button from "@components/customButton";
-import Link from "next/link";
-import { Address, IAddress } from "@interfaces/index";
-import useOrderStore from "@store/order";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
+import { Address} from "@interfaces/index";
 
 interface IAddressData {
   addressData: Address[];

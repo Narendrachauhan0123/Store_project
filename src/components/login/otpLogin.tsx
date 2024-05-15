@@ -7,7 +7,7 @@ import Button from "@components/customButton";
 import { ILogin, ILoginOtp } from "@interfaces/index";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 const OtpLogin = () => {
@@ -17,8 +17,11 @@ const OtpLogin = () => {
 
   const [mobileNumber, setMobileNumber] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [otpInputs, setOtpInputs] = useState(["", "", "", ""]);
+  const [otpInputs, setOtpInputs] = useState(Array(4).fill(""));
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
   const [otpError, setOtpError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleInputChange = (event: any) => {
     const value = event.target.value;
@@ -33,6 +36,7 @@ const OtpLogin = () => {
 
   const generateOTP = async () => {
     // console.log(mobileNumber);
+    setIsLoading(true);
     try {
       const [res] = await privateApi<ILoginOtp>(
         "auth/signup/otp-phone",
@@ -44,40 +48,58 @@ const OtpLogin = () => {
       if (res.status == true) {
         toast.success(res.message);
         setOtpGenerate(true);
+        setIsLoading(false);
       }
     } catch (error) {
       console.log(error);
+      setIsLoading(false);
     }
   };
 
-  
+  const handleOtpInputChange = (index: number, value: string) => {
+    if (/^\d$/.test(value) || value === '') {
+      const newOtpInputs = [...otpInputs];
+      newOtpInputs[index] = value;
+      setOtpInputs(newOtpInputs);
 
-  const handleOtpInputChange = (index: any, value: any) => {
-    const newOtpInputs = [...otpInputs];
-    newOtpInputs[index] = value;
-    setOtpInputs(newOtpInputs);
-    const isValidOtp = newOtpInputs.every((otp) => /^\d{1}$/.test(otp));
-    setOtpError(!isValidOtp);
+      // Move to the next input field if a digit is entered
+      if (value && index < otpInputs.length - 1) {
+        inputRefs.current[index + 1]?.focus();
+      }
+    }
   };
 
+  const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace' && !otpInputs[index]) {
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus();
+        e.preventDefault();
+      }
+    }
+  };
+
+
   const login = async () => {
+    setIsLoading(true);
     try {
       const otpNumber = otpInputs.join("");
-    
+
       const [res] = await privateApi<ILogin>(
         "auth/signup/verify-phone",
         body({ phone: mobileNumber, token: otpNumber }),
         { method: "POST" }
       );
-      console.log(res)
+      console.log(res);
       if (res.token) {
         await setServerAuth({ user: res.user, token: res.token });
         setAuth({ user: res.user, token: res.token });
         toast.success(res.message);
-        router.push('/')
+        router.push("/");
+        setIsLoading(false);
       }
     } catch (error) {
       console.log(error);
+      setIsLoading(false);
     }
   };
 
@@ -132,6 +154,10 @@ const OtpLogin = () => {
                       type="text"
                       maxLength={1}
                       value={otp}
+                      ref={(el) => {
+                        inputRefs.current[index] = el;
+                      }}
+                      onKeyDown={(e) => handleKeyDown(index, e)}
                       onChange={(e) =>
                         handleOtpInputChange(index, e.target.value)
                       }
@@ -149,14 +175,16 @@ const OtpLogin = () => {
                   name="Login"
                   type="filled"
                   onClick={login}
-                  className="rounded-xl py-4 w-full font-semibold"
+                  className="rounded-xl py-4 w-full font-semibold flex items-center justify-center"
+                  isLoading={isLoading}
                 />
               ) : (
                 <Button
                   name="Generate OTP"
                   type="filled"
                   onClick={generateOTP}
-                  className="rounded-xl py-4 w-full font-semibold"
+                  className="rounded-xl py-4 w-full font-semibold flex items-center justify-center"
+                  isLoading={isLoading}
                 />
               )}
             </div>

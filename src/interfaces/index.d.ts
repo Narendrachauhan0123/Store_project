@@ -161,6 +161,9 @@ export interface ProductDetail {
   id: number
   name: string
   published_year: string
+  publisher:{
+    name:string
+  }
   slug: string
   mrp_price: number
   buying_price: string
@@ -667,5 +670,42 @@ export interface ShippingAddress {
 export interface ILoginOtp{
   status:boolean
   message:string
+}
+
+
+
+export interface Header{
+  id: number
+  name: string
+  slug: string
+  description: any
+  status: number
+  parent_id: any
+  creator_type: any
+  creator_id: any
+  editor_type: any
+  editor_id: any
+  created_at: string
+  updated_at: string
+  depth: number
+  path: string
+  children: Children[]
+}
+
+export interface Children {
+  id: number
+  name: string
+  slug: string
+  description: any
+  status: number
+  parent_id: number
+  creator_type: any
+  creator_id: any
+  editor_type: any
+  editor_id: any
+  created_at: string
+  updated_at: string
+  depth: number
+  path: string
 }
 

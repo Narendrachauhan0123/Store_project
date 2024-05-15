@@ -3,12 +3,10 @@ import { body } from "@api/request";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import WishlistPage from "@components/wishlist/wishlistPage";
-import { RemoveWishlist } from "@interfaces/index";
+import { IWishlist, RemoveWishlist } from "@interfaces/index";
 
 async function getWishlistData() {
-  return privateApi("frontend/product/wishlist-products", {
-    cache: "no-store",
-  });
+  return privateApi<IWishlist>('frontend/product/wishlist-products',{cache:'no-store'})
 }
 
 export default async function Page() {
@@ -35,7 +33,7 @@ export default async function Page() {
 
       <GlobalSection>
         <WishlistPage
-          wishlistData={wishlistData}
+          wishlistData={wishlistData.data}
           removeWishlist={removeWishlist}
         />
       </GlobalSection>

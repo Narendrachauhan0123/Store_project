@@ -1,5 +1,5 @@
 "use client";
-import { CategoryWiseProducts } from "@interfaces/index";
+import { CategoryWiseProducts, PopularProduct } from "@interfaces/index";
 import React, { useEffect, useState } from "react";
 import Empty from "@components/Empty";
 import { LANGUAGE, SORT_BY } from "@utils/constant";
@@ -11,6 +11,11 @@ import BookCard from "@components/cards/bookCard";
 import Image from "next/image";
 import { NoData } from "@Image/index";
 import GlobalSection from "@components/globalSection";
+
+interface IData{
+  category:any
+  wishlistData:PopularProduct[];
+}
 
 const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
   const [isLoading, setIsLoading] = useState(true);
@@ -33,7 +38,6 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
 
   const handleLoadProduct = async () => {
     try {
@@ -147,20 +151,17 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
 
                   <div className=" mt-8 w-full  grid grid-cols-2 gap-x-4 sm:gap-x-14 gap-y-20 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 ">
                     {products?.map((book, index) => (
-                      <Link
+                      <BookCard
                         key={index}
-                        href={`${book.slug}/product-detail?id=${book.id}`}
-                      >
-                        <BookCard
-                          bookTitle={book.name}
-                          mrp_price={book.mrp_price}
-                          selling_price={book.selling_price}
-                          book={book}
-                          slug={book.slug}
-                          id={book.id}
-                          rating={Number(book.review_average)}
-                        />
-                      </Link>
+                        bookTitle={book.name}
+                        mrp_price={book.mrp_price}
+                        selling_price={book.selling_price}
+                        book={book}
+                        slug={book.slug}
+                        id={book.id}
+                        rating={Number(book.review_average)}
+                        apiData={wishlistData}
+                      />
                     ))}
                   </div>
                 </div>

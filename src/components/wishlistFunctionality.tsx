@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useContext } from "react";
-import { WishlistFill,  WishList } from "@Icons/index";
+import { WishlistFill, WishList } from "@Icons/index";
 import { toast } from "react-toastify";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
@@ -108,14 +108,13 @@ const WishlistFunctionality = ({ product_id, apiData }: IAddWishlist) => {
         className="cursor-pointer"
         onClick={() => handleWishlist(product_id)}
       >
-        {auth?.token &&
-          (apiData?.some((wishlist: any) => wishlist.id === product_id) ? (
-            <WishlistFill />
-          ) : (
-            <div className="w-5 h-5">
-              <WishList />
-            </div>
-          ))}
+        {apiData?.some((wishlist: any) => wishlist.id === product_id) ? (
+          <WishlistFill />
+        ) : (
+          <div className="w-5 h-5">
+            <WishList />
+          </div>
+        )}
       </div>
     </>
   );

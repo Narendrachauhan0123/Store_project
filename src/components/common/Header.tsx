@@ -113,17 +113,19 @@ export default function Header({}: IHeaderProps) {
 
   const handlePin = async () => {
     const getAdd = localStorage.getItem("DEFAULT-ADDRESS");
-    console.log(getAdd);
+    // console.log(getAdd);
     const [res] = await privateApi<IAddress>("frontend/address", {
       next: { tags: ["saved-address"] },
     });
-    console.log(res.data);
-    const findPin = res.data.find((id) => id.id === Number(getAdd));
-    console.log(findPin?.zip_code);
-    if (findPin) {
-      setPin(findPin?.zip_code!);
-    } else {
-      setPin(null);
+    // console.log(res.data);
+    if (res.data) {
+      const findPin = res.data.find((id) => id.id === Number(getAdd));
+      console.log(findPin?.zip_code);
+      if (findPin) {
+        setPin(findPin?.zip_code!);
+      } else {
+        setPin(null);
+      }
     }
   };
   console.log(pin);
