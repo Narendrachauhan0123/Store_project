@@ -22,15 +22,15 @@ const Ssc = "/images/book-type/ssc.png";
 const StatePsc = "/images/book-type/state-psc.png";
 const Uppsc = "/images/book-type/uppsc.png";
 const Upsc = "/images/book-type/upsc.png";
-const FooterPhone = "/images/footerPhone.png"
-const AppStore = "/images/appStore.png"
-const PlayStore = "/images/playStore.png"
-const BookImage1 = "/images/book-image1.png"
-const OfferBanner = "/images/offer-banner.png"
-const OfferBanner2 = "/images/offer-banner-2.png"
-const Offer1 = "/images/offer-1.png"
-const Offer2 = "/images/offer-2.png"
-const Offer3 = "/images/offer-3.png"
+const FooterPhone = "/images/footerPhone.png";
+const AppStore = "/images/appStore.png";
+const PlayStore = "/images/playStore.png";
+const BookImage1 = "/images/book-image1.png";
+const OfferBanner = "/images/offer-banner.png";
+const OfferBanner2 = "/images/offer-banner-2.png";
+const Offer1 = "/images/offer-1.png";
+const Offer2 = "/images/offer-2.png";
+const Offer3 = "/images/offer-3.png";
 
 export {
   Offer1,

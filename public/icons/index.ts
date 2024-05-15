@@ -62,8 +62,10 @@ import Delivery from "@Icons/delivery"
 import ReturnPolicy from "@Icons/returnPolicy"
 import NeedHelp from "@Icons/needHelp"
 import CartCross from "@Icons/cartCross"
+import PhoneTick from "@Icons/phoneTick"
 
 export {
+  PhoneTick,
   CartCross,
   NeedHelp,
   ReturnPolicy,
