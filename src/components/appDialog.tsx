@@ -4,9 +4,11 @@ interface IProps {
   isOpen: boolean;
   onCancel: () => void;
   onConfirm: () => void;
+  heading:string;
+  content:string
 }
 
-const AppDialog = ({ isOpen, onCancel, onConfirm }: IProps) => {
+const AppDialog = ({ isOpen, onCancel, onConfirm,content,heading }: IProps) => {
   return (
     <div
       className={`fixed inset-0 z-10 overflow-y-auto ${isOpen ? "block" : "hidden"}`}
@@ -56,11 +58,11 @@ const AppDialog = ({ isOpen, onCancel, onConfirm }: IProps) => {
                   className="text-lg font-medium leading-6 text-gray-900"
                   id="modal-title"
                 >
-                  Remove Item
+                 {heading}
                 </h3>
                 <div className="mt-2">
                   <p className="text-sm text-gray-500">
-                    Are you sure you want to remove this item?
+                    {content}
                   </p>
                 </div>
               </div>

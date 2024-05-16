@@ -15,7 +15,7 @@ const Details = ({ data }: IData) => {
 
           <p className="mb-4 flex">
             <span className="w-28">Publisher - </span>
-            {data.published_year}{" "}
+            {data.publisher.name}{" "}
           </p>
           <p className="mb-4 flex">
             <span className="w-28">Language - </span>

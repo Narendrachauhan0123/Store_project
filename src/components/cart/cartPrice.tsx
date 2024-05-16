@@ -43,7 +43,7 @@ export default function CartPrice({
     try {
       const [res] = await privateApi<ICoupenData>(
         "frontend/coupon/coupon-checking",
-        body({ total: bookstotal, code: selectedCoupon }),
+        body({ total: totalMRP, code: selectedCoupon }),
         { method: "POST" }
       );
       setCoupenDiscount(res.data.discount);
@@ -71,7 +71,7 @@ export default function CartPrice({
     }
   };
 
-  const bookstotal = books
+  const totalMRP = books
     .reduce(
       (sum: any, item: any) =>
         sum + (item.quantity || 1) * Number(item.mrp_price),
@@ -93,7 +93,7 @@ export default function CartPrice({
   const shipping_charges = 0;
 
   const total = (
-    bookstotal -
+    totalMRP -
     discount -
     (coupenDiscount !== null ? coupenDiscount : 0) +
     tax +
@@ -102,7 +102,7 @@ export default function CartPrice({
 
   const handlePlaceOrder = () => {
     const items = {
-      subtotal: bookstotal,
+      totalmrp: totalMRP,
       discount: discount,
       tax: tax,
       shipping_charge: shipping_charges,
@@ -145,10 +145,20 @@ export default function CartPrice({
         >
           <p className="flex justify-between ">
             <span className="text-[#1D3178] text-lg font-medium">
-              Subtotals
+              Total MRP
             </span>
             <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{bookstotal}
+              &#8377;{totalMRP}
+            </span>
+          </p>
+
+          <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
+          <p className="flex justify-between ">
+            <span className="text-[#1D3178] text-lg font-medium">
+              Discount on MRP
+            </span>
+            <span className="font-semibold text-[#15245E] text-md">
+              &#8377;{discount}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
@@ -193,7 +203,7 @@ export default function CartPrice({
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
           <p className="flex justify-between  ">
-            <span className="text-[#1D3178] text-lg font-medium">Totals</span>
+            <span className="text-[#1D3178] text-lg font-medium">Total Amount</span>
             <span className="font-semibold text-[#15245E] text-md">
               &#8377;{total}
             </span>

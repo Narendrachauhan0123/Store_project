@@ -113,17 +113,19 @@ export default function Header({}: IHeaderProps) {
 
   const handlePin = async () => {
     const getAdd = localStorage.getItem("DEFAULT-ADDRESS");
-    console.log(getAdd);
+    // console.log(getAdd);
     const [res] = await privateApi<IAddress>("frontend/address", {
       next: { tags: ["saved-address"] },
     });
-    console.log(res.data);
-    const findPin = res.data.find((id) => id.id === Number(getAdd));
-    console.log(findPin?.zip_code);
-    if (findPin) {
-      setPin(findPin?.zip_code!);
-    } else {
-      setPin(null);
+    // console.log(res.data);
+    if (res.data) {
+      const findPin = res.data.find((id) => id.id === Number(getAdd));
+      console.log(findPin?.zip_code);
+      if (findPin) {
+        setPin(findPin?.zip_code!);
+      } else {
+        setPin(null);
+      }
     }
   };
   console.log(pin);
@@ -136,7 +138,7 @@ export default function Header({}: IHeaderProps) {
   return (
     <>
       <div className=" bg-[#F5F5F5]  py-1">
-        <div className="w-full px-3 md:px-0 md:w-10/12 md:mx-auto flex justify-between">
+        <div className="w-full px-3 lg:px-0 lg:w-10/12 md:mx-auto flex justify-between">
           <div>
             <p className="text-[#666666] text-xs md:text-lg">
               Welcome to KGS Store
