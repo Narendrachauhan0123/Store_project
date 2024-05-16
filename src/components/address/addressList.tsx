@@ -167,6 +167,8 @@ export default function AddressList({
           isOpen={isDialogOpen}
           onCancel={handleCloseDialog}
           onConfirm={() => handleDeleteAddress(selectedId!)}
+          heading="Delete Address"
+          content="Are you sure you want to delete this address?"
         />
         <AppAlert
           show={showAlert}
