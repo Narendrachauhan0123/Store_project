@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import useCartStore from "@store/bookStore";
 import Empty from "@components/Empty";
@@ -12,6 +12,12 @@ import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import { PopularProduct } from "@interfaces/index";
 
 const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const { books } = useCartStore((state: any) => state);
 
   return (

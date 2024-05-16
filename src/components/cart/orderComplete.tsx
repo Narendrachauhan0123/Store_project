@@ -1,11 +1,17 @@
 "use client"
 
-import React from "react";
+import React, { useEffect } from "react";
 import { CompletedIcon } from "@Icons/index";
 import Button from "@components/customButton";
 import { useRouter } from "next/navigation";
 
 const OrderComplete = () => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const router = useRouter();
   const toggleToHomePage = () => {
     localStorage.removeItem("bookStore");

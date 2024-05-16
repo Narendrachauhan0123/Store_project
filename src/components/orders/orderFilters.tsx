@@ -1,10 +1,16 @@
 "use client";
 
 import DropDown from "@components/DropDown";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ORDER_STATUS, ORDER_TIME } from "@utils/constant";
 
 const OrderFilters = () => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const [status, setStatus] = useState(false);
   const [time, setTime] = useState(false);
 

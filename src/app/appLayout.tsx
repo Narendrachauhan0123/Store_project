@@ -73,7 +73,10 @@ export default function AppLayout({ children, tokenValue, user }: IProp) {
   }, [searchParams]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({
+      top:0,
+      behavior: "smooth",
+    });
   }, []);
 
 

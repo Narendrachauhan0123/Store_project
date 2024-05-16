@@ -4,7 +4,7 @@ import Button from "@components/customButton";
 import CustomField from "@components/customField";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
 import { toast } from "react-toastify";
@@ -21,6 +21,12 @@ export interface IRegisterForm {
 }
 
 const RegisterForm = () => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter();

@@ -4,7 +4,7 @@ import { useAuth } from "@auth/useAuth";
 import Empty from "@components/Empty";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { useEffect } from "react";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import BookCard from "@components/cards/bookCard";
@@ -16,6 +16,12 @@ interface IData {
 }
 
 const WishlistPage = ({ wishlistData, removeWishlist }: IData) => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const router = useRouter();
   const auth = useAuth();
 

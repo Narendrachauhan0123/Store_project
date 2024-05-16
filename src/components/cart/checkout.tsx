@@ -30,6 +30,12 @@ const Checkout = ({
   addressData,
   coupenData,
 }: any) => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const [isOtp, setISOtp] = useState(false);
 
   const [mobile, setMobile] = useState("");
@@ -221,7 +227,7 @@ const Checkout = ({
               isCheckout
               isCross
             /> */}
-            <CheckoutAddress addressData={addressData} isCheckout />
+            <CheckoutAddress addressData={addressData} isCheckout onSubmit={onSubmit} />
           </div>
         )}
       </div>

@@ -25,7 +25,6 @@ export default async function Page() {
     const email = form.email;
     const phone = form.phone;
     const address = form.address;
-    const country = form.country;
     const zip_code = form.zip_code;
     const city_code = form.city;
     const state_code = form.state;
@@ -33,12 +32,11 @@ export default async function Page() {
     const city = CITIES.find((city) => String(city.id) == city_code);
     const state = STATES.find((state) => String(state.id) == state_code);
 
-    const data = { full_name, email, phone, address, country, zip_code };
+    const data = { full_name, email, phone, address, zip_code };
 
     try {
       const payload = {
         ...data,
-        country_code: "+91",
         city: city?.name,
         state: state?.name,
       };
@@ -61,7 +59,6 @@ export default async function Page() {
     const email = editForm.email;
     const phone = editForm.phone;
     const address = editForm.address;
-    const country = editForm.country;
     const zip_code = editForm.zip_code;
     const city_code = editForm.city;
     const state_code = editForm.state;
@@ -69,11 +66,10 @@ export default async function Page() {
     const city = CITIES.find((city) => String(city.id) == city_code);
     const state = STATES.find((state) => String(state.id) == state_code);
 
-    const data = { full_name, email, phone, address, country, zip_code };
+    const data = { full_name, email, phone, address, zip_code };
     try {
       const payload = {
         ...data,
-        country_code: "+91",
         city: city?.name,
         state: state?.name,
       };

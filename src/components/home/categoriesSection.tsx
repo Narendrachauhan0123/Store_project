@@ -5,12 +5,19 @@ import ImageCard from "@components/cards/imageCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { Upsc } from "@Image/index";
 import { CategoryData } from "@interfaces/index";
+import { useEffect } from "react";
 
 interface IData{
   categories:CategoryData[]
 }
 
 export default function CategoriesSection({ categories }: IData) {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   // console.log(categories);
 
   return (
