@@ -54,9 +54,7 @@ const SpecialOffers = ({ isDiscover }: any) => {
         <div className="w-11/12 lg:w-8/12 xl:w-7/12 text-center mx-auto ">
           <h1 className="text-[#3D2F2F] font-bold text-4xl ">Special Offers</h1>
           <p className="text-black text-xl opacity-60 mt-5">
-            Highlights any ongoing promotions, discounts, or special deals on
-            books, encouraging visitors to take advantage of the limited-time
-            offers.
+            Explore all discounts, or special deals on books
           </p>
         </div>
 

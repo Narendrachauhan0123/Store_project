@@ -106,7 +106,7 @@ export default function Footer() {
                 placeholder="Enter your email"
               />
               <button className="affect-button absolute  bottom-2.5 end-2.5 rounded-lg bg-indigo-800 px-4  py-1 font-bold text-white hover:bg-indigo-900 ">
-                SubScribe
+                Subscribe
               </button>
             </div>
             <div className="mt-10 flex">

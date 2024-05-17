@@ -2,7 +2,7 @@
 import Button from "@components/customButton";
 import CustomField from "@components/customField";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { VALIDATOR } from "@utils/constant";
@@ -16,6 +16,12 @@ export interface IProfileData {
 }
 
 export default function ProfileForm({ onSubmit, data }: any) {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const {

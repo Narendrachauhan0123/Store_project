@@ -2,6 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import AddressForm from "@components/address/addressForm";
+import { useEffect } from "react";
 
 export interface SaveAddress {
   full_name: string;
@@ -16,6 +17,12 @@ export interface SaveAddress {
 }
 
 export default function AddAddress({ onSubmit, isCross, onClick }: any) {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const {
     register,
     handleSubmit,

@@ -3,35 +3,18 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import GlobalSection from "./globalSection";
-import useWindowSize from "@utils/windowResize";
 import { useRouter } from "next/navigation";
 import { privateApi } from "@api/privateApi";
-import { Children, Header } from "@interfaces/index";
+import { Children, IHeader } from "@interfaces/index";
 
-const CategoryHeader = () => {
+interface IData{
+  category:IHeader[]
+}
+
+const CategoryHeader = ({category}:IData) => {
   const router = useRouter();
-  const [categories, setCategories] = useState<Header[]>([]);
+  // const [categories, setCategories] = useState<IHeader[]>([]);
 
-  const handleCategories = async () => {
-    try {
-      const [res] = await privateApi<Header[]>(
-        "frontend/product-category/tree",
-        {
-          next: { revalidate: 1800 },
-        }
-      );
-      // console.log(res);
-      if (res) {
-        setCategories(res);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    handleCategories();
-  }, []);
 
   // console.log(categories);s
 
@@ -47,7 +30,7 @@ const CategoryHeader = () => {
               Home
             </h2>
           </Link>
-          {categories!.map((category, index) => (
+          {category!.map((category, index) => (
             <div
               key={index}
               className=" mx-2 md:mx-4 lg:ml-4 xl:mx-6 2xl:mx-11 w-[6.5rem] lg:w-32 xl:w-44  menu-heading py-3"
@@ -74,7 +57,7 @@ const CategoryHeader = () => {
                 >
                   {category.children?.map((product: Children, i: number) => (
                     <div key={i}>
-                      <Link href={product.slug}>
+                      <Link href={"/" + product.slug}>
                         <div className="  px-4 py-2 hover:bg-gray-100">
                           <p className="text-[#232323] text-xs lg:text-base  xl:text-lg font-medium text-center lg:text-left lg:pl-2">
                             {product.name}

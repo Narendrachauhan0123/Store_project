@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { CART_ADDRESS_RESPONSIVE_CAROUSEL, VALIDATOR } from "@utils/constant";
 import { Address } from "@interfaces/index";
@@ -17,23 +17,28 @@ import Edit from "@Icons/edit";
 interface IData {
   addressData: Address[];
   isCheckout: boolean;
+  onSubmit: any;
 }
 
-interface FormData {
-  first_name: string;
-  last_name?: string;
-  phone: number;
-  address: string;
-  appartment?: string;
-  city: string;
-  state: string;
-  zip_code: string;
-}
+const DEFAULT_FIELDS = {
+  full_name: "",
+  first_name: "",
+  last_name: "",
+  phone: "",
+  address: "",
+  appartment: "",
+  city: "",
+  state: "",
+  zip_code: "",
+};
 
-const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
+export type FormData = typeof DEFAULT_FIELDS;
+
+const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
   const router = useRouter();
   const [isChecked, setIsChecked] = useState(null);
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
+
   const handleSelectAddress = (id: any, address: any) => {
     if (isChecked === id) {
       setIsChecked(null);
@@ -45,52 +50,60 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
   };
 
   const {
-    register: register,
-    handleSubmit: handleSubmit,
+    register,
+    handleSubmit,
     formState: { errors: error },
-    setValue: setValue,
-    reset: reset,
+    setValue,
+    reset,
+    ...form
   } = useForm<FormData>();
-
-  const [isSaveAddress, setIsSaveAddress] = useState(false);
 
   const { addAddressDetails } = useOrderStore((state: any) => state);
 
   const handleAddressSubmit: SubmitHandler<FormData> = async (
     formData: FormData
   ) => {
-    // console.log(formData);
-    const payload = {
-      full_name: formData.first_name! + formData.last_name,
-      phone: formData.phone,
-      address: formData.address + formData.appartment,
-      city: formData.city,
-      state: formData.state,
-      zip_code: formData.zip_code,
-    };
-
-    // console.log(payload);
-    if (isSaveAddress && selectedAddress == null) {
-      const [res] = await privateApi<Address>(
-        "frontend/address",
-        body(payload),
-        { method: "POST" }
-      );
+    if (selectedAddress == null) {
+      const res = await onSubmit(formData);
       // console.log(res);
+      return
       if (res) {
         addAddressDetails(res.id);
         toast.success("Address Saved Successfully");
         router.push("/cart/payment");
+      } else {
+        toast.error("Input Fields are not Correct!");
       }
     } else {
       const add = addressData.find(
         (data: any) => data.id === selectedAddress?.id
       )?.id;
+      // console.log(add);
       addAddressDetails(add);
+      toast.error("Something Went Wrong!");
       router.push("/cart/payment");
     }
   };
 
+  useEffect(() => {
+    if (selectedAddress == null) {
+      Object.keys(DEFAULT_FIELDS).forEach((key) => {
+        setValue(key as keyof FormData, "");
+      });
+      return;
+    }
+
+    Object.keys(selectedAddress!).forEach((key) => {
+      if (key == "full_name") {
+        const [first, last] =
+          selectedAddress![key as keyof Address]!.split(" ");
+        setValue("first_name", first);
+        setValue("last_name", last);
+        return;
+      }
+      setValue(key as keyof FormData, selectedAddress![key as keyof Address]);
+    });
+  }, [selectedAddress, isChecked, setValue]);
 
   return (
     <div>
@@ -128,20 +141,20 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
         <h1 className="text-[#1D3178] text-2xl font-semibold">
           Shipping Address
         </h1>
-        <form onClick={handleSubmit(handleAddressSubmit)} className="mt-12">
-          <div className="flex flex-row gap-8">
+
+        <form className="mt-12" onSubmit={handleSubmit(handleAddressSubmit)}>
+          <div className="flex gap-8">
             <div className="w-1/2">
               <input
-                type="text"
                 placeholder="First Name"
-                value={
-                  selectedAddress?.full_name &&
-                  selectedAddress?.full_name.split(" ")[0]
-                }
-                className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+                type="text"
+                // defaultValue={
+                //   selectedAddress?.full_name &&
+                //   selectedAddress?.full_name.split(" ")[0]
+                // }
                 {...register("first_name", VALIDATOR.name)}
+                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
-
               {error.first_name && (
                 <p className="text-sm text-red-500">
                   {error.first_name?.message}
@@ -150,15 +163,30 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
             </div>
             <div className="w-1/2">
               <input
-                type="text"
                 placeholder="Last Name(Optional)"
-                value={
-                  selectedAddress?.full_name &&
-                  selectedAddress?.full_name.split(" ")[1]
-                }
-                className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-                {...register("last_name", VALIDATOR.name)}
+                type="text"
+                // defaultValue={
+                //   selectedAddress?.full_name &&
+                //   selectedAddress?.full_name.split(" ")[1]
+                // }
+                {...register("last_name", {
+                  minLength: {
+                    value: 2,
+                    message: "Name must be at least 2 characters long",
+                  },
+                  pattern: {
+                    value: /^[A-Za-z]+$/,
+                    message: "Name must contain only letters",
+                  },
+                  required: false,
+                })}
+                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
+              {error.last_name && (
+                <p className="text-sm text-red-500">
+                  {error.last_name?.message}
+                </p>
+              )}
             </div>
           </div>
 
@@ -166,7 +194,7 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
             <input
               type="number"
               placeholder="Phone Number"
-              value={selectedAddress?.phone && selectedAddress?.phone}
+              // defaultValue={selectedAddress?.phone && selectedAddress?.phone}
               className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               {...register("phone", VALIDATOR.phone)}
             />
@@ -175,17 +203,17 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
             )}
           </div>
 
-          <div className="mt-10 flex flex-row gap-8">
+          <div className="flex gap-8 mt-10">
             <div className="w-1/2">
               <input
-                type="text"
                 placeholder="Address"
-                value={
-                  selectedAddress?.address &&
-                  selectedAddress?.address.split(" ")[0]
-                }
-                className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+                type="text"
+                // defaultValue={
+                //   selectedAddress?.address &&
+                //   selectedAddress?.address.split(" ")[0]
+                // }
                 {...register("address", VALIDATOR.address)}
+                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
               {error.address && (
                 <p className="text-sm text-red-500">{error.address?.message}</p>
@@ -194,39 +222,44 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
 
             <div className="w-1/2">
               <input
+                placeholder="Appartment etc.(optional)"
                 type="text"
-                placeholder="Appartment, etc (optional)"
-                value={
-                  selectedAddress?.address &&
-                  selectedAddress?.address.split(" ")[1]
-                }
-                className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+                // value={
+                //   selectedAddress?.address &&
+                //   selectedAddress?.address.split(" ")[1]
+                // }
                 {...register("appartment")}
+                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
+              {error.appartment && (
+                <p className="text-sm text-red-500">
+                  {error.appartment?.message}
+                </p>
+              )}
             </div>
           </div>
 
           <div className="mt-10">
             <input
-              type="text"
               placeholder="City"
-              value={selectedAddress?.city && selectedAddress?.city}
-              className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+              type="text"
+              // defaultValue={selectedAddress?.city && selectedAddress?.city}
               {...register("city", VALIDATOR.city)}
+              className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
             />
             {error.city && (
               <p className="text-sm text-red-500">{error.city?.message}</p>
             )}
           </div>
 
-          <div className="flex flex-row gap-8 mt-10">
+          <div className="flex gap-8 mt-10">
             <div className="w-1/2">
               <input
-                type="text"
                 placeholder="State"
-                value={selectedAddress?.state && selectedAddress?.state}
-                className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+                type="text"
+                // defaultValue={selectedAddress?.state && selectedAddress?.state}
                 {...register("state", VALIDATOR.state)}
+                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
               {error.state && (
                 <p className="text-sm text-red-500">{error.state?.message}</p>
@@ -234,11 +267,11 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
             </div>
             <div className="w-1/2">
               <input
-                type="number"
                 placeholder="Postal Code"
-                value={selectedAddress?.zip_code && selectedAddress?.zip_code}
-                className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
+                type="number"
+                // value={selectedAddress?.zip_code && selectedAddress?.zip_code}
                 {...register("zip_code", VALIDATOR.zip_code)}
+                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
               {error.zip_code && (
                 <p className="text-sm text-red-500">
@@ -248,24 +281,13 @@ const CheckoutAddress = ({ addressData, isCheckout }: IData) => {
             </div>
           </div>
 
-          <label htmlFor="checkbox" className="mt-8 flex items-center">
-            <input
-              type="checkbox"
-              id="checkbox"
-              checked={isSaveAddress}
-              className="h-5 sm:w-5 w-10 rounded  text-white bg-[#19D16F] focus:ring-[#19D16F] cursor-pointer"
-              onClick={() => setIsSaveAddress(true)}
+          <div>
+            <Button
+              type="filled"
+              name="Continue Shopping"
+              className="px-10 py-4 rounded-md text-lg w-fit mt-12 font-medium"
             />
-            <span className="ml-2 text-md font-medium text-[#8A91AB]">
-              Save Address and Checkout
-            </span>
-          </label>
-
-          <Button
-            type="filled"
-            name="Continue Shopping"
-            className="px-10 py-4 rounded-md text-lg w-fit mt-16 font-medium"
-          />
+          </div>
         </form>
       </div>
     </div>

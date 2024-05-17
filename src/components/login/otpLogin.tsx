@@ -7,10 +7,16 @@ import Button from "@components/customButton";
 import { ILogin, ILoginOtp } from "@interfaces/index";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 const OtpLogin = () => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const router = useRouter();
 
   const [optGenerate, setOtpGenerate] = useState(false);

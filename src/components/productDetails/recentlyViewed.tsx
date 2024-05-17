@@ -25,6 +25,7 @@ const RecentlyViewed = () => {
           heading={"Recently Viewed"}
           bookData={recentlyViewed ? recentlyViewed.slice().reverse() : []}
           breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
+          isCheckout
         >
           {(book: ProductData) => (
             <BookCard

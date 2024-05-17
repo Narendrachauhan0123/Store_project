@@ -128,7 +128,7 @@ export default function Header({}: IHeaderProps) {
       }
     }
   };
-  console.log(pin);
+  // console.log(pin);
   useEffect(() => {
     handlePin();
   }, []);

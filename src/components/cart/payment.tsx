@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useOrderStore from "@store/order";
 import useCartStore from "@store/bookStore";
 import Empty from "@components/Empty";
@@ -10,6 +10,12 @@ import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 
 const Payment = ({ setActiveTab, paymentOption }: any) => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   const [selectedOption, setSelectedOption] = useState(null);
 
   const handleOptionChange = (e: any) => {

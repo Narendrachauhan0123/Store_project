@@ -20,6 +20,7 @@ const PopularOffers = ({ offers }: IOffer) => {
         headingStyle="text-lg md:text-2xl"
         bookData={offers}
         breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
+        isCheckout
       >
         {(book: PopularProduct) => (
           <BookCard

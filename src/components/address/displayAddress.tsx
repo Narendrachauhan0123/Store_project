@@ -62,7 +62,7 @@ const DisplayAddress = ({
                   </h3>
                 )}
               </div>
-              <div onClick={deleteOnclick} className="cursor-pointer">
+              <div onClick={(e)=>{e.preventDefault(); deleteOnclick!()}} className="cursor-pointer">
                 {deleteICon}
               </div>
             </div>

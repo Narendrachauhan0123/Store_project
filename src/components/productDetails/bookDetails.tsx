@@ -7,9 +7,17 @@ import MultipleItems from "@components/productDetails/multiImageCarousel";
 import PriceDetails from "@components/productDetails/priceDetails";
 import { toast } from "react-toastify";
 import { useUrl } from "nextjs-current-url";
+import { useEffect } from "react";
 
 export default function BookDetails({ data, wishlistData }: any) {
   // console.log(data);
+  useEffect(() => {
+    window.scrollTo({
+      top:0,
+      behavior: "smooth",
+    });
+  }, []);
+
 
   const router = useRouter();
   return (

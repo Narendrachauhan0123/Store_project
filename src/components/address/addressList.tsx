@@ -11,7 +11,7 @@ import { Bin, Edit } from "@Icons/index";
 import AppDialog from "@components/appDialog";
 import AppAlert from "@components/appAlert";
 import { toast } from "react-toastify";
-import { Address} from "@interfaces/index";
+import { Address } from "@interfaces/index";
 
 interface IAddressData {
   addressData: Address[];
@@ -64,6 +64,7 @@ export default function AddressList({
       editReset();
       setEditAdd(null);
       router.refresh();
+      window.location.reload()
       return res;
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -77,6 +78,7 @@ export default function AddressList({
         setIsDialogOpen(false);
         toast.success("Deleted Address Successfully");
         router.refresh();
+        window.location.reload()
       }
     } catch (error) {
       console.log(error);
@@ -93,7 +95,7 @@ export default function AddressList({
 
   useEffect(() => {
     const address = localStorage.getItem("DEFAULT-ADDRESS");
-    console.log(address)
+    console.log(address);
     if (address) {
       setDefaultAddress(address);
     } else if (addressData && addressData.length > 0) {
@@ -135,9 +137,9 @@ export default function AddressList({
                 <div
                   key={data.id}
                   className={`mb-7   rounded-3xl border px-3 pb-8 pt-7 box-shadow hover:cursor-pointer  flex `}
-                  onClick={() => handleDefaultAddress(data.id.toString())}
+                  
                 >
-                  <label className="">
+                  <label className="" onClick={() => handleDefaultAddress(data.id.toString())}>
                     <input
                       type="radio"
                       className="form-radio h-5 w-5 text-blue-600 mt-2"
