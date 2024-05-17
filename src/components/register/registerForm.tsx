@@ -77,7 +77,7 @@ const RegisterForm = () => {
     <div className=" flex items-center justify-center">
       <div className="mt-4 flex md:h-11/12 lg:h-3/4 w-full lg:w-11/12 xl:w-9/12 items-center justify-center rounded-2xl shadow-xl">
         <div className="hidden md:block md:w-1/2">
-          <img src="/images/signup.svg" alt="login image" />
+          {/* <img src="/images/signup.svg" alt="login image" /> */}
         </div>
 
         <div className="h-fit! flex  w-11/12  md:w-1/2 items-center justify-center ">

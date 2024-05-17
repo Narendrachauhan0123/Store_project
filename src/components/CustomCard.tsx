@@ -128,7 +128,7 @@ export default function CustomCard(props: IProps) {
     return props.title ? (
       <div>
         <div className="flex justify-center">
-          <img src={props.image} />
+          {/* <img src={props.image} /> */}
         </div>
         <div className="text-center bg-white">
           <p className="font-semibold category-text">{props.title}</p>
@@ -138,11 +138,11 @@ export default function CustomCard(props: IProps) {
       <div
         className={`${styleClass} grid justify-items-center items-center rounded-2xl bg-[#F8F8F8] `}
       >
-        <img
+        {/* <img
           className={`${props.width}  ${props.height}`}
           src={props.image}
           alt="Book"
-        />
+        /> */}
         {/* <Image src={props.image!} alt="Book" width={350} height={350} style={{objectFit:"cover"}}  /> */}
       </div>
     );
@@ -155,11 +155,11 @@ export default function CustomCard(props: IProps) {
       >
         <div className="relative pt-5 pb-2 bg-gray-100 lg:pb-2 lg:pt-5">
           <div className="flex justify-center">
-            <img
+            {/* <img
               src="/images/book-image.png"
               alt="book"
               className="h-36 w-28 sm:h-36 sm:w-28 md:h-36 md:w-28 lg:h-48 lg:w-36 xl:h-48 xl:w-36 2xl:h-56 2xl:w-40"
-            />
+            /> */}
           </div>
           <div
             onClick={(e) => {
@@ -232,11 +232,11 @@ export default function CustomCard(props: IProps) {
       >
         <div className="relative pt-5 pb-2 bg-gray-100 lg:pb-2 lg:pt-8">
           <div className="flex justify-center ">
-            <img
+            {/* <img
               src="/images/book-image.png"
               alt="book"
               className="w-24 h-28 sm:h-20 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-56 2xl:w-40"
-            />
+            /> */}
           </div>
           <div className="absolute top-0 right-0 px-2 py-1 text-lg font-bold text-white bg-indigo-800 rounded-tr-lg discount-text rounded-bl-3xl sm:text-sm md:px-3 md:py-2 lg:rounded-bl-xl lg:px-4 lg:py-3">
             {props.book?.discount}% <br />
@@ -279,11 +279,11 @@ export default function CustomCard(props: IProps) {
       <div className={`${styleClass} ${props.borderStyles?.className} flex`}>
         <div className="flex w-4/12 sm:w-6/12 ">
           <div>
-            <img
+            {/* <img
               src="/images/book-image.png"
               alt="book-image"
               className="w-28"
-            />
+            /> */}
           </div>
           <div className="items-center hidden sm:flex">
             <h2 className="ml-4  !line-clamp-2 flex !max-h-12 text-base font-medium lg:ml-2 xl:ml-4">
