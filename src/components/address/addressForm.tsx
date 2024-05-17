@@ -96,6 +96,7 @@ const AddressForm = ({
         setIsLoading(false);
         reset();
         router.refresh();
+        window.location.reload()
       }
       if (!res) {
         toast.error("something went wrong!");

@@ -674,7 +674,7 @@ export interface ILoginOtp{
 
 
 
-export interface Header{
+export interface IHeader{
   id: number
   name: string
   slug: string

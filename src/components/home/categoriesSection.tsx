@@ -28,6 +28,7 @@ export default function CategoriesSection({ categories }: IData) {
           heading={"Browse by Categories "}
           bookData={categories}
           breakpoints={CATEGORY_RESPONSIVE_CAROUSEL}
+          isCheckout
         >
           {(book:CategoryData) => <ImageCard image={Upsc} title={book.name} slug={book.slug} />}
         </DataSectionCarousel>

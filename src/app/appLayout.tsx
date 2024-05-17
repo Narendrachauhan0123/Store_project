@@ -15,14 +15,16 @@ import nProgress from "nprogress";
 import { IUser } from "@auth/provider";
 import CategoryHeader from "@components/categoryHeader";
 import recentlyViewedStore from "@store/recentlyViewed";
+import {  IHeader } from "@interfaces/index";
 
 interface IProp {
   children: any;
   tokenValue: any;
   user?: IUser;
+  category:IHeader[]
 }
 
-export default function AppLayout({ children, tokenValue, user }: IProp) {
+export default function AppLayout({ children, tokenValue, user,category }: IProp) {
   useEffect(() => {
     const { token, addToken } = useTokenStore.getState();
     if (!token) {
@@ -84,7 +86,7 @@ export default function AppLayout({ children, tokenValue, user }: IProp) {
     <div className="font-family ">
       <div className="w-full">
         {!isLogin && !isRegister && <Header user={user} />}
-        {!isLogin && !isRegister && <CategoryHeader />}
+        {!isLogin && !isRegister && <CategoryHeader category={category} />}
       </div>
       <React.StrictMode>
         <div className="">{children}</div>

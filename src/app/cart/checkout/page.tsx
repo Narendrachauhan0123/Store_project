@@ -11,6 +11,7 @@ import { getTokenFromCookies } from "@utils/helper";
 import { revalidateTag } from "next/cache";
 import React from "react";
 
+
 async function getAddress() {
   try {
     return privateApi<IAddress>("frontend/address", {
@@ -37,7 +38,7 @@ async function getCoupen() {
 
 const CheckoutPage = async () => {
   const [address] = await getAddress();
-  console.log({ address });
+  // console.log({ address });
   const [coupenData] = await getCoupen();
 
   const onSubmit = async (form: FormData) => {
@@ -49,11 +50,11 @@ const CheckoutPage = async () => {
     const address = form.address;
     const appartment = form.appartment;
     const zip_code = form.zip_code;
-    const city_code = form.city;
-    const state_code = form.state;
+    const city = form.city;
+    const state = form.state;
 
-    const city = CITIES.find((city) => String(city.id) == city_code);
-    const state = STATES.find((state) => String(state.id) == state_code);
+    // const city = CITIES.find((city) => String(city.id) == city_code);
+    // const state = STATES.find((state) => String(state.id) == state_code);
 
     const data = { phone, zip_code };
 
@@ -62,19 +63,22 @@ const CheckoutPage = async () => {
         ...data,
         full_name: first_name + last_name,
         address: address + appartment,
-        city: city?.name,
-        state: state?.name,
+        city: city,
+        state: state,
       };
+      console.log(payload)
+      
       const [res] = await privateApi<IAddress>(
         "frontend/address",
         body(payload),
         { method: "POST" }
       );
       revalidateTag("saved-address");
-      console.log(res.data);
-      return res.data;
+      console.log(res);
+      return res;
     } catch (error) {
       console.log(error);
+     
     }
   };
 

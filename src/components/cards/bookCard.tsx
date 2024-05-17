@@ -64,7 +64,7 @@ const BookCard = ({
               alt="book"
               width={0}
               height={0}
-              className="w-28 h-36 sm:h-20 sm:w-20 md:h-40 md:w-28 lg:h-40 lg:w-36 xl:h-48 xl:w-36 2xl:h-52 2xl:w-40"
+              className="w-28 h-36 sm:h-28 sm:w-20 md:h-40 md:w-28 lg:h-44 lg:w-36 xl:h-52 xl:w-36 2xl:h-60 2xl:w-40"
             />
           </div>
 

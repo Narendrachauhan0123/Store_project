@@ -31,7 +31,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
   subHeading,
   breakpoints,
   unerlineImage,
-  slug = "/",
+  slug,
   styleClass = "w-full mt-7 ",
   headingStyle,
   children,
@@ -100,7 +100,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
         </Swiper>
       </div>
       {!isCheckout && <Link
-        href={slug}
+        href={"/" + slug}
         className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
       >
         View All
