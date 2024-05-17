@@ -135,7 +135,7 @@ export default function CartPrice({
       <div>
         {!isCheckout && (
           <div className=" text-[#1D3178] text-xl font-semibold text-center">
-            <p>Cart Summary</p>
+            <p>Cart Totals</p>
           </div>
         )}
         <div
