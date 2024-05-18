@@ -4,7 +4,7 @@ import { Lock } from "@Icons/index";
 interface IField {
   title: string;
   field: any;
-  validator: any;
+  validator?: any;
   register: any;
   errors?: Record<string, any>;
   message: string | undefined;

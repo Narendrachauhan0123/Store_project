@@ -88,7 +88,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
                     Popular {getCategoryTitle()} Books
                   </h1>
                   <div className="sm:flex justify-between mt-5 lg:mt-0">
-                    <div className="w-auto ">
+                    <div className="w-auto min-w-[10rem]">
                       <DropDown
                         title={filter.lang}
                         data={LANGUAGE}

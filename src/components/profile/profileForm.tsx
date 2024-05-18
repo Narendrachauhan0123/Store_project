@@ -12,7 +12,6 @@ export interface IProfileData {
   email: string;
   phone: number;
   username: string;
-  country_code: number;
 }
 
 export default function ProfileForm({ onSubmit, data }: any) {
@@ -38,6 +37,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
     setIsLoading(true);
     try {
       const res = await onSubmit(formData);
+      console.log(res)
       if (res) {
         toast.success("Profile Updated Successfully");
         router.refresh();
@@ -126,22 +126,6 @@ export default function ProfileForm({ onSubmit, data }: any) {
               />
             </div>
 
-            <div className="mt-3">
-              <CustomField
-                title="COUNTRY CODE"
-                register={register}
-                field="country_code"
-                validator={VALIDATOR.country_code}
-                errors={errors}
-                message={errors.country_code?.message}
-                placeholder="Country Code"
-                type="text"
-                defaultValue={data?.country_code}
-                lockIcon
-                readonly
-                basicInput
-              />
-            </div>
           </div>
           <div>
             <Button

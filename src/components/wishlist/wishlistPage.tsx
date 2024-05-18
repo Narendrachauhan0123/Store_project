@@ -42,7 +42,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: IData) => {
       <Empty
         isEmpty={!(auth?.token && wishlistData?.length)}
         EmptyComponent={
-          <div>
+          <div className="mb-40">
             <div>
               <Image
                 src="images/empty-wishlist.png"

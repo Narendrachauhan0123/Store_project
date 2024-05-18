@@ -1,6 +1,6 @@
 import React from "react";
 import { DownIcon } from "@Icons/index";
-import CustomCard from "@components/CustomCard";
+import ContentCard from "@components/cards/contentCard";
 
 type TFaqs = {
   name: string;
@@ -22,9 +22,7 @@ const FaqsList = ({ name, text, isOpen, toggle }: TFaqs) => {
 
       {isOpen && (
         <div className="rounded-lg box-shadow mb-6 pb-20 pt-8 px-7">
-          <CustomCard
-            type="content"
-            borderStyles={{ className: " rounded-lg" }}
+          <ContentCard
             content={text}
           />
         </div>

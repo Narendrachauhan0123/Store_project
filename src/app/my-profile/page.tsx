@@ -19,13 +19,13 @@ export default async function Page() {
     const email = profileForm.email;
     const phone = profileForm.phone;
     const username = profileForm.username;
-    const country_code = profileForm.country_code;
     try {
-      const payload = { name, email, phone, username, country_code };
+      const payload = { name, email, phone, username };
       const res = await privateApi("profile", body(payload), {
         method: "POST",
       });
       revalidateTag("my-profile");
+      console.log(res)
       return res;
     } catch (error) {
       console.log(error);

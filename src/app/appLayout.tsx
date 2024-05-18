@@ -5,7 +5,6 @@ import React, { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import useCartStore from "@store/bookStore";
 import useWishlistStore from "@store/wishlistStore";
-import useApiCartStore from "@store/cartStore";
 import useOrderStore from "@store/order";
 import api from "@api/dynamic";
 import useTokenStore from "@store/token";
@@ -35,7 +34,6 @@ export default function AppLayout({ children, tokenValue, user,category }: IProp
   useEffect(() => {
     useCartStore.persist.rehydrate();
     useWishlistStore.persist.rehydrate();
-    useApiCartStore.persist.rehydrate();
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
     recentlyViewedStore.persist.rehydrate()

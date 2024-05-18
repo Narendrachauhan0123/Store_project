@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
+  // console.log({cookie:request.cookies.get(AUTH_KEY)},'------------------------------------------>>>>>>>>>>>>>>>>>>>')
   if (!request.cookies.get(AUTH_KEY)) {
     // console.log(request.cookies.get(AUTH_KEY))
     // console.log(request.nextUrl,"path")

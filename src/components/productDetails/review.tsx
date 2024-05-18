@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Star } from "@Icons/index";
-import CustomCard from "@components/CustomCard";
 import { RATING } from "@utils/constant";
-import { PopularProduct, ProductDetail, Review as Reviews } from "@interfaces/index";
+import {
+  PopularProduct,
+  ProductDetail,
+  Review as Reviews,
+} from "@interfaces/index";
+import AvatarCard from "@components/cards/avatarCard";
 
 type TReview = {
   data: ProductDetail;
@@ -28,16 +32,12 @@ const Review = (data: TReview) => {
                 .map((review, index) => {
                   return (
                     <div key={index} className=" w-full">
-                      <CustomCard
-                        key={index}
-                        type="avatar"
+                      <AvatarCard
                         avatar={review.name.charAt(0)}
                         content={review.review}
                         date={review.created_at}
-                        rating={review.star}
                         heading={review.name}
-                        className="w-full "
-                        borderStyles={{ className: "border rounded-xl" }}
+                        rating={review.star}
                       />
                     </div>
                   );
@@ -105,16 +105,12 @@ const Review = (data: TReview) => {
                 .map((review, index) => {
                   return (
                     <div key={index}>
-                      <CustomCard
-                        type="avatar"
+                      <AvatarCard
                         avatar={review.name.charAt(0)}
                         content={review.review}
                         date={review.created_at}
-                        rating={review.star}
                         heading={review.name}
-                        borderStyles={{
-                          className: "border border-[#E3E3E3] rounded-xl",
-                        }}
+                        rating={review.star}
                       />
                     </div>
                   );

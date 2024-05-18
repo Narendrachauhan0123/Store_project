@@ -6,13 +6,17 @@ import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { Upsc } from "@Image/index";
 import { CategoryData } from "@interfaces/index";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 interface IData{
   categories:CategoryData[]
 }
 
 export default function CategoriesSection({ categories }: IData) {
+  const router = useRouter()
   useEffect(() => {
+    // window.location.reload()
+router.refresh()
     window.scrollTo({
       top: 0,
       behavior: "smooth",

@@ -38,6 +38,7 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
   const router = useRouter();
   const [isChecked, setIsChecked] = useState(null);
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleSelectAddress = (id: any, address: any) => {
     if (isChecked === id) {
@@ -63,26 +64,37 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
   const handleAddressSubmit: SubmitHandler<FormData> = async (
     formData: FormData
   ) => {
-    if (selectedAddress == null) {
-      const res = await onSubmit(formData);
-      // console.log(res);
-      return
-      if (res) {
-        addAddressDetails(res.id);
-        toast.success("Address Saved Successfully");
-        router.push("/cart/payment");
+    setIsLoading(true)
+    try {
+      if (selectedAddress == null) {
+        const res = await onSubmit(formData);
+        // console.log(res);
+        if (res) {
+          addAddressDetails(res.id);
+          toast.success("Address Saved Successfully");
+          setIsLoading(false)
+          router.push("/cart/payment");
+        } else {
+          toast.error("Input Fields are not Correct!");
+          setIsLoading(false)
+        }
       } else {
-        toast.error("Input Fields are not Correct!");
+        const add = addressData.find(
+          (data: any) => data.id === selectedAddress?.id
+        )?.id;
+        // console.log(add);
+        addAddressDetails(add);
+        toast.error("Address Saved Successfully");
+        setIsLoading(false)
+        router.push("/cart/payment");
       }
-    } else {
-      const add = addressData.find(
-        (data: any) => data.id === selectedAddress?.id
-      )?.id;
-      // console.log(add);
-      addAddressDetails(add);
-      toast.error("Something Went Wrong!");
-      router.push("/cart/payment");
+    } catch (error) {
+      console.log(error)
+      toast.error("Something went wrong!")
+      setIsLoading(false)
     }
+    
+   
   };
 
   useEffect(() => {
@@ -285,7 +297,8 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
             <Button
               type="filled"
               name="Continue Shopping"
-              className="px-10 py-4 rounded-md text-lg w-fit mt-12 font-medium"
+              className="px-10 py-4 rounded-md text-lg w-fit mt-12 font-medium flex items-center justify-center"
+              isLoading={isLoading}
             />
           </div>
         </form>

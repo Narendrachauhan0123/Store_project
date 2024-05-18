@@ -44,7 +44,7 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
           </div>
         }
       >
-        <div className="  bg-white w-full lg:w-10/12  lg:mx-auto lg:flex lg:flex-row pt-7 gap-8">
+        <div className="  bg-white w-full lg:w-10/12  lg:mx-auto lg:flex lg:flex-row pt-7 gap-8 xl:gap-12">
           <div className="w-full sm:w-10/12 mx-auto lg:w-3/5 ">
             <CartBooks />
           </div>

@@ -1,12 +1,11 @@
-import CustomCard from "@components/CustomCard";
+import ContentCard from "@components/cards/contentCard";
 import { Android, Apple, RightArrow, SubscribeTick } from "public/icons";
 
 export default function AppCards() {
   return (
     <>
       <div className="mx-4 mt-10 block rounded-3xl border bg-indigo-900 px-5 py-16 sm:hidden ">
-        <CustomCard
-          type="content"
+        <ContentCard
           heading="Download our app for iOS and iPadOS"
           content="Lorem ipsum dolor sit amet consectetur adipiscing elit dolor semper at ac tempus"
           button={
@@ -31,8 +30,7 @@ export default function AppCards() {
       </div>
 
       <div className="mx-4 mt-10 block rounded-3xl border border-gray-400 px-5 py-16 sm:hidden">
-        <CustomCard
-          type="content"
+        <ContentCard
           heading="Download our app for Android"
           content="Lorem ipsum dolor sit amet consectetur adipiscing elit dolor semper at ac tempus"
           button={
@@ -57,8 +55,7 @@ export default function AppCards() {
       </div>
 
       <div className="mx-4 mt-10 block rounded-3xl border border-gray-400 px-5 py-12 pt-16 sm:hidden">
-        <CustomCard
-          type="content"
+        <ContentCard
           heading="Subscribe to our weekly email newsletter!"
           formInput="Enter your email"
           button={
