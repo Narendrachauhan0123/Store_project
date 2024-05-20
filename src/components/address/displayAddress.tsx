@@ -70,7 +70,7 @@ const DisplayAddress = ({
         )}
       </div>
 
-      <div>
+      <div className=" min-h-48">
         <h2 className="text-xl font-semibold">{data.full_name}{isDefault && <span className="text-sm text-[#D3D3D3] ml-3">(Default)</span>}</h2>
         <p className="text-lg font-medium my-2">
           {data.address + " ,  "} <br /> {data.city + " , "}{" "}

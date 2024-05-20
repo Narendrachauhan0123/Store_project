@@ -102,7 +102,7 @@ export default function CartPrice({
 
   const handlePlaceOrder = () => {
     const items = {
-      totalmrp: totalMRP,
+      subtotal: totalMRP,
       discount: discount,
       tax: tax,
       shipping_charge: shipping_charges,

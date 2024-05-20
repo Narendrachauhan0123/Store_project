@@ -9,6 +9,7 @@ import {
   Tick,
   Share,
   MultiImagePrevArrow,
+  WishlistEmpty,
 } from "@Icons/index";
 import { useState } from "react";
 import { LANGUAGE } from "@utils/constant";
@@ -18,13 +19,19 @@ import { useUrl } from "nextjs-current-url";
 import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
 import CustomModal from "@components/modal";
+import { PopularProduct, ProductDetail } from "@interfaces/index";
 
-export default function PriceDetails(data: any) {
+interface IPrice {
+  data: ProductDetail;
+  wishlistData: PopularProduct[];
+}
+
+export default function PriceDetails({ data, wishlistData }: IPrice) {
   const [selectedTag, setSelectedTag] = useState("Hindi");
   const [quantity, setQuantity] = useState(1);
 
   const handleIncrement = (quantity: any) => {
-    if (quantity < data?.data.stock!) {
+    if (quantity < data?.stock!) {
       setQuantity(quantity + 1);
     }
   };
@@ -65,7 +72,7 @@ export default function PriceDetails(data: any) {
           starSpacing="2px"
         />
         <p className="pl-2 text-[#151875] font-normal pt-1 text-base">
-          ({data?.data.reviews.length})
+          ({data?.reviews.length})
         </p>
 
         <Button
@@ -75,7 +82,7 @@ export default function PriceDetails(data: any) {
           onClick={() => setShowSample(true)}
         />
 
-        {data?.data.stock > 0 ? (
+        {data?.stock > 0 ? (
           <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
             <div className="flex items-center ">
               <Tick />
@@ -89,29 +96,39 @@ export default function PriceDetails(data: any) {
         )}
       </div>
 
-
-
       <div className="mt-5 flex">
-        <div className="mr-7 flex items-center">
-          <p className="mr-2 text-[#666] opacity-70 font-extrabold text-lg line-through">
-            <span>&#8377;</span>
-            {Number(data?.data.mrp_price).toFixed(2)}
-          </p>
+        {Number(data.mrp_price) !== Number(data.selling_price) ? (
+          <div className="mr-7 flex items-center">
+            <p className="mr-2 text-[#666] opacity-70 font-extrabold text-lg line-through">
+              <span>&#8377;</span>
+              {Number(data?.mrp_price).toFixed(2)}
+            </p>
+            <p className="font-extrabold text-xl">
+              &#8377;{Number(data?.selling_price).toFixed(2)}
+            </p>
+          </div>
+        ) : (
           <p className="font-extrabold text-xl">
-            &#8377;{Number(data?.data.selling_price).toFixed(2)}
+            &#8377;{Number(data?.selling_price).toFixed(2)}
           </p>
-        </div>
+        )}
       </div>
       <div>
-        {data?.data.stock > 0 ? (
+        {data?.stock > 0 ? (
           <div className="mt-5 sm:flex">
             <div className="flex">
               <p className="flex items-center font-bold">Quantity</p>
               <div className="ml-6 flex rounded-md bg-blue-50 px-4 py-2">
                 <p className="flex items-center pr-3">{quantity}</p>
                 <div>
-                  <UpArrow onClick={() => handleIncrement(quantity)} />
-                  <DownArrow onClick={() => handleDecrement(quantity)} />
+                  <UpArrow
+                    onClick={() => handleIncrement(quantity)}
+                    color={quantity == data.stock ? "#D3D3D3" : "#A2A6B0"}
+                  />
+                  <DownArrow
+                    onClick={() => handleDecrement(quantity)}
+                    color={quantity == 1 ? "#D3D3D3" : "#A2A6B0"}
+                  />
                 </div>
               </div>
             </div>
@@ -162,14 +179,14 @@ export default function PriceDetails(data: any) {
       </div>
 
       <div className="">
-        {data?.data.stock > 0 && (
+        {data?.stock > 0 && (
           <div className="mt-12 flex">
             <CartFunctionality
               buttonName="Buy Now"
               className="rounded-md px-4 py-2 font-bold w-1/3"
               buttonType="filled"
-              data={data?.data}
-              id={data?.data?.id!}
+              data={data}
+              id={data?.id!}
               quantity={quantity}
               buyNow={true}
               isOnClick
@@ -179,19 +196,18 @@ export default function PriceDetails(data: any) {
               buttonName="Add to Cart"
               className="ml-3 px-4 py-2 rounded-md w-1/3"
               buttonType="empty"
-              data={data?.data}
-              id={data?.data?.id!}
+              data={data}
+              id={data?.id!}
               quantity={quantity}
               isOnClick
             />
 
             <div className="flex justify-between items-center ml-5">
-              {/* <WishlistFunctionality
-                        book={data}
-                        product_id={data?.id!}
-                        apiData={wishlistData}
-                        reload={() => router.refresh()}
-                      /> */}
+              <WishlistFunctionality
+                product_id={data?.id!}
+                apiData={wishlistData}
+                wishlistIcon={<WishlistEmpty />}
+              />
               <div className="ml-2 cursor-pointer" onClick={handleShareClick}>
                 <Share />
               </div>
@@ -204,12 +220,15 @@ export default function PriceDetails(data: any) {
         show={showSample}
         data={
           <div style={{ height: "100%" }}>
-            <div className="flex p-4 cursor-pointer items-center" onClick={() => setShowSample(false)}>
+            <div
+              className="flex p-4 cursor-pointer items-center"
+              onClick={() => setShowSample(false)}
+            >
               <MultiImagePrevArrow />
               <p className="text-lg text-gray-700 pl-1">Back to Store</p>
             </div>
             <div className="border-b border-gray-200"></div>
-            <div  style={{ height: "calc(100% - 40px)" }}>
+            <div style={{ height: "calc(100% - 40px)" }}>
               <iframe
                 src="https://s3.ap-northeast-1.wasabisys.com/kgs/ncert/English/Class-6/Geography/lesson-8.pdf"
                 className="w-full h-full"

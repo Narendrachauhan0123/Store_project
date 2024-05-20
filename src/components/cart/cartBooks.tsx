@@ -16,10 +16,10 @@ interface ICart {
 
 export default function CartBooks({ isCheckout }: ICart) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isClearCartOpen, setIsClearCartOpen] = useState(false)
+  const [isClearCartOpen, setIsClearCartOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const router = useRouter()
+  const router = useRouter();
 
   const { books, removeFromCart, incrementQuantity, decrementQuantity } =
     useCartStore((state: any) => state);
@@ -29,28 +29,27 @@ export default function CartBooks({ isCheckout }: ICart) {
     setIsDialogOpen(true);
   };
 
-  const handleOpenClearCart = () =>{
-    setIsClearCartOpen(true)
-  }
+  const handleOpenClearCart = () => {
+    setIsClearCartOpen(true);
+  };
 
   const handleCloseDialog = () => {
     setIsDialogOpen(false);
-    setIsClearCartOpen(false)
+    setIsClearCartOpen(false);
   };
 
   const handleConfirm = (id: any) => {
     removeFromCart(id);
     handleCloseDialog();
     toast.success("Book Deleted From Cart");
-    router.refresh()
+    router.refresh();
   };
 
   const handleClearCart = () => {
     localStorage.removeItem("bookStore");
     handleCloseDialog();
-    toast.success("Cart cleared successfully")
-    window.location.reload()
-    
+    toast.success("Cart cleared successfully");
+    window.location.reload();
   };
 
   return (
@@ -107,7 +106,7 @@ export default function CartBooks({ isCheckout }: ICart) {
 
                   {!isCheckout && (
                     <div className="flex items-center justify-center  w-2/12 ">
-                      <p className="text-[#666666] font-semibold text-sm sm:text-base line-through">
+                      <p className="text-[#666666] font-semibold text-sm sm:text-base ">
                         &#8377;{Number(data.selling_price).toFixed(2)}
                       </p>
                     </div>
@@ -116,7 +115,9 @@ export default function CartBooks({ isCheckout }: ICart) {
                     <div className="flex items-center justify-center w-3/12 ">
                       <div className="flex items-center px-2 sm:px-4 py-1 border border-gray-300 rounded-lg justify-items-center lg:px-2 xl:px-4">
                         <span
-                          className="mr-2 font-bold text-gray-900 cursor-pointer"
+                          className={`mr-2 font-bold ${
+                            quantity == 1 ? "text-gray-300" : "text-gray-900"
+                          } cursor-pointer`}
                           onClick={() => decrementQuantity(data.id)}
                         >
                           -
@@ -125,8 +126,12 @@ export default function CartBooks({ isCheckout }: ICart) {
                           {quantity}
                         </span>
                         <span
-                          className="font-bold text-gray-900 cursor-pointer"
-                          onClick={() => incrementQuantity(data.id)}
+                          className={`font-bold ${
+                            quantity == data.stock
+                              ? "text-gray-300"
+                              : "text-gray-900"
+                          } cursor-pointer`}
+                          onClick={() => incrementQuantity(data.id, data.stock)}
                         >
                           +
                         </span>
@@ -163,7 +168,7 @@ export default function CartBooks({ isCheckout }: ICart) {
 
         {!isCheckout && (
           <div className="flex justify-between mt-7 w-full ">
-            <Link href="/" className="w-4/12 sm:w-3/12 xl:w-2/12">
+            <Link href="/" className="w-4/12 sm:w-3/12 xl:w-3/12">
               <Button
                 type="empty"
                 name="Back to Store"
@@ -181,7 +186,7 @@ export default function CartBooks({ isCheckout }: ICart) {
               isOpen={isClearCartOpen}
               onCancel={handleCloseDialog}
               onConfirm={() => {
-                handleClearCart()
+                handleClearCart();
               }}
               heading="Clear Cart"
               content="Are you sure you want to clear cart!"

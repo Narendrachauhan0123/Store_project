@@ -59,7 +59,8 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
     ...form
   } = useForm<FormData>();
 
-  const { addAddressDetails } = useOrderStore((state: any) => state);
+  const { addAddressDetails,address } = useOrderStore((state: any) => state);
+  console.log(address)
 
   const handleAddressSubmit: SubmitHandler<FormData> = async (
     formData: FormData
@@ -70,7 +71,7 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
         const res = await onSubmit(formData);
         // console.log(res);
         if (res) {
-          addAddressDetails(res.id);
+          addAddressDetails({id:res.id});
           toast.success("Address Saved Successfully");
           setIsLoading(false)
           router.push("/cart/payment");
@@ -82,9 +83,9 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
         const add = addressData.find(
           (data: any) => data.id === selectedAddress?.id
         )?.id;
-        // console.log(add);
-        addAddressDetails(add);
-        toast.error("Address Saved Successfully");
+        console.log(add);
+        addAddressDetails({id:Number(add!)});
+        toast.success("Address Saved Successfully");
         setIsLoading(false)
         router.push("/cart/payment");
       }
@@ -134,7 +135,7 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
         >
           {(data) => (
             <div
-              className="bg-[#F4F4FC] px-4 pt-5 pb-20  rounded-md"
+              className="bg-[#F4F4FC] px-4 pt-5 pb-20  rounded-md "
               onClick={() => handleSelectAddress(data.id, data)}
             >
               <DisplayAddress

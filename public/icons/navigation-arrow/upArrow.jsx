@@ -1,4 +1,4 @@
-export default function UpArrow({ onClick }) {
+export default function UpArrow({ onClick, color }) {
   return (
     <div onClick={onClick}>
       <svg
@@ -10,7 +10,7 @@ export default function UpArrow({ onClick }) {
       >
         <path
           d="M6 9L8 7L10 9"
-          stroke="#A2A6B0"
+          stroke={color}
           strokeWidth="1.6"
           strokeLinecap="round"
         />

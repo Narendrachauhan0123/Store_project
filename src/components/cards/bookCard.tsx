@@ -55,8 +55,16 @@ const BookCard = ({
             <div className="mr-1" onClick={handleAddToCart}>
               <CartWithBackground />
             </div>
-           
-            <WishlistFunctionality product_id={id} apiData={apiData} />
+
+            <WishlistFunctionality
+              product_id={id}
+              apiData={apiData}
+              wishlistIcon={
+                <div className="w-5 h-5">
+                  <WishList />
+                </div>
+              }
+            />
           </div>
           <div className="flex justify-center pt-5 pb-2 lg:pb-4 lg:pt-7">
             <Image
@@ -64,7 +72,7 @@ const BookCard = ({
               alt="book"
               width={0}
               height={0}
-              className="w-28 h-36 sm:h-28 sm:w-20 md:h-40 md:w-28 lg:h-44 lg:w-36 xl:h-52 xl:w-36 2xl:h-60 2xl:w-40"
+              className="w-28 h-36 sm:h-28 sm:w-20 md:h-40 md:w-28 lg:h-44 lg:w-36 xl:h-52 xl:w-36 2xl:h-56 2xl:w-40"
             />
           </div>
 

@@ -61,9 +61,9 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
   };
   useEffect(() => {
     handleLoadProduct();
-  }, [pathname]);
+  }, [pathname, SORT_BY]);
 
-  console.log(pathname, "pathname");
+  // console.log(pathname, "pathname");
 
   function getCategoryTitle() {
     return (
@@ -72,7 +72,7 @@ const Category = ({ category, wishlistData, handleProductByCategory }: any) => {
     );
   }
 
-  console.log(products);
+  // console.log(products);
 
   return (
     <>

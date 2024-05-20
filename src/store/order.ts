@@ -58,8 +58,8 @@ const useOrderStore = create(
     {
       name: "orderStore",
       skipHydration: true,
-    },
-  ),
+    }
+  )
 );
 
 export default useOrderStore;

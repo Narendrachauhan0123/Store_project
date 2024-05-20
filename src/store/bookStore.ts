@@ -22,7 +22,7 @@ interface IBookStore {
   pending: number[];
   addToCart: (books: IBook, quantity: number) => void;
   removeFromCart: (id: number) => void;
-  incrementQuantity: (id: number) => void;
+  incrementQuantity: (id: number, stock: number) => void;
   decrementQuantity: (id: number) => void;
   setPendingItem: (id: number) => void;
   removeFromPending: (id: number) => void;
@@ -79,17 +79,17 @@ const useCartStore = create(
           books: state.books.filter((item) => item.id !== id),
         }));
       },
-      incrementQuantity: (id: number) => {
+      incrementQuantity: (id: number, stock) => {
         set((state) => ({
           books: state.books.map((book) =>
-            book.id === id
+            book.id === id && book.quantity < stock
               ? {
                   ...book,
                   quantity: book.quantity + 1,
                   subtotal: (book.quantity + 1) * book.selling_price,
                   total: (book.quantity + 1) * book.mrp_price,
                 }
-              : book,
+              : book
           ),
         }));
       },
@@ -103,7 +103,7 @@ const useCartStore = create(
                   subtotal: (book.quantity - 1) * book.selling_price,
                   total: (book.quantity - 1) * book.mrp_price,
                 }
-              : book,
+              : book
           ),
         }));
       },
@@ -125,8 +125,8 @@ const useCartStore = create(
       name: "bookStore",
       // storage: createJSONStorage(() => localStorage),
       skipHydration: true,
-    },
-  ),
+    }
+  )
 );
 
 export default useCartStore;
