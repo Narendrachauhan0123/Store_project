@@ -6,7 +6,7 @@ import CustomField from "@components/customField";
 import Button from "@components/customButton";
 import { City } from "@interfaces/index";
 import { CITIES, STATES, VALIDATOR } from "@utils/constant";
-import { SubmitHandler } from "react-hook-form";
+import { SubmitHandler, UseFormReturn, UseFormSetValue } from "react-hook-form";
 import { toast } from "react-toastify";
 import { Cross } from "@Icons/index";
 interface IAddressForm {
@@ -21,6 +21,7 @@ interface IAddressForm {
   isCheckout?: boolean;
   reset: any;
   isCross?: boolean;
+  setFormValue: UseFormSetValue<SaveAddress>;
 }
 
 export interface SaveAddress {
@@ -29,11 +30,9 @@ export interface SaveAddress {
   phone: number;
   email?: string;
   address: string;
-  city: string;
-  state: string;
+  city: string | number;
+  state: string | number;
   zip_code: string;
-  country: string;
-  country_code: number;
 }
 
 const AddressForm = ({
@@ -48,12 +47,16 @@ const AddressForm = ({
   onClick,
   isCheckout,
   isCross,
+  setFormValue,
 }: IAddressForm) => {
   const router = useRouter();
   const [filterCity, setFilterCity] = useState<number | null>(null);
+  const [stateId, setStateId] = useState();
   const [cities, setCities] = useState<City[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  // const [defCity, setDefCity] = useState<Number>();
+  const [selectedCity, setSelectedCity] = useState();
+
+  // console.log({ setFormValue });
 
   const handleCityChange = (event: any) => {
     const selectedCityId = parseInt(event.target.value);
@@ -64,6 +67,29 @@ const AddressForm = ({
     // console.log(filteredCities)
     setCities(filteredCities);
   };
+
+  useEffect(() => {
+    // console.log("data.state",data?.state,setValue)
+    // console.log({setValue})
+    if (!data?.state || !setFormValue) return;
+    const stId = STATES.find((state) => state.name === data?.state)?.id;
+
+    setFormValue("state", stId!);
+    // setStateId(stId)
+    setCities(
+      CITIES.filter((city) => {
+        return city.state_id === stId;
+      })
+    );
+  }, [data?.state]);
+
+  useEffect(() => {
+    if (!data?.city || !cities.length) return;
+    // console.log("data.city", data.city);
+    const ctId = cities.find((city) => city.name == data?.city)?.id;
+    // console.log(ctId, "city id");
+    setFormValue && setFormValue("city", ctId!);
+  }, [data?.city, cities]);
 
   // useEffect(() => {
   //   // setDefCity(
@@ -87,7 +113,7 @@ const AddressForm = ({
     setIsLoading(true);
 
     try {
-      const res = await submit(formData);
+      const res = await submit({ ...formData });
       if (res) {
         toast.success(
           defaultValue
@@ -97,7 +123,7 @@ const AddressForm = ({
         setIsLoading(false);
         reset();
         router.refresh();
-        window.location.reload();
+        // window.location.reload();
       }
       if (!res) {
         toast.error("something went wrong!");
@@ -109,8 +135,6 @@ const AddressForm = ({
       toast.error("Something Went wrong");
     }
   };
-
-  // const selectedCities = cities.find((city) => city.name === data?.city);
 
   return (
     <>
@@ -211,11 +235,11 @@ const AddressForm = ({
                     errors={errors}
                     message={errors.state?.message}
                     dropdownInput={STATES}
-                    defaultValue={
-                      defaultValue &&
-                      data?.state &&
-                      STATES.find((state) => state.name === data?.state)?.id
-                    }
+                    // defaultValue={
+                    //   defaultValue &&
+                    //   data?.state &&
+                    //   STATES.find((state) => state.name === data?.state)?.id
+                    // }
                     selectOnChange={handleCityChange}
                     dropdownPlaceholder="Select State"
                   />
@@ -225,16 +249,17 @@ const AddressForm = ({
                     title="TOWN / CITY"
                     register={register}
                     field="city"
+                    selectOnChange={(value: any) => setSelectedCity(value)}
                     validator={VALIDATOR.city}
                     errors={errors}
                     message={errors.city?.message}
                     placeholder="Town/City"
                     type="text"
-                    defaultValue={
-                      defaultValue &&
-                      data.length &&
-                      cities.find((city) => city.name == data?.city)?.id
-                    }
+                    // defaultValue={
+                    //   defaultValue &&
+                    //   data.length &&
+                    //   cities.find((city) => city.name == data?.city)?.id
+                    // }
                     dropdownInput={cities}
                     dropdownPlaceholder="Select City"
                   />

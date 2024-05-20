@@ -40,6 +40,10 @@ export default function Header({}: IHeaderProps) {
   const [auth, setAuth] = useContext(AuthContext);
 
   const router = useRouter();
+  // useEffect(() => {
+  //   window.location.reload();
+  // }, [auth?.token]);
+
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {

@@ -161,10 +161,6 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
               <input
                 placeholder="First Name"
                 type="text"
-                // defaultValue={
-                //   selectedAddress?.full_name &&
-                //   selectedAddress?.full_name.split(" ")[0]
-                // }
                 {...register("first_name", VALIDATOR.name)}
                 className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
@@ -178,10 +174,6 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
               <input
                 placeholder="Last Name(Optional)"
                 type="text"
-                // defaultValue={
-                //   selectedAddress?.full_name &&
-                //   selectedAddress?.full_name.split(" ")[1]
-                // }
                 {...register("last_name", {
                   minLength: {
                     value: 2,
@@ -207,7 +199,6 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
             <input
               type="number"
               placeholder="Phone Number"
-              // defaultValue={selectedAddress?.phone && selectedAddress?.phone}
               className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               {...register("phone", VALIDATOR.phone)}
             />
@@ -221,10 +212,6 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
               <input
                 placeholder="Address"
                 type="text"
-                // defaultValue={
-                //   selectedAddress?.address &&
-                //   selectedAddress?.address.split(" ")[0]
-                // }
                 {...register("address", VALIDATOR.address)}
                 className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
@@ -237,10 +224,6 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
               <input
                 placeholder="Appartment etc.(optional)"
                 type="text"
-                // value={
-                //   selectedAddress?.address &&
-                //   selectedAddress?.address.split(" ")[1]
-                // }
                 {...register("appartment")}
                 className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
@@ -256,7 +239,6 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
             <input
               placeholder="City"
               type="text"
-              // defaultValue={selectedAddress?.city && selectedAddress?.city}
               {...register("city", VALIDATOR.city)}
               className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
             />
@@ -270,7 +252,6 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
               <input
                 placeholder="State"
                 type="text"
-                // defaultValue={selectedAddress?.state && selectedAddress?.state}
                 {...register("state", VALIDATOR.state)}
                 className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
