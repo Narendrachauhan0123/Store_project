@@ -39,7 +39,7 @@
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
+    // "**/*.ts",
     "**/*.tsx",
     "**/*.mjs",
     "jest.config.js",

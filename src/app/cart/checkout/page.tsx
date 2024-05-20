@@ -61,8 +61,8 @@ const CheckoutPage = async () => {
     try {
       const payload = {
         ...data,
-        full_name: first_name + last_name,
-        address: address + appartment,
+        full_name: first_name + " " + last_name,
+        address: address + " " + appartment,
         city: city,
         state: state,
       };

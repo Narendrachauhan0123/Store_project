@@ -1,6 +1,6 @@
 import React from "react";
 import { SuccessIcon } from "@Icons/index";
-import CustomCard from "@components/CustomCard";
+import ContentCard from "./cards/contentCard";
 
 const Success = () => {
   const text =
@@ -10,9 +10,8 @@ const Success = () => {
     <div className="w-8/12 mx-auto mt-4 mb-20">
       <div className="w-full border rounded-lg mt-8 pb-24">
         <div className="grid justify-items-center">
-          <CustomCard
+          <ContentCard
             buttonType="fail-success"
-            type="content"
             icon={<SuccessIcon />}
             heading="SUCCESS!"
             content={text}

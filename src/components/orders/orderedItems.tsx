@@ -174,6 +174,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
 
         <CustomModal
           show={modal}
+          className="h-fit"
           data={
             <SubmitReview
               close={true}

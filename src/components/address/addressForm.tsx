@@ -27,7 +27,7 @@ export interface SaveAddress {
   id?: string;
   full_name: string;
   phone: number;
-  email: string;
+  email?: string;
   address: string;
   city: string;
   state: string;
@@ -61,22 +61,23 @@ const AddressForm = ({
     const filteredCities = CITIES.filter((city) => {
       return city.state_id === selectedCityId;
     });
+    // console.log(filteredCities)
     setCities(filteredCities);
   };
 
-  useEffect(() => {
-    // setDefCity(
-    //   cities.length && cities?.find((city) => city.name === data?.city)?.id
-    // );
-    const selectedCityId = STATES.find(
-      (state) => state.name === data?.state
-    )?.id;
-    setFilterCity(selectedCityId!);
-    const filteredCities = CITIES.filter((city) => {
-      return city.state_id === selectedCityId;
-    });
-    setCities(filteredCities);
-  }, [data?.state, cities]);
+  // useEffect(() => {
+  //   // setDefCity(
+  //   //   cities.length && cities?.find((city) => city.name === data?.city)?.id
+  //   // );
+  //   const selectedCityId = STATES.find(
+  //     (state) => state.name === data?.state
+  //   )?.id;
+  //   setFilterCity(selectedCityId!);
+  //   const filteredCities = CITIES.filter((city) => {
+  //     return city.state_id === selectedCityId;
+  //   });
+  //   setCities(filteredCities);
+  // }, [data?.state, cities]);
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -96,7 +97,7 @@ const AddressForm = ({
         setIsLoading(false);
         reset();
         router.refresh();
-        window.location.reload()
+        window.location.reload();
       }
       if (!res) {
         toast.error("something went wrong!");
@@ -109,7 +110,7 @@ const AddressForm = ({
     }
   };
 
-  const selectedCities = cities.find((city) => city.name === data?.city);
+  // const selectedCities = cities.find((city) => city.name === data?.city);
 
   return (
     <>
@@ -176,7 +177,7 @@ const AddressForm = ({
                     title="EMAIL"
                     register={register}
                     field="email"
-                    validator={VALIDATOR.email}
+                    // validator={VALIDATOR.email}
                     errors={errors}
                     message={errors.email?.message}
                     placeholder="Your Email"
@@ -230,9 +231,8 @@ const AddressForm = ({
                     placeholder="Town/City"
                     type="text"
                     defaultValue={
-                      // defCity
                       defaultValue &&
-                      cities.length &&
+                      data.length &&
                       cities.find((city) => city.name == data?.city)?.id
                     }
                     dropdownInput={cities}

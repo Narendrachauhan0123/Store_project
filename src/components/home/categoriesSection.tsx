@@ -6,13 +6,17 @@ import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { Upsc } from "@Image/index";
 import { CategoryData } from "@interfaces/index";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
-interface IData{
-  categories:CategoryData[]
+interface IData {
+  categories: CategoryData[];
 }
 
 export default function CategoriesSection({ categories }: IData) {
+  const router = useRouter();
   useEffect(() => {
+    // window.location.reload()
+    router.refresh();
     window.scrollTo({
       top: 0,
       behavior: "smooth",
@@ -22,7 +26,7 @@ export default function CategoriesSection({ categories }: IData) {
 
   return (
     <>
-      <div >
+      <div>
         <DataSectionCarousel
           id={categories?.map((data: any) => data.id).toString()}
           heading={"Browse by Categories "}
@@ -30,7 +34,9 @@ export default function CategoriesSection({ categories }: IData) {
           breakpoints={CATEGORY_RESPONSIVE_CAROUSEL}
           isCheckout
         >
-          {(book:CategoryData) => <ImageCard image={Upsc} title={book.name} slug={book.slug} />}
+          {(book: CategoryData) => (
+            <ImageCard image={Upsc} title={book.name} slug={book.slug} />
+          )}
         </DataSectionCarousel>
       </div>
     </>

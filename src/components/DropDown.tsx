@@ -64,7 +64,7 @@ export default function DropDown({
       {visible && (
         <div
           ref={dropdownRef}
-          className="hideScrollbar no-scrollbar absolute   mt-1 max-h-64 w-full overflow-y-scroll rounded-md border bg-white p-2 shadow-2xl"
+          className="hideScrollbar no-scrollbar absolute   bg-white max-h-64 w-full overflow-y-scroll rounded-md border p-2 shadow-2xl"
         >
           {data.map((category, index) =>
             Item ? (
@@ -72,7 +72,7 @@ export default function DropDown({
             ) : (
               <div
                 key={category.id}
-                className="cursor-pointer py-2 text-sm z-50 text-gray-700"
+                className="cursor-pointer py-0.5 text-sm z-50 text-gray-700 "
               >
                 <p
                   onClick={() => {
