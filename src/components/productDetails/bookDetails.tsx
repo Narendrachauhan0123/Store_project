@@ -8,8 +8,15 @@ import PriceDetails from "@components/productDetails/priceDetails";
 import { toast } from "react-toastify";
 import { useUrl } from "nextjs-current-url";
 import { useEffect } from "react";
+import { PopularProduct, ProductDetail } from "@interfaces/index";
 
-export default function BookDetails({ data, wishlistData }: any) {
+
+interface IBookDetails{
+  data:ProductDetail;
+  wishlistData:PopularProduct[]
+}
+
+export default function BookDetails({ data, wishlistData }: IBookDetails) {
   // console.log(data);
   useEffect(() => {
     window.scrollTo({

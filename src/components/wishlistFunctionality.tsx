@@ -11,9 +11,10 @@ import { useRouter } from "next/navigation";
 interface IAddWishlist {
   product_id: number;
   apiData: any;
+  wishlistIcon:any
 }
 
-const WishlistFunctionality = ({ product_id, apiData }: IAddWishlist) => {
+const WishlistFunctionality = ({ product_id, apiData,wishlistIcon }: IAddWishlist) => {
   // const { token } = useTokenStore.getState();
 
   // const {
@@ -111,8 +112,8 @@ const WishlistFunctionality = ({ product_id, apiData }: IAddWishlist) => {
         {apiData?.some((wishlist: any) => wishlist.id === product_id) ? (
           <WishlistFill />
         ) : (
-          <div className="w-5 h-5">
-            <WishList />
+          <div >
+            {wishlistIcon}
           </div>
         )}
       </div>

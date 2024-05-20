@@ -15,11 +15,11 @@ async function getProductDetail(category: string) {
   });
 }
 
-// async function getWishlistData() {
-//   return privateApi<IWishlist>("frontend/product/wishlist-products", {
-//     cache: "no-store",
-//   });
-// }
+async function getWishlistData() {
+  return privateApi<IWishlist>("frontend/product/wishlist-products", {
+    cache: "no-store",
+  });
+}
 
 export default async function Page({
   params,
@@ -29,7 +29,7 @@ export default async function Page({
   searchParams?: { [key: string]: string | string[] | undefined };
 }) {
   const [productDetail] = await getProductDetail(params.category);
-  // const [wishlistData] = await getWishlistData();
+  const [wishlistData] = await getWishlistData();
   const auth = await getAuth();
 
   // const submitReview = async (form: ISubmitReview) => {
@@ -74,7 +74,7 @@ export default async function Page({
         <GlobalSection className="px-3 lg:px-0">
           <BookDetails
             data={productDetail.data}
-            // wishlistData={wishlistData ? wishlistData.data : []}
+            wishlistData={wishlistData ? wishlistData.data : []}
           />
         </GlobalSection>
         <DescReview data={productDetail.data} />

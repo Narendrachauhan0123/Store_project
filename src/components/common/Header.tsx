@@ -120,7 +120,7 @@ export default function Header({}: IHeaderProps) {
     // console.log(res.data);
     if (res.data) {
       const findPin = res.data.find((id) => id.id === Number(getAdd));
-      console.log(findPin?.zip_code);
+      // console.log(findPin?.zip_code);
       if (findPin) {
         setPin(findPin?.zip_code!);
       } else {

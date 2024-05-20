@@ -1,4 +1,4 @@
-export default function DownArrow({ onClick }) {
+export default function DownArrow({ onClick, color }) {
   return (
     <div onClick={onClick}>
       <svg
@@ -10,7 +10,7 @@ export default function DownArrow({ onClick }) {
       >
         <path
           d="M10 7L8 9L6 7"
-          stroke="#A2A6B0"
+          stroke={color}
           strokeWidth="1.6"
           strokeLinecap="round"
         />
