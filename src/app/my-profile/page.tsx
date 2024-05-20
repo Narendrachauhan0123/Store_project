@@ -21,7 +21,7 @@ export default async function Page() {
     const username = profileForm.username;
     try {
       const payload = { name, email, phone, username };
-      const res = await privateApi("profile", body(payload), {
+      const [res] = await privateApi("profile", body(payload), {
         method: "POST",
       });
       revalidateTag("my-profile");

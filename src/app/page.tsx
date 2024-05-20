@@ -8,6 +8,7 @@ import FooterSection from "@components/home/footerSection";
 import SpecialOffers from "@components/home/specialOffers";
 import { ICategory,  IWishlist,  ProductCategory } from "@interfaces/index";
 import Image from "next/image";
+import { useEffect } from "react";
 
 async function getCategories() {
   return privateApi<ICategory>("frontend/product-category", {
@@ -31,12 +32,16 @@ export default async function Page() {
   // console.log(categoryProducts);
   const [wishlistData] = await getWishlistData();
 
+  
+
   const bannerImages = [
     { img: "images/navbar.png", link: "" },
     { img: "images/navbar.png", link: "" },
     { img: "images/navbar.png", link: "" },
     { img: "images/navbar.png", link: "" },
   ];
+
+  
 
   return (
     <div className="mt-3 hideScrollbar">

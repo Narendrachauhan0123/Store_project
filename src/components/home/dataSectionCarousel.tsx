@@ -100,7 +100,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
         </Swiper>
       </div>
       {!isCheckout && <Link
-        href={"/" + slug}
+        href={"/category/" + slug}
         className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
       >
         View All

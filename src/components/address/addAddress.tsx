@@ -1,20 +1,20 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import AddressForm from "@components/address/addressForm";
+import AddressForm, { SaveAddress } from "@components/address/addressForm";
 import { useEffect } from "react";
 
-export interface SaveAddress {
-  full_name: string;
-  phone: number;
-  email: string;
-  address: string;
-  city: string;
-  state: string;
-  zip_code: string;
-  country: string;
-  country_code: number;
-}
+// export interface SaveAddress {
+//   full_name: string;
+//   phone: number;
+//   email: string;
+//   address: string;
+//   city: string;
+//   state: string;
+//   zip_code: string;
+//   country: string;
+//   country_code: number;
+// }
 
 export default function AddAddress({ onSubmit, isCross, onClick }: any) {
   useEffect(() => {
@@ -27,12 +27,16 @@ export default function AddAddress({ onSubmit, isCross, onClick }: any) {
     register,
     handleSubmit,
     formState: { errors },
-    setValue,
     reset,
+    setValue,
   } = useForm<SaveAddress>();
+
+  // console.log({setValue},'add address')
+
 
   return (
     <AddressForm
+      setFormValue={setValue}
       errors={errors}
       handleSubmit={handleSubmit}
       register={register}

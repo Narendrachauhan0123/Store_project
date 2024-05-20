@@ -57,7 +57,7 @@ const CategoryHeader = ({category}:IData) => {
                 >
                   {category.children?.map((product: Children, i: number) => (
                     <div key={i}>
-                      <Link href={"/" + product.slug}>
+                      <Link href={"/category/" + product.slug}>
                         <div className="  px-4 py-2 hover:bg-gray-100">
                           <p className="text-[#232323] text-xs lg:text-base  xl:text-lg font-medium text-center lg:text-left lg:pl-2">
                             {product.name}
