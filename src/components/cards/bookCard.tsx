@@ -78,7 +78,7 @@ const BookCard = ({
 
           <div className="viewdetail-button hidden absolute  justify-center w-full bottom-3">
             <Link
-              href={`/category/${slug}/product-detail?id=${id}`}
+              href={`/shop/${slug}/product-detail?id=${id}`}
               onClick={() => handleAddToView(book)}
             >
               <button className="text-white bg-[#08D15F] rounded-xl py-1.5 px-2.5 text-xs font-medium">

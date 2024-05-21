@@ -1,0 +1,47 @@
+"use client";
+
+import BookCard from "@components/cards/bookCard";
+import DataSectionCarousel from "@components/home/dataSectionCarousel";
+import {
+  PopularProduct,
+ 
+} from "@interfaces/index";
+import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
+
+interface IProducts {
+  popularProducts: PopularProduct[];
+  wishlistData: PopularProduct[];
+}
+
+export default function PopularSection({
+    popularProducts,
+  wishlistData,
+}: IProducts) {
+  return (
+    <div>
+      <DataSectionCarousel
+        id={popularProducts?.map((data: any) => data.id).toString()}
+        subHeading={popularProducts.map(
+          (data: any) => data.product_category?.name
+        )}
+        heading={"Popular Add Ons"}
+        bookData={popularProducts}
+        breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
+        slug="popular-products"
+      >
+        {(book: PopularProduct) => (
+          <BookCard
+            bookTitle={book.name!}
+            mrp_price={book.mrp_price!}
+            selling_price={book.selling_price!}
+            book={book}
+            slug={book.slug!}
+            id={book.id}
+            rating={Number(book.review_average!) || 0}
+            apiData={wishlistData}
+          />
+        )}
+      </DataSectionCarousel>
+    </div>
+  );
+}

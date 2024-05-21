@@ -20,8 +20,8 @@ type TProp = {
   breakpoints?: any;
   headingStyle?: string;
   children?: (book?: any) => React.ReactNode;
-  childrenStyles?:string
-  isCheckout?:boolean
+  childrenStyles?: string;
+  isCheckout?: boolean;
 };
 
 const DataSectionCarousel: React.FC<TProp> = ({
@@ -36,7 +36,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
   headingStyle,
   children,
   childrenStyles,
-  isCheckout
+  isCheckout,
 }) => {
   const swiperRef = useRef<SwiperClass | null>(null);
 
@@ -90,7 +90,7 @@ const DataSectionCarousel: React.FC<TProp> = ({
           style={{ paddingBottom: 25 }}
         >
           {bookData &&
-            bookData?.map((book:any) => (
+            bookData?.map((book: any) => (
               <div key={book.id}>
                 <SwiperSlide>
                   <div className="cursor-pointer">{children!(book)}</div>
@@ -99,12 +99,21 @@ const DataSectionCarousel: React.FC<TProp> = ({
             ))}
         </Swiper>
       </div>
-      {!isCheckout && <Link
-        href={"/category/" + slug}
+      {/* {!isCheckout && <Link
+        href={"/shop/" + slug}
         className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
       >
         View All
-      </Link>}
+      </Link>} */}
+
+      {!isCheckout && (
+        <Link
+          href={"/all-books/" + slug}
+          className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
+        >
+          View All
+        </Link>
+      )}
     </div>
   );
 };

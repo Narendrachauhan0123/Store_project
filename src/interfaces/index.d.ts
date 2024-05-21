@@ -69,7 +69,39 @@ export interface Brand {
   name: string;
 }
 
-export interface Variations {}
+export interface Variations {
+  id: number
+  product_id: number
+  product_attribute_id: number
+  product_attribute_option_id: number
+  price: string
+  sku?: string
+  parent_id?: number
+  order: number
+  creator_type: any
+  creator_id: any
+  editor_type: any
+  editor_id: any
+  created_at: string
+  updated_at: string
+  product_attribute: ProductAttribute
+  product_attribute_option: ProductAttributeOption
+}
+
+export interface ProductAttribute {
+  id: number
+  name: string
+  creator_type: any
+  editor_type: any
+}
+
+export interface ProductAttributeOption {
+  id: number
+  name: string
+  creator_type: any
+  editor_type: any
+}
+
 
 export interface Link {
   url?: string;
@@ -457,6 +489,21 @@ export interface ICategoryWiseProducts {
 
 export interface DifferentProducts {
   products: CategoryWiseProducts[];
+  brands: any[]
+  variations: Variations
+  max_price: number
+  current_page: number
+  first_page_url: string
+  from: number
+  last_page: number
+  last_page_url: string
+  links: Link[]
+  next_page_url: string
+  path: string
+  per_page: number
+  prev_page_url: any
+  to: number
+  total: number
 }
 
 export interface CategoryWiseProducts {
@@ -467,13 +514,15 @@ export interface CategoryWiseProducts {
   currency_price: string;
   cover: any;
   flash_sale: boolean;
-  is_offer: boolean;
-  discounted_price: string;
+  is_offer: boolean
+  offer_discount: number
+  offer_discount_percentage: number
   review_average: any;
   rating_star: any;
   rating_star_count: number;
   wishlist: boolean;
   mrp_price: number;
+  reviews: Review[]
   taxes: Tax[];
   buying_price: string;
   selling_price: string;
@@ -708,4 +757,72 @@ export interface Children {
   depth: number
   path: string
 }
+
+export interface ITrendy{
+  data:TrendyCollection[]
+}
+
+export interface TrendyCollection{
+  id: number
+  name: string
+  slug: string
+  status: number
+  products: TrendyProducts[]
+}
+
+export interface TrendyProducts{
+  id: number
+  name: string
+  short_description: any
+  slug: string
+  currency_price: string
+  cover: any
+  flash_sale: boolean
+  is_offer: boolean
+  offer_discount: number
+  offer_discount_percentage: number
+  discount: number
+  review_average: any
+  rating_star: any
+  rating_star_count: number
+  wishlist: boolean
+  mrp_price: number
+  reviews: any[]
+  taxes: Tax[]
+  buying_price: any
+  selling_price: number
+  variation_price: string
+  product_category: any
+  variations: Variation[]
+  total_tax: number
+}
+
+export interface IPromotion{
+  data:Promotion[]
+}
+
+export interface Promotion {
+  id: number
+  name: string
+  slug: string
+  type: number
+  status: number
+  cover: string
+  preview: string
+}
+
+export interface IBanner {
+  data: Banner[]
+}
+
+export interface Banner {
+  id: number
+  title: string
+  description: string
+  status: number
+  image: string
+  link: any
+}
+
+
 

@@ -44,7 +44,6 @@ export default function Header({}: IHeaderProps) {
   //   window.location.reload();
   // }, [auth?.token]);
 
-
   useEffect(() => {
     const handleClickOutside = (event: any) => {
       if (
@@ -292,7 +291,13 @@ export default function Header({}: IHeaderProps) {
                 </div>
               </Link>
             </div>
+
             <div className="flex items-center">
+              <Link href={`/shop/all-books`} className="mr-3">
+                <button className="text-lg bg-[#F2F3FF] py-1.5 px-10 text-[#020887] rounded-lg font-bold">
+                  Shop
+                </button>
+              </Link>
               <SearchBar />
 
               <div className="mx-4">
