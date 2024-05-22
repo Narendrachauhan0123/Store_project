@@ -40,6 +40,9 @@ export default function Header({}: IHeaderProps) {
   const [auth, setAuth] = useContext(AuthContext);
 
   const router = useRouter();
+  // useEffect(() => {
+  //   window.location.reload();
+  // }, [auth?.token]);
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {
@@ -288,7 +291,13 @@ export default function Header({}: IHeaderProps) {
                 </div>
               </Link>
             </div>
+
             <div className="flex items-center">
+              <Link href={`/shop/all-books?page=1`} className="md:mr-3">
+                <button className="text-lg bg-[#F2F3FF] py-1.5 px-7 lg:px-10 text-[#020887] rounded-lg font-bold">
+                  Shop
+                </button>
+              </Link>
               <SearchBar />
 
               <div className="mx-4">
@@ -382,7 +391,7 @@ export default function Header({}: IHeaderProps) {
                     <div className="w-8 lg:w-7">
                       <WishList />
                     </div>
-                    <p className="ml-1 text-[#616161] text-base font-semibold hidden lg:block">
+                    <p className="ml-1 text-[#616161] text-base font-semibold hidden xl:block">
                       My Wishlist
                     </p>
                   </Link>
@@ -397,7 +406,7 @@ export default function Header({}: IHeaderProps) {
                       <Cart />
                     </div>
 
-                    <p className="ml-2 text-[#616161] font-semibold text-base hidden lg:block ">
+                    <p className="ml-2 text-[#616161] font-semibold text-base hidden xl:block ">
                       My Cart
                     </p>
                   </Link>

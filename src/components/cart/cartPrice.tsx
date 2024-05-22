@@ -109,7 +109,15 @@ export default function CartPrice({
       total: total,
     };
     addAmountDetail(items);
+    router.push("/cart/checkout");
     // setActiveTab(2);
+  };
+
+  const handleAddress = () => {
+    console.log("add");
+    if (address.id !== null) {
+      
+    }
   };
 
   const couponPanelRef = useRef<HTMLDivElement>(null);
@@ -203,7 +211,9 @@ export default function CartPrice({
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
           <p className="flex justify-between  ">
-            <span className="text-[#1D3178] text-lg font-medium">Total Amount</span>
+            <span className="text-[#1D3178] text-lg font-medium">
+              Total Amount
+            </span>
             <span className="font-semibold text-[#15245E] text-md">
               &#8377;{total}
             </span>
@@ -215,7 +225,7 @@ export default function CartPrice({
               Shipping & taxes calculated at checkout
             </span>
           </p>
-          <Link
+          {/* <Link
             href={
               isCheckout
                 ? address.id !== null
@@ -223,14 +233,14 @@ export default function CartPrice({
                   : ""
                 : "/cart/checkout"
             }
-          >
-            <Button
-              name="Proceed To Checkout"
-              type="filled"
-              className="mt-5 py-3 mb-8 w-full rounded-lg text-lg font-bold"
-              onClick={!isCheckout && handlePlaceOrder}
-            />
-          </Link>
+          > */}
+          <Button
+            name="Proceed To Checkout"
+            type="filled"
+            className="mt-5 py-3 mb-8 w-full rounded-lg text-lg font-bold"
+            onClick={isCheckout ? handleAddress : handlePlaceOrder}
+          />
+          {/* </Link> */}
         </div>
       </div>
 

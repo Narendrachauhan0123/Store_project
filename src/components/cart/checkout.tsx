@@ -101,6 +101,16 @@ const Checkout = ({
     }
   }, [showModal]);
 
+  // const handleSelectAddress = (id: any, address: any) => {
+  //   if (isChecked === id) {
+  //     setIsChecked(null);
+  //     setSelectedAddress(null);
+  //   } else {
+  //     setIsChecked(id);
+  //     setSelectedAddress(address);
+  //   }
+  // };
+
   return (
     <div className="lg:flex lg:flex-row gap-8">
       <div className="w-full sm:w-11/12 sm:mx-auto lg:w-3/5 px-10 py-8 bg-[#F8F8FD] lg:mb-96">

@@ -249,47 +249,47 @@ export const USEFULL_LINKS = [
 export const CATEGORIES = [
   {
     name: "UPSC",
-    link: "/upsc",
+    link: "/shop/upsc?page=1",
   },
   {
     name: "Khan Sir Courses",
-    link: "/khan-sir-courses",
+    link: "/shop/khan-sir-courses?page=1",
   },
   {
     name: "SSC",
-    link: "/ssc-exam",
+    link: "/shop/ssc-exam?page=1",
   },
   {
     name: "Defence",
-    link: "/other-defence-exams",
+    link: "/shop/other-defence-exams?page=1",
   },
   {
     name: "Police",
-    link: "/other-police-exams",
+    link: "/shop/other-police-exams?page=1",
   },
   {
     name: "UP Exam",
-    link: "/other-up-exams",
+    link: "/shop/other-up-exams?page=1",
   },
   {
     name: "Bihar Exam",
-    link: "/other-bihar-exams",
+    link: "/shop/other-bihar-exams?page=1",
   },
   {
     name: "Teaching Exam",
-    link: "/other-teaching-exams",
+    link: "/shop/other-teaching-exams?page=1",
   },
   {
     name: "Banking Exam",
-    link: "/other-banking-exams",
+    link: "/shop/other-banking-exams?page=1",
   },
   {
     name: "MP Exam",
-    link: "/mp-exam",
+    link: "/shop/mp-exam?page=1",
   },
   {
     name: "English Foundation",
-    link: "/english-foundation",
+    link: "/shop/english-foundation?page=1",
   },
 ];
 

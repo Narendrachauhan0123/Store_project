@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import AddressForm from "@components/address/addressForm";
+import AddressForm, { SaveAddress } from "@components/address/addressForm";
 import DisplayAddress from "@components/address/displayAddress";
 import { useRouter } from "next/navigation";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { SaveAddress } from "@components/address/addAddress";
 import Empty from "@components/Empty";
 import { Bin, Edit } from "@Icons/index";
 import AppDialog from "@components/appDialog";
@@ -95,7 +94,7 @@ export default function AddressList({
 
   useEffect(() => {
     const address = localStorage.getItem("DEFAULT-ADDRESS");
-    console.log(address);
+    // console.log(address);
     if (address) {
       setDefaultAddress(address);
     } else if (addressData && addressData.length > 0) {
@@ -118,6 +117,7 @@ export default function AddressList({
             {addressData?.map((data: any, index: number) => {
               return editAdd === data.id ? (
                 <AddressForm
+                  setFormValue={setEditValue}
                   errors={editError}
                   handleSubmit={handleEditSubmit}
                   register={editRegister}

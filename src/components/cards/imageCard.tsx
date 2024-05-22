@@ -16,7 +16,7 @@ const ImageCard = ({ image, title, height, width, className,slug }: IImage) => {
     <div>
       {title ? (
         <div className="w-full h-full">
-          <Link href={`/${slug}`}>
+          <Link href={`/shop/${slug}?page=1`}>
             <div className="flex justify-center ">
               <Image
                 src={image}

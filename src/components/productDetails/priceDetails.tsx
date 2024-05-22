@@ -112,6 +112,19 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
             &#8377;{Number(data?.selling_price).toFixed(2)}
           </p>
         )}
+
+        {data.stock == 0 && (
+          <div className="flex justify-between items-center ml-5">
+            <WishlistFunctionality
+              product_id={data?.id!}
+              apiData={wishlistData}
+              wishlistIcon={<WishlistEmpty />}
+            />
+            <div className="ml-2 cursor-pointer" onClick={handleShareClick}>
+              <Share />
+            </div>
+          </div>
+        )}
       </div>
       <div>
         {data?.stock > 0 ? (
