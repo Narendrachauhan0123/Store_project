@@ -99,6 +99,7 @@ export default async function Page() {
                 width={0}
                 height={0}
                 className="w-full xl:h-[65vh]"
+                
               />
             </div>
           ))}

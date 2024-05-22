@@ -61,7 +61,8 @@ const Category = ({
     try {
       setIsLoading(true);
       const sortBy = SORT_BY.find((sort) => sort.name === filter.sortBy)?.value;
-      console.log(filter.category, "category");
+      // console.log(filter.category, "category");
+      console.log(sortBy)
       const res = await handleProductByCategory(
         filter.category,
         sortBy,
@@ -78,7 +79,7 @@ const Category = ({
   };
   useEffect(() => {
     handleLoadProduct();
-  }, [pathname,page, SORT_BY]);
+  }, [pathname,page, filter.sortBy]);
 
   // console.log(pathname, "pathname");
 
