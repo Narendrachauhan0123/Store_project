@@ -57,7 +57,6 @@ const Category = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-console.log(page)
   const handleLoadProduct = async () => {
     try {
       setIsLoading(true);
@@ -66,9 +65,9 @@ console.log(page)
       const res = await handleProductByCategory(
         filter.category,
         sortBy,
-        page
+        Number(page)
       );
-      console.log(res);
+      // console.log(res);
       setProducts(res.data.products);
       setFilteredData(res.data);
       setIsLoading(false);
@@ -129,7 +128,7 @@ console.log(page)
                                 ...filter,
                                 category: category.slug,
                               }));
-                              router.push("/shop/" + category.slug);
+                              router.push("/shop/" + category.slug + "?page=2");
                             }}
                           />
                         }

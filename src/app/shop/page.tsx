@@ -39,8 +39,6 @@ export default async function Page({
     page: number
   ) => {
     "use server";
-    // console.log(page)
-    // console.log(category)
     try {
       const [res] = await privateApi<ICategoryWiseProducts>(
         `frontend/product/category-wise-products?category=${category}&page=${page}`,
@@ -49,7 +47,7 @@ export default async function Page({
         }),
         { method: "POST" }
       );
-      // console.log(res.data, "res")
+      console.log(res.data, "res")
       return res;
     } catch (error) {
       console.log(error);

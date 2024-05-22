@@ -38,11 +38,11 @@ export default async function Page({
   const [popularProducts] = await getPopularProducts();
  
 
-  const handleProductByCategory = async (category: string, sort_by: string) => {
+  const handleProductByCategory = async (category: string, sort_by: string, page:number) => {
     "use server";
     try {
       const [res] = await privateApi<ICategoryWiseProducts>(
-        `frontend/product/category-wise-products?category=${category}`,
+        `frontend/product/category-wise-products?category=${category}&page=${page}`,
         body({
           sort_by: sort_by,
         }),

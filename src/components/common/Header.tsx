@@ -293,7 +293,7 @@ export default function Header({}: IHeaderProps) {
             </div>
 
             <div className="flex items-center">
-              <Link href={`/shop/all-books`} className="mr-3">
+              <Link href={`/shop/all-books?page=1`} className="mr-3">
                 <button className="text-lg bg-[#F2F3FF] py-1.5 px-10 text-[#020887] rounded-lg font-bold">
                   Shop
                 </button>

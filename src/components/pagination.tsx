@@ -54,11 +54,13 @@ const Pagination: React.FC<PaginationProps> = ({
           style={{ minWidth: "fit-content" }}
         >
           {p.label === "&laquo; Previous" && (
-            <BackwardIcon className="fill-black lg:!w-4 lg:!h-4 !w-4 !h-4" />
+            <BackwardIcon className={`fill-black  lg:!w-4 lg:!h-4 !w-4 !h-4 ${
+              p.url === null ? "cursor-not-allowed opacity-15 " : ""
+            }`} />
           )}
           {p.label === "Next &raquo;" && (
             <ForwardIcon
-              className={`fill-black  g:!w-4 lg:!h-4 !w-4 !h-4 ${
+              className={`fill-black  lg:!w-4 lg:!h-4 !w-4 !h-4 ${
                 p.url === null ? "cursor-not-allowed opacity-15 " : ""
               }`}
             />
