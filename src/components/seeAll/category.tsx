@@ -128,7 +128,7 @@ const Category = ({
                                 ...filter,
                                 category: category.slug,
                               }));
-                              router.push("/shop/" + category.slug + "?page=2");
+                              router.push("/shop/" + category.slug + `?page=1`);
                             }}
                           />
                         }

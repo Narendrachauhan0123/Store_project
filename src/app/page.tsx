@@ -98,7 +98,7 @@ export default async function Page() {
                 alt="banner-image"
                 width={0}
                 height={0}
-                className="w-full"
+                className="w-full xl:h-[65vh]"
               />
             </div>
           ))}
