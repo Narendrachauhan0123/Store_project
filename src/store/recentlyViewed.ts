@@ -18,7 +18,7 @@ const recentlyViewedStore = create(
         const existingBookIndex = get().recentlyViewed.findIndex(
           (data) => data.id === id
         );
-        console.log(arrayLength);
+        // console.log(arrayLength);
         if (existingBookIndex !== -1) {
           set((state) => {
             const newArr = [...state.recentlyViewed];

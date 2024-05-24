@@ -145,7 +145,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
                 </div>
               </div>
             </div>
-            <div className="mt-8 flex items-center sm:mt-0 ">
+            {/* <div className="mt-8 flex items-center sm:mt-0 ">
               <div className="flex items-center md:hidden xl:flex">
                 <p className="mr-4  font-bold sm:ml-6">Select Language</p>
                 <div className="flex ">
@@ -186,14 +186,25 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
                   </select>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
         ) : null}
       </div>
 
+      <div className="flex  items-center  mt-7">
+        <WishlistFunctionality
+          product_id={data?.id!}
+          apiData={wishlistData}
+          wishlistIcon={<WishlistEmpty />}
+        />
+        <div className="ml-2 cursor-pointer" onClick={handleShareClick}>
+          <Share />
+        </div>
+      </div>
+
       <div className="">
         {data?.stock > 0 && (
-          <div className="mt-12 flex">
+          <div className="mt-8 flex">
             <CartFunctionality
               buttonName="Buy Now"
               className="rounded-md px-4 py-2 font-bold w-1/3"
@@ -214,17 +225,6 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
               quantity={quantity}
               isOnClick
             />
-
-            <div className="flex justify-between items-center ml-5">
-              <WishlistFunctionality
-                product_id={data?.id!}
-                apiData={wishlistData}
-                wishlistIcon={<WishlistEmpty />}
-              />
-              <div className="ml-2 cursor-pointer" onClick={handleShareClick}>
-                <Share />
-              </div>
-            </div>
           </div>
         )}
       </div>

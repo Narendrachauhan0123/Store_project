@@ -55,7 +55,7 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
         </div>
       </Empty>
 
-      <div className="my-60">
+      {/* <div className="my-60">
         <DataSectionCarousel
           id={popularProducts?.map((data: any) => data.id).toString()}
           subHeading={popularProducts.map(
@@ -77,7 +77,9 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
                     />
                   )}
         </DataSectionCarousel>
-      </div>
+      </div> */}
+
+      
     </div>
   );
 };

@@ -33,8 +33,10 @@ const Offer2 = "/images/offer-2.png";
 const Offer3 = "/images/offer-3.png";
 const SomethingWrong = "/images/something-wrong.png"
 const NotFound = "/images/not-found.jpg"
+const Shop = "/images/shop.png"
 
 export {
+  Shop,
   NotFound,
   SomethingWrong,
   Offer1,

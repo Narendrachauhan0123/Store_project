@@ -41,22 +41,22 @@ const Offers = async () => {
         <Breadcrumbs currentPageTitle=" Offers" />
       </div>
 
-      <div className="h-full">
+      <GlobalSection className="h-full px-3 lg:px-0">
         <Image
           src={OfferBanner}
           alt="Offer Banner"
           width={0}
           height={0}
-          className="w-11/12 mx-auto"
+          className="w-full mx-auto "
           objectFit="cover"
         />
-      </div>
+      </GlobalSection>
 
       <GlobalSection className="px-3 lg:px-0">
           <CategoriesSection categories={categories.data} />
         </GlobalSection>
 
-      <GlobalSection className="mt-16">
+      <GlobalSection className="mt-16 px-3 lg:px-0">
         <div className=" grid grid-cols-3 gap-12">
           <div>
             <Image
@@ -90,11 +90,11 @@ const Offers = async () => {
         </div>
       </GlobalSection>
 
-      <GlobalSection className="mt-16">
+      <GlobalSection className="mt-16 px-3 lg:px-0">
           <PopularOffers offers={offers.data} />
       </GlobalSection>
 
-      <GlobalSection className="h-full mt-20">
+      <GlobalSection className="h-full mt-20 px-3 lg:px-0">
         <Image
           src={OfferBanner2}
           alt="Offer Banner"
@@ -105,7 +105,7 @@ const Offers = async () => {
         />
       </GlobalSection>
 
-      <GlobalSection className="mt-16 ">
+      <GlobalSection className="mt-16 px-3 lg:px-0">
         <RecentlyViewed />
       </GlobalSection>
       <GlobalSection className="mt-32 px-3 lg:px-0">

@@ -85,7 +85,7 @@ export default function Carousel({
     responsive: responsive,
   };
   return (
-    <div className="slider-container w-full">
+    <div className="slider-container w-full ">
       <Slider {...settings} className={`h-full w-full  ${className}`}>
         {children}
       </Slider>

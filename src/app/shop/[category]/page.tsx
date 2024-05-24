@@ -61,7 +61,7 @@ export default async function Page({
         <Breadcrumbs currentPageTitle={params.category} />
       </div>
 
-      <div>
+      <div className="mb-20">
         <Category
           handleProductByCategory={handleProductByCategory}
           category={categoryProduct.data}
@@ -69,9 +69,7 @@ export default async function Page({
         />
       </div>
 
-      <GlobalSection className="my-32">
-          <RecentlyViewed  />
-        </GlobalSection>
+     
     </div>
   );
 }

@@ -825,4 +825,56 @@ export interface Banner {
 }
 
 
+export interface IPromotionData{
+  data: PromotionData[]
+  links: Links
+  meta: Meta
+}
+
+export interface PromotionData {
+  id: number
+  name: string
+  short_description: string
+  slug: string
+  currency_price: string
+  cover: string
+  flash_sale: boolean
+  is_offer: boolean
+  offer_discount: number
+  offer_discount_percentage: number
+  discount: number
+  review_average: any
+  rating_star: any
+  rating_star_count: number
+  wishlist: boolean
+  mrp_price: number
+  reviews: any[]
+  taxes: Tax[]
+  buying_price: string
+  selling_price: string
+  variation_price: string
+  product_category: ProductCategory
+  variations: any[]
+  total_tax: number
+}
+
+export interface Links {
+  first: string
+  last: string
+  prev: any
+  next: any
+}
+
+export interface Meta {
+  current_page: number
+  from: number
+  last_page: number
+  links: Link[]
+  path: string
+  per_page: number
+  to: number
+  total: number
+}
+
+
 
