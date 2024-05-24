@@ -62,7 +62,7 @@ const Category = ({
       setIsLoading(true);
       const sortBy = SORT_BY.find((sort) => sort.name === filter.sortBy)?.value;
       // console.log(filter.category, "category");
-      console.log(sortBy)
+      // console.log(sortBy)
       const res = await handleProductByCategory(
         filter.category,
         sortBy,

@@ -29,7 +29,7 @@ const SearchBar = () => {
 
   const handleSearch = async (searchQuery: any) => {
     if(searchQuery==null) return
-    console.log(searchQuery)
+    // console.log(searchQuery)
     try {
       const [res] = await privateApi<ISearch>(
         `frontend/product?name=${searchQuery}`

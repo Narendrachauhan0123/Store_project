@@ -6,7 +6,7 @@ interface IData {
 }
 
 const Details = ({ data }: IData) => {
-  console.log(data);
+  // console.log(data);
   return (
     <div className="rounded-lg   pl-5 ">
       {data && (

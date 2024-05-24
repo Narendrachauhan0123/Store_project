@@ -83,7 +83,7 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
         const add = addressData.find(
           (data: any) => data.id === selectedAddress?.id
         )?.id;
-        console.log(add);
+        // console.log(add);
         addAddressDetails({id:Number(add!)});
         toast.success("Address Saved Successfully");
         setIsLoading(false)

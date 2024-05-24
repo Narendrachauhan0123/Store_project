@@ -66,7 +66,7 @@ const CheckoutPage = async () => {
         city: city,
         state: state,
       };
-      console.log(payload)
+      // console.log(payload)
       
       const [res] = await privateApi<IAddress>(
         "frontend/address",
@@ -74,7 +74,7 @@ const CheckoutPage = async () => {
         { method: "POST" }
       );
       revalidateTag("saved-address");
-      console.log(res);
+      // console.log(res);
       return res;
     } catch (error) {
       console.log(error);
