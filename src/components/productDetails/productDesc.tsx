@@ -11,7 +11,7 @@ const ProductDesc = (data: any) => {
             Product Description
           </h1>
 
-          <p className=" mb-5">{data?.data.details}</p>
+          <p className=" mb-5">{data?.data?.details}</p>
         </div>
       )}
     </div>

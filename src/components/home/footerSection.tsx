@@ -5,7 +5,7 @@ import React from "react";
 
 const FooterSection = () => {
   return (
-    <div className="grid grid-cols-1 h-full border-t-2 lg:grid-cols-2">
+    <div className="grid grid-cols-1 h-full border-t-2 lg:grid-cols-2 ">
       {/* Image */}
       <div className="order-2 sm:relative lg:order-2 sm:h-full -z-10">
         <Image

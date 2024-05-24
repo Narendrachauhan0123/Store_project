@@ -180,6 +180,7 @@ import {
 } from "@interfaces/index";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect } from "react";
 
 async function getCategories() {
@@ -241,7 +242,7 @@ export default async function Page() {
 
   return (
     <div className="mt-3 hideScrollbar">
-      <div className="px-3  lg:px-10 ">
+      <GlobalSection className="px-3 lg:px-0">
         <Carousel
           numberOfItems={1}
           numberItemScroll={1}
@@ -255,13 +256,13 @@ export default async function Page() {
                 alt="banner-image"
                 width={0}
                 height={0}
-                className="w-full xl:h-[65vh]"
+                className="w-full xl:h-[55vh]"
                 
               />
             </div>
           ))}
         </Carousel>
-      </div>
+      </GlobalSection>
 
       <GlobalSection className="px-3 lg:px-0">
         <CategoriesSection categories={categories.data} />
@@ -272,7 +273,7 @@ export default async function Page() {
           {promotion.data
             .filter((data:any) => data.type == 5)
             .map((image:any, index:number) => (
-              <div key={index}>
+              <Link href={"/promotions/" + image.slug} key={index}>
                 <Image
                   src={image.preview}
                   alt="promotion-image"
@@ -280,7 +281,7 @@ export default async function Page() {
                   height={0}
                   className="w-full"
                 />
-              </div>
+              </Link>
             ))}
         </div>
       </GlobalSection>
@@ -297,7 +298,7 @@ export default async function Page() {
           {promotion.data
             .filter((data:any) => data.type == 10)
             .map((image:any, index:any) => (
-              <div key={index}>
+              <Link href={"/promotions/" + image.slug} key={index}>
                 <Image
                   src={image.preview}
                   alt="Offer Banner"
@@ -306,7 +307,7 @@ export default async function Page() {
                   className="w-full mx-auto"
                   objectFit="cover"
                 />
-              </div>
+              </Link>
             ))}
         </div>
       </GlobalSection>
