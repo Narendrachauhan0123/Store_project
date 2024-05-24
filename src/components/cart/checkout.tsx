@@ -28,7 +28,7 @@ const Checkout = ({
   onEdit,
   onSubmit,
   addressData,
-  coupenData,
+  couponData,
 }: any) => {
   useEffect(() => {
     window.scrollTo({
@@ -248,7 +248,7 @@ const Checkout = ({
 
         <div className="mt-8">
           <CartPrice
-            coupenData={coupenData}
+            couponData={couponData}
             setActiveTab={setActiveTab}
             isCheckout
           />

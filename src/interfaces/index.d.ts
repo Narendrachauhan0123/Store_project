@@ -400,11 +400,11 @@ export interface City {
   state_id: number;
 }
 
-export interface ICoupen {
-  data: Coupen[];
+export interface ICoupon {
+  data: Coupon[];
 }
 
-export interface Coupen {
+export interface Coupon {
   id: number;
   name: string;
   description: string;
@@ -626,11 +626,11 @@ export interface OrderProduct {
   variation_id: string;
 }
 
-export interface ICoupenData {
-  data: CoupenData;
+export interface ICouponData {
+  data: CouponData;
 }
 
-export interface CoupenData {
+export interface CouponData {
   id: number;
   code: string;
   discount: number;

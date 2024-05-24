@@ -11,7 +11,7 @@ import BookCard from "@components/cards/bookCard";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import { PopularProduct } from "@interfaces/index";
 
-const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
+const Cart = ({ setActiveTab, popularProducts, couponData }: any) => {
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -50,7 +50,7 @@ const Cart = ({ setActiveTab, popularProducts, coupenData }: any) => {
           </div>
 
           <div className="w-full sm:w-10/12 mx-auto lg:w-2/5 lg:mt-0 mt-10 ">
-            <CartPrice coupenData={coupenData} setActiveTab={setActiveTab} />
+            <CartPrice couponData={couponData} setActiveTab={setActiveTab} />
           </div>
         </div>
       </Empty>

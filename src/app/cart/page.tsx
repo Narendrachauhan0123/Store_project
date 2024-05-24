@@ -1,6 +1,6 @@
 import { privateApi } from "@api/privateApi";
 import Breadcrumbs from "@components/breadcrumb";
-import { ICoupen, IPopularProducts, IWishlist } from "@interfaces/index";
+import { ICoupon, IPopularProducts, IWishlist } from "@interfaces/index";
 import Cart from "@components/cart/cart";
 import GlobalSection from "@components/globalSection";
 import PopularSection from "@components/home/popularSection";
@@ -11,9 +11,9 @@ async function getPopularProducts() {
   });
 }
 
-async function getCoupen() {
+async function getCoupon() {
   try {
-    return privateApi<ICoupen>("frontend/coupon", {
+    return privateApi<ICoupon>("frontend/coupon", {
       next: { revalidate: 1800 },
     });
   } catch (error: any) {
@@ -22,7 +22,7 @@ async function getCoupen() {
   }
 }
 
-export async function getWishlistData() {
+async function getWishlistData() {
   return privateApi<IWishlist>("frontend/product/wishlist-products", {
     cache: "no-store",
   });
@@ -30,7 +30,7 @@ export async function getWishlistData() {
 
 export default async function Page() {
   const [popularProducts] = await getPopularProducts();
-  const [coupenData] = await getCoupen();
+  const [couponData] = await getCoupon();
   const [wishlistData] = await getWishlistData();
 
   return (
@@ -40,7 +40,7 @@ export default async function Page() {
       </div>
 
       <GlobalSection className="px-3">
-        <Cart coupenData={coupenData} popularProducts={popularProducts.data} />
+        <Cart couponData={couponData} popularProducts={popularProducts.data} />
       </GlobalSection>
 
       <GlobalSection className="px-3 lg:px-0 mt-20 my-60">

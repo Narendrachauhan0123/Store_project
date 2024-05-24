@@ -5,7 +5,7 @@ import { FormData } from "@components/address/checkoutAddress";
 import Breadcrumbs from "@components/breadcrumb";
 import Checkout from "@components/cart/checkout";
 import GlobalSection from "@components/globalSection";
-import { IAddress, ICoupen } from "@interfaces/index";
+import { IAddress, ICoupon } from "@interfaces/index";
 import { CITIES, STATES } from "@utils/constant";
 import { getTokenFromCookies } from "@utils/helper";
 import { revalidateTag } from "next/cache";
@@ -23,11 +23,11 @@ async function getAddress() {
   }
 }
 
-async function getCoupen() {
+async function getCoupon() {
   try {
     const token = await getTokenFromCookies();
     if (!token) return [];
-    return privateApi<ICoupen>("frontend/coupon", {
+    return privateApi<ICoupon>("frontend/coupon", {
       next: { revalidate: 1800 },
     });
   } catch (error: any) {
@@ -39,7 +39,7 @@ async function getCoupen() {
 const CheckoutPage = async () => {
   const [address] = await getAddress();
   // console.log({ address });
-  const [coupenData] = await getCoupen();
+  const [couponData] = await getCoupon();
 
   const onSubmit = async (form: FormData) => {
     "use server";
@@ -96,7 +96,7 @@ const CheckoutPage = async () => {
           onSubmit={onSubmit}
           addressData={address ? address.data : []}
           // onEdit={onEdit}
-          coupenData={coupenData}
+          couponData={couponData}
         />
       </GlobalSection>
     </div>

@@ -8,7 +8,7 @@ import OrderComplete from "@components/cart/orderComplete";
 
 const CartTabs = ({
   popularProducts,
-  coupenData,
+  couponData,
   paymentOption,
   onSubmit,
   addressData,
@@ -43,7 +43,7 @@ const CartTabs = ({
       heading: "My Cart",
       child: (
         <Cart
-          coupenData={coupenData}
+          couponData={couponData}
           popularProducts={popularProducts}
           setActiveTab={handleActiveTab}
         />

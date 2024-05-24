@@ -8,7 +8,7 @@
 // import Empty from "@components/Empty"
 // import AppDialog from "@components/appDialog"
 // import AppAlert from "@components/appAlert"
-// import { ICoupen } from "interfaces"
+// import { ICoupon } from "interfaces"
 // import useOrderStore from "store/order"
 // import Button from "@components/customButton"
 // import Cross from "@components/icons/cross"
@@ -175,8 +175,8 @@
 //   // }, 0)
 
 //   const [inputValue, setInputValue] = useState("")
-//   const [applyCoupen, setApplyCoupen] = useState(false)
-//   const [coupenDiscount, setCoupenDiscount] = useState<number | null>(null)
+//   const [applyCoupon, setApplyCoupon] = useState(false)
+//   const [couponDiscount, setCouponDiscount] = useState<number | null>(null)
 
 //   useEffect(() => {
 //     if (typeof localStorage !== "undefined") {
@@ -186,21 +186,21 @@
 
 //   useEffect(() => {
 //     localStorage.setItem("COUPEN", inputValue);
-//   }, [applyCoupen]);
+//   }, [applyCoupon]);
 
-//   // const { data: coupenData, isLoading: coupenLoading, load: coupenLoad } = useApi<ICoupen>("frontend/coupon")
+//   // const { data: couponData, isLoading: couponLoading, load: couponLoad } = useApi<ICoupon>("frontend/coupon")
 //   // useEffect(() => {
-//   //   coupenLoad()
+//   //   couponLoad()
 //   // }, [])
-//   // // console.log(coupenData)
+//   // // console.log(couponData)
 
-//   // const handleCoupen = async () => {
+//   // const handleCoupon = async () => {
 //   //   try {
 //   //     const res = await api.post("frontend/coupon/coupon-checking", { total: bookstotal, code: inputValue })
 //   //     if (res.data) {
 //   //       console.log(res.data.data.discount)
-//   //       setCoupenDiscount(res.data.data.discount)
-//   //       setApplyCoupen(false)
+//   //       setCouponDiscount(res.data.data.discount)
+//   //       setApplyCoupon(false)
 //   //     }
 //   //   } catch (error) {
 //   //     console.log(error)
@@ -215,7 +215,7 @@
 //   const tax = 0
 //   const shipping_charges = 0
 
-//   const total = (bookstotal - discount - (coupenDiscount !== null ? coupenDiscount : 0)  + tax + shipping_charges).toFixed(2)
+//   const total = (bookstotal - discount - (couponDiscount !== null ? couponDiscount : 0)  + tax + shipping_charges).toFixed(2)
 
 //   const handlePlaceOrder = () => {
 //     if (token) {
@@ -370,13 +370,13 @@
 //                     </p>
 //                     <p className="flex justify-between pb-4 text-gray-600">
 //                       Discount Code{" "}
-//                       <button onClick={() => setApplyCoupen(true)} className=" text-blue-500">
+//                       <button onClick={() => setApplyCoupon(true)} className=" text-blue-500">
 //                         {inputValue ? inputValue : "Apply"}
 //                       </button>
 //                     </p>
-//                     {coupenDiscount && (
+//                     {couponDiscount && (
 //                       <p className="flex justify-between pb-4 text-gray-600">
-//                         Coupen Discount <span className=" text-black">&#8377;{coupenDiscount}</span>
+//                         Coupon Discount <span className=" text-black">&#8377;{couponDiscount}</span>
 //                       </p>
 //                     )}
 
@@ -407,12 +407,12 @@
 //               </div>
 //             </div>
 //             <div className="absolute left-0 right-0 top-16 mx-auto w-full sm:w-7/12 md:w-1/2 lg:w-10/12 transition-transform">
-//               {applyCoupen && (
+//               {applyCoupon && (
 //                 <div className="rounded-xl border border-indigo-800 bg-white px-4 py-2 pb-10">
 //                   <div className="mb-4 flex  items-center justify-between ">
-//                     <h1 className=" flex items-center text-xl ">Coupen Code</h1>
+//                     <h1 className=" flex items-center text-xl ">Coupon Code</h1>
 //                     <div className="cursor-pointer">
-//                       <Cross height={10} width={10} onClick={() => setApplyCoupen(false)} />
+//                       <Cross height={10} width={10} onClick={() => setApplyCoupon(false)} />
 //                     </div>
 //                   </div>
 //                   <hr className="my-4 border-t border-gray-300" />
@@ -426,13 +426,13 @@
 //                       className=" w-full rounded-lg border p-2"
 //                     />
 //                     {/* <button
-//                       onClick={handleCoupen}
+//                       onClick={handleCoupon}
 //                       className="absolute  end-0   rounded-br-lg rounded-tr-lg border  bg-blue-500 px-4 py-2 text-white"
 //                     >
 //                       Apply
 //                     </button> */}
 //                   </div>
-//                   {/* {coupenData?.data?.map((data) => (
+//                   {/* {couponData?.data?.map((data) => (
 //                     <div className="relative mt-4 rounded-xl bg-blue-50 px-4 py-3">
 //                       <div className="mb-6">
 //                         <p>

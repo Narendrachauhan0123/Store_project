@@ -3,7 +3,7 @@ import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import Button from "@components/customButton";
 import { Cross, SafePayment } from "@Icons/index";
-import { ICoupenData } from "@interfaces/index";
+import { ICouponData } from "@interfaces/index";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -14,12 +14,12 @@ import Link from "next/link";
 
 export default function CartPrice({
   setActiveTab,
-  coupenData,
+  couponData,
   isCheckout,
 }: any) {
   const [inputValue, setInputValue] = useState("");
-  const [applyCoupen, setApplyCoupen] = useState(false);
-  const [coupenDiscount, setCoupenDiscount] = useState<number | null>(null);
+  const [applyCoupon, setApplyCoupon] = useState(false);
+  const [couponDiscount, setCouponDiscount] = useState<number | null>(null);
   const [selectedCoupon, setSelectedCoupon] = useState<string>("");
 
   const { token } = useTokenStore();
@@ -33,34 +33,34 @@ export default function CartPrice({
   useEffect(() => {
     const getCoupon = localStorage.getItem("COUPEN");
     if (getCoupon) {
-      const coupen = JSON.parse(getCoupon);
-      setSelectedCoupon(coupen.code);
-      setCoupenDiscount(coupen.discount);
+      const coupon = JSON.parse(getCoupon);
+      setSelectedCoupon(coupon.code);
+      setCouponDiscount(coupon.discount);
     }
   }, []);
 
-  const handleCoupen = async () => {
+  const handleCoupon = async () => {
     try {
-      const [res] = await privateApi<ICoupenData>(
+      const [res] = await privateApi<ICouponData>(
         "frontend/coupon/coupon-checking",
         body({ total: totalMRP, code: selectedCoupon }),
         { method: "POST" }
       );
-      setCoupenDiscount(res.data.discount);
-      setApplyCoupen(false);
+      setCouponDiscount(res.data.discount);
+      setApplyCoupon(false);
       localStorage.setItem("COUPEN", JSON.stringify(res.data));
       toast.success("Coupon Applied to Cart");
     } catch (error) {
       console.log(error);
-      setCoupenDiscount(null);
-      setApplyCoupen(false);
+      setCouponDiscount(null);
+      setApplyCoupon(false);
       localStorage.setItem("COUPEN", "s");
       toast.error("No Coupon Applied!");
     }
   };
 
-  const handleCheckCoupen = () => {
-    const foundCoupon = coupenData.data.find(
+  const handleCheckCoupon = () => {
+    const foundCoupon = couponData.data.find(
       (coupon: any) => coupon.code === inputValue
     );
     if (foundCoupon) {
@@ -95,7 +95,7 @@ export default function CartPrice({
   const total = (
     totalMRP -
     discount -
-    (coupenDiscount !== null ? coupenDiscount : 0) +
+    (couponDiscount !== null ? couponDiscount : 0) +
     tax +
     shipping_charges
   ).toFixed(2);
@@ -127,7 +127,7 @@ export default function CartPrice({
         couponPanelRef.current &&
         !couponPanelRef.current.contains(event.target as Node)
       ) {
-        setApplyCoupen(false);
+        setApplyCoupon(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -175,21 +175,21 @@ export default function CartPrice({
               Discount Code
             </span>
             <button
-              onClick={() => setApplyCoupen(true)}
+              onClick={() => setApplyCoupon(true)}
               className=" font-semibold text-[#15245E] text-md"
             >
               {selectedCoupon ? selectedCoupon : "Apply"}
             </button>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
-          {coupenDiscount && (
+          {couponDiscount && (
             <div>
               <p className="flex justify-between ">
                 <span className="text-[#1D3178] text-lg font-medium">
                   Coupon Discount
                 </span>
                 <span className=" font-semibold text-[#15245E] text-md">
-                  &#8377;{Number(coupenDiscount).toFixed(2)}
+                  &#8377;{Number(couponDiscount).toFixed(2)}
                 </span>
               </p>
               <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
@@ -244,7 +244,7 @@ export default function CartPrice({
         </div>
       </div>
 
-      {applyCoupen && (
+      {applyCoupon && (
         <div
           ref={couponPanelRef}
           className="absolute !h-full left-0 right-0 top-16 mx-auto w-10/12 transition-transform "
@@ -257,7 +257,7 @@ export default function CartPrice({
               <h1 className=" flex items-center text-lg ">Apply Coupon</h1>
               <div
                 className="cursor-pointer"
-                onClick={() => setApplyCoupen(false)}
+                onClick={() => setApplyCoupon(false)}
               >
                 <Cross height={10} width={10} />
               </div>
@@ -273,13 +273,13 @@ export default function CartPrice({
                 className=" w-full rounded-lg border p-2"
               />
               <button
-                onClick={handleCheckCoupen}
+                onClick={handleCheckCoupon}
                 className="absolute  end-0   rounded-br-lg rounded-tr-lg border  bg-blue-500 px-4 py-2 text-white"
               >
                 Check
               </button>
             </div>
-            {coupenData?.data?.map((data: any, index: number) => (
+            {couponData?.data?.map((data: any, index: number) => (
               <div
                 key={index}
                 className="mx-4 relative mt-4 rounded-xl bg-blue-50 px-4 py-3"
@@ -310,7 +310,7 @@ export default function CartPrice({
               </div>
             ))}
             <button
-              onClick={handleCoupen}
+              onClick={handleCoupon}
               className="affect-button py-2 px-8 font-semibold mt-4 rounded flex mx-auto justify-center text-center  bg-indigo-900  text-white "
             >
               Apply
