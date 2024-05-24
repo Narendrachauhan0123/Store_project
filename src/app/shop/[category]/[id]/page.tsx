@@ -8,7 +8,6 @@ import DiscoverStore from "@components/productDetails/discoverStore";
 import RecentlyViewed from "@components/productDetails/recentlyViewed";
 import { IProductDetail, IWishlist } from "@interfaces/index";
 
-
 async function getProductDetail(category: string) {
   return privateApi<IProductDetail>(`frontend/product/show/${category}`, {
     next: { revalidate: 1800, tags: ["product-detail"] },
@@ -81,11 +80,11 @@ export default async function Page({
         {/* <Faqs /> */}
 
         <GlobalSection className="mt-20 lg:mt-28 px-3 lg:px-0">
-          <DiscoverStore />
+          <RecentlyViewed />
         </GlobalSection>
 
         <GlobalSection className="my-32 px-3 lg:px-0">
-          <RecentlyViewed />
+          <DiscoverStore />
         </GlobalSection>
       </div>
     </>

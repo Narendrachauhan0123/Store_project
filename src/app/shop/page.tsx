@@ -67,9 +67,7 @@ export default async function Page({
         />
       </div>
 
-      <GlobalSection className="my-32">
-        <RecentlyViewed />
-      </GlobalSection>
+     
     </div>
   );
 }

@@ -25,6 +25,7 @@ import {
   Profile,
   WishList,
 } from "@Icons/index";
+import { Shop } from "@Image/index";
 
 interface IHeaderProps {
   user: UpdateProfile | undefined;
@@ -139,9 +140,9 @@ export default function Header({}: IHeaderProps) {
   // console.log(pin)
 
   return (
-    <>
+    <div className="w-full ">
       <div className=" bg-[#F5F5F5]  py-1">
-        <div className="w-full px-3 lg:px-0 lg:w-10/12 md:mx-auto flex justify-between">
+        <div className="w-full px-3 lg:px-0 lg:w-10/12 md:mx-auto flex justify-between max-w-[1446px] mx-auto">
           <div>
             <p className="text-[#666666] text-xs md:text-lg">
               Welcome to KGS Store
@@ -171,7 +172,7 @@ export default function Header({}: IHeaderProps) {
 
       <div className=" grid-rows grid border-[#C2C2C2] border-b-2 ">
         <div className=" flex  items-center py-2.5">
-          <div className="w-full mx-3 lg:w-10/12 flex lg:mx-auto justify-between">
+          <div className="w-full mx-3 lg:w-10/12 flex lg:mx-auto justify-between max-w-[1446px] mx-auto">
             <div className="flex">
               <div className="mr-4 flex items-center justify-items-end sm:hidden">
                 <div onClick={() => setMenuOpen(true)}>
@@ -293,10 +294,18 @@ export default function Header({}: IHeaderProps) {
             </div>
 
             <div className="flex items-center">
-              <Link href={`/shop/all-books?page=1`} className="md:mr-3">
+              {/* <Link ">
                 <button className="text-lg bg-[#F2F3FF] py-1.5 px-7 lg:px-10 text-[#020887] rounded-lg font-bold">
                   Shop
                 </button>
+              </Link> */}
+              <Link href={`/shop/all-books?page=1`} className="md:mr-3 flex items-center">
+                <div className="w-8 lg:w-6">
+                  <Image src={Shop} alt="Shop image" width={0} height={0} className="w-full" />
+                </div>
+                <p className="ml-1 text-[#616161] text-base font-semibold hidden xl:block">
+                  Shop
+                </p>
               </Link>
               <SearchBar />
 
@@ -416,6 +425,6 @@ export default function Header({}: IHeaderProps) {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

@@ -58,7 +58,7 @@ export default function Footer() {
 
   return (
     <div className="w-full bg-gray-800 ">
-      <div className="mx-3 lg:mx-auto  grid  w-11/12 grid-cols-2 sm:grid-cols-3 md:grid-cols-3  lg:grid-cols-5  sm:grid-rows-2 lg:grid-rows-1   py-20 lg:w-10/12 ">
+      <div className="mx-3 lg:mx-auto  grid  w-11/12 grid-cols-2 sm:grid-cols-3 md:grid-cols-3  lg:grid-cols-5  sm:grid-rows-2 lg:grid-rows-1   py-20 lg:w-10/12 max-w-[1446px] mx-auto">
         <div className="col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
           <div className="">
             <Link href="/">

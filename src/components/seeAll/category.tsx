@@ -107,7 +107,7 @@ const Category = ({
                       Explore All Books
                     </h1>
                     <div className="sm:flex justify-between mt-5 lg:mt-0">
-                      <div className="w-auto min-w-[10rem]">
+                      {/* <div className="w-auto min-w-[10rem]">
                         <DropDown
                           title={filter.lang}
                           data={LANGUAGE}
@@ -118,8 +118,8 @@ const Category = ({
                             }));
                           }}
                         />
-                      </div>
-                      <div className="w-auto sm:mx-5 sm:mt-0 mt-4 min-w-[10rem]">
+                      </div> */}
+                      <div className="w-auto sm:mx-5 sm:mt-0 mt-4 min-w-[15rem]">
                         {
                           <DropDown
                             title={getCategoryTitle()}
@@ -135,7 +135,7 @@ const Category = ({
                         }
                       </div>
 
-                      <div className="w-auto sm:mt-0 mt-4">
+                      <div className="w-auto sm:mt-0 mt-4 min-w-[15rem]">
                         <DropDown
                           title={
                             <>

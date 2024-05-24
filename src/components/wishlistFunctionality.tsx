@@ -72,7 +72,8 @@ const WishlistFunctionality = ({ product_id, apiData,wishlistIcon }: IAddWishlis
   const router = useRouter();
   // console.log(auth?.token)
 
-  const handleWishlist = async (id: number) => {
+  const handleWishlist = async (id: number, e:any) => {
+    e.preventDefault()
     if (auth?.token) {
       try {
         const existingWishlistItem = apiData.find(
@@ -107,7 +108,7 @@ const WishlistFunctionality = ({ product_id, apiData,wishlistIcon }: IAddWishlis
     <>
       <div
         className="cursor-pointer"
-        onClick={() => handleWishlist(product_id)}
+        onClick={(e) => handleWishlist(product_id,e)}
       >
         {apiData?.some((wishlist: any) => wishlist.id === product_id) ? (
           <WishlistFill />

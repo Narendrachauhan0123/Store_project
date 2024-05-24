@@ -1,3 +1,160 @@
+// import { privateApi } from "@api/privateApi";
+// import GlobalSection from "@components/globalSection";
+// import AppCards from "@components/home/appCards";
+// import BookSections from "@components/home/bookSections";
+// import Carousel from "@components/home/carousel";
+// import CategoriesSection from "@components/home/categoriesSection";
+// import FooterSection from "@components/home/footerSection";
+// import SpecialOffers from "@components/home/specialOffers";
+// import RecentlyViewed from "@components/productDetails/recentlyViewed";
+// import {
+//   IBanner,
+//   ICategory,
+//   IPopularProducts,
+//   IPromotion,
+//   ITrendy,
+//   IWishlist,
+//   PopularProduct,
+//   ProductCategory,
+// } from "@interfaces/index";
+// import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
+// import Image from "next/image";
+// import { useEffect } from "react";
+
+// async function getCategories() {
+//   return privateApi<ICategory>("frontend/product-category", {
+//     next: { revalidate: 1800 },
+//   });
+// }
+
+// async function getCategoryProducts() {
+//   return privateApi<ProductCategory>("frontend/product-category/product", {
+//     next: { revalidate: 1800 },
+//   });
+// }
+
+// async function getWishlistData() {
+//   return privateApi<IWishlist>('frontend/product/wishlist-products',{cache:'no-store'})
+// }
+
+// export default async function Page() {
+//   const [categories] = await getCategories();
+//   const [categoryProducts] = await getCategoryProducts();
+//   // console.log(categoryProducts);
+//   const [wishlistData] = await getWishlistData();
+
+  
+
+//   const bannerImages = [
+//     { img: "images/navbar.png", link: "" },
+//     { img: "images/navbar.png", link: "" },
+//     { img: "images/navbar.png", link: "" },
+//     { img: "images/navbar.png", link: "" },
+//   ];
+
+  
+
+//   return (
+//     <div className="mt-3 hideScrollbar">
+//       <div className="px-3  lg:px-10 max-w-[1446px] mx-auto">
+//         <Carousel
+//           numberOfItems={1}
+//           numberItemScroll={1}
+//           leftArrow="white"
+//           rightArrow="white"
+//         >
+//           {banner.data.map((banner, index) => (
+//             <div className="w-full " key={index}>
+//               <Image
+//                 src={banner.img}
+//                 alt="banner-image"
+//                 width={0}
+//                 height={0}
+//                 className="w-full xl:h-[55vh] "
+                
+//               />
+//             </div>
+//           ))}
+//         </Carousel>
+//       </div>
+
+//       <GlobalSection className="px-3 lg:px-0">
+//         <CategoriesSection categories={categories.data} />
+//       </GlobalSection>
+
+//       <GlobalSection className="mt-16">
+//         <div className=" grid grid-cols-3 gap-12">
+//           {promotion.data
+//             .filter((data) => data.type == 5)
+//             .map((image, index) => (
+//               <div key={index}>
+//                 <Image
+//                   src={image.preview}
+//                   alt="promotion-image"
+//                   width={0}
+//                   height={0}
+//                   className="w-full"
+//                 />
+//               </div>
+//             ))}
+//         </div>
+//       </GlobalSection>
+
+//       <GlobalSection className="px-3 lg:px-0 my-20">
+//         <Trendy
+//           trendyProducts={trendyProducts.data}
+//           wishlistData={wishlistData.data}
+//         />
+//       </GlobalSection>
+
+//       <GlobalSection className="h-full mt-20">
+//         <div>
+//           {promotion.data
+//             .filter((data) => data.type == 10)
+//             .map((image, index) => (
+//               <div key={index}>
+//                 <Image
+//                   src={image.preview}
+//                   alt="Offer Banner"
+//                   width={0}
+//                   height={0}
+//                   className="w-full mx-auto"
+//                   objectFit="cover"
+//                 />
+//               </div>
+//             ))}
+//         </div>
+//       </GlobalSection>
+
+//       <GlobalSection className="px-3 lg:px-0 mt-20">
+//         <PopularSection
+//           popularProducts={popularProducts.data}
+//           wishlistData={wishlistData.data}
+//         />
+//       </GlobalSection>
+
+//       <GlobalSection className="mb-32 mt-20">
+//         <RecentlyViewed />
+//       </GlobalSection>
+
+//       {/* <GlobalSection className="mt-8 md:mt-16 px-3 lg:px-0">
+//         <BookSections categoryProducts={categoryProducts} wishlistData={wishlistData.data}  />
+//       </GlobalSection>
+
+//       <GlobalSection className="mt-32 px-3 lg:px-0">
+//         <SpecialOffers isDiscover />
+//       </GlobalSection>
+
+//       <AppCards />
+
+//       <div className="mt-48 ">
+//         <FooterSection />
+//       </div>
+//     </div>
+//   );
+// }
+
+
 import { Offer1, Offer2, Offer3, OfferBanner2 } from "@Image/index";
 import { privateApi } from "@api/privateApi";
 import BookCard from "@components/cards/bookCard";
@@ -91,7 +248,7 @@ export default async function Page() {
           leftArrow="white"
           rightArrow="white"
         >
-          {banner.data.map((banner, index) => (
+          {banner.data.map((banner:any, index:number) => (
             <div className="w-full" key={index}>
               <Image
                 src={banner.image}
@@ -113,8 +270,8 @@ export default async function Page() {
       <GlobalSection className="mt-16">
         <div className=" grid grid-cols-3 gap-12">
           {promotion.data
-            .filter((data) => data.type == 5)
-            .map((image, index) => (
+            .filter((data:any) => data.type == 5)
+            .map((image:any, index:number) => (
               <div key={index}>
                 <Image
                   src={image.preview}
@@ -138,8 +295,8 @@ export default async function Page() {
       <GlobalSection className="h-full mt-20">
         <div>
           {promotion.data
-            .filter((data) => data.type == 10)
-            .map((image, index) => (
+            .filter((data:any) => data.type == 10)
+            .map((image:any, index:any) => (
               <div key={index}>
                 <Image
                   src={image.preview}
