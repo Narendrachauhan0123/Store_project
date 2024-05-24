@@ -215,8 +215,8 @@ export async function getTrendyCollection() {
 
 async function getPromtions() {
   return privateApi<IPromotion>("frontend/promotion", {
-    next: { revalidate: 1800 },
-    // cache: "no-store",
+    // next: { revalidate: 1800 },
+    cache: "no-store",
   });
 }
 

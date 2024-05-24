@@ -8,7 +8,8 @@ import React from "react";
 
 async function getPromotionData(slug:string){
   return privateApi<IPromotionData>(`frontend/promotion/products/${slug}`, {
-    next:{revalidate:1800}
+    // next:{revalidate:1800}
+    cache:'no-store'
   })
 }
 
