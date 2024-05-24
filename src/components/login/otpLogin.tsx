@@ -49,7 +49,7 @@ const OtpLogin = () => {
         body({ phone: mobileNumber }),
         { method: "POST" }
       );
-      console.log(res);
+      // console.log(res);
 
       if (res.status == true) {
         toast.success(res.message);
@@ -95,7 +95,7 @@ const OtpLogin = () => {
         body({ phone: mobileNumber, token: otpNumber }),
         { method: "POST" }
       );
-      console.log(res);
+      // console.log(res);
       if (res.token) {
         await setServerAuth({ user: res.user, token: res.token });
         setAuth({ user: res.user, token: res.token });

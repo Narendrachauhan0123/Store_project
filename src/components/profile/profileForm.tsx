@@ -37,7 +37,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
     setIsLoading(true);
     try {
       const res = await onSubmit(formData);
-      console.log(res)
+      // console.log(res)
       if (res) {
         toast.success("Profile Updated Successfully");
         router.refresh();

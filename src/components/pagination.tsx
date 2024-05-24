@@ -36,7 +36,7 @@ const Pagination: React.FC<PaginationProps> = ({
     }
     router.push(`?page=${newPageNo}`);
   };
-  console.log(pagingArray)
+  // console.log(pagingArray)
   return (
     <div className="flex flex-wrap justify-center overflow-x-auto">
       {pagingArray?.map((p, index) => (

@@ -114,7 +114,7 @@ export default function CartPrice({
   };
 
   const handleAddress = () => {
-    console.log("add");
+    // console.log("add");
     if (address.id !== null) {
       
     }

@@ -33,7 +33,7 @@ const Offers = async () => {
   const [categories] = await getCategories();
   const [offers] = await getOffers()
 
-  console.log(Offers)
+  // console.log(Offers)
 
   return (
     <div className="">

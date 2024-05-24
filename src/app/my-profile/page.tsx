@@ -25,7 +25,7 @@ export default async function Page() {
         method: "POST",
       });
       revalidateTag("my-profile");
-      console.log(res)
+      // console.log(res)
       return res;
     } catch (error) {
       console.log(error);
