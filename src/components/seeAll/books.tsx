@@ -45,6 +45,7 @@ const Books = ({
                         id={product.id}
                         rating={Number(product.review_average)}
                         apiData={wishlistData}
+                        image={product.cover}
                       />
                     ))
                   )
@@ -59,6 +60,7 @@ const Books = ({
                       id={book.id}
                       rating={Number(book.review_average)}
                       apiData={wishlistData}
+                      image={book.cover}
                     />
                   ))}
             </div>

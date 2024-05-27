@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { IPlaceOrder } from "@interfaces/index";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import Button from "@components/customButton";
 
 const Payment = ({ setActiveTab, paymentOption }: any) => {
   useEffect(() => {
@@ -17,6 +18,7 @@ const Payment = ({ setActiveTab, paymentOption }: any) => {
     });
   }, []);
   const [selectedOption, setSelectedOption] = useState(null);
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleOptionChange = (e: any) => {
     setSelectedOption(e.target.value);
@@ -35,6 +37,7 @@ const Payment = ({ setActiveTab, paymentOption }: any) => {
   const router = useRouter();
 
   const handlePayment = async () => {
+    setIsLoading(true)
     try {
       const data = {
         subtotal: productAmounts.subtotal,
@@ -55,12 +58,14 @@ const Payment = ({ setActiveTab, paymentOption }: any) => {
         body(data),
         { method: "POST" },
       );
-
+      setIsLoading(false)
+      return
       router.push(
         `https://store.khanglobalstudies.com/payment/${paymentMethod.slug}/pay/${response.data.id}`,
       );
     } catch (error) {
       console.log(error);
+      setIsLoading(false)
     }
   };
 
@@ -111,15 +116,17 @@ const Payment = ({ setActiveTab, paymentOption }: any) => {
               </div>
             </div>
 
-            <button
+            <Button
               className={`${
                 paymentMethod === null ? "opacity-25" : "opacity-100"
-              } font-semibold affect-button  mt-8 w-9/12 rounded-md bg-indigo-800 px-3 py-2  text-lg  text-white sm:w-1/2 md:w-1/3 lg:w-4/12 xl:w-2/12`}
+              } font-semibold affect-button  mt-8 w-9/12 rounded-md bg-indigo-800 px-3 py-2  text-lg  text-white sm:w-1/2 md:w-1/3 lg:w-4/12 xl:w-2/12 flex items-center justify-center`}
               onClick={handlePayment}
               disabled={paymentMethod === null}
-            >
-              {paymentMethod.id === 1 ? "Confirm Order" : "Pay Now"}
-            </button>
+              name={paymentMethod.id === 1 ? "Confirm Order" : "Pay Now"}
+              type="filled"
+              isLoading={isLoading}
+            />
+              
           </div>
         </Empty>
       </div>

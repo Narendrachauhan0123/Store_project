@@ -16,10 +16,11 @@ const ImageCard = ({ image, title, height, width, className,slug }: IImage) => {
     <div>
       {title ? (
         <div className="w-full h-full">
-          <Link href={`/shop/${slug}?page=1`}>
+          <Link href={`/shop/${slug}?=page=1`}>
             <div className="flex justify-center ">
               <Image
                 src={image}
+                referrerPolicy="no-referrer"
                 alt="category logo"
                 width={0}
                 height={0}
@@ -35,6 +36,7 @@ const ImageCard = ({ image, title, height, width, className,slug }: IImage) => {
         <div className={`  rounder  ${className} w-1/2`}>
           <Image
             className={`${width} ${height}  `}
+            referrerPolicy="no-referrer"
             src={image}
             alt="Book"
             height={0}

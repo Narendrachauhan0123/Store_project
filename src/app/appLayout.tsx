@@ -12,7 +12,6 @@ import Footer from "@components/common/Footer";
 import Header from "@components/common/Header";
 import nProgress from "nprogress";
 import { IUser } from "@auth/provider";
-import CategoryHeader from "@components/categoryHeader";
 import recentlyViewedStore from "@store/recentlyViewed";
 import {  IHeader } from "@interfaces/index";
 

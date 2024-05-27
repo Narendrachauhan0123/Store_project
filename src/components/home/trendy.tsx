@@ -24,7 +24,7 @@ const Trendy = ({ trendyProducts, wishlistData }: IData) => {
                   key={product.id}
                   id={product.id!.toString()}
                   slug={product.slug}
-                  heading={ product.name }
+                  heading={ "Trendy Books" }
                   headingStyle="text-lg md:text-2xl"
                   subHeading={product.name}
                   bookData={product.products}
@@ -40,6 +40,7 @@ const Trendy = ({ trendyProducts, wishlistData }: IData) => {
                       id={book.id}
                       rating={Number(book.review_average!)}
                       apiData={wishlistData}
+                      image={book.cover}
                     />
                   )}
                 </DataSectionCarousel>

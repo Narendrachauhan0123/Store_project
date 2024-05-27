@@ -63,7 +63,7 @@ const OtpLogin = () => {
   };
 
   const handleOtpInputChange = (index: number, value: string) => {
-    if (/^\d$/.test(value) || value === '') {
+    if (/^\d$/.test(value) || value === "") {
       const newOtpInputs = [...otpInputs];
       newOtpInputs[index] = value;
       setOtpInputs(newOtpInputs);
@@ -75,15 +75,17 @@ const OtpLogin = () => {
     }
   };
 
-  const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Backspace' && !otpInputs[index]) {
+  const handleKeyDown = (
+    index: number,
+    e: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (e.key === "Backspace" && !otpInputs[index]) {
       if (index > 0) {
         inputRefs.current[index - 1]?.focus();
         e.preventDefault();
       }
     }
   };
-
 
   const login = async () => {
     setIsLoading(true);
@@ -98,10 +100,10 @@ const OtpLogin = () => {
       // console.log(res);
       if (res.token) {
         await setServerAuth({ user: res.user, token: res.token });
-        setAuth({ user: res.user, token: res.token });
+        await setAuth({ user: res.user, token: res.token });
         toast.success(res.message);
-        router.push("/");
         setIsLoading(false);
+        window.location.pathname = "/";
       }
     } catch (error) {
       console.log(error);
@@ -111,7 +113,7 @@ const OtpLogin = () => {
 
   return (
     <div className=" flex items-center justify-center">
-      <div className="mt-4 flex w-full lg:w-11/12 xl:w-9/12  items-center justify-center rounded-2xl shadow-xl">
+      <div className="mt-4 flex w-full lg:w-11/12 xl:w-9/12  items-center justify-center ">
         <div className="hidden md:block md:w-1/2">
           <Image
             src="/images/login.png"

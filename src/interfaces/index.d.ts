@@ -303,6 +303,7 @@ export interface ProductCategoryData {
 export interface ProductData {
   id: number;
   name?: string;
+  cover?:string
   slug?: string;
   sku?: string;
   product_category_id?: number;

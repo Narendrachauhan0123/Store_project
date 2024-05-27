@@ -18,10 +18,11 @@ export default async function Promotions({
   searchParams
 }: {
   params: { slug: string };
-  searchParams?: { [key: string]: string | string[] | undefined };
+  searchParams?: { [type: string]: string };
 }) {
 
   // console.log(params.slug)
+  // console.log({searchParams})
   const [promotion] = await getPromotionData(params.slug)
   const [wishlistData] = await getWishlistData()
   // console.log(promotion)

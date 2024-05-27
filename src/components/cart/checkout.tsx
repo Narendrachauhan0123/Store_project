@@ -40,7 +40,8 @@ const Checkout = ({
 
   const [mobile, setMobile] = useState("");
   const [showModal, setShowModal] = useState(false);
-  const router = useRouter();
+  const [isNumberLoading, setIsNumberLoading] = useState(false);
+  const [isOtpLoading, setIsOtpLoading] = useState(false);
 
   const {
     register,
@@ -53,18 +54,25 @@ const Checkout = ({
   // console.log(auth?.token)
 
   const handlePhoneLogin = async () => {
-    // console.log(mobile);
-    const [res] = await privateApi<ILoginOtp>(
-      "auth/signup/otp-phone",
-      body({ phone: mobile }),
-      {
-        method: "POST",
+    setIsNumberLoading(true);
+    try {
+      const [res] = await privateApi<ILoginOtp>(
+        "auth/signup/otp-phone",
+        body({ phone: mobile }),
+        {
+          method: "POST",
+        }
+      );
+      if (res.status == true) {
+        toast.success(res.message);
+        setISOtp(true);
+        setIsNumberLoading(false);
       }
-    );
-    if (res.status == true) {
-      toast.success(res.message);
-      setISOtp(true);
+    } catch (error) {
+      console.log(error);
+      setIsNumberLoading(false);
     }
+    // console.log(mobile);
 
     // console.log(res);
   };
@@ -72,23 +80,31 @@ const Checkout = ({
   const handleLogin: SubmitHandler<ILoginForm> = async (
     formData: ILoginForm
   ) => {
-    // console.log(formData)
-    const [res] = await privateApi<ILogin>(
-      "auth/signup/verify-phone",
-      body(formData),
-      {
-        method: "POST",
-      }
-    );
+    setIsOtpLoading(true)
+    try {
+      const [res] = await privateApi<ILogin>(
+        "auth/signup/verify-phone",
+        body(formData),
+        {
+          method: "POST",
+        }
+      );
 
-    if (res.token) {
-      await setServerAuth({ user: res.user, token: res.token });
-      setAuth({ user: res.user, token: res.token });
-      setShowModal(true);
-     
-    } else {
-      toast.error("The Code is Invalid!");
+      if (res.token) {
+        await setServerAuth({ user: res.user, token: res.token });
+        setAuth({ user: res.user, token: res.token });
+        setShowModal(true);
+        setIsOtpLoading(false)
+      } else {
+        toast.error("The Code is Invalid!");
+        setIsOtpLoading(false)
+      }
+    } catch (error) {
+      console.log(error);
+      setIsOtpLoading(false)
     }
+    // console.log(formData)
+
     // console.log(res);
   };
 
@@ -96,7 +112,7 @@ const Checkout = ({
     if (showModal) {
       setTimeout(() => {
         setShowModal(false);
-        window.location.reload()
+        window.location.reload();
       }, 5000);
     }
   }, [showModal]);
@@ -146,7 +162,7 @@ const Checkout = ({
                     type="filled"
                     buttonType="button"
                     name="Send OTP"
-                    className="py-2 px-4 w-fit rounded-md font-medium"
+                    className="py-2 px-4 w-fit rounded-md font-medium flex items-center justify-center"
                     onClick={() => {
                       trigger("phone").then((isValid) => {
                         if (isValid) {
@@ -154,6 +170,7 @@ const Checkout = ({
                         }
                       });
                     }}
+                    isLoading={isNumberLoading}
                   />
                 </div>
               </div>
@@ -178,7 +195,8 @@ const Checkout = ({
                       type="filled"
                       buttonType="submit"
                       name="Verify OTP"
-                      className="py-2 px-4 rounded-md font-medium"
+                      className="py-2 px-4 rounded-md font-medium flex items-center justify-center"
+                      isLoading={isOtpLoading}
                     />
                   </div>
                 )}
@@ -225,7 +243,7 @@ const Checkout = ({
             />
           </div>
         ) : (
-          <div className="">
+          <div className=""> 
             <h1 className="text-[#1D3178] text-2xl font-semibold">
               Saved Address
             </h1>
@@ -237,7 +255,11 @@ const Checkout = ({
               isCheckout
               isCross
             /> */}
-            <CheckoutAddress addressData={addressData} isCheckout onSubmit={onSubmit} />
+            <CheckoutAddress
+              addressData={addressData}
+              isCheckout
+              onSubmit={onSubmit}
+            />
           </div>
         )}
       </div>

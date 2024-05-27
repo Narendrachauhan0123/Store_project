@@ -10,7 +10,6 @@ import { toast } from "react-toastify";
 import useCartStore from "@store/bookStore";
 import useOrderStore from "@store/order";
 import useTokenStore from "@store/token";
-import Link from "next/link";
 
 export default function CartPrice({
   setActiveTab,
@@ -21,6 +20,7 @@ export default function CartPrice({
   const [applyCoupon, setApplyCoupon] = useState(false);
   const [couponDiscount, setCouponDiscount] = useState<number | null>(null);
   const [selectedCoupon, setSelectedCoupon] = useState<string>("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const { token } = useTokenStore();
 
@@ -100,23 +100,34 @@ export default function CartPrice({
     shipping_charges
   ).toFixed(2);
 
-  const handlePlaceOrder = () => {
-    const items = {
-      subtotal: totalMRP,
-      discount: discount,
-      tax: tax,
-      shipping_charge: shipping_charges,
-      total: total,
-    };
-    addAmountDetail(items);
-    router.push("/cart/checkout");
-    // setActiveTab(2);
+  useEffect(() => {
+    console.log("isLoading state changed:", isLoading);
+  }, [isLoading]);
+
+  const handlePlaceOrder = async () => {
+    setIsLoading(true);
+    try {
+      setTimeout(async () => {
+        const items = {
+          subtotal: totalMRP,
+          discount: discount,
+          tax: tax,
+          shipping_charge: shipping_charges,
+          total: total,
+        };
+        addAmountDetail(items);
+        setIsLoading(false);
+        router.push("/cart/checkout");
+      }, 1000);
+    } catch (error) {
+      console.log(error);
+      setIsLoading(false);
+    }
   };
 
   const handleAddress = () => {
     // console.log("add");
     if (address.id !== null) {
-      
     }
   };
 
@@ -237,8 +248,9 @@ export default function CartPrice({
           <Button
             name="Proceed To Checkout"
             type="filled"
-            className="mt-5 py-3 mb-8 w-full rounded-lg text-lg font-bold"
+            className="mt-5 py-3 mb-8 w-full rounded-lg text-lg font-bold flex items-center justify-center"
             onClick={isCheckout ? handleAddress : handlePlaceOrder}
+            isLoading={isLoading}
           />
           {/* </Link> */}
         </div>

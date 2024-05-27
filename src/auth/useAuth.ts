@@ -12,5 +12,5 @@ export function useUser() {
 }
 
 export function useToken() {
-  useAuth()?.token;
+  return useAuth()?.token;
 }

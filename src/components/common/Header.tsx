@@ -1,118 +1,33 @@
 "use client";
-import React, { useContext, useEffect, useRef, useState } from "react";
 
+import React, { useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import useCartStore from "@store/bookStore";
-import Button from "@components/customButton";
-import SearchBar from "./searchBar";
-import { LOGOUT_MENU } from "@utils/constant";
 import { IAddress, UpdateProfile } from "@interfaces/index";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { removeAuth } from "@auth/server";
 import { AuthContext } from "@auth/provider";
 import { privateApi } from "@api/privateApi";
 import { toast } from "react-toastify";
-import {
-  Cart,
-  Cross,
-  DownIcon,
-  Hamburger,
-  Location,
-  LoginProfileIcon,
-  MobileSearch,
-  Offers,
-  Profile,
-  WishList,
-} from "@Icons/index";
-import { Shop } from "@Image/index";
+import { Location, Offers } from "@Icons/index";
 import Navbar from "./navbar";
+import { useAuth } from "@auth/useAuth";
 
 interface IHeaderProps {
   user: UpdateProfile | undefined;
 }
 
 export default function Header({}: IHeaderProps) {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [showMarquee, setShowMarquee] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  // const auth = useAuth()
-  const [auth, setAuth] = useContext(AuthContext);
+  
+  const auth =  useAuth()
+  
+  // const [auth, setAuth] = useContext(AuthContext);
 
-  const router = useRouter();
+  console.log(auth)
+
   // useEffect(() => {
   //   window.location.reload();
   // }, [auth?.token]);
-
-  useEffect(() => {
-    const handleClickOutside = (event: any) => {
-      if (
-        buttonRef.current &&
-        !buttonRef.current.contains(event.target) &&
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target)
-      ) {
-        setDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
-
-  const { books } = useCartStore((state: any) => state);
-
-  useEffect(() => {
-    const handleOutsideClick = (event: any) => {
-      const menuContainer = document.getElementById("menu-container");
-      if (menuContainer && !menuContainer.contains(event.target)) {
-        setMenuOpen(false);
-      }
-    };
-    window.addEventListener("mousedown", handleOutsideClick);
-    return () => {
-      window.removeEventListener("mousedown", handleOutsideClick);
-    };
-  }, []);
-
-  const loginMenu = [
-    { name: "My Profile", link: "/my-profile" },
-    { name: "Wishlist", link: "/my-wishlist" },
-    // { name: "Notification", link: "/notification" },
-    {
-      name: (
-        <span className="flex justify-between">
-          My Orders{" "}
-          <span className="rounded-full bg-red-500 px-3.5 py-0.5 text-white">
-            3
-          </span>
-        </span>
-      ),
-      link: "/my-orders",
-    },
-    { name: "Logout", link: "/" },
-  ];
-
-  const handleLogout = async () => {
-    try {
-      if (auth?.token) {
-        toast.success("Please wait while Logging out", { delay: 10 });
-        setDropdownOpen(false);
-        const res = await privateApi("auth/logout", { method: "POST" });
-        localStorage.clear();
-        toast.success("Logged Out successfully!");
-        removeAuth();
-        setAuth(null);
-        router.refresh();
-      }
-    } catch (error) {
-      console.log("error", error);
-    }
-  };
 
   const [pin, setPin] = useState<string | null>(null);
 

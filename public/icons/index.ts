@@ -65,8 +65,10 @@ import CartCross from "@Icons/cartCross"
 import PhoneTick from "@Icons/phoneTick"
 import BackwardIcon from "@Icons/navigation-arrow/backwardIcon"
 import ForwardIcon from "@Icons/navigation-arrow/forwardIcon"
+import Shop from "@Icons/shop"
 
 export {
+  Shop,
   ForwardIcon,
   BackwardIcon,
   PhoneTick,

@@ -31,7 +31,7 @@ const FooterSection = () => {
           </p>
 
           <div>
-            <p className="mt-12 font-bold text-md text-[#3C3C3C]">
+            {/* <p className="mt-12 font-bold text-md text-[#3C3C3C]">
              Get Link in sms to download the app
             </p>
             <div className="relative mt-2 mb-8 w-full lg:w-9/12 md:w-9/12 border border-[#EFF0F6] rounded-full">
@@ -46,17 +46,18 @@ const FooterSection = () => {
                 Get The Link
               </button>
             
-            </div>
-            <div className="flex gap-4 items-center ">
+            </div> */}
+            <div className="flex gap-2 items-center mt-10 ">
               <Link
                 href={
                   "https://apps.apple.com/in/app/khan-global-studies/id6446599376"
                 }
+                className="w-1/5"
               >
                 <Image
                   height={0}
                   width={0}
-                  style={{ height: "100%", width: "100%", objectFit: "cover" }}
+                  style={{ height: "100%", width: "90%", objectFit: "cover" }}
                   src={AppStore}
                   alt="appstore"
                 />
@@ -65,6 +66,7 @@ const FooterSection = () => {
                 href={
                   "https://play.google.com/store/apps/details?id=xyz.penpencil.khansirofficial&hl=en&gl=US&utm_source=web&utm_medium=bigradar&utm_campaign=br_web"
                 }
+                className="w-1/5"
               >
                 <Image
                   height={0}

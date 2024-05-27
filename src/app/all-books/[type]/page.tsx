@@ -3,10 +3,7 @@ import {
   getTrendyCollection,
   getWishlistData,
 } from "@app/page";
-import Empty from "@components/Empty";
-import BookCard from "@components/cards/bookCard";
 import GlobalSection from "@components/globalSection";
-import Trendy from "@components/home/trendy";
 import Books from "@components/seeAll/books";
 import React from "react";
 

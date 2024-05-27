@@ -31,6 +31,7 @@ const PopularOffers = ({ offers }: IOffer) => {
             slug={book.slug!}
             id={book.id}
             rating={Number(book.review_average!)}
+            image={book.cover}
           />
         )}
       </DataSectionCarousel>
