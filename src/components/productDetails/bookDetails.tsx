@@ -2,7 +2,7 @@
 
 import WishlistFunctionality from "@components/wishlistFunctionality";
 import { useRouter } from "next/navigation";
-import { Share, WishlistEmpty } from "@Icons/index";
+import { Offers, Share, Shipping, WishlistEmpty } from "@Icons/index";
 import MultipleItems from "@components/productDetails/multiImageCarousel";
 import PriceDetails from "@components/productDetails/priceDetails";
 import { toast } from "react-toastify";
@@ -78,6 +78,18 @@ export default function BookDetails({ data, wishlistData }: IBookDetails) {
                 <PriceDetails data={data} wishlistData={wishlistData} />
               </div>
             )}
+            <div className="flex mt-12 items-center">
+              <Offers height={30} width={30} />
+              <p className="font-medium text-lg ml-5">
+                Enjoy 15% off on our summer sale collection!
+              </p>
+            </div>
+            <div className="flex mt-5 items-center">
+              <Shipping />
+              <p className="font-medium text-lg ml-5">
+                Free Shipping on orders above Rs.500
+              </p>
+            </div>
           </div>
         </div>
       </div>

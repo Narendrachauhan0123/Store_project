@@ -66,8 +66,10 @@ import PhoneTick from "@Icons/phoneTick"
 import BackwardIcon from "@Icons/navigation-arrow/backwardIcon"
 import ForwardIcon from "@Icons/navigation-arrow/forwardIcon"
 import Shop from "@Icons/shop"
+import Shipping from "@Icons/shipping"
 
 export {
+  Shipping,
   Shop,
   ForwardIcon,
   BackwardIcon,

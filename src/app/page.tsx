@@ -19,6 +19,17 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
+export async function generateMetadata() {
+  return {
+    title: `Buy Best Books to Prepare for Entrance or Government Exams`,
+    description: `J Discover the best books to prepare for Entrance and Government Exams. Boost your success with top-rated study guides and practice materials. Buy Now!`,
+    keywords: `buy online competition books, buy government exam books, online kgs store, kgs store online, purchase books for competitive exams`,
+    alternates: {
+      canonical: `/`,
+    },
+  };
+}
+
 async function getCategories() {
   return privateApi<ICategory>("frontend/product-category", {
     next: { revalidate: 1800 },
@@ -56,10 +67,10 @@ async function getPromtions() {
   });
 }
 
-async function getBanner(){
+async function getBanner() {
   return privateApi<IBanner>("frontend/slider", {
-    next:{revalidate:1800}
-  })
+    next: { revalidate: 1800 },
+  });
 }
 
 export default async function Page() {
@@ -73,8 +84,7 @@ export default async function Page() {
   // console.log(trendyProducts.data.map((data)=>data.products));
   const [promotion] = await getPromtions();
   // console.log(promotion)
-  const [banner] = await getBanner()
-
+  const [banner] = await getBanner();
 
   return (
     <div className="mt-3 hideScrollbar">
@@ -85,7 +95,7 @@ export default async function Page() {
           leftArrow="white"
           rightArrow="white"
         >
-          {banner.data.map((banner:any, index:number) => (
+          {banner.data.map((banner: any, index: number) => (
             <div className="w-full" key={index}>
               <Image
                 src={banner.image}
@@ -93,7 +103,6 @@ export default async function Page() {
                 width={0}
                 height={0}
                 className="w-full xl:h-[55vh]"
-                
               />
             </div>
           ))}
@@ -107,8 +116,8 @@ export default async function Page() {
       <GlobalSection className="mt-16 px-3 lg:px-0">
         <div className=" grid grid-cols-3 gap-4 md:gap-8 lg:gap-12">
           {promotion.data
-            .filter((data:any) => data.type == 5)
-            .map((image:any, index:number) => (
+            .filter((data: any) => data.type == 5)
+            .map((image: any, index: number) => (
               <Link href={`/promotions/${image.slug}`} key={index}>
                 <Image
                   src={image.preview}
@@ -132,8 +141,8 @@ export default async function Page() {
       <GlobalSection className="h-full mt-20 px-3 lg:px-0">
         <div>
           {promotion.data
-            .filter((data:any) => data.type == 10)
-            .map((image:any, index:any) => (
+            .filter((data: any) => data.type == 10)
+            .map((image: any, index: any) => (
               <Link href={`/promotions/${image.slug}`} key={index}>
                 <Image
                   src={image.preview}

@@ -35,7 +35,7 @@ export default function CategoriesSection({ categories }: IData) {
           isCheckout
         >
           {(book: CategoryData) => (
-            <ImageCard image={book.cover} title={book.name} slug={book.slug} />
+            <ImageCard image={book.thumb} title={book.name} slug={book.slug} />
           )}
         </DataSectionCarousel>
       </div>

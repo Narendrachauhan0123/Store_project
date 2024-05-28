@@ -8,6 +8,19 @@ import DiscoverStore from "@components/productDetails/discoverStore";
 import RecentlyViewed from "@components/productDetails/recentlyViewed";
 import { IProductDetail, IWishlist } from "@interfaces/index";
 
+export async function generateMetadata({ searchParams, params }: any) {
+  
+  const categoryName = params.category?.replace(/-/g, " ").replace(/\b\w/g, (char:any) => char.toUpperCase())
+  return {
+    title: `Buy Online ${categoryName}`,
+    description: `Buy ${categoryName}, essential for IAS preparation. Stay updated and excel in your exams!`,
+    keywords: `buy online books, buy books online, buy books for competition exam preparation, online books for entrance exam prepartion, kgs store online`,
+    alternates: {
+      canonical: `/shop/${params.category}/product-detail?id=${params.id}`,
+    },
+  };
+}
+
 async function getProductDetail(category: string) {
   return privateApi<IProductDetail>(`frontend/product/show/${category}`, {
     next: { revalidate: 1800, tags: ["product-detail"] },

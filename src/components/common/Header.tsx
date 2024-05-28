@@ -23,7 +23,7 @@ export default function Header({}: IHeaderProps) {
   
   // const [auth, setAuth] = useContext(AuthContext);
 
-  console.log(auth)
+  // console.log(auth)
 
   // useEffect(() => {
   //   window.location.reload();
@@ -87,7 +87,7 @@ export default function Header({}: IHeaderProps) {
                 </div>
               )}
               <div className="flex items-center pl-2">
-                <Offers />
+                <Offers height={18} width={18} />
                 <Link
                   href="/offers"
                   className="text-[#666666] ml-2 text-xs md:text-lg"
