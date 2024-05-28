@@ -67,7 +67,7 @@ const SearchBar = () => {
         </div>
 
         {showDropdown && (
-          <div className="hideScrollbar search-shadow bg-grey-300 absolute z-50 flex max-h-[30rem] mt-2 w-full justify-center rounded-lg  bg-white shadow-lg">
+          <div className="hideScrollbar search-shadow bg-grey-300 absolute z-50 flex max-h-[25rem] lg:max-h-[30rem] mt-2 w-full justify-center rounded-lg  bg-white shadow-lg">
             <div className="w-full  ">
               {searchResults.map((result, index) => {
                 return (
@@ -88,11 +88,11 @@ const SearchBar = () => {
                           width={0}
                           height={0}
                           referrerPolicy="no-referrer"
-                          className="w-12 h-12 my-2 ml-1 rounded-lg"
+                          className="w-16 xl:w-12 h-12 my-2 ml-1 rounded-lg"
                         />
                       </div>
                       <div className="cursor-pointer  p-2  ">
-                        <p className=" font-medium text-base  ">
+                        <p className=" font-medium text-xs lg:text-sm xl:text-base  ">
                           {result.name}
                         </p>
                       </div>

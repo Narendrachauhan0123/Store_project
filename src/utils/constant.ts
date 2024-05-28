@@ -2,7 +2,7 @@ export const CATEGORY_RESPONSIVE_CAROUSEL = {
   300: {
     slidesPerView: 3,
     slidesPerGroup: 3,
-    spaceBetween: 10,
+    spaceBetween: 4,
   },
   768: {
     slidesPerView: 5,

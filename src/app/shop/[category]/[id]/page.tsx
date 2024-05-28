@@ -92,11 +92,11 @@ export default async function Page({
         <DescReview data={productDetail.data} />
         {/* <Faqs /> */}
 
-        <GlobalSection className="mt-20 lg:mt-28 px-3 lg:px-0">
+        <GlobalSection className="mt-10 md:mt-20 lg:mt-28 px-3 lg:px-0">
           <RecentlyViewed />
         </GlobalSection>
 
-        <GlobalSection className="my-32 px-3 lg:px-0">
+        <GlobalSection className="mt-10 mb-32 md:my-32 px-3 lg:px-0">
           <DiscoverStore />
         </GlobalSection>
       </div>

@@ -34,7 +34,7 @@ export default async function AllBooksPage({
   const [wishlistData] = await getWishlistData();
 
   return (
-    <GlobalSection className="my-20">
+    <GlobalSection className="mt-6 mb-20 md:my-20 px-3 lg:px-0">
       <Books
         popularProducts={popularProducts.data}
         trendyProducts={trendyProducts.data}

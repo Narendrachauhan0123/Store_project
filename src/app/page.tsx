@@ -113,7 +113,7 @@ export default async function Page() {
         <CategoriesSection categories={categories.data} />
       </GlobalSection>
 
-      <GlobalSection className="mt-16 px-3 lg:px-0">
+      <GlobalSection className="mt-5 md:mt-16 px-3 lg:px-0">
         <div className=" grid grid-cols-3 gap-4 md:gap-8 lg:gap-12">
           {promotion.data
             .filter((data: any) => data.type == 5)
@@ -131,14 +131,14 @@ export default async function Page() {
         </div>
       </GlobalSection>
 
-      <GlobalSection className="px-3 lg:px-0 my-20">
+      <GlobalSection className="px-3 lg:px-0 my-6 md:my-20">
         <Trendy
           trendyProducts={trendyProducts.data}
           wishlistData={wishlistData.data}
         />
       </GlobalSection>
 
-      <GlobalSection className="h-full mt-20 px-3 lg:px-0">
+      <GlobalSection className="h-full mt-4 md:mt-20 px-3 lg:px-0">
         <div>
           {promotion.data
             .filter((data: any) => data.type == 10)
@@ -157,7 +157,7 @@ export default async function Page() {
         </div>
       </GlobalSection>
 
-      <GlobalSection className="px-3 lg:px-0 mt-20">
+      <GlobalSection className="px-3 lg:px-0 mt-6 md:mt-20">
         <PopularSection
           popularProducts={popularProducts.data}
           wishlistData={wishlistData.data}
@@ -174,7 +174,7 @@ export default async function Page() {
 
       <AppCards />
 
-      <div className="mt-48 ">
+      <div className="mt-20 md:mt-48 ">
         <FooterSection />
       </div>
     </div>
