@@ -40,6 +40,7 @@ export default function BookSections({ categoryProducts, wishlistData }: IProduc
                       id={book.id}
                       rating={Number(book.average_rating!)}
                       apiData={wishlistData}
+                      // image={book.}
                     />
                   )}
                 </DataSectionCarousel>

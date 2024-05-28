@@ -19,19 +19,19 @@ const FooterSection = () => {
 
       {/* Content */}
       <div className="order-1 mx-4 lg:relative lg:mx-0 md:mx-0 sm:mx-0 lg:order-1 lg:flex lg:justify-center lg:items-center">
-        <div className="lg:px-12 md:px-10 sm:px-10 pb-2">
-          <p className="text-5xl font-semibold mb-4 leading-[1.2]">
+        <div className="lg:px-12 md:px-10 sm:px-10 pb-2 mt-10">
+          <p className="text-2xl md:text-5xl font-semibold mb-4 leading-[1.2]">
             The most trusted learning platform on your phone
           </p>
 
-          <p className="text-md font-normal">
+          <p className="text-sm md:text-md font-normal">
             With our training programs, learning online can be a very exciting
             experience! Take the next step toward achieving your professional
             and personal objectives
           </p>
 
           <div>
-            <p className="mt-12 font-bold text-md text-[#3C3C3C]">
+            {/* <p className="mt-12 font-bold text-md text-[#3C3C3C]">
              Get Link in sms to download the app
             </p>
             <div className="relative mt-2 mb-8 w-full lg:w-9/12 md:w-9/12 border border-[#EFF0F6] rounded-full">
@@ -46,17 +46,18 @@ const FooterSection = () => {
                 Get The Link
               </button>
             
-            </div>
-            <div className="flex gap-4 items-center ">
+            </div> */}
+            <div className="flex gap-2 items-center mt-10 ">
               <Link
                 href={
                   "https://apps.apple.com/in/app/khan-global-studies/id6446599376"
                 }
+                className="w-1/5"
               >
                 <Image
                   height={0}
                   width={0}
-                  style={{ height: "100%", width: "100%", objectFit: "cover" }}
+                  style={{ height: "100%", width: "90%", objectFit: "cover" }}
                   src={AppStore}
                   alt="appstore"
                 />
@@ -65,6 +66,7 @@ const FooterSection = () => {
                 href={
                   "https://play.google.com/store/apps/details?id=xyz.penpencil.khansirofficial&hl=en&gl=US&utm_source=web&utm_medium=bigradar&utm_campaign=br_web"
                 }
+                className="w-1/5"
               >
                 <Image
                   height={0}

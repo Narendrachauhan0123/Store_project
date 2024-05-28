@@ -17,6 +17,19 @@ import { ICategory, IPopularProducts, PopularProduct } from "@interfaces/index";
 import Image from "next/image";
 import React from "react";
 
+
+export async function generateMetadata() {
+ 
+  return {
+    title: ` Get Amazing Offers on Competitive Books for Exam Preparation`,
+    description: `Get amazing offers on competitive exam books. Get the best deals on top study guides and succeed in your entrance and government exams. Buy Now!`,
+    keywords: `get offer on buy competitive books, offers for exam preparation books, hot deals for competition books, best deals on books, kgs store offers`,
+    alternates: {
+      canonical: `/offers`,
+    },
+  };
+}
+
 async function getCategories() {
   return privateApi<ICategory>("frontend/product-category", {
     next: { revalidate: 1800 },

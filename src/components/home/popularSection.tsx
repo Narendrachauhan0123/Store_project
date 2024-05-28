@@ -24,7 +24,7 @@ export default function PopularSection({
         subHeading={popularProducts.map(
           (data: any) => data.product_category?.name
         )}
-        heading={"Popular Add Ons"}
+        heading={"Popular Books"}
         bookData={popularProducts}
         breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
         slug="popular-products"
@@ -39,6 +39,7 @@ export default function PopularSection({
             id={book.id}
             rating={Number(book.review_average!) || 0}
             apiData={wishlistData}
+            image={book.cover}
           />
         )}
       </DataSectionCarousel>

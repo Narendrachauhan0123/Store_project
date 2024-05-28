@@ -66,7 +66,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: IData) => {
           <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
           <div className="mb-16 mt-5 grid grid-cols-2  gap-x-4 lg:gap-x-8 2xl:gap-x-16 gap-y-8 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 ">
             {auth?.token &&
-              wishlistData?.map((book: any, index: number) => {
+              wishlistData?.map((book, index: number) => {
                 return (
                   <BookCard
                     key={index}
@@ -78,6 +78,7 @@ const WishlistPage = ({ wishlistData, removeWishlist }: IData) => {
                     id={book.id}
                     rating={Number(book.review_average)}
                     apiData={wishlistData}
+                    image={book.cover}
                   />
                 );
               })}

@@ -38,7 +38,7 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
   const router = useRouter();
   const [isChecked, setIsChecked] = useState(null);
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSelectAddress = (id: any, address: any) => {
     if (isChecked === id) {
@@ -59,43 +59,44 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
     ...form
   } = useForm<FormData>();
 
-  const { addAddressDetails,address } = useOrderStore((state: any) => state);
-  console.log(address)
+  const { addAddressDetails, address } = useOrderStore((state: any) => state);
+  // console.log(address)
 
   const handleAddressSubmit: SubmitHandler<FormData> = async (
     formData: FormData
   ) => {
-    setIsLoading(true)
+    setIsLoading(true);
+    console.log(isLoading);
     try {
-      if (selectedAddress == null) {
-        const res = await onSubmit(formData);
-        // console.log(res);
-        if (res) {
-          addAddressDetails({id:res.id});
-          toast.success("Address Saved Successfully");
-          setIsLoading(false)
-          router.push("/cart/payment");
+      setTimeout(async() => {
+        if (selectedAddress == null) {
+          const res = await onSubmit(formData);
+          // console.log(res);
+          if (res) {
+            addAddressDetails({ id: res.id });
+            toast.success("Address Saved Successfully");
+            setIsLoading(false);
+            router.push("/cart/payment");
+          } else {
+            toast.error("Input Fields are not Correct!");
+            setIsLoading(false);
+          }
         } else {
-          toast.error("Input Fields are not Correct!");
-          setIsLoading(false)
+          const add = addressData.find(
+            (data: any) => data.id === selectedAddress?.id
+          )?.id;
+          // console.log(add);
+          addAddressDetails({ id: Number(add!) });
+          toast.success("Address Saved Successfully");
+          setIsLoading(false);
+          router.push("/cart/payment");
         }
-      } else {
-        const add = addressData.find(
-          (data: any) => data.id === selectedAddress?.id
-        )?.id;
-        // console.log(add);
-        addAddressDetails({id:Number(add!)});
-        toast.success("Address Saved Successfully");
-        setIsLoading(false)
-        router.push("/cart/payment");
-      }
+      }, 1000);
     } catch (error) {
-      console.log(error)
-      toast.error("Something went wrong!")
-      setIsLoading(false)
+      console.log(error);
+      toast.error("Something went wrong!");
+      setIsLoading(false);
     }
-    
-   
   };
 
   useEffect(() => {

@@ -58,6 +58,7 @@ const ShowPromotions = ({ slug, promotionData, wishlistData }: IData) => {
               id={data.id}
               rating={Number(data.review_average)}
               apiData={wishlistData}
+              image={data.cover}
             />
           ))}
         </div>

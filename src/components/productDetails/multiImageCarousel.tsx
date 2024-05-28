@@ -3,19 +3,20 @@
 import React, { useState } from "react";
 import { BookImage, BookImage1 } from "@Image/index";
 import Image from "next/image";
+import { ProductDetail } from "@interfaces/index";
 
-interface IProps {
-  className?: string;
+interface IData {
+  data: ProductDetail;
 }
 
-const MultipleItems = ({ className }: IProps) => {
-  const data = [
-    { image: BookImage1 },
-    { image: BookImage },
-    { image: BookImage1 },
-  ];
+const MultipleItems = ({ data }: IData) => {
+  // const data = [
+  //   { image: BookImage1 },
+  //   { image: BookImage },
+  //   { image: BookImage1 },
+  // ];
 
-  const [selectedImage, setSelectedImage] = useState(data[0]?.image);
+  const [selectedImage, setSelectedImage] = useState(data?.images[0]);
 
   const handleCardImage = (image: string) => {
     setSelectedImage(image);
@@ -24,16 +25,17 @@ const MultipleItems = ({ className }: IProps) => {
   return (
     <div className="h-full flex flex-row gap-6  w-full">
       <div className=" flex flex-col gap-3 w-1/3">
-        {data.map((book, index) => (
+        {data.images.slice(0,3).map((book, index) => (
           <div
             key={index}
-            onClick={() => handleCardImage(book.image)}
+            onClick={() => handleCardImage(book)}
             className="bg-[#EDEDED] py-8 xl:py-6 h-full"
           >
             <div className="rounded w-1/2 flex items-center justify-center align-middle mx-auto cursor-pointer">
               <Image
                 className="w-full "
-                src={book.image}
+                referrerPolicy="no-referrer"
+                src={book}
                 alt="Book"
                 height={0}
                 width={0}
@@ -47,6 +49,7 @@ const MultipleItems = ({ className }: IProps) => {
         <div className="!h-full bg-[#EDEDED] rounded ">
           <Image
             className="w-full h-full p-10"
+            referrerPolicy="no-referrer"
             src={selectedImage!}
             alt="Book"
             height={0}

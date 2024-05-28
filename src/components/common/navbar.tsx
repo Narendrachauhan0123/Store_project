@@ -3,7 +3,7 @@
 import Cross from "@Icons/cross";
 import Hamburger from "@Icons/hamburger";
 import LoginProfileIcon from "@Icons/loginProfileIcon";
-import { LogoImage, Shop } from "@Image/index";
+import { LogoImage } from "@Image/index";
 import { LOGOUT_MENU } from "@utils/constant";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +13,7 @@ import MobileSearch from "@Icons/mobileSearch";
 import Profile from "@Icons/profile";
 import DownIcon from "@Icons/downIcon";
 import Button from "@components/customButton";
-import { Cart, WishList } from "@Icons/index";
+import { Cart, Shop, WishList } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
 import useCartStore from "@store/bookStore";
 import { toast } from "react-toastify";
@@ -244,23 +244,6 @@ const Navbar = ({ isScroll }: any) => {
           </div>
 
           <div className="flex items-center">
-            <Link
-              href={`/shop/all-books?page=1`}
-              className="md:mr-3 flex items-center"
-            >
-              <div className="w-7 lg:w-6">
-                <Image
-                  src={Shop}
-                  alt="Shop image"
-                  width={0}
-                  height={0}
-                  className="w-full"
-                />
-              </div>
-              <p className="ml-1 text-[#616161] text-base font-semibold hidden xl:block">
-                Shop
-              </p>
-            </Link>
             <SearchBar />
 
             <div className="mx-4">
@@ -349,7 +332,20 @@ const Navbar = ({ isScroll }: any) => {
             </div>
 
             <div className="lg:divide-x divide-[#D9D9D9] flex   md:ml-1 xl:ml-3  items-center">
-              <div className="lg:mr-4">
+              <div className="">
+                <Link
+                  href={`/shop/all-books?page=1`}
+                  className="md:mr-3 flex items-center"
+                >
+                  <div className="w-7 lg:w-6">
+                    <Shop />
+                  </div>
+                  <p className="ml-1 text-[#616161] text-base font-semibold hidden xl:block">
+                    Shop
+                  </p>
+                </Link>
+              </div>
+              <div className="lg:mr-4 pl-4">
                 <Link href="/my-wishlist" className="flex items-center">
                   <div className="w-8 lg:w-7">
                     <WishList />

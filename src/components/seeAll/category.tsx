@@ -86,7 +86,7 @@ const Category = ({
   function getCategoryTitle() {
     return (
       category?.find((datum: any) => datum.slug == filter.category)?.name ||
-      "Select Category"
+      "All"
     );
   }
 
@@ -104,7 +104,7 @@ const Category = ({
                   <div className="relative lg:flex lg:justify-between ">
                     <h1 className=" text-lg font-semibold text-gray-800  sm:text-2xl ">
                       {/* Popular {getCategoryTitle()} Books */}
-                      Explore All Books
+                      Explore {getCategoryTitle()} Books
                     </h1>
                     <div className="sm:flex justify-between mt-5 lg:mt-0">
                       {/* <div className="w-auto min-w-[10rem]">
@@ -119,7 +119,7 @@ const Category = ({
                           }}
                         />
                       </div> */}
-                      <div className="w-auto sm:mx-5 sm:mt-0 mt-4 min-w-[15rem]">
+                      <div className="w-auto lg:mx-5 sm:mt-0 mt-4 min-w-[15rem]">
                         {
                           <DropDown
                             title={getCategoryTitle()}
@@ -176,7 +176,7 @@ const Category = ({
                       </div>
                     }
                   >
-                    <div className=" mt-8 w-full  grid grid-cols-2 gap-x-4 sm:gap-x-14 gap-y-20 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 ">
+                    <div className=" mt-8 w-full grid grid-cols-2 gap-x-4  sm:gap-x-14 gap-y-8 md:gap-y-14 lg:gap-y-20 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 ">
                       {products?.map((book, index) => (
                         <BookCard
                           key={index}
@@ -188,6 +188,8 @@ const Category = ({
                           id={book.id}
                           rating={Number(book.review_average)}
                           apiData={wishlistData}
+                          image={book.cover}
+                          
                         />
                       ))}
                     </div>

@@ -56,6 +56,7 @@ const CartFunctionality = ({
         icon={icon}
         onClick={isOnClick ? handleAddToCart : undefined}
         className={className}
+        
       />
     </>
   );

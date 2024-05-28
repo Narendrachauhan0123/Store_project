@@ -1,17 +1,13 @@
 "use client";
 
 import React, { useEffect } from "react";
-import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import useCartStore from "@store/bookStore";
 import Empty from "@components/Empty";
 import CartBooks from "@components/cart/cartBooks";
 import CartPrice from "@components/cart/cartPrice";
 import Image from "next/image";
-import BookCard from "@components/cards/bookCard";
-import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
-import { PopularProduct } from "@interfaces/index";
 
-const Cart = ({ setActiveTab, popularProducts, couponData }: any) => {
+const Cart = ({ setActiveTab,  couponData }: any) => {
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -54,32 +50,6 @@ const Cart = ({ setActiveTab, popularProducts, couponData }: any) => {
           </div>
         </div>
       </Empty>
-
-      {/* <div className="my-60">
-        <DataSectionCarousel
-          id={popularProducts?.map((data: any) => data.id).toString()}
-          subHeading={popularProducts.map(
-            (data: any) => data.product_category?.name
-          )}
-          heading={"Popular Add Ons"}
-          bookData={popularProducts}
-          breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
-        >
-          {(book : PopularProduct) => (
-                    <BookCard
-                      bookTitle={book.name!}
-                      mrp_price={book.mrp_price!}
-                      selling_price={book.selling_price!}
-                      book={book}
-                      slug={book.slug!}
-                      id={book.id}
-                      rating={Number(book.review_average!) || 0}
-                    />
-                  )}
-        </DataSectionCarousel>
-      </div> */}
-
-      
     </div>
   );
 };

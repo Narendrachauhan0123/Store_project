@@ -10,6 +10,7 @@ interface IButton {
   buttonType?: any;
   notClickable?: boolean;
   isLoading?: boolean;
+  disabled?: boolean;
 }
 
 const Button = ({
@@ -21,6 +22,7 @@ const Button = ({
   onClick,
   notClickable,
   isLoading,
+  disabled,
 }: IButton) => {
   return (
     <>
@@ -31,6 +33,7 @@ const Button = ({
           className={`${
             notClickable ? "" : "affect-button hover:bg-indigo-900 "
           } cart-button  bg-[#2E3192]   text-white ${className} `}
+          disabled={disabled}
         >
           {name}{" "}
           {isLoading && (
@@ -43,9 +46,7 @@ const Button = ({
       {type === "empty" && (
         <button
           onClick={onClick}
-          // className={`affect-button cart-inline cart-button border border-indigo-800  font-bold text-indigo-800 ${className}`}
-          className={` border border-indigo-800  font-bold text-indigo-800 ${className}`}
-
+          className={`${notClickable ? "" : "affect-button"} border border-indigo-800  font-bold text-indigo-800 ${className}`}
         >
           {icon}
           {name}

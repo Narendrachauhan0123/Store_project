@@ -6,24 +6,35 @@ import ShowPromotions from "@components/promotion/showPromotions";
 import { IPromotionData } from "@interfaces/index";
 import React from "react";
 
-async function getPromotionData(slug:string){
+export async function generateMetadata({ params }: any) {
+  return {
+    title: `Buy ${params.slug} Exam Preparation Books at Amazing Deals`,
+    description: ` Get ${params.slug} exam preparation books at amazing deals. Find the top study guides and materials to boost your success. Shop now for the best offer!`,
+    keywords: `best book for ${params.slug} exams, buy online books for ${params.slug} exams, ${params.slug} exam books, online purchase books for ${params.slug} exams, buy books for ${params.slug} exams`,
+    alternates: {
+      canonical: `/promotions/${params.slug}`,
+    },
+  };
+}
+
+function getPromotionData(slug: string) {
   return privateApi<IPromotionData>(`frontend/promotion/products/${slug}`, {
     // next:{revalidate:1800}
-    cache:'no-store'
-  })
+    cache: "no-store",
+  });
 }
 
 export default async function Promotions({
   params,
-  searchParams
+  searchParams,
 }: {
   params: { slug: string };
-  searchParams?: { [key: string]: string | string[] | undefined };
+  searchParams?: { [type: string]: string };
 }) {
-
   // console.log(params.slug)
-  const [promotion] = await getPromotionData(params.slug)
-  const [wishlistData] = await getWishlistData()
+  // console.log({searchParams})
+  const [promotion] = await getPromotionData(params.slug);
+  const [wishlistData] = await getWishlistData();
   // console.log(promotion)
   return (
     <>
@@ -32,7 +43,11 @@ export default async function Promotions({
       </div>
 
       <GlobalSection>
-        <ShowPromotions slug={params.slug} promotionData={promotion.data} wishlistData={wishlistData.data} />
+        <ShowPromotions
+          slug={params.slug}
+          promotionData={promotion.data}
+          wishlistData={wishlistData.data}
+        />
       </GlobalSection>
     </>
   );

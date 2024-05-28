@@ -6,6 +6,19 @@ import RecentlyViewed from "@components/productDetails/recentlyViewed";
 import Category from "@components/seeAll/category";
 import { ICategory, ICategoryWiseProducts, IPopularProducts, IWishlist } from "@interfaces/index";
 
+export async function generateMetadata({ params }: any) {
+  const categoryName = params.category?.replace(/-/g, " ").replace(/\b\w/g, (char:any) => char.toUpperCase())
+  const categoryToLowercase = params.category?.replace(/-/g, " ").replace(/\b\w/g, (char:any) => char.toLowerCase())
+  return {
+    title: `Buy Top-Rated Books for ${categoryName}`,
+    description: `Buy top rated books for ${categoryName}. Get the best study guides and master your preparation. Shop Now for Success!`,
+    keywords: `buy online books, purchase book online for ${categoryToLowercase}, buy ${categoryToLowercase} online, ${categoryToLowercase} books, online books for ${categoryToLowercase}`,
+    alternates: {
+      canonical: `/shop/${params.category}`,
+    },
+  };
+}
+
 async function getCategoryProduct() {
   return privateApi<ICategory>("frontend/product-category", {
     next: { revalidate: 1800 },
