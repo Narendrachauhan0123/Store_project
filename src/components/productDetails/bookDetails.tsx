@@ -41,7 +41,7 @@ export default function BookDetails({ data, wishlistData }: IBookDetails) {
       <div className="">
         <div className="mb-10 lg:mb-20 md:flex gap-3 lg:gap-8">
           <div className="md:w-1/2 lg::w-5/12 ">
-            <MultipleItems data={data} />
+            {/* <MultipleItems data={data} /> */}
           </div>
 
           <div className=" md:w-1/2 lg:w-7/12">
@@ -52,7 +52,7 @@ export default function BookDetails({ data, wishlistData }: IBookDetails) {
                     <h1 className="text-xl lg:text-3xl font-semibold text-[#0D134E]">
                       {data?.name}
                     </h1>
-                    <div className="flex  items-center  ">
+                    <div className="flex mt-2">
                       <WishlistFunctionality
                         product_id={data?.id!}
                         apiData={wishlistData}

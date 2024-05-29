@@ -109,80 +109,68 @@ export interface Link {
   active: boolean;
 }
 
-export interface IAddress {
-  data: Address[];
+export interface IPostAddress {
+  address: Address
+  status: boolean
+  message: string
 }
 
 export interface Address {
-  id: number;
-  user_id: number;
-  address_type: any;
-  full_name: string;
-  email: string;
-  country_code: string;
-  phone: string;
-  address: string;
-  country: string;
-  state: string;
-  city: string;
-  zip_code: string;
-  latitude: any;
-  longitude: any;
+  id: number
+  user_id: number
+  full_name: string
+  email: string
+  country_code: string
+  phone: string
+  country: string
+  address: string
+  state: string
+  city: string
+  pincode: string
+  created_at: string
+  updated_at: string
 }
 
-export interface IProfile {
-  data: UpdateProfile;
-}
 
-export interface UpdateProfile {
-  id: number;
-  name: string;
-  phone: string;
-  email: string;
-  username: string;
-  balance: string;
-  currency_balance: string;
-  image: string;
-  role_id: number;
-  country_code: string;
-  order: number;
-  create_date: string;
-  update_date: string;
+export interface IGetProfile {
+  id: number
+  name: string
+  email: any
+  phone: string
+  email_verified_at: any
+  phone_verified_at: any
+  status: number
+  country_code: string
 }
 
 export interface IWishlist {
   data: PopularProduct[];
 }
 
-export interface IPopularProducts {
-  data: PopularProduct[];
-}
-
 export interface PopularProduct{
   id: number
   name: string
-  short_description: any
   slug: string
-  currency_price: string
-  cover: any
-  flash_sale: boolean
-  is_offer: boolean
-  offer_discount: number
-  offer_discount_percentage: number
-  discount: number
-  review_average?: string
-  rating_star?: string
+  sku: string
+  short_desc?: string
+  category_id: any
+  brand_id: any
+  price: string
+  mrp_price: string
+  order: number
+  show_stock_out: number
+  refundable: number
+  mpq: number
+  lsqw: number
+  shipping_cost: string
+  max_quantity: number
+  min_quantity: number
+  tax: number
+  age_group: number
+  status: number
+  rating_star: any
   rating_star_count: number
-  wishlist: boolean
-  mrp_price: number
-  reviews:Review[]
-  taxes: Tax[]
-  buying_price: string
-  selling_price: any
-  variation_price: string
-  product_category?: ProductCategory
-  variations: Variation[]
-  total_tax: number
+  cover: string
 }
 
 export interface IProductDetail {
@@ -192,42 +180,28 @@ export interface IProductDetail {
 export interface ProductDetail {
   id: number
   name: string
-  published_year: string
-  publisher:{
-    name:string
-  }
   slug: string
-  mrp_price: number
-  buying_price: string
-  variations: Variation[]
-  product_details: IDetails[]
-  specifications: any[]
-  selling_price: string
-  variation_price: string
-  description: string
-  offer_discount: number
-  offer_discount_percentage: number
-  discount: number
-  flash_sale: boolean
-  is_offer: boolean
-  review_average: string
-  rating_star: string
-  total_tax: number
-  rating_star_count: number
-  image: any
-  images: any[]
-  taxes: Tax[]
-  reviews: Review[]
-  videos: any[]
-  seo: Seo
-  wishlist: boolean
-  details: string
-  shipping_and_return: any
-  category_slug: string
-  unit: string
-  stock: number
   sku: string
-  shipping: Shipping
+  short_desc: any
+  category_id: any
+  brand_id: any
+  price: string
+  mrp_price: string
+  order: number
+  show_stock_out: number
+  refundable: number
+  mpq: number
+  lsqw: number
+  shipping_cost: string
+  max_quantity: number
+  min_quantity: number
+  tax: number
+  age_group: number
+  status: number
+  cover: string
+  brand: any
+  category: any
+  reviews: Review[]
 }
 export interface Seo {
   id: number
@@ -437,13 +411,10 @@ export interface IRegister {
 }
 
 export interface ILogin {
-  message: string;
-  token: string;
-  user: User;
-  menu: any[];
-  permission: Permission[];
-  defaultPermission: DefaultPermission;
-  errors: Error;
+  status: boolean
+  message: string
+  token: string
+  user: User
 }
 
 export interface Error {
@@ -451,20 +422,18 @@ export interface Error {
 }
 
 export interface User {
-  id: number;
-  name: string;
-  phone: string;
-  email: string;
-  username: string;
-  balance: string;
-  currency_balance: string;
-  image: string;
-  role_id: number;
-  country_code: string;
-  order: number;
-  create_date: string;
-  update_date: string;
+  id: number
+  name: string
+  email: any
+  phone: string
+  email_verified_at: any
+  phone_verified_at: any
+  status: number
+  country_code: string
+  created_at: string
+  updated_at: string
 }
+
 export interface Permission {
   id: number;
   title: string;
@@ -489,17 +458,14 @@ export interface ICategoryWiseProducts {
 }
 
 export interface DifferentProducts {
-  products: CategoryWiseProducts[];
-  brands: any[]
-  variations: Variations
-  max_price: number
   current_page: number
+  data: CategoryWiseProducts[]
   first_page_url: string
   from: number
   last_page: number
   last_page_url: string
   links: Link[]
-  next_page_url: string
+  next_page_url: any
   path: string
   per_page: number
   prev_page_url: any
@@ -508,29 +474,29 @@ export interface DifferentProducts {
 }
 
 export interface CategoryWiseProducts {
-  id: number;
-  name: string;
-  short_description: any;
-  slug: string;
-  currency_price: string;
-  cover: any;
-  flash_sale: boolean;
-  is_offer: boolean
-  offer_discount: number
-  offer_discount_percentage: number
-  review_average: any;
-  rating_star: any;
-  rating_star_count: number;
-  wishlist: boolean;
-  mrp_price: number;
-  reviews: Review[]
-  taxes: Tax[];
-  buying_price: string;
-  selling_price: string;
-  variation_price: string;
-  discount: string;
-  product_category: CategorySlug;
-  total_tax: number;
+  id: number
+  name: string
+  slug: string
+  sku: string
+  short_desc?: string
+  category_id: any
+  brand_id: any
+  price: string
+  mrp_price: string
+  order: number
+  show_stock_out: number
+  refundable: number
+  mpq: number
+  lsqw: number
+  shipping_cost: string
+  max_quantity: number
+  min_quantity: number
+  tax: number
+  age_group: number
+  status: number
+  rating_star: any
+  rating_star_count: number
+  cover: string
 }
 
 export interface IPlaceOrder {
@@ -823,6 +789,8 @@ export interface Banner {
   status: number
   image: string
   link: any
+  enabled:number
+  created_at:string
 }
 
 

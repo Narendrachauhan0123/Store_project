@@ -87,7 +87,7 @@ const Navbar = ({ isScroll }: any) => {
       if (auth?.token) {
         toast.success("Please wait while Logging out", { delay: 10 });
         setDropdownOpen(false);
-        const res = await privateApi("auth/logout", { method: "POST" });
+        const res = await privateApi("/logout", { method: "POST" });
         localStorage.clear();
         toast.success("Logged Out successfully!");
         removeAuth();

@@ -69,7 +69,7 @@ const Category = ({
         Number(page)
       );
       // console.log(res);
-      setProducts(res.data.products);
+      setProducts(res.data);
       setFilteredData(res.data);
       setIsLoading(false);
     } catch (e) {
@@ -182,11 +182,11 @@ const Category = ({
                           key={index}
                           bookTitle={book.name}
                           mrp_price={book.mrp_price}
-                          selling_price={book.selling_price}
+                          selling_price={book.price}
                           book={book}
                           slug={book.slug}
                           id={book.id}
-                          rating={Number(book.review_average)}
+                          // rating={Number(book.review_average)}
                           apiData={wishlistData}
                           image={book.cover}
                           

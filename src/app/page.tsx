@@ -7,14 +7,16 @@ import FooterSection from "@components/home/footerSection";
 import PopularSection from "@components/home/popularSection";
 import Trendy from "@components/home/trendy";
 import {
+  Banner,
+  CategoryData,
   IBanner,
   ICategory,
-  IPopularProducts,
   IPromotion,
   ITrendy,
   IWishlist,
   PopularProduct,
   ProductCategory,
+  Promotion,
 } from "@interfaces/index";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,26 +32,20 @@ export async function generateMetadata() {
   };
 }
 
-async function getCategories() {
-  return privateApi<ICategory>("frontend/product-category", {
-    next: { revalidate: 1800 },
-  });
-}
-
-async function getCategoryProducts() {
-  return privateApi<ProductCategory>("frontend/product-category/product", {
+export async function getCategories() {
+  return privateApi<CategoryData[]>("/categories", {
     next: { revalidate: 1800 },
   });
 }
 
 export async function getWishlistData() {
-  return privateApi<IWishlist>("frontend/product/wishlist-products", {
+  return privateApi<PopularProduct[]>("/wishlist", {
     cache: "no-store",
   });
 }
 
 export async function getPopularProducts() {
-  return privateApi<IPopularProducts>("frontend/product/popular-products", {
+  return privateApi<PopularProduct[]>("/products/populars", {
     next: { revalidate: 1800 },
   });
 }
@@ -61,21 +57,20 @@ export async function getTrendyCollection() {
 }
 
 async function getPromtions() {
-  return privateApi<IPromotion>("frontend/promotion", {
+  return privateApi<Promotion[]>("/promotion", {
     // next: { revalidate: 1800 },
     cache: "no-store",
   });
 }
 
 async function getBanner() {
-  return privateApi<IBanner>("frontend/slider", {
+  return privateApi<Banner[]>("sliders", {
     next: { revalidate: 1800 },
   });
 }
 
 export default async function Page() {
   const [categories] = await getCategories();
-  const [categoryProducts] = await getCategoryProducts();
   // console.log(categoryProducts);
   const [wishlistData] = await getWishlistData();
   const [popularProducts] = await getPopularProducts();
@@ -84,7 +79,8 @@ export default async function Page() {
   // console.log(trendyProducts.data.map((data)=>data.products));
   const [promotion] = await getPromtions();
   // console.log(promotion)
-  const [banner] = await getBanner();
+  const banner = await getBanner();
+  // console.log({banner})
 
   return (
     <div className="mt-3 hideScrollbar">
@@ -95,7 +91,7 @@ export default async function Page() {
           leftArrow="white"
           rightArrow="white"
         >
-          {banner.data.map((banner: any, index: number) => (
+          {banner.map((banner: any, index: number) => (
             <div className="w-full" key={index}>
               <Image
                 src={banner.image}
@@ -110,13 +106,13 @@ export default async function Page() {
       </GlobalSection>
 
       <GlobalSection className="px-3 lg:px-0">
-        <CategoriesSection categories={categories.data} />
+        <CategoriesSection categories={categories} />
       </GlobalSection>
 
       <GlobalSection className="mt-5 md:mt-16 px-3 lg:px-0">
         <div className=" grid grid-cols-3 gap-4 md:gap-8 lg:gap-12">
-          {promotion.data
-            .filter((data: any) => data.type == 5)
+          {promotion
+            .filter((data: any) => data.type == 0)
             .map((image: any, index: number) => (
               <Link href={`/promotions/${image.slug}`} key={index}>
                 <Image
@@ -125,23 +121,24 @@ export default async function Page() {
                   width={0}
                   height={0}
                   className="w-full"
+                  referrerPolicy="no-referrer"
                 />
               </Link>
             ))}
         </div>
       </GlobalSection>
 
-      <GlobalSection className="px-3 lg:px-0 my-6 md:my-20">
+      {/* <GlobalSection className="px-3 lg:px-0 my-6 md:my-20">
         <Trendy
           trendyProducts={trendyProducts.data}
-          wishlistData={wishlistData.data}
+          wishlistData={wishlistData}
         />
-      </GlobalSection>
+      </GlobalSection> */}
 
       <GlobalSection className="h-full mt-4 md:mt-20 px-3 lg:px-0">
         <div>
-          {promotion.data
-            .filter((data: any) => data.type == 10)
+          {promotion
+            .filter((data: any) => data.type == 1)
             .map((image: any, index: any) => (
               <Link href={`/promotions/${image.slug}`} key={index}>
                 <Image
@@ -151,6 +148,7 @@ export default async function Page() {
                   height={0}
                   className="w-full mx-auto"
                   objectFit="cover"
+                  referrerPolicy="no-referrer"
                 />
               </Link>
             ))}
@@ -159,8 +157,8 @@ export default async function Page() {
 
       <GlobalSection className="px-3 lg:px-0 mt-6 md:mt-20">
         <PopularSection
-          popularProducts={popularProducts.data}
-          wishlistData={wishlistData.data}
+          popularProducts={popularProducts}
+          wishlistData={wishlistData}
         />
       </GlobalSection>
 

@@ -1,4 +1,5 @@
 import { privateApi } from "@api/privateApi";
+import { getWishlistData } from "@app/page";
 import { getAuth } from "@auth/index";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
@@ -6,7 +7,7 @@ import BookDetails from "@components/productDetails/bookDetails";
 import DescReview from "@components/productDetails/descReview";
 import DiscoverStore from "@components/productDetails/discoverStore";
 import RecentlyViewed from "@components/productDetails/recentlyViewed";
-import { IProductDetail, IWishlist } from "@interfaces/index";
+import { IProductDetail, IWishlist, ProductDetail } from "@interfaces/index";
 
 export async function generateMetadata({ searchParams, params }: any) {
   
@@ -22,14 +23,8 @@ export async function generateMetadata({ searchParams, params }: any) {
 }
 
 async function getProductDetail(category: string) {
-  return privateApi<IProductDetail>(`frontend/product/show/${category}`, {
+  return privateApi<ProductDetail>(`/products/${category}`, {
     next: { revalidate: 1800, tags: ["product-detail"] },
-  });
-}
-
-async function getWishlistData() {
-  return privateApi<IWishlist>("frontend/product/wishlist-products", {
-    cache: "no-store",
   });
 }
 
@@ -42,7 +37,6 @@ export default async function Page({
 }) {
   const [productDetail] = await getProductDetail(params.category);
   const [wishlistData] = await getWishlistData();
-  const auth = await getAuth();
 
   // const submitReview = async (form: ISubmitReview) => {
   //   "use server";
@@ -85,11 +79,11 @@ export default async function Page({
       <div className="" style={{ height: "100%" }}>
         <GlobalSection className="px-3 lg:px-0">
           <BookDetails
-            data={productDetail.data}
-            wishlistData={wishlistData ? wishlistData.data : []}
+            data={productDetail}
+            wishlistData={wishlistData ? wishlistData : []}
           />
         </GlobalSection>
-        <DescReview data={productDetail.data} />
+        <DescReview data={productDetail} />
         {/* <Faqs /> */}
 
         <GlobalSection className="mt-10 md:mt-20 lg:mt-28 px-3 lg:px-0">

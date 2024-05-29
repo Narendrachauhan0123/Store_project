@@ -32,7 +32,7 @@ export interface SaveAddress {
   address: string;
   city: string | number;
   state: string | number;
-  zip_code: string;
+  pincode: string;
 }
 
 const AddressForm = ({
@@ -269,15 +269,15 @@ const AddressForm = ({
               <div className="mt-4 sm:flex" style={{ width: "100%" }}>
                 <div className="w-full ">
                   <CustomField
-                    title="ZIP CODE"
+                    title="PINCODE"
                     register={register}
-                    field="zip_code"
+                    field="pincodee"
                     validator={VALIDATOR.zip_code}
                     errors={errors}
-                    message={errors.zip_code?.message}
+                    message={errors.pincode?.message}
                     placeholder="Zip Code"
                     type="number"
-                    defaultValue={defaultValue && data?.zip_code}
+                    defaultValue={defaultValue && data?.pincode}
                     basicInput
                   />
                 </div>

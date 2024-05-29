@@ -3,11 +3,11 @@ import { body } from "@api/request";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import ProfileForm, { IProfileData } from "@components/profile/profileForm";
-import { IProfile } from "@interfaces/index";
+import { IGetProfile } from "@interfaces/index";
 import { revalidateTag } from "next/cache";
 
 async function getProfile() {
-  return privateApi<IProfile>("profile", { next: { tags: ["my-profile"] } });
+  return privateApi<IGetProfile>("/profile", { next: { tags: ["my-profile"] } });
 }
 
 export default async function Page() {
@@ -21,7 +21,7 @@ export default async function Page() {
     const username = profileForm.username;
     try {
       const payload = { name, email, phone, username };
-      const [res] = await privateApi("profile", body(payload), {
+      const [res] = await privateApi("/profile", body(payload), {
         method: "POST",
       });
       revalidateTag("my-profile");
@@ -39,7 +39,7 @@ export default async function Page() {
       </div>
 
       <GlobalSection>
-        <ProfileForm data={profileData.data} onSubmit={profileSubmit} />
+        <ProfileForm data={profileData} onSubmit={profileSubmit} />
       </GlobalSection>
     </div>
   );

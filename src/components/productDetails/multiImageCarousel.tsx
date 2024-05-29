@@ -10,21 +10,16 @@ interface IData {
 }
 
 const MultipleItems = ({ data }: IData) => {
-  // const data = [
-  //   { image: BookImage1 },
-  //   { image: BookImage },
-  //   { image: BookImage1 },
-  // ];
+ 
+  // const [selectedImage, setSelectedImage] = useState(data?.images[0]);
 
-  const [selectedImage, setSelectedImage] = useState(data?.images[0]);
-
-  const handleCardImage = (image: string) => {
-    setSelectedImage(image);
-  };
+  // const handleCardImage = (image: string) => {
+  //   setSelectedImage(image);
+  // };
 
   return (
     <div className="h-full flex flex-row gap-6  w-full">
-      <div className=" flex flex-col gap-3 w-1/3">
+      {/* <div className=" flex flex-col gap-3 w-1/3">
         {data.images.slice(0,3).map((book, index) => (
           <div
             key={index}
@@ -43,9 +38,9 @@ const MultipleItems = ({ data }: IData) => {
             </div>
           </div>
         ))}
-      </div>
+      </div> */}
 
-      <div className="   w-2/3">
+      {/* <div className="   w-2/3">
         <div className="!h-full bg-[#EDEDED] rounded ">
           <Image
             className="w-full h-full p-10"
@@ -56,7 +51,7 @@ const MultipleItems = ({ data }: IData) => {
             width={0}
           />
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

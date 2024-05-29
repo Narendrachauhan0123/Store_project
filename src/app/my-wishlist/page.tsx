@@ -1,13 +1,12 @@
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import { getWishlistData } from "@app/page";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import WishlistPage from "@components/wishlist/wishlistPage";
 import { IWishlist, RemoveWishlist } from "@interfaces/index";
 
-async function getWishlistData() {
-  return privateApi<IWishlist>('frontend/product/wishlist-products',{cache:'no-store'})
-}
+
 
 export default async function Page() {
   // const token = await getTokenFromCookies();
@@ -33,7 +32,7 @@ export default async function Page() {
 
       <GlobalSection>
         <WishlistPage
-          wishlistData={wishlistData.data}
+          wishlistData={wishlistData}
           removeWishlist={removeWishlist}
         />
       </GlobalSection>

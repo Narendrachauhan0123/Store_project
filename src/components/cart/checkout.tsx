@@ -248,13 +248,6 @@ const Checkout = ({
               Saved Address
             </h1>
 
-            {/* <AddressList
-              addressData={addressData}
-              onSubmit={onSubmit}
-              onEdit={onEdit}
-              isCheckout
-              isCross
-            /> */}
             <CheckoutAddress
               addressData={addressData}
               isCheckout

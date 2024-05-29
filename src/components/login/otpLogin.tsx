@@ -45,7 +45,7 @@ const OtpLogin = () => {
     setIsLoading(true);
     try {
       const [res] = await privateApi<ILoginOtp>(
-        "auth/signup/otp-phone",
+        "/send-otp",
         body({ phone: mobileNumber }),
         { method: "POST" }
       );
@@ -93,8 +93,8 @@ const OtpLogin = () => {
       const otpNumber = otpInputs.join("");
 
       const [res] = await privateApi<ILogin>(
-        "auth/signup/verify-phone",
-        body({ phone: mobileNumber, token: otpNumber }),
+        "/login",
+        body({ phone: mobileNumber, otp: otpNumber }),
         { method: "POST" }
       );
       // console.log(res);

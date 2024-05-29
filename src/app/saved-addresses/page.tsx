@@ -4,13 +4,13 @@ import AddAddress from "@components/address/addAddress";
 import { SaveAddress } from "@components/address/addressForm";
 import AddressList from "@components/address/addressList";
 import Breadcrumbs from "@components/breadcrumb";
-import { IAddress } from "@interfaces/index";
+import { Address,  IPostAddress } from "@interfaces/index";
 import { revalidateTag } from "next/cache";
 import { CITIES, STATES } from "@utils/constant";
 import GlobalSection from "@components/globalSection";
 
 async function getAddress() {
-  return privateApi<IAddress>("frontend/address", {
+  return privateApi<Address[]>("/address", {
     next: { tags: ["saved-address"] },
   });
 }
@@ -25,7 +25,7 @@ export default async function Page() {
     const email = form.email;
     const phone = form.phone;
     const address = form.address;
-    const zip_code = form.zip_code;
+    const zip_code = form.pincode;
     const city_code = form.city;
     const state_code = form.state;
 
@@ -40,13 +40,13 @@ export default async function Page() {
         city: city?.name,
         state: state?.name,
       };
-      const [res] = await privateApi<IAddress>(
-        "frontend/address",
+      const [res] = await privateApi<IPostAddress>(
+        "/address",
         body(payload),
         { method: "POST" }
       );
       revalidateTag("saved-address");
-      return res.data;
+      return res;
     } catch (error) {
       console.log(error);
     }
@@ -59,7 +59,7 @@ export default async function Page() {
     const email = editForm.email;
     const phone = editForm.phone;
     const address = editForm.address;
-    const zip_code = editForm.zip_code;
+    const zip_code = editForm.pincode;
     const city_code = editForm.city;
     const state_code = editForm.state;
 
@@ -73,8 +73,8 @@ export default async function Page() {
         city: city?.name,
         state: state?.name,
       };
-      const [res] = await privateApi(`frontend/address/${id}`, body(payload), {
-        method: "PUT",
+      const [res] = await privateApi(`/address/${id}`, body(payload), {
+        method: "POST",
       });
       revalidateTag("saved-address");
       return res;
@@ -86,7 +86,7 @@ export default async function Page() {
   const onDelete = async (id: number) => {
     "use server";
     try {
-      const [res] = await privateApi(`frontend/address/${id}`, {
+      const [res] = await privateApi(`/address/${id}`, {
         method: "DELETE",
       });
       revalidateTag("saved-address");
@@ -113,7 +113,7 @@ export default async function Page() {
           <AddressList
             isCross
             showEditAddress
-            addressData={address.data}
+            addressData={address}
             onEdit={onEdit}
             onDelete={onDelete}
           />
