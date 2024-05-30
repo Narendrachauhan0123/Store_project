@@ -50,7 +50,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
     <>
       <div className="mt-4 flex  items-center">
         <ReactStarRatings
-          rating={4}
+          // rating={4}
           starRatedColor="#E9A426"
           starEmptyColor="#C4C4C4"
           numberOfStars={5}

@@ -4,9 +4,7 @@ import { getWishlistData } from "@app/page";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import WishlistPage from "@components/wishlist/wishlistPage";
-import { IWishlist, RemoveWishlist } from "@interfaces/index";
-
-
+import { RemoveWishlist } from "@interfaces/index";
 
 export default async function Page() {
   // const token = await getTokenFromCookies();
@@ -16,9 +14,9 @@ export default async function Page() {
     try {
       if (!id) return;
       const response = await privateApi<RemoveWishlist>(
-        "frontend/wishlist/toggle",
+        "/wishlist",
         body({ product_id: id, toggle: false }),
-        { method: "POST" },
+        { method: "POST" }
       );
     } catch (error: any) {
       console.error("Delete request failed:", error);

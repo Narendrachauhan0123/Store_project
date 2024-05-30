@@ -89,7 +89,7 @@ const Category = ({
       "All"
     );
   }
-
+// console.log(products)
   // console.log(filteredData);
   return (
     <>
@@ -154,7 +154,7 @@ const Category = ({
                     </div>
                   </div>
                   <Empty
-                    isEmpty={products.length === 0}
+                    isEmpty={products?.length === 0}
                     EmptyComponent={
                       <div className="mx-40 my-20">
                         <div>

@@ -3,6 +3,7 @@
 import BookCard from "@components/cards/bookCard";
 import GlobalSection from "@components/globalSection";
 import { PopularProduct, TrendyCollection } from "@interfaces/index";
+import FALLBACK_IMAGE from "@utils/fallbackImage";
 import React from "react";
 
 interface IBookType {
@@ -61,7 +62,8 @@ const Books = ({
                       id={book.id}
                       // rating={Number(book.review_average)}
                       apiData={wishlistData}
-                      image={book.cover}
+                      // image={book.cover}
+                      image={FALLBACK_IMAGE}
                     />
                   ))}
             </div>

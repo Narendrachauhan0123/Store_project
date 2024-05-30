@@ -43,6 +43,7 @@ export default async function Page({
     page: number
   ) => {
     "use server";
+    // console.log(category)
     try {
       const [res] = await privateApi<DifferentProducts>(
         `/category-wise-products?category=${category}&page=${page}`,

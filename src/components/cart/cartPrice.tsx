@@ -151,7 +151,7 @@ export default function CartPrice({
           </div>
         )}
         <div
-          className={`px-8 bg-[#F4F4FC] mt-8 pt-8 rounded-md ${
+          className={`px-8 bg-[#F4F4FC] mt-8 pt-8 pb-5 rounded-md ${
             isCheckout ? "w-full" : "w-full"
           } `}
         >

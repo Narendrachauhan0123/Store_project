@@ -6,8 +6,6 @@ import { CART_ADDRESS_RESPONSIVE_CAROUSEL, VALIDATOR } from "@utils/constant";
 import { Address } from "@interfaces/index";
 import { SubmitHandler, useForm } from "react-hook-form";
 import useOrderStore from "@store/order";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
@@ -29,7 +27,7 @@ const DEFAULT_FIELDS = {
   appartment: "",
   city: "",
   state: "",
-  zip_code: "",
+  pincode: "",
 };
 
 export type FormData = typeof DEFAULT_FIELDS;
@@ -265,12 +263,12 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
                 placeholder="Postal Code"
                 type="number"
                 // value={selectedAddress?.zip_code && selectedAddress?.zip_code}
-                {...register("zip_code", VALIDATOR.zip_code)}
+                {...register("pincode", VALIDATOR.zip_code)}
                 className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
               />
-              {error.zip_code && (
+              {error.pincode && (
                 <p className="text-sm text-red-500">
-                  {error.zip_code?.message}
+                  {error.pincode?.message}
                 </p>
               )}
             </div>

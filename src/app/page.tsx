@@ -18,6 +18,7 @@ import {
   ProductCategory,
   Promotion,
 } from "@interfaces/index";
+import FALLBACK_IMAGE from "@utils/fallbackImage";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -34,7 +35,8 @@ export async function generateMetadata() {
 
 export async function getCategories() {
   return privateApi<CategoryData[]>("/categories", {
-    next: { revalidate: 1800 },
+    // next: { revalidate: 1800 },
+    cache:'no-store'
   });
 }
 
@@ -42,7 +44,8 @@ export async function getWishlistData() {
   return privateApi<PopularProduct[]>("/wishlist", {
     cache: "no-store",
   });
-}
+}Array(2)
+
 
 export async function getPopularProducts() {
   return privateApi<PopularProduct[]>("/products/populars", {
@@ -73,6 +76,7 @@ export default async function Page() {
   const [categories] = await getCategories();
   // console.log(categoryProducts);
   const [wishlistData] = await getWishlistData();
+  // console.log(wishlistData)
   const [popularProducts] = await getPopularProducts();
   // console.log(popularProducts.data)
   const [trendyProducts] = await getTrendyCollection();
@@ -94,7 +98,7 @@ export default async function Page() {
           {banner.map((banner: any, index: number) => (
             <div className="w-full" key={index}>
               <Image
-                src={banner.image}
+                src={banner.image || FALLBACK_IMAGE}
                 alt="banner-image"
                 width={0}
                 height={0}
@@ -112,7 +116,7 @@ export default async function Page() {
       <GlobalSection className="mt-5 md:mt-16 px-3 lg:px-0">
         <div className=" grid grid-cols-3 gap-4 md:gap-8 lg:gap-12">
           {promotion
-            .filter((data: any) => data.type == 0)
+            ?.filter((data: any) => data.type == 0)
             .map((image: any, index: number) => (
               <Link href={`/promotions/${image.slug}`} key={index}>
                 <Image
@@ -128,17 +132,17 @@ export default async function Page() {
         </div>
       </GlobalSection>
 
-      {/* <GlobalSection className="px-3 lg:px-0 my-6 md:my-20">
+      <GlobalSection className="px-3 lg:px-0 my-6 md:my-20">
         <Trendy
-          trendyProducts={trendyProducts.data}
+          trendyProducts={trendyProducts?.data}
           wishlistData={wishlistData}
         />
-      </GlobalSection> */}
+      </GlobalSection>
 
       <GlobalSection className="h-full mt-4 md:mt-20 px-3 lg:px-0">
         <div>
           {promotion
-            .filter((data: any) => data.type == 1)
+            ?.filter((data: any) => data.type == 1)
             .map((image: any, index: any) => (
               <Link href={`/promotions/${image.slug}`} key={index}>
                 <Image

@@ -4,11 +4,15 @@ import GlobalSection from "./globalSection";
 
 type TBreadcrumb = {
   currentPageTitle: any;
-  category?: any
-  subCategory?:any
+  category?: any;
+  subCategory?: any;
 };
 
-export default function Breadcrumbs({ currentPageTitle, category,subCategory }: TBreadcrumb) {
+export default function Breadcrumbs({
+  currentPageTitle,
+  category,
+  subCategory,
+}: TBreadcrumb) {
   return (
     <GlobalSection className="px-3 lg:px-0">
       <div
@@ -61,8 +65,6 @@ export default function Breadcrumbs({ currentPageTitle, category,subCategory }: 
             <span className={"text-black font-light "}>{currentPageTitle}</span>
           </>
         )}
-
-        {/* {checkout && } */}
       </div>
     </GlobalSection>
   );

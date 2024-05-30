@@ -20,7 +20,7 @@ const ImageCard = ({ image, title, height, width, className,slug }: IImage) => {
             <div className="flex justify-center ">
               <Image
                 src={image}
-                referrerPolicy="no-referrer"
+                // referrerPolicy="no-referrer"
                 alt="category logo"
                 width={0}
                 height={0}

@@ -28,6 +28,7 @@ const Navbar = ({ isScroll }: any) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   // const auth = useAuth()
   const [auth, setAuth] = useContext(AuthContext);
+  // console.log(auth)
 
   const router = useRouter();
 

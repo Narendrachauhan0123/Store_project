@@ -81,14 +81,14 @@ const WishlistFunctionality = ({ product_id, apiData,wishlistIcon }: IAddWishlis
         );
         if (existingWishlistItem) {
           await privateApi(
-            "frontend/wishlist/toggle",
+            "/wishlist",
             body({ product_id: id, toggle: false }),
             { method: "POST" }
           );
           toast.success("Book removed from wishlist");
         } else {
           await privateApi(
-            "frontend/wishlist/toggle",
+            "/wishlist",
             body({ product_id: id, toggle: true }),
             { method: "POST" }
           );

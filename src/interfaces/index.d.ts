@@ -6,11 +6,9 @@ export interface CategoryData {
   name: string;
   slug: string;
   description: string;
-  parent_category?: string;
-  status: number;
+  enabled: number;
   parent_id?: number;
-  thumb: string;
-  cover: string;
+  image: string;
 }
 
 export interface ISeeAllCategory {
@@ -70,38 +68,37 @@ export interface Brand {
 }
 
 export interface Variations {
-  id: number
-  product_id: number
-  product_attribute_id: number
-  product_attribute_option_id: number
-  price: string
-  sku?: string
-  parent_id?: number
-  order: number
-  creator_type: any
-  creator_id: any
-  editor_type: any
-  editor_id: any
-  created_at: string
-  updated_at: string
-  product_attribute: ProductAttribute
-  product_attribute_option: ProductAttributeOption
+  id: number;
+  product_id: number;
+  product_attribute_id: number;
+  product_attribute_option_id: number;
+  price: string;
+  sku?: string;
+  parent_id?: number;
+  order: number;
+  creator_type: any;
+  creator_id: any;
+  editor_type: any;
+  editor_id: any;
+  created_at: string;
+  updated_at: string;
+  product_attribute: ProductAttribute;
+  product_attribute_option: ProductAttributeOption;
 }
 
 export interface ProductAttribute {
-  id: number
-  name: string
-  creator_type: any
-  editor_type: any
+  id: number;
+  name: string;
+  creator_type: any;
+  editor_type: any;
 }
 
 export interface ProductAttributeOption {
-  id: number
-  name: string
-  creator_type: any
-  editor_type: any
+  id: number;
+  name: string;
+  creator_type: any;
+  editor_type: any;
 }
-
 
 export interface Link {
   url?: string;
@@ -110,67 +107,66 @@ export interface Link {
 }
 
 export interface IPostAddress {
-  address: Address
-  status: boolean
-  message: string
+  address: Address;
+  status: boolean;
+  message: string;
 }
 
 export interface Address {
-  id: number
-  user_id: number
-  full_name: string
-  email: string
-  country_code: string
-  phone: string
-  country: string
-  address: string
-  state: string
-  city: string
-  pincode: string
-  created_at: string
-  updated_at: string
+  id: number;
+  user_id: number;
+  full_name: string;
+  email: string;
+  country_code: string;
+  phone: string;
+  country: string;
+  address: string;
+  state: string;
+  city: string;
+  pincode: string;
+  created_at: string;
+  updated_at: string;
 }
 
-
 export interface IGetProfile {
-  id: number
-  name: string
-  email: any
-  phone: string
-  email_verified_at: any
-  phone_verified_at: any
-  status: number
-  country_code: string
+  id: number;
+  name: string;
+  email: any;
+  phone: string;
+  email_verified_at: any;
+  phone_verified_at: any;
+  status: number;
+  country_code: string;
 }
 
 export interface IWishlist {
   data: PopularProduct[];
 }
 
-export interface PopularProduct{
-  id: number
-  name: string
-  slug: string
-  sku: string
-  short_desc?: string
-  category_id: any
-  brand_id: any
-  price: string
-  mrp_price: string
-  order: number
-  show_stock_out: number
-  refundable: number
-  mpq: number
-  lsqw: number
-  shipping_cost: string
-  max_quantity: number
-  min_quantity: number
-  tax: number
-  age_group: number
-  status: number
-  rating_star: any
-  rating_star_count: number
-  cover: string
+export interface PopularProduct {
+  id: number;
+  name: string;
+  slug: string;
+  sku: string;
+  short_desc?: string;
+  category_id: any;
+  brand_id: any;
+  price: string;
+  mrp_price: string;
+  order: number;
+  show_stock_out: number;
+  refundable: number;
+  mpq: number;
+  lsqw: number;
+  shipping_cost: string;
+  max_quantity: number;
+  min_quantity: number;
+  tax: number;
+  age_group: number;
+  status: number;
+  rating_star: any;
+  rating_star_count: number;
+  cover: string;
 }
 
 export interface IProductDetail {
@@ -178,55 +174,55 @@ export interface IProductDetail {
 }
 
 export interface ProductDetail {
-  id: number
-  name: string
-  slug: string
-  sku: string
-  short_desc: any
-  category_id: any
-  brand_id: any
-  price: string
-  mrp_price: string
-  order: number
-  show_stock_out: number
-  refundable: number
-  mpq: number
-  lsqw: number
-  shipping_cost: string
-  max_quantity: number
-  min_quantity: number
-  tax: number
-  age_group: number
-  status: number
-  cover: string
-  brand: any
-  category: any
-  reviews: Review[]
+  id: number;
+  name: string;
+  slug: string;
+  sku: string;
+  short_desc: any;
+  category_id: any;
+  brand_id: any;
+  price: string;
+  mrp_price: string;
+  order: number;
+  show_stock_out: number;
+  refundable: number;
+  mpq: number;
+  lsqw: number;
+  shipping_cost: string;
+  max_quantity: number;
+  min_quantity: number;
+  tax: number;
+  age_group: number;
+  status: number;
+  cover: string;
+  brand: any;
+  category: any;
+  reviews: Review[];
 }
 export interface Seo {
-  id: number
-  product_id: number
-  title: string
-  description: string
-  meta_keyword: string
-  thumb: string
-  cover: string
+  id: number;
+  product_id: number;
+  title: string;
+  description: string;
+  meta_keyword: string;
+  thumb: string;
+  cover: string;
 }
 
 export interface IDetails {
-  id: number
-  product_length: string
-  product_breadth: string
-  product_height: string
-  product_weight: string
-  pac_length: string
-  pac_breadth: string
-  pac_height: string
-  pac_weight: string
-  hsn_code: string
-  material: string
-  age_group: string
-  country_of_origin: string
+  id: number;
+  product_length: string;
+  product_breadth: string;
+  product_height: string;
+  product_weight: string;
+  pac_length: string;
+  pac_breadth: string;
+  pac_height: string;
+  pac_weight: string;
+  hsn_code: string;
+  material: string;
+  age_group: string;
+  country_of_origin: string;
 }
 
 export interface Tax {
@@ -277,7 +273,7 @@ export interface ProductCategoryData {
 export interface ProductData {
   id: number;
   name?: string;
-  cover?:string
+  cover?: string;
   slug?: string;
   sku?: string;
   product_category_id?: number;
@@ -289,7 +285,8 @@ export interface ProductData {
   variation_price?: string;
   mrp_price?: string;
   status?: number;
-  order?: number;Product
+  order?: number;
+  Product;
   can_purchasable?: number;
   show_stock_out?: number;
   maximum_purchase_quantity?: number;
@@ -309,13 +306,14 @@ export interface ProductData {
   creator_id?: any;
   editor_type?: any;
   editor_id?: any;
-  deleted_at?: any;Product
+  deleted_at?: any;
+  Product;
   created_at?: string;
   updated_at?: string;
-  short_description?:string;
-  moq?:number;
-  average_rating?:string;
-  reviews?:Review[]
+  short_description?: string;
+  moq?: number;
+  average_rating?: string;
+  reviews?: Review[];
 }
 
 export interface Medum {
@@ -411,10 +409,10 @@ export interface IRegister {
 }
 
 export interface ILogin {
-  status: boolean
-  message: string
-  token: string
-  user: User
+  status: boolean;
+  message: string;
+  token: string;
+  user: User;
 }
 
 export interface Error {
@@ -422,16 +420,16 @@ export interface Error {
 }
 
 export interface User {
-  id: number
-  name: string
-  email: any
-  phone: string
-  email_verified_at: any
-  phone_verified_at: any
-  status: number
-  country_code: string
-  created_at: string
-  updated_at: string
+  id: number;
+  name: string;
+  email: any;
+  phone: string;
+  email_verified_at: any;
+  phone_verified_at: any;
+  status: number;
+  country_code: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Permission {
@@ -445,8 +443,16 @@ export interface Permission {
 interface DefaultPermission {}
 
 export interface RemoveWishlist {
+  status: string;
+  message: string;
+}
+
+export interface AddWishlist {
   product_id: string;
-  toggle: boolean;
+  user_id: number;
+  updated_at: string;
+  created_at: string;
+  id: number;
 }
 
 export interface ISearch {
@@ -458,45 +464,45 @@ export interface ICategoryWiseProducts {
 }
 
 export interface DifferentProducts {
-  current_page: number
-  data: CategoryWiseProducts[]
-  first_page_url: string
-  from: number
-  last_page: number
-  last_page_url: string
-  links: Link[]
-  next_page_url: any
-  path: string
-  per_page: number
-  prev_page_url: any
-  to: number
-  total: number
+  current_page: number;
+  data: CategoryWiseProducts[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Link[];
+  next_page_url: any;
+  path: string;
+  per_page: number;
+  prev_page_url: any;
+  to: number;
+  total: number;
 }
 
 export interface CategoryWiseProducts {
-  id: number
-  name: string
-  slug: string
-  sku: string
-  short_desc?: string
-  category_id: any
-  brand_id: any
-  price: string
-  mrp_price: string
-  order: number
-  show_stock_out: number
-  refundable: number
-  mpq: number
-  lsqw: number
-  shipping_cost: string
-  max_quantity: number
-  min_quantity: number
-  tax: number
-  age_group: number
-  status: number
-  rating_star: any
-  rating_star_count: number
-  cover: string
+  id: number;
+  name: string;
+  slug: string;
+  sku: string;
+  short_desc?: string;
+  category_id: any;
+  brand_id: any;
+  price: string;
+  mrp_price: string;
+  order: number;
+  show_stock_out: number;
+  refundable: number;
+  mpq: number;
+  lsqw: number;
+  shipping_cost: string;
+  max_quantity: number;
+  min_quantity: number;
+  tax: number;
+  age_group: number;
+  status: number;
+  rating_star: any;
+  rating_star_count: number;
+  cover: string;
 }
 
 export interface IPlaceOrder {
@@ -683,167 +689,161 @@ export interface ShippingAddress {
   zip_code: string;
 }
 
-export interface ILoginOtp{
-  status:boolean
-  message:string
+export interface ILoginOtp {
+  status: boolean;
+  message: string;
 }
 
-
-
-export interface IHeader{
-  id: number
-  name: string
-  slug: string
-  description: any
-  status: number
-  parent_id: any
-  creator_type: any
-  creator_id: any
-  editor_type: any
-  editor_id: any
-  created_at: string
-  updated_at: string
-  depth: number
-  path: string
-  children: Children[]
+export interface IHeader {
+  id: number;
+  name: string;
+  slug: string;
+  description: any;
+  status: number;
+  parent_id: any;
+  creator_type: any;
+  creator_id: any;
+  editor_type: any;
+  editor_id: any;
+  created_at: string;
+  updated_at: string;
+  depth: number;
+  path: string;
+  children: Children[];
 }
 
 export interface Children {
-  id: number
-  name: string
-  slug: string
-  description: any
-  status: number
-  parent_id: number
-  creator_type: any
-  creator_id: any
-  editor_type: any
-  editor_id: any
-  created_at: string
-  updated_at: string
-  depth: number
-  path: string
+  id: number;
+  name: string;
+  slug: string;
+  description: any;
+  status: number;
+  parent_id: number;
+  creator_type: any;
+  creator_id: any;
+  editor_type: any;
+  editor_id: any;
+  created_at: string;
+  updated_at: string;
+  depth: number;
+  path: string;
 }
 
-export interface ITrendy{
-  data:TrendyCollection[]
+export interface ITrendy {
+  data: TrendyCollection[];
 }
 
-export interface TrendyCollection{
-  id: number
-  name: string
-  slug: string
-  status: number
-  products: TrendyProducts[]
+export interface TrendyCollection {
+  id: number;
+  name: string;
+  slug: string;
+  status: number;
+  products: TrendyProducts[];
 }
 
-export interface TrendyProducts{
-  id: number
-  name: string
-  short_description: any
-  slug: string
-  currency_price: string
-  cover: any
-  flash_sale: boolean
-  is_offer: boolean
-  offer_discount: number
-  offer_discount_percentage: number
-  discount: number
-  review_average: any
-  rating_star: any
-  rating_star_count: number
-  wishlist: boolean
-  mrp_price: number
-  reviews: any[]
-  taxes: Tax[]
-  buying_price: any
-  selling_price: number
-  variation_price: string
-  product_category: any
-  variations: Variation[]
-  total_tax: number
+export interface TrendyProducts {
+  id: number;
+  name: string;
+  short_description: any;
+  slug: string;
+  currency_price: string;
+  cover: any;
+  flash_sale: boolean;
+  is_offer: boolean;
+  offer_discount: number;
+  offer_discount_percentage: number;
+  discount: number;
+  review_average: any;
+  rating_star: any;
+  rating_star_count: number;
+  wishlist: boolean;
+  mrp_price: number;
+  reviews: any[];
+  taxes: Tax[];
+  buying_price: any;
+  selling_price: number;
+  variation_price: string;
+  product_category: any;
+  variations: Variation[];
+  total_tax: number;
 }
 
-export interface IPromotion{
-  data:Promotion[]
+export interface IPromotion {
+  data: Promotion[];
 }
 
 export interface Promotion {
-  id: number
-  name: string
-  slug: string
-  type: number
-  status: number
-  cover: string
-  preview: string
+  id: number;
+  name: string;
+  slug: string;
+  type: number;
+  status: number;
+  cover: string;
+  preview: string;
 }
 
 export interface IBanner {
-  data: Banner[]
+  data: Banner[];
 }
 
 export interface Banner {
-  id: number
-  title: string
-  description: string
-  status: number
-  image: string
-  link: any
-  enabled:number
-  created_at:string
+  id: number;
+  title: string;
+  description: string;
+  status: number;
+  image: string;
+  link: any;
+  enabled: number;
+  created_at: string;
 }
 
-
-export interface IPromotionData{
-  data: PromotionData[]
-  links: Links
-  meta: Meta
+export interface IPromotionData {
+  data: PromotionData[];
+  links: Links;
+  meta: Meta;
 }
 
 export interface PromotionData {
-  id: number
-  name: string
-  short_description: string
-  slug: string
-  currency_price: string
-  cover: string
-  flash_sale: boolean
-  is_offer: boolean
-  offer_discount: number
-  offer_discount_percentage: number
-  discount: number
-  review_average: any
-  rating_star: any
-  rating_star_count: number
-  wishlist: boolean
-  mrp_price: number
-  reviews: any[]
-  taxes: Tax[]
-  buying_price: string
-  selling_price: string
-  variation_price: string
-  product_category: ProductCategory
-  variations: any[]
-  total_tax: number
+  id: number;
+  name: string;
+  short_description: string;
+  slug: string;
+  currency_price: string;
+  cover: string;
+  flash_sale: boolean;
+  is_offer: boolean;
+  offer_discount: number;
+  offer_discount_percentage: number;
+  discount: number;
+  review_average: any;
+  rating_star: any;
+  rating_star_count: number;
+  wishlist: boolean;
+  mrp_price: number;
+  reviews: any[];
+  taxes: Tax[];
+  buying_price: string;
+  selling_price: string;
+  variation_price: string;
+  product_category: ProductCategory;
+  variations: any[];
+  total_tax: number;
 }
 
 export interface Links {
-  first: string
-  last: string
-  prev: any
-  next: any
+  first: string;
+  last: string;
+  prev: any;
+  next: any;
 }
 
 export interface Meta {
-  current_page: number
-  from: number
-  last_page: number
-  links: Link[]
-  path: string
-  per_page: number
-  to: number
-  total: number
+  current_page: number;
+  from: number;
+  last_page: number;
+  links: Link[];
+  path: string;
+  per_page: number;
+  to: number;
+  total: number;
 }
-
-
-

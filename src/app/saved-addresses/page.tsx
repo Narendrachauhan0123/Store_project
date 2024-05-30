@@ -9,7 +9,7 @@ import { revalidateTag } from "next/cache";
 import { CITIES, STATES } from "@utils/constant";
 import GlobalSection from "@components/globalSection";
 
-async function getAddress() {
+export async function getAddress() {
   return privateApi<Address[]>("/address", {
     next: { tags: ["saved-address"] },
   });

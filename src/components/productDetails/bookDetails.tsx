@@ -41,7 +41,7 @@ export default function BookDetails({ data, wishlistData }: IBookDetails) {
       <div className="">
         <div className="mb-10 lg:mb-20 md:flex gap-3 lg:gap-8">
           <div className="md:w-1/2 lg::w-5/12 ">
-            {/* <MultipleItems data={data} /> */}
+            <MultipleItems data={data} />
           </div>
 
           <div className=" md:w-1/2 lg:w-7/12">
@@ -49,10 +49,10 @@ export default function BookDetails({ data, wishlistData }: IBookDetails) {
               <div>
                 <div className="mt-10 md:mt-0">
                   <div className="flex ">
-                    <h1 className="text-xl lg:text-3xl font-semibold text-[#0D134E]">
+                    <h1 className="flex items-center text-xl lg:text-3xl font-semibold text-[#0D134E]">
                       {data?.name}
                     </h1>
-                    <div className="flex mt-2">
+                    <div className="flex mt-2 ml-3">
                       <WishlistFunctionality
                         product_id={data?.id!}
                         apiData={wishlistData}
@@ -67,9 +67,9 @@ export default function BookDetails({ data, wishlistData }: IBookDetails) {
                     </div>
                   </div>
 
-                  {/* <p className="mt-4 text-base font-medium  ">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                  </p> */}
+                  <p className="mt-4 text-base font-medium  ">
+                    {data?.short_desc}
+                  </p>
                   <p className="mt-2 text-base font-semibold leading-8">
                     By Khan Global Studies
                   </p>
