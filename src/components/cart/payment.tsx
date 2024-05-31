@@ -32,7 +32,7 @@ const Payment = ({ setActiveTab, paymentOption }: any) => {
 
   const { productAmounts, address, paymentMethod, addPaymentMethod } =
     useOrderStore((state: any) => state);
-  const { books } = useCartStore((state: any) => state);
+  const { products } = useCartStore((state: any) => state);
 
   const router = useRouter();
 

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Button from "@components/customButton";
 import { toast } from "react-toastify";
-import CartBooks from "./cartBooks";
+import CartBooks from "./cartProducts";
 import CartPrice from "./cartPrice";
 import { useAuth } from "@auth/useAuth";
 import { SubmitHandler, useForm } from "react-hook-form";

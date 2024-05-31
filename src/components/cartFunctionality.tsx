@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
 import useCartStore from "@store/bookStore";
 import { toast } from "react-toastify";
+import { IProduct } from "@interfaces/Product";
 
 interface ICartItem {
   id: number;
   quantity?: number;
-  data: any;
+  data: IProduct;
   buttonName: string;
   icon?: ReactElement;
   className?: string;
@@ -48,17 +49,14 @@ const CartFunctionality = ({
   };
 
   return (
-    <>
-      <Button
-        notClickable={notClickable}
-        type={buttonType}
-        name={buttonName}
-        icon={icon}
-        onClick={isOnClick ? handleAddToCart : undefined}
-        className={className}
-        
-      />
-    </>
+    <Button
+      notClickable={notClickable}
+      type={buttonType}
+      name={buttonName}
+      icon={icon}
+      onClick={isOnClick ? handleAddToCart : undefined}
+      className={className}
+    />
   );
 };
 

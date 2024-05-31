@@ -3,23 +3,30 @@
 import React, { useEffect } from "react";
 import useCartStore from "@store/bookStore";
 import Empty from "@components/Empty";
-import CartBooks from "@components/cart/cartBooks";
+import CartBooks from "@components/cart/cartProducts";
 import CartPrice from "@components/cart/cartPrice";
 import Image from "next/image";
+import { ICoupon } from "@interfaces/Order";
 
-const Cart = ({ setActiveTab,  couponData }: any) => {
+interface IProps{
+  couponData?:ICoupon[];
+  setActiveTab?:any;
+}
+
+const Cart = ({ setActiveTab,  couponData }: IProps) => {
+
   useEffect(() => {
     window.scrollTo({
       top: 0,
       behavior: "smooth",
     });
   }, []);
-  const { books } = useCartStore((state: any) => state);
+  const { products } = useCartStore((state: any) => state);
 
   return (
     <div>
       <Empty
-        isEmpty={!books.length}
+        isEmpty={!products.length}
         EmptyComponent={
           <div>
             <div>

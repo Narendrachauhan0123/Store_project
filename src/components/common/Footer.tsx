@@ -99,7 +99,7 @@ export default function Footer() {
             <p className="font-weight-600 sub-font-family pb-4 text-white">
               Subscribe to the Newsletter
             </p>
-            <div className="relative flex md:w-4/5   xl:w-3/5">
+            {/* <div className="relative flex md:w-4/5   xl:w-3/5">
               <input
                 type="search"
                 className="flex-grow rounded-lg border border-gray-300 bg-gray-50 p-4 text-sm"
@@ -108,7 +108,7 @@ export default function Footer() {
               <button className="affect-button absolute  bottom-2.5 end-2.5 rounded-lg bg-indigo-800 px-4  py-1 font-bold text-white hover:bg-indigo-900 ">
                 Subscribe
               </button>
-            </div>
+            </div> */}
             <div className="mt-10 flex">
               {socialMedia.map((item, index) => (
                 <div

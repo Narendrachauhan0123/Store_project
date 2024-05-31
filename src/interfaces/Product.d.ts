@@ -49,7 +49,7 @@ export interface IDataList {
     thumb?: string;
     stock?: number;
     unit?: number;
-    images?:Array<String>;
+    images?:Array<string>;
     brand?:string;
     weight?:number;
     detail?:IDetail;

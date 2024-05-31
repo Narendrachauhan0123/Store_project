@@ -75,9 +75,9 @@ const CategoriesSection: React.FC<IProps> = ({
       <div className={`mt-5 md:mt-8 flex w-full  ${childrenStyles}`}>
         <Swiper
           onSwiper={(swiper: any) => (swiperRef.current = swiper)}
-          slidesPerView={2}
+          slidesPerView={12}
           breakpoints={breakpoints}
-          spaceBetween={10}
+          spaceBetween={15}
           freeMode={true}
           modules={[FreeMode, Pagination]}
           className="mySwiper w-full"

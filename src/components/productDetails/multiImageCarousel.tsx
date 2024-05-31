@@ -6,38 +6,42 @@ import FALLBACK_IMAGE from "@utils/fallbackImage"
 import { IProduct } from "@interfaces/Product";
 
 interface IProps {
-  images?: Array<String>;
+  images?: Array<string>;
+  cover?: string;
 }
 
-const MultipleItems = ({ images }: IProps) => {
-  const [selectedImage, setSelectedImage] = useState(FALLBACK_IMAGE)
+const MultipleItems = ({ images, cover }: IProps) => {
+  const [selectedImage, setSelectedImage] = useState(cover || images?.[0] || FALLBACK_IMAGE)
 
   const handleCardImage = (image: string) => {
     setSelectedImage(image);
   };
 
   return (
-    <div className="h-full flex flex-row gap-6  w-full">
-      <div className=" flex flex-col gap-3 w-1/3">
-        <div
-          onClick={() => handleCardImage(FALLBACK_IMAGE)}
-          className="bg-[#EDEDED] py-8 xl:py-6 h-full"
-        >
-          <div className="rounded w-1/2 flex items-center justify-center align-middle mx-auto cursor-pointer">
-            <Image
-              className="w-full "
-              referrerPolicy="no-referrer"
-              src={FALLBACK_IMAGE}
-              alt="Book"
-              height={0}
-              width={0}
-            />
+    <div className="flex flex-row gap-6  w-full h-1/2">
+      <div className="flex flex-col gap-2 w-1/5 overflow-scroll">
+        {images?.map(image =>
+          <div
+            onClick={() => handleCardImage(image)}
+            className="bg-[#EDEDED] p-5 cursor-pointer"
+          >
+            <div className="rounded flex items-center justify-center align-middle mx-auto">
+              <Image
+                className="w-full "
+                referrerPolicy="no-referrer"
+                src={image}
+                loading="lazy"
+                alt="Book"
+                height={0}
+                width={0}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      <div className="   w-2/3">
-        <div className="!h-full bg-[#EDEDED] rounded ">
+      <div className="w-2/3">
+        <div className="bg-[#EDEDED] rounded ">
           <Image
             className="w-full h-full p-10"
             referrerPolicy="no-referrer"

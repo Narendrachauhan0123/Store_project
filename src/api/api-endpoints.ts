@@ -18,4 +18,5 @@ export const API_ENDPOINTS = {
   ADDRESS: '/address',
   SEARCH: '/search',
   PROMOTIONS: '/promotions',
+  COUPONS: '/coupons'
 };

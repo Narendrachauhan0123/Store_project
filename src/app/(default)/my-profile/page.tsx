@@ -3,8 +3,6 @@ import { body } from "@api/request";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import ProfileForm, { IProfileData } from "@components/profile/profileForm";
-import { IGetProfile } from "@interfaces/index";
-import { revalidateTag } from "next/cache";
 
 async function getProfile() {
   return privateApi<IGetProfile>("/profile", { next: { tags: ["my-profile"] } });
@@ -25,7 +23,6 @@ export default async function Page() {
         method: "POST",
       });
       revalidateTag("my-profile");
-      // console.log(res)
       return res;
     } catch (error) {
       console.log(error);

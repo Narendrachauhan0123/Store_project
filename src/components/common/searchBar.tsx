@@ -1,8 +1,8 @@
 "use client";
 
 import Search from "@Icons/search";
-import { privateApi } from "@api/privateApi";
-import { ISearch } from "@interfaces/index";
+import http from "@api/http";
+import { IProduct } from "@interfaces/Product";
 import useDebounce from "@utils/debounce";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +10,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState<string | null>(null);
-  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [searchResults, setSearchResults] = useState([] as IProduct[])
   const [showDropdown, setShowDropdown] = useState(false);
 
   const searcRef = useRef<HTMLDivElement>(null);
@@ -30,23 +30,15 @@ const SearchBar = () => {
 
   const handleSearch = async (searchQuery: any) => {
     if (searchQuery == null) return;
-    // console.log(searchQuery)
     try {
-      const [res] = await privateApi<ISearch>(
-        `frontend/product?name=${searchQuery}`
-      );
-      // console.log("Search Results:", res.data)
-
-      setSearchResults(res.data);
+      const {data} = await http.get("search?q="+searchQuery);
+      setSearchResults(data.data);
       setShowDropdown(true);
     } catch (error) {
-      console.log(error);
     }
   };
 
   useDebounce(handleSearch, searchQuery);
-
-  // console.log(searchResults);
 
   return (
     <>

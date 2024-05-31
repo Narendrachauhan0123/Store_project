@@ -23,7 +23,7 @@ export default function CartPrice({
 
   const router = useRouter();
 
-  const { books } = useCartStore((state: any) => state);
+  const { products } = useCartStore((state: any) => state);
 
   const { addAmountDetail } = useOrderStore((state: any) => state);
 
@@ -68,15 +68,14 @@ export default function CartPrice({
     }
   };
 
-  const totalMRP = books
-    .reduce(
+  const totalMRP = products.reduce(
       (sum: any, item: any) =>
         sum + (item.quantity || 1) * Number(item.mrp_price),
       0
     )
     .toFixed(2);
 
-  const discount = books
+  const discount = products
     .reduce((sum: number, item: any) => {
       return (
         sum +
@@ -119,7 +118,6 @@ export default function CartPrice({
   };
 
   const handleAddress = () => {
-    // console.log("add");
     if (address.id !== null) {
     }
   };

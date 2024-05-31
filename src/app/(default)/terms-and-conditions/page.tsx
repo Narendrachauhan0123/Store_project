@@ -17,113 +17,76 @@ export default function Page() {
         <Breadcrumbs currentPageTitle="Terms and Conditions" />
       </div>
       <GlobalSection className="px-3 lg:px-0">
-        <div>
-          <div className="mt-10 ">
-            <h1 className="text-3xl font-semibold ">
-              KGS Store - Terms Of Service
-            </h1>
-          </div>
-          <div className="mt-12 w-full lg:w-11/12">
-            <p>
-              Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
-              tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
-              mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet
-              enim amet consectetur viverra. Enim venenatis turpis risus
-              fermentum. Ut egestas rhoncus eget enim nibh lectus pharetra.
-              Auctor consequat sed vivamus tempus vitae et. Arcu lorem
-              pellentesque vel odio. Faucibus rhoncus scelerisque sed porttitor.
-              Diam tempus consequat parturient eget. Gravida pretium faucibus
-              donec eu sed id orci suspendisse massa. Accumsan netus aenean
-              lorem in aliquet non ante. Velit convallis fermentum iaculis
-              consequat tellus. Lorem sit pellentesque libero cras eu. Facilisi
-              velit et massa aenean sed vestibulum eget ultrices. Nisl lobortis
-              pellentesque id enim ultricies. Turpis tellus at arcu in eget
-              viverra. Porta vitae egestas rhoncus venenatis porttitor
-              condimentum. Dictum cras sem eu diam diam volutpat elit turpis
-              placerat. Et vitae arcu mollis ac faucibus fermentum scelerisque
-              ultrices. Purus semper tellus risus quis quisque donec. Sed mauris
-              nulla ultrices sodales quis nec mauris. Euismod at arcu aliquam
-              senectus. Ultricies in dignissim lacinia gravida hendrerit at
-              ultrices. Tempor volutpat ornare a auctor quis. Congue tortor
-              molestie nunc nunc etiam. Cum turpis pellentesque vitae turpis.
-              Quisque blandit enim adipiscing malesuada. A nunc in hendrerit
-              massa gravida facilisi. Montes egestas at fermentum velit posuere.
-              Scelerisque diam dignissim orci tellus vulputate massa risus in.
-              Sed nunc lectus at quam condimentum viverra. Amet ligula cursus
-              lacinia magnis. Eu enim nunc purus sapien pellentesque. Urna
-              aliquet porttitor sed ut. Sit purus sit euismod amet morbi. In
-              etiam volutpat sit vitae risus sem. Magna justo eget vitae risus
-              varius gravida. Imperdiet tincidunt pellentesque eget ultrices
-              viverra eu vel.
-            </p>
+      <div className="mx-auto px-4 py-8">
+        <h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>
 
-            <p className="mt-10">
-              Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
-              tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
-              mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet
-              enim amet consectetur viverra. Enim venenatis turpis risus
-              fermentum. Ut egestas rhoncus eget enim nibh lectus pharetra.
-              Auctor consequat sed vivamus tempus vitae et. Arcu lorem
-              pellentesque vel odio. Faucibus rhoncus scelerisque sed porttitor.
-              Diam tempus consequat parturient eget. Gravida pretium faucibus
-              donec eu sed id orci suspendisse massa. Accumsan netus aenean
-              lorem in aliquet non ante. Velit convallis fermentum iaculis
-              consequat tellus. Lorem sit pellentesque libero cras eu. Facilisi
-              velit et massa aenean sed vestibulum eget ultrices. Nisl lobortis
-              pellentesque id enim ultricies. Turpis tellus at arcu in eget
-              viverra. Porta vitae egestas rhoncus venenatis porttitor
-              condimentum. Dictum cras sem eu diam diam volutpat elit turpis
-              placerat. Et vitae arcu mollis ac faucibus fermentum scelerisque
-              ultrices. Purus semper tellus risus quis quisque donec. Sed mauris
-              nulla ultrices sodales quis nec mauris. Euismod at arcu aliquam
-              senectus. Ultricies in dignissim lacinia gravida hendrerit at
-              ultrices. Tempor volutpat ornare a auctor quis. Congue tortor
-              molestie nunc nunc etiam. Cum turpis pellentesque vitae turpis.
-              Quisque blandit enim adipiscing malesuada. A nunc in hendrerit
-              massa gravida facilisi. Montes egestas at fermentum velit posuere.
-              Scelerisque diam dignissim orci tellus vulputate massa risus in.
-              Sed nunc lectus at quam condimentum viverra. Amet ligula cursus
-              lacinia magnis. Eu enim nunc purus sapien pellentesque. Urna
-              aliquet porttitor sed ut. Sit purus sit euismod amet morbi. In
-              etiam volutpat sit vitae risus sem. Magna justo eget vitae risus
-              varius gravida. Imperdiet tincidunt pellentesque eget ultrices
-              viverra eu vel.
-            </p>
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Introduction</h2>
+            <p className="mb-4">Welcome to our bookstore. We value your privacy and are committed to protecting your personal information. This Privacy Policy outlines how we collect, use, and safeguard your data.</p>
+        </section>
 
-            <p className="mt-10">
-              Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
-              tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
-              mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet
-              enim amet consectetur viverra. Enim venenatis turpis risus
-              fermentum. Ut egestas rhoncus eget enim nibh lectus pharetra.
-              Auctor consequat sed vivamus tempus vitae et. Arcu lorem
-              pellentesque vel odio. Faucibus rhoncus scelerisque sed porttitor.
-              Diam tempus consequat parturient eget. Gravida pretium faucibus
-              donec eu sed id orci suspendisse massa. Accumsan netus aenean
-              lorem in aliquet non ante. Velit convallis fermentum iaculis
-              consequat tellus. Lorem sit pellentesque libero cras eu. Facilisi
-              velit et massa aenean sed vestibulum eget ultrices. Nisl lobortis
-              pellentesque id enim ultricies. Turpis tellus at arcu in eget
-              viverra. Porta vitae egestas rhoncus venenatis porttitor
-              condimentum. Dictum cras sem eu diam diam volutpat elit turpis
-              placerat. Et vitae arcu mollis ac faucibus fermentum scelerisque
-              ultrices. Purus semper tellus risus quis quisque donec. Sed mauris
-              nulla ultrices sodales quis nec mauris. Euismod at arcu aliquam
-              senectus. Ultricies in dignissim lacinia gravida hendrerit at
-              ultrices. Tempor volutpat ornare a auctor quis. Congue tortor
-              molestie nunc nunc etiam. Cum turpis pellentesque vitae turpis.
-              Quisque blandit enim adipiscing malesuada. A nunc in hendrerit
-              massa gravida facilisi. Montes egestas at fermentum velit posuere.
-              Scelerisque diam dignissim orci tellus vulputate massa risus in.
-              Sed nunc lectus at quam condimentum viverra. Amet ligula cursus
-              lacinia magnis. Eu enim nunc purus sapien pellentesque. Urna
-              aliquet porttitor sed ut. Sit purus sit euismod amet morbi. In
-              etiam volutpat sit vitae risus sem. Magna justo eget vitae risus
-              varius gravida. Imperdiet tincidunt pellentesque eget ultrices
-              viverra eu vel.
-            </p>
-          </div>
-        </div>
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Information We Collect</h2>
+            <div className="mb-4">
+                <h3 className="text-xl font-semibold">Personal Information:</h3>
+                <p>When you create an account, place an order, or subscribe to our newsletter, we collect personal information such as your name, email address, shipping address, and payment details.</p>
+            </div>
+            <div className="mb-4">
+                <h3 className="text-xl font-semibold">Non-Personal Information:</h3>
+                <p>We may also collect non-personal information such as your browser type, operating system, IP address, and browsing behavior on our site to enhance your user experience.</p></div>
+        </section>
+
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">How We Use Your Information</h2>
+            <div className="mb-4">
+                <h3 className="text-xl font-semibold">To Process Transactions:</h3>
+                <p>We use your personal information to process your orders and provide you with the products and services you request.</p>
+            </div>
+            <div className="mb-4">
+                <h3 className="text-xl font-semibold">To Improve Our Services:</h3>
+                <p>Your information helps us to better respond to your customer service requests and support needs.</p>
+            </div>
+            <div className="mb-4">
+                <h3 className="text-xl font-semibold">To Send Periodic Emails:</h3>
+                <p>The email address you provide for order processing may be used to send you information and updates pertaining to your order, in addition to receiving occasional company news, updates, and related product or service information.</p>
+            </div>
+        </section>
+
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">How We Protect Your Information</h2>
+            <p>We implement a variety of security measures to maintain the safety of your personal information when you place an order or enter, submit, or access your personal information. These measures include encryption, secure servers, and regular security audits.</p>
+        </section>
+
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Cookies</h2>
+            <p>We use cookies to enhance your experience on our site. Cookies are small files that a site or its service provider transfers to your computer's hard drive through your web browser (if you allow) that enables the site's or service provider's systems to recognize your browser and capture and remember certain information.</p>
+        </section>
+
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Third-Party Disclosure</h2>
+            <p>We do not sell, trade, or otherwise transfer to outside parties your personally identifiable information. This does not include trusted third parties who assist us in operating our website, conducting our business, or servicing you, so long as those parties agree to keep this information confidential.</p>
+        </section>
+
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Your Consent</h2>
+            <p>By using our site, you consent to our website's privacy policy.</p>
+        </section>
+
+        <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Changes to Our Privacy Policy</h2>
+            <p>If we decide to change our privacy policy, we will post those changes on this page. Policy changes will apply only to information collected after the date of the change.</p>
+        </section>
+
+        <section>
+            <h2 className="text-2xl font-semibold mb-4">Contacting Us</h2>
+            <p>If you have any questions regarding this privacy policy, you may contact us using the information below:</p>
+            <ul className="list-disc list-inside">
+                <li><strong>Email:</strong> <a href="mailto:enquiry@khanglobalstudies.com" className="text-blue-500">enquiry@khanglobalstudies.com</a></li>
+                <li><strong>Phone:</strong> 8757354880</li>
+                <li><strong>Address:</strong> Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower B, Sector 62, Noida, Uttar Pradesh 201309, India</li>
+            </ul>
+        </section>
+    </div>
       </GlobalSection>
     </div>
   );

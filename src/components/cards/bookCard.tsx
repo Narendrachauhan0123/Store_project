@@ -14,7 +14,7 @@ import WishlistFunctionality from "@components/wishlistFunctionality";
 interface IBookCard {
   bookTitle: string;
   mrp_price: string | number;
-  selling_price: string;
+  selling_price: string| number;
   book?: any;
   slug: string;
   id: number;

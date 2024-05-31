@@ -26,10 +26,7 @@ const Navbar = ({ isScroll }: any) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  // const auth = useAuth()
   const [auth, setAuth] = useContext(AuthContext);
-  // console.log(auth)
-
   const router = useRouter();
 
   useEffect(() => {
@@ -50,7 +47,7 @@ const Navbar = ({ isScroll }: any) => {
     };
   }, []);
 
-  const { books } = useCartStore((state: any) => state);
+  const { products } = useCartStore((state: any) => state);
 
   useEffect(() => {
     const handleOutsideClick = (event: any) => {
@@ -68,7 +65,6 @@ const Navbar = ({ isScroll }: any) => {
   const loginMenu = [
     { name: "My Profile", link: "/my-profile" },
     { name: "Wishlist", link: "/my-wishlist" },
-    // { name: "Notification", link: "/notification" },
     {
       name: (
         <span className="flex justify-between">
@@ -360,7 +356,7 @@ const Navbar = ({ isScroll }: any) => {
               <div className="pl-4 lg:pl-5">
                 <Link href="/cart" className="relative flex items-center">
                   <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-3 ">
-                    {books.length}
+                    {products.length}
                   </span>
                   <div className="w-8 lg:w-7">
                     <Cart />

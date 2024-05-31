@@ -296,11 +296,11 @@ export const CATEGORIES = [
 export const KNOW_US = [
   {
     name: "About Us",
-    link: "/about-us",
+    link: "https://khanglobalstudies.com/about-us",
   },
   {
     name: "Contact Us",
-    link: "/contact-us",
+    link: "https://khanglobalstudies.com/contact",
   },
   {
     name: "Privacy Policy",

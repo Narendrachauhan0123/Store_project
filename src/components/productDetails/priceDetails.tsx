@@ -4,53 +4,41 @@ import ReactStarRatings from "react-star-ratings";
 import CartFunctionality from "@components/cartFunctionality";
 import {
   DownArrow,
-  UpArrow,
-  ReverseCart,
-  Tick,
-  Share,
   MultiImagePrevArrow,
-  WishlistEmpty,
+  Tick,
+  UpArrow,
 } from "@Icons/index";
 import { useState } from "react";
-import { LANGUAGE } from "@utils/constant";
-import WishlistFunctionality from "@components/wishlistFunctionality";
-import { toast } from "react-toastify";
-import { useUrl } from "nextjs-current-url";
-import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
 import CustomModal from "@components/modal";
-import { PopularProduct, ProductDetail } from "@interfaces/index";
+import { IProduct } from "@interfaces/Product";
+import { LANGUAGE } from "@utils/constant";
 
-interface IPrice {
-  data: ProductDetail;
-  wishlistData: PopularProduct[];
+interface IProps {
+  product: IProduct;
 }
 
-export default function PriceDetails({ data, wishlistData }: IPrice) {
-  const [selectedTag, setSelectedTag] = useState("Hindi");
+export default function PriceDetails({ product }: IProps) {
+  // const [selectedTag, setSelectedTag] = useState("Hindi");
   const [quantity, setQuantity] = useState(1);
 
-  // const handleIncrement = (quantity: any) => {
-  //   if (quantity < data?.stock!) {
-  //     setQuantity(quantity + 1);
-  //   }
-  // };
+  const handleIncrement = (quantity: any) => {
+    if(product?.stock < 1) return;
+    setQuantity(quantity + 1);
+  };
 
   const handleDecrement = (quantity: any) => {
     if (quantity > 1) {
       setQuantity(quantity - 1);
     }
   };
-
-  // console.log(data);
-
   const [showSample, setShowSample] = useState(false);
 
   return (
     <>
       <div className="mt-4 flex  items-center">
         <ReactStarRatings
-          // rating={4}
+          rating={4}
           starRatedColor="#E9A426"
           starEmptyColor="#C4C4C4"
           numberOfStars={5}
@@ -58,7 +46,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
           starSpacing="2px"
         />
         <p className="pl-2 text-[#151875] font-normal pt-1 text-base">
-          ({data?.reviews.length})
+          ({9})
         </p>
 
         <Button
@@ -68,7 +56,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
           onClick={() => setShowSample(true)}
         />
 
-        {/* {data?.stock > 0 ? (
+        {/* {product?.stock > 0 ? (
           <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
             <div className="flex items-center ">
               <Tick />
@@ -76,31 +64,31 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
             <span className="pl-2 text-[#78A962] font-medium ">in stock</span>
           </div>
         ) : (
-          <div className=" px-5 py-2 w-fit  rounded-lg bg-blue-50    ">
+          <div className=" px-5 py-2 w-fit  rounded-lg bg-blue-50ß">
             <div className="  text-red-500 ">out of stock</div>
           </div>
         )} */}
       </div>
 
       <div className="mt-5 flex">
-        {Number(data.mrp_price) !== Number(data.price) ? (
+        {Number(product.mrp_price) !== Number(product.price) ? (
           <div className="mr-7 flex items-center">
             <p className="mr-2 text-[#666] opacity-70 font-extrabold text-lg line-through">
               <span>&#8377;</span>
-              {Number(data?.mrp_price).toFixed(2)}
+              {Number(product?.mrp_price).toFixed(2)}
             </p>
             <p className="font-extrabold text-xl">
-              &#8377;{Number(data?.price).toFixed(2)}
+              &#8377;{Number(product?.price).toFixed(2)}
             </p>
           </div>
         ) : (
           <p className="font-extrabold text-xl">
-            &#8377;{Number(data?.price).toFixed(2)}
+            &#8377;{Number(product?.price).toFixed(2)}
           </p>
         )}
       </div>
-      {/* <div>
-        {data?.stock > 0 ? (
+
+      <div>
           <div className="mt-5 sm:flex">
             <div className="flex">
               <p className="flex items-center font-bold">Quantity</p>
@@ -109,7 +97,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
                 <div>
                   <UpArrow
                     onClick={() => handleIncrement(quantity)}
-                    color={quantity == data.stock ? "#D3D3D3" : "#A2A6B0"}
+                    color={quantity == product.stock ? "#D3D3D3" : "#A2A6B0"}
                   />
                   <DownArrow
                     onClick={() => handleDecrement(quantity)}
@@ -118,7 +106,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
                 </div>
               </div>
             </div>
-            <div className="mt-8 flex items-center sm:mt-0 ">
+            {/* <div className="mt-8 flex items-center sm:mt-0 ">
               <div className="flex items-center md:hidden xl:flex">
                 <p className="mr-4  font-bold sm:ml-6">Select Language</p>
                 <div className="flex ">
@@ -159,20 +147,18 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
                   </select>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
-        ) : null}
-      </div> */}
+      </div>
 
       <div className="">
-        {/* {data?.stock > 0 && (
           <div className="mt-8 flex">
             <CartFunctionality
               buttonName="Buy Now"
               className="rounded-md px-4 py-2 font-bold w-1/3"
               buttonType="filled"
-              data={data}
-              id={data?.id!}
+              data={product}
+              id={product?.id!}
               quantity={quantity}
               buyNow={true}
               isOnClick
@@ -182,13 +168,12 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
               buttonName="Add to Cart"
               className="ml-3 px-4 py-2 rounded-md w-1/3"
               buttonType="empty"
-              data={data}
-              id={data?.id!}
+              data={product}
+              id={product?.id!}
               quantity={quantity}
               isOnClick
             />
           </div>
-        )} */}
       </div>
 
       <CustomModal

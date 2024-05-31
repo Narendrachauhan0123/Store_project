@@ -17,112 +17,70 @@ export default function Page() {
         <Breadcrumbs currentPageTitle="Shipping Policy" />
       </div>
       <GlobalSection className="px-3 lg:px-0">
-        <div>
-          <div className="mt-10 ">
-            <h1 className="text-3xl font-semibold ">
-              KGS Store - Shipping Policy
-            </h1>
-          </div>
-          <div className="mt-12 w-full lg:w-11/12">
-            <p>
-              Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
-              tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
-              mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet
-              enim amet consectetur viverra. Enim venenatis turpis risus
-              fermentum. Ut egestas rhoncus eget enim nibh lectus pharetra.
-              Auctor consequat sed vivamus tempus vitae et. Arcu lorem
-              pellentesque vel odio. Faucibus rhoncus scelerisque sed porttitor.
-              Diam tempus consequat parturient eget. Gravida pretium faucibus
-              donec eu sed id orci suspendisse massa. Accumsan netus aenean
-              lorem in aliquet non ante. Velit convallis fermentum iaculis
-              consequat tellus. Lorem sit pellentesque libero cras eu. Facilisi
-              velit et massa aenean sed vestibulum eget ultrices. Nisl lobortis
-              pellentesque id enim ultricies. Turpis tellus at arcu in eget
-              viverra. Porta vitae egestas rhoncus venenatis porttitor
-              condimentum. Dictum cras sem eu diam diam volutpat elit turpis
-              placerat. Et vitae arcu mollis ac faucibus fermentum scelerisque
-              ultrices. Purus semper tellus risus quis quisque donec. Sed mauris
-              nulla ultrices sodales quis nec mauris. Euismod at arcu aliquam
-              senectus. Ultricies in dignissim lacinia gravida hendrerit at
-              ultrices. Tempor volutpat ornare a auctor quis. Congue tortor
-              molestie nunc nunc etiam. Cum turpis pellentesque vitae turpis.
-              Quisque blandit enim adipiscing malesuada. A nunc in hendrerit
-              massa gravida facilisi. Montes egestas at fermentum velit posuere.
-              Scelerisque diam dignissim orci tellus vulputate massa risus in.
-              Sed nunc lectus at quam condimentum viverra. Amet ligula cursus
-              lacinia magnis. Eu enim nunc purus sapien pellentesque. Urna
-              aliquet porttitor sed ut. Sit purus sit euismod amet morbi. In
-              etiam volutpat sit vitae risus sem. Magna justo eget vitae risus
-              varius gravida. Imperdiet tincidunt pellentesque eget ultrices
-              viverra eu vel.
-            </p>
+        <div className="mx-auto px-4 py-8">
+          <h1 className="text-3xl font-bold mb-6">Shipping Policy</h1>
 
-            <p className="mt-10">
-              Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
-              tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
-              mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet
-              enim amet consectetur viverra. Enim venenatis turpis risus
-              fermentum. Ut egestas rhoncus eget enim nibh lectus pharetra.
-              Auctor consequat sed vivamus tempus vitae et. Arcu lorem
-              pellentesque vel odio. Faucibus rhoncus scelerisque sed porttitor.
-              Diam tempus consequat parturient eget. Gravida pretium faucibus
-              donec eu sed id orci suspendisse massa. Accumsan netus aenean
-              lorem in aliquet non ante. Velit convallis fermentum iaculis
-              consequat tellus. Lorem sit pellentesque libero cras eu. Facilisi
-              velit et massa aenean sed vestibulum eget ultrices. Nisl lobortis
-              pellentesque id enim ultricies. Turpis tellus at arcu in eget
-              viverra. Porta vitae egestas rhoncus venenatis porttitor
-              condimentum. Dictum cras sem eu diam diam volutpat elit turpis
-              placerat. Et vitae arcu mollis ac faucibus fermentum scelerisque
-              ultrices. Purus semper tellus risus quis quisque donec. Sed mauris
-              nulla ultrices sodales quis nec mauris. Euismod at arcu aliquam
-              senectus. Ultricies in dignissim lacinia gravida hendrerit at
-              ultrices. Tempor volutpat ornare a auctor quis. Congue tortor
-              molestie nunc nunc etiam. Cum turpis pellentesque vitae turpis.
-              Quisque blandit enim adipiscing malesuada. A nunc in hendrerit
-              massa gravida facilisi. Montes egestas at fermentum velit posuere.
-              Scelerisque diam dignissim orci tellus vulputate massa risus in.
-              Sed nunc lectus at quam condimentum viverra. Amet ligula cursus
-              lacinia magnis. Eu enim nunc purus sapien pellentesque. Urna
-              aliquet porttitor sed ut. Sit purus sit euismod amet morbi. In
-              etiam volutpat sit vitae risus sem. Magna justo eget vitae risus
-              varius gravida. Imperdiet tincidunt pellentesque eget ultrices
-              viverra eu vel.
-            </p>
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Domestic Shipping (Within India)</h2>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Processing Time:</h3>
+              <p>Orders are typically processed within 1-2 business days. Orders placed after 12 PM (IST) on Fridays will be processed the following Monday.</p>
+            </div>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Shipping Methods and Costs:</h3>
+              <ul className="list-disc list-inside">
+                <li><strong>Standard Shipping:</strong> 3-7 business days - ₹50</li>
+                <li><strong>Expedited Shipping:</strong> 2-3 business days - ₹150</li>
+                <li><strong>Next-Day Shipping:</strong> 1 business day - ₹300</li>
+              </ul>
+            </div>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Free Shipping:</h3>
+              <p>Orders over ₹999 qualify for free standard shipping. Promotional free shipping offers will be advertised when applicable.</p>
+            </div>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Tracking Your Order:</h3>
+              <p>Once your order has shipped, you will receive a shipping confirmation email with a tracking number. You can track your order via the carrier’s website or through your account on our store.</p>
+            </div>
+          </section>
 
-            <p className="mt-10">
-              Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
-              tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
-              mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet
-              enim amet consectetur viverra. Enim venenatis turpis risus
-              fermentum. Ut egestas rhoncus eget enim nibh lectus pharetra.
-              Auctor consequat sed vivamus tempus vitae et. Arcu lorem
-              pellentesque vel odio. Faucibus rhoncus scelerisque sed porttitor.
-              Diam tempus consequat parturient eget. Gravida pretium faucibus
-              donec eu sed id orci suspendisse massa. Accumsan netus aenean
-              lorem in aliquet non ante. Velit convallis fermentum iaculis
-              consequat tellus. Lorem sit pellentesque libero cras eu. Facilisi
-              velit et massa aenean sed vestibulum eget ultrices. Nisl lobortis
-              pellentesque id enim ultricies. Turpis tellus at arcu in eget
-              viverra. Porta vitae egestas rhoncus venenatis porttitor
-              condimentum. Dictum cras sem eu diam diam volutpat elit turpis
-              placerat. Et vitae arcu mollis ac faucibus fermentum scelerisque
-              ultrices. Purus semper tellus risus quis quisque donec. Sed mauris
-              nulla ultrices sodales quis nec mauris. Euismod at arcu aliquam
-              senectus. Ultricies in dignissim lacinia gravida hendrerit at
-              ultrices. Tempor volutpat ornare a auctor quis. Congue tortor
-              molestie nunc nunc etiam. Cum turpis pellentesque vitae turpis.
-              Quisque blandit enim adipiscing malesuada. A nunc in hendrerit
-              massa gravida facilisi. Montes egestas at fermentum velit posuere.
-              Scelerisque diam dignissim orci tellus vulputate massa risus in.
-              Sed nunc lectus at quam condimentum viverra. Amet ligula cursus
-              lacinia magnis. Eu enim nunc purus sapien pellentesque. Urna
-              aliquet porttitor sed ut. Sit purus sit euismod amet morbi. In
-              etiam volutpat sit vitae risus sem. Magna justo eget vitae risus
-              varius gravida. Imperdiet tincidunt pellentesque eget ultrices
-              viverra eu vel.
-            </p>
-          </div>
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Order Issues</h2>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Lost or Stolen Packages:</h3>
+              <p>We are not responsible for lost or stolen packages. If your tracking information shows that your package was delivered and you have not received it, please contact the carrier directly.</p>
+            </div>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Damaged Items:</h3>
+              <p>If you receive a damaged item, please contact our customer service team within 7 days of receiving your order. Include your order number and photos of the damaged item.</p>
+            </div>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Incorrect Addresses:</h3>
+              <p>Please ensure that all shipping information is correct. If a package is returned due to an incorrect address, we will contact you for an updated address and you may be responsible for additional shipping charges.</p>
+            </div>
+          </section>
+
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">Returns and Exchanges</h2>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Returns:</h3>
+              <p>We accept returns within 30 days of purchase. Items must be in their original condition and packaging. Return shipping costs are the responsibility of the customer.</p>
+            </div>
+            <div className="mb-4">
+              <h3 className="text-xl font-semibold">Exchanges:</h3>
+              <p>If you wish to exchange an item, please contact our customer service team. You will be responsible for return shipping costs and any price difference between the items.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold mb-4">Customer Service</h2>
+            <p>If you have any questions or concerns about our shipping policy, please contact us at:</p>
+            <ul className="list-disc list-inside">
+              <li><strong>Email:</strong> <a href="mailto:support@khanglobalstudies.com" className="text-blue-500">support@bookstore.in</a></li>
+              <li><strong>Phone:</strong> 1800-123-456</li>
+              <li><strong>Hours:</strong> Monday to Friday, 9 AM - 7 PM (IST)</li>
+            </ul>
+          </section>
         </div>
       </GlobalSection>
     </div>

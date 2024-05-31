@@ -15,7 +15,6 @@ async function getPaymentOption() {
   }
 }
 
-
 const PaymentPage = async() => {
    const [paymentOption] = await getPaymentOption();
 

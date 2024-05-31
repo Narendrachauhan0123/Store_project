@@ -9,19 +9,20 @@ import CartCross from "@Icons/cartCross";
 import Button from "@components/customButton";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { IProduct } from "@interfaces/Product";
 
 interface ICart {
   isCheckout?: boolean;
 }
 
-export default function CartBooks({ isCheckout }: ICart) {
+export default function CartProducts({ isCheckout }: ICart) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isClearCartOpen, setIsClearCartOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const router = useRouter();
 
-  const { books, removeFromCart, incrementQuantity, decrementQuantity } =
+  const { products, removeFromCart, incrementQuantity, decrementQuantity } =
     useCartStore((state: any) => state);
 
   const handleOpenDialog = (id: number) => {
@@ -64,8 +65,8 @@ export default function CartBooks({ isCheckout }: ICart) {
           </div>
         )}
         <div className={`${isCheckout ? "mt-0" : "mt-8"}`}>
-          {books.map((data: any, index: number) => {
-            const cartItem = books.find((item: any) => item.id === data.id);
+          {products.map((data: IProduct) => {
+            const cartItem = products.find((item: any) => item.id === data.id);
             const quantity = cartItem ? cartItem.quantity : 0;
             const subtotal = cartItem
               ? cartItem.quantity *
@@ -107,7 +108,7 @@ export default function CartBooks({ isCheckout }: ICart) {
                   {!isCheckout && (
                     <div className="flex items-center justify-center  w-2/12 ">
                       <p className="text-[#666666] font-semibold text-sm sm:text-base ">
-                        &#8377;{Number(data.selling_price).toFixed(2)}
+                        &#8377;{Number(data.price).toFixed(2)}
                       </p>
                     </div>
                   )}

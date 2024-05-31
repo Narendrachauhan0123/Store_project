@@ -1,10 +1,9 @@
 "use client";
 
-import { Tax } from "@interfaces/index";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-interface IBook {
+interface IProduct {
   id: number;
   quantity: number;
   subtotal: number;
@@ -14,54 +13,54 @@ interface IBook {
   variation_id: number;
   variation_names: string;
   total_tax: number;
-  taxes: Tax[];
+  taxes:any;
 }
 
-interface IBookStore {
-  books: IBook[];
+interface IProductStore {
+  products: IProduct[];
   pending: number[];
-  addToCart: (books: IBook, quantity: number) => void;
+  addToCart: (products: IProduct, quantity: number) => void;
   removeFromCart: (id: number) => void;
   incrementQuantity: (id: number, stock: number) => void;
   decrementQuantity: (id: number) => void;
   setPendingItem: (id: number) => void;
   removeFromPending: (id: number) => void;
-  getCartById: (id: number) => IBook;
+  getCartById: (id: number) => IProduct;
 }
 
 const useCartStore = create(
-  persist<IBookStore>(
+  persist<IProductStore>(
     (set, get) => ({
-      books: [],
+      products: [],
       pending: [],
 
-      addToCart: (item: IBook, quantity: number) => {
-        const existingItem = get().books.find((book) => book.id === item.id);
+      addToCart: (item: IProduct, quantity: number) => {
+        const existingItem = get().products.find((product) => product.id === item.id);
         if (existingItem) {
           set((state) => ({
-            books: state.books.map((book) => {
-              if (book.id == item.id) {
+            products: state.products.map((product) => {
+              if (product.id == item.id) {
                 return {
-                  ...book,
-                  quantity: book.quantity + quantity,
-                  subtotal: (book.quantity + quantity) * book.selling_price,
-                  total: (book.quantity + quantity) * book.mrp_price,
+                  ...product,
+                  quantity: product.quantity + quantity,
+                  subtotal: (product.quantity + quantity) * product.selling_price,
+                  total: (product.quantity + quantity) * product.mrp_price,
                 };
               }
-              return book;
+              return product;
             }),
           }));
         } else {
           set((state) => ({
-            books: [
-              ...state.books,
+            products: [
+              ...state.products,
               {
                 ...item,
                 quantity: quantity,
                 variation_id: item.id,
                 variation_names: "",
                 total_tax: 0,
-                taxes: item.taxes?.map((tax) => {
+                taxes: item.taxes?.map((tax:any) => {
                   return {
                     ...tax,
                     tax_amount: 0,
@@ -76,34 +75,34 @@ const useCartStore = create(
       },
       removeFromCart: (id: number) => {
         return set((state) => ({
-          books: state.books.filter((item) => item.id !== id),
+          products: state.products.filter((item) => item.id !== id),
         }));
       },
       incrementQuantity: (id: number, stock) => {
         set((state) => ({
-          books: state.books.map((book) =>
-            book.id === id && book.quantity < stock
+          products: state.products.map((product) =>
+            product.id === id && product.quantity < stock
               ? {
-                  ...book,
-                  quantity: book.quantity + 1,
-                  subtotal: (book.quantity + 1) * book.selling_price,
-                  total: (book.quantity + 1) * book.mrp_price,
+                  ...product,
+                  quantity: product.quantity + 1,
+                  subtotal: (product.quantity + 1) * product.selling_price,
+                  total: (product.quantity + 1) * product.mrp_price,
                 }
-              : book
+              : product
           ),
         }));
       },
       decrementQuantity: (id: number) => {
         set((state) => ({
-          books: state.books.map((book) =>
-            book.id === id && book.quantity > 1
+          products: state.products.map((product) =>
+            product.id === id && product.quantity > 1
               ? {
-                  ...book,
-                  quantity: book.quantity - 1,
-                  subtotal: (book.quantity - 1) * book.selling_price,
-                  total: (book.quantity - 1) * book.mrp_price,
+                  ...product,
+                  quantity: product.quantity - 1,
+                  subtotal: (product.quantity - 1) * product.selling_price,
+                  total: (product.quantity - 1) * product.mrp_price,
                 }
-              : book
+              : product
           ),
         }));
       },
@@ -118,12 +117,11 @@ const useCartStore = create(
         }));
       },
       getCartById: (id: number) => {
-        return get().books.find((book) => book.id === id)!;
+        return get().products.find((product) => product.id === id)!;
       },
     }),
     {
-      name: "bookStore",
-      // storage: createJSONStorage(() => localStorage),
+      name: "ProductCartStore",
       skipHydration: true,
     }
   )
