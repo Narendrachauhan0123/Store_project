@@ -1,6 +1,5 @@
 import {
   getPopularProducts,
-  getTrendyCollection,
   getWishlistData,
 } from "@app/page";
 import GlobalSection from "@components/globalSection";

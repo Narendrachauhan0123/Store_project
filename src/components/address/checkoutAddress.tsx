@@ -97,25 +97,25 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
     }
   };
 
-  useEffect(() => {
-    if (selectedAddress == null) {
-      Object.keys(DEFAULT_FIELDS).forEach((key) => {
-        setValue(key as keyof FormData, "");
-      });
-      return;
-    }
+  // useEffect(() => {
+  //   if (selectedAddress == null) {
+  //     Object.keys(DEFAULT_FIELDS).forEach((key) => {
+  //       setValue(key as keyof FormData, "");
+  //     });
+  //     return;
+  //   }
 
-    Object.keys(selectedAddress!).forEach((key) => {
-      if (key == "full_name") {
-        const [first, last] =
-          selectedAddress![key as keyof Address]!.split(" ");
-        setValue("first_name", first);
-        setValue("last_name", last);
-        return;
-      }
-      setValue(key as keyof FormData, selectedAddress![key as keyof Address]);
-    });
-  }, [selectedAddress, isChecked, setValue]);
+  //   Object.keys(selectedAddress!).forEach((key) => {
+  //     if (key == "full_name") {
+  //       const [first, last] =
+  //         selectedAddress![key as keyof Address]!.split(" ");
+  //       setValue("first_name", first);
+  //       setValue("last_name", last);
+  //       return;
+  //     }
+  //     setValue(key as keyof FormData, selectedAddress![key as keyof Address]);
+  //   });
+  // }, [selectedAddress, isChecked, setValue]);
 
   return (
     <div>

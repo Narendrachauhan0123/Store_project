@@ -6,6 +6,7 @@ import {
   OfferBanner2,
 } from "@Image/index";
 import { privateApi } from "@api/privateApi";
+import { getCategories } from "@app/page";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import CategoriesSection from "@components/home/categoriesSection";
@@ -13,7 +14,7 @@ import FooterSection from "@components/home/footerSection";
 import SpecialOffers from "@components/home/specialOffers";
 import PopularOffers from "@components/offers/popularOffers";
 import RecentlyViewed from "@components/productDetails/recentlyViewed";
-import { ICategory, IPopularProducts, PopularProduct } from "@interfaces/index";
+import { ICategory, PopularProduct } from "@interfaces/index";
 import Image from "next/image";
 import React from "react";
 
@@ -30,14 +31,8 @@ export async function generateMetadata() {
   };
 }
 
-async function getCategories() {
-  return privateApi<ICategory>("frontend/product-category", {
-    next: { revalidate: 1800 },
-  });
-}
-
 async function getOffers(){
-  return privateApi<IPopularProducts>("frontend/product/offer-products", {
+  return privateApi<PopularProduct[]>("/product/offer-products", {
     next:{revalidate:1800}
   })
 }
@@ -66,7 +61,7 @@ const Offers = async () => {
       </GlobalSection>
 
       <GlobalSection className="px-3 lg:px-0">
-          <CategoriesSection categories={categories.data} />
+          <CategoriesSection categories={categories} />
         </GlobalSection>
 
       <GlobalSection className="mt-16 px-3 lg:px-0">
@@ -104,7 +99,7 @@ const Offers = async () => {
       </GlobalSection>
 
       <GlobalSection className="mt-16 px-3 lg:px-0">
-          <PopularOffers offers={offers.data} />
+          <PopularOffers offers={offers} />
       </GlobalSection>
 
       <GlobalSection className="h-full mt-20 px-3 lg:px-0">

@@ -46,7 +46,7 @@ export default async function Promotions({
         <ShowPromotions
           slug={params.slug}
           promotionData={promotion.data}
-          wishlistData={wishlistData.data}
+          wishlistData={wishlistData}
         />
       </GlobalSection>
     </>

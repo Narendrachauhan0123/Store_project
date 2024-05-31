@@ -1,8 +1,9 @@
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import { getPopularProducts } from "@app/page";
 import Breadcrumbs from "@components/breadcrumb";
 import Category from "@components/seeAll/category";
-import { ICategory, ICategoryWiseProducts, IPopularProducts, IWishlist } from "@interfaces/index";
+import { ICategory, ICategoryWiseProducts, IWishlist } from "@interfaces/index";
 
 export async function generateMetadata({ params }: any) {
   const categoryName = params.category?.replace(/-/g, " ").replace(/\b\w/g, (char:any) => char.toUpperCase())
@@ -29,11 +30,6 @@ async function getWishlistData() {
   });
 }
 
-async function getPopularProducts() {
-  return privateApi<IPopularProducts>("frontend/product/popular-products", {
-    next: { revalidate: 1800 },
-  });
-}
 
 
 export default async function Page({
