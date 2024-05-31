@@ -16,7 +16,10 @@ export default function HomePageOtherList() {
     return (
         <>
             {categories && <GlobalSection className="px-3 lg:px-0">
-                <CategoriesSection categories={categories} />
+                <CategoriesSection 
+                    categories={categories}
+                    heading="Browse By Categories"
+                />
             </GlobalSection>}
 
             {sections?.slice(0, 2)?.map(section => (

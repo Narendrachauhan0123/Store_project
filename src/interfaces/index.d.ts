@@ -147,3 +147,14 @@ export type ISlider = {
   created_at: string
   image: string
 }
+
+export interface ICategory {
+  id: number
+  name: string
+  slug: string
+  description?: any
+  enabled?: number
+  parent_id?: number
+  image: string
+  all_children?: ICategory[]
+}

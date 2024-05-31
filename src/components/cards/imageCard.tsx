@@ -8,20 +8,19 @@ interface IImage {
   width?: string;
   height?: string;
   className?: string;
-  slug:string
+  slug: string
 }
 
-const ImageCard = ({ image, title, height, width, className,slug }: IImage) => {
+const ImageCard = ({ image, title="KGS Books", height, width, className, slug }: IImage) => {
   return (
     <div>
       {title ? (
         <div className="w-full h-full">
-          <Link href={`/shop/${slug}?=page=1`}>
+          <Link href={`/shop/${slug}`}>
             <div className="flex justify-center ">
               <Image
                 src={image}
-                // referrerPolicy="no-referrer"
-                alt="category logo"
+                alt={title}
                 width={0}
                 height={0}
                 className="w-8/12 md:w-10/12 lg:w-full"
@@ -33,12 +32,12 @@ const ImageCard = ({ image, title, height, width, className,slug }: IImage) => {
           </Link>
         </div>
       ) : (
-        <div className={`  rounder  ${className} w-1/2`}>
+        <div className={`rounder ${className} w-1/2`}>
           <Image
             className={`${width} ${height}  `}
             referrerPolicy="no-referrer"
             src={image}
-            alt="Book"
+            alt={title}
             height={0}
             width={0}
           />

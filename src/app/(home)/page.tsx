@@ -16,7 +16,7 @@ export async function generateMetadata() {
 
 export default async function Page() {
   return (
-    <div className="mt-3 hideScrollbar">
+    <div className="mt-3">
       <HomeSliders />
       <HomePageOtherList />
       <AppCards />

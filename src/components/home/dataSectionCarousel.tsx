@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useRef} from "react";
+import React, {memo, useRef} from "react";
 import { PrevArrow, NextArrow } from "@Icons/index";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -8,7 +8,7 @@ import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
 import { IProduct } from "@interfaces/Product";
 
-type TProp = {
+type IProps = {
   heading?: string;
   slug?: string;
   subHeading?: any;
@@ -22,7 +22,7 @@ type TProp = {
   isCheckout?: boolean;
 };
 
-const DataSectionCarousel: React.FC<TProp> = ({
+const DataSectionCarousel: React.FC<IProps> = ({
   products,
   heading,
   breakpoints,
@@ -105,4 +105,4 @@ const DataSectionCarousel: React.FC<TProp> = ({
   );
 };
 
-export default DataSectionCarousel;
+export default memo(DataSectionCarousel);
