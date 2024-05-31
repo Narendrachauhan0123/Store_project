@@ -1,16 +1,17 @@
 "use client";
 
-import {  ProductDetail } from "@interfaces/index";
 import React, { useState } from "react";
 import ProductDesc from "@components/productDetails/productDesc";
 import Review from "@components/productDetails/review";
 import Details from "./details";
+import { IProduct } from "@interfaces/Product";
 
-type TDescReview = {
-  data: ProductDetail;
+type IProps = {
+  product?: IProduct;
 };
 
-const DescReview = ({ data }: TDescReview) => {
+const DescReview = ({ product }: IProps) => {
+  const {reviews, detail, brand, category} = product;
   const [activeTab, setActiveTab] = useState("1");
   const handleTabChange = (key: any) => {
     setActiveTab(key);
@@ -24,7 +25,7 @@ const DescReview = ({ data }: TDescReview) => {
             <li className="md:me-2">
               <div
                 className={` tab ${activeTab === "1" ? "active" : ""} ${
-                  data?.reviews.length === 0 ? "disabled" : ""
+                  reviews.length === 0 ? "disabled" : ""
                 }`}
                 onClick={() => handleTabChange("1")}
               >
@@ -42,24 +43,24 @@ const DescReview = ({ data }: TDescReview) => {
             <li className="md:me-2">
               <div
                 className={` tab ${activeTab === "3" ? "active" : ""} ${
-                  data?.reviews.length == 0 && "text-[#DFDFDF]"
+                  reviews.length == 0 && "text-[#DFDFDF]"
                 }`}
                 onClick={() => {
-                  if (data.reviews.length > 0) {
+                  if (reviews.length > 0) {
                     handleTabChange("3");
                   }
                 }}
               >
-                Reviews ({data?.reviews.length})
+                Reviews ({reviews.length})
               </div>
             </li>
             
           </ul>
         </div>
         <div className="tab-content">
-          {activeTab === "1" && <ProductDesc data={data} />}
-          {activeTab === "2" && <Details data={data} />}
-          {activeTab === "3" && <Review data={data} />}
+          {activeTab === "1" && <ProductDesc detail={detail} />}
+          {activeTab === "2" && <Details product={product} />}
+          {activeTab === "3" && <Review reviews={reviews} />}
         </div>
       </div>
     </div>

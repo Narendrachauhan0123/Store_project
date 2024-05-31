@@ -57,19 +57,17 @@ const Category = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   const handleLoadProduct = async () => {
     try {
       setIsLoading(true);
       const sortBy = SORT_BY.find((sort) => sort.name === filter.sortBy)?.value || filter.sortBy;
       setSortByValue(sortBy!);
-      // console.log(filter.category, "category");
-      // console.log(sortBy)
       const res = await handleProductByCategory(
         filter.category,
         sortBy,
         Number(page)
       );
-      // console.log(res);
       setProducts(res.data);
       setFilteredData(res.data);
       setIsLoading(false);
@@ -78,11 +76,11 @@ const Category = ({
       setIsLoading(false);
     }
   };
+  
   useEffect(() => {
     handleLoadProduct();
   }, [pathname, page, filter.sortBy]);
 
-  // console.log(pathname, "pathname");
 
   function getCategoryTitle() {
     return (
@@ -99,8 +97,6 @@ const Category = ({
   }
   const [sortByValue, setSortByValue] = useState("newest");
 
-  // console.log(products)
-  // console.log(filteredData);
   return (
     <>
       {isLoading ? (
@@ -113,22 +109,9 @@ const Category = ({
                 <div>
                   <div className="relative lg:flex lg:justify-between ">
                     <h1 className=" text-lg font-semibold text-gray-800  sm:text-2xl ">
-                      {/* Popular {getCategoryTitle()} Books */}
                       Explore {getCategoryTitle()} Books
                     </h1>
                     <div className="sm:flex justify-between mt-5 lg:mt-0">
-                      {/* <div className="w-auto min-w-[10rem]">
-                        <DropDown
-                          title={filter.lang}
-                          data={LANGUAGE}
-                          onClickItem={(lang) => {
-                            setFilter((filter) => ({
-                              ...filter,
-                              lang: lang.name,
-                            }));
-                          }}
-                        />
-                      </div> */}
                       <div className="w-auto lg:mx-5 sm:mt-0 mt-4 min-w-[15rem]">
                         {
                           <DropDown
@@ -139,7 +122,7 @@ const Category = ({
                                 ...filter,
                                 category: category.slug,
                               }));
-                              router.push("/shop/" + category.slug + `?page=1`);
+                              router.push("/shop?categories=" + category.slug);
                             }}
                           />
                         }

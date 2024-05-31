@@ -1,10 +1,8 @@
 import React from "react";
 import Image from "next/image";
 import {
-  BookWishlist,
   CartWithBackground,
   WishList,
-  WishlistEmpty,
 } from "@Icons/index";
 import Link from "next/link";
 import recentlyViewedStore from "@store/recentlyViewed";
@@ -54,7 +52,7 @@ const BookCard = ({
     <div className="">
       <div className="border border-transparent  hover:border-[#2E3192] rounded-xl card-onhover   overflow-hidden">
         <Link
-          href={`/shop/${slug}/product-detail?id=${id}`}
+          href={`/products/${slug}`}
           onClick={() => handleAddToView(book)}
         >
           <div className="relative  bg-[#F6F7FB] ">

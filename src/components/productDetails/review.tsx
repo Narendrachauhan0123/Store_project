@@ -1,24 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Star } from "@Icons/index";
 import { RATING } from "@utils/constant";
-import {
-  PopularProduct,
-  ProductDetail,
-  Review as Reviews,
-} from "@interfaces/index";
 import AvatarCard from "@components/cards/avatarCard";
 
-type TReview = {
-  data: ProductDetail;
+type IProps = {
+  reviews: Array<any>;
 };
 
-const Review = (data: TReview) => {
+const Review = ({reviews}: IProps) => {
   const [viewAllReviews, setViewAllReviews] = useState(false);
-  const [userReviews, setUserReviews] = useState<Reviews[]>([]);
+  const [userReviews, setUserReviews] = useState(reviews);
 
-  useEffect(() => {
-    setUserReviews(data.data.reviews);
-  }, [data.data.reviews]);
   return (
     <div className="rounded-lg  ">
       {viewAllReviews ? (

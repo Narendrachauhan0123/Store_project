@@ -1,18 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { BookImage, BookImage1 } from "@Image/index";
 import Image from "next/image";
-import { ProductDetail } from "@interfaces/index";
 import FALLBACK_IMAGE from "@utils/fallbackImage"
+import { IProduct } from "@interfaces/Product";
 
-interface IData {
-  data: ProductDetail;
+interface IProps {
+  images?: Array<String>;
 }
 
-const MultipleItems = ({ data }: IData) => {
- 
-  // const [selectedImage, setSelectedImage] = useState(data?.images[0]);
+const MultipleItems = ({ images }: IProps) => {
   const [selectedImage, setSelectedImage] = useState(FALLBACK_IMAGE)
 
   const handleCardImage = (image: string) => {
@@ -22,25 +19,21 @@ const MultipleItems = ({ data }: IData) => {
   return (
     <div className="h-full flex flex-row gap-6  w-full">
       <div className=" flex flex-col gap-3 w-1/3">
-        {/* {data.images.slice(0,3).map((book, index) => ( */}
-          <div
-            // key={index}
-            // onClick={() => handleCardImage(book)}
-            onClick={() => handleCardImage(FALLBACK_IMAGE)}
-            className="bg-[#EDEDED] py-8 xl:py-6 h-full"
-          >
-            <div className="rounded w-1/2 flex items-center justify-center align-middle mx-auto cursor-pointer">
-              <Image
-                className="w-full "
-                referrerPolicy="no-referrer"
-                src={FALLBACK_IMAGE}
-                alt="Book"
-                height={0}
-                width={0}
-              />
-            </div>
+        <div
+          onClick={() => handleCardImage(FALLBACK_IMAGE)}
+          className="bg-[#EDEDED] py-8 xl:py-6 h-full"
+        >
+          <div className="rounded w-1/2 flex items-center justify-center align-middle mx-auto cursor-pointer">
+            <Image
+              className="w-full "
+              referrerPolicy="no-referrer"
+              src={FALLBACK_IMAGE}
+              alt="Book"
+              height={0}
+              width={0}
+            />
           </div>
-        {/* ))} */}
+        </div>
       </div>
 
       <div className="   w-2/3">

@@ -1,3 +1,5 @@
+import { ICategory } from "."
+
 export interface ISection {
   id: number
   name: string
@@ -50,11 +52,33 @@ export interface IDataList {
     images?:Array<String>;
     brand?:string;
     weight?:number;
+    detail?:IDetail;
+    reviews?: any[];
+    category?: ICategory;
   }
   
   export interface ILink {
     url?: string
     label: string
     active: boolean
+  }
+  
+  export interface IDetail {
+    id: number
+    product_id: number
+    product_length: any
+    product_breadth: any
+    product_height: any
+    product_weight: any
+    pac_length: any
+    pac_breadth: any
+    pac_height: any
+    pac_weight: any
+    hsn_code: any
+    material: any
+    age_group: any
+    country_of_origin: string
+    specification: any
+    description: string
   }
   

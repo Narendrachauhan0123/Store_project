@@ -21,8 +21,10 @@ export type ProductsQueryOptionsType = {
   limit?: number;
 };
 export type QueryOptionsType = {
-  text?: string;
-  category?: string;
+  name?: string;
+  categories?: string;
+  brands?: string;
+  brands?: string;
   status?: string;
   limit?: number;
   per_page?:number;

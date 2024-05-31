@@ -335,7 +335,7 @@ const Navbar = ({ isScroll }: any) => {
             <div className="lg:divide-x divide-[#D9D9D9] flex   md:ml-1 xl:ml-3  items-center">
               <div className="">
                 <Link
-                  href={`/shop/all-books?page=1`}
+                  href={`/shop`}
                   className="md:mr-3 flex items-center"
                 >
                   <div className="w-7 lg:w-6">

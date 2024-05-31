@@ -1,6 +1,6 @@
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
-import { getAddress } from "@app/saved-addresses/page";
+import { getAddress } from "@app/(default)/saved-addresses/page";
 import { SaveAddress } from "@components/address/addressForm";
 import { FormData } from "@components/address/checkoutAddress";
 import Breadcrumbs from "@components/breadcrumb";
