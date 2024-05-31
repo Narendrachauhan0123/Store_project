@@ -40,7 +40,7 @@ export default function PopularSection({
             slug={book.slug!}
             id={book.id}
             // rating={Number(book.review_average!) || 0}
-            // apiData={wishlistData}
+            apiData={wishlistData}
             // image={book.cover}
             image={FALLBACK_IMAGE}
           />

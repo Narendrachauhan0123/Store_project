@@ -16,7 +16,7 @@ export async function authenticatedRequest() {
 }
 
 export const privateApi = createRequest(
-  // "https://admin3.khanglobalstudies.com/api",
-  "https://cms.kgs.life/api",
+  "https://admin3.khanglobalstudies.com/api",
+  // "https://cms.kgs.life/api",
   authenticatedRequest
 );

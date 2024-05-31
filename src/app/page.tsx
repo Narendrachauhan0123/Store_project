@@ -12,11 +12,12 @@ import {
   IBanner,
   ICategory,
   IPromotion,
-  ITrendy,
+  ISection,
   IWishlist,
   PopularProduct,
   ProductCategory,
   Promotion,
+  SectionCollection,
 } from "@interfaces/index";
 import FALLBACK_IMAGE from "@utils/fallbackImage";
 import Image from "next/image";
@@ -36,7 +37,7 @@ export async function generateMetadata() {
 export async function getCategories() {
   return privateApi<CategoryData[]>("/categories", {
     // next: { revalidate: 1800 },
-    cache:'no-store'
+    cache: "no-store",
   });
 }
 
@@ -44,8 +45,8 @@ export async function getWishlistData() {
   return privateApi<PopularProduct[]>("/wishlist", {
     cache: "no-store",
   });
-}Array(2)
-
+}
+Array(2);
 
 export async function getPopularProducts() {
   return privateApi<PopularProduct[]>("/products/populars", {
@@ -53,14 +54,14 @@ export async function getPopularProducts() {
   });
 }
 
-export async function getTrendyCollection() {
-  return privateApi<ITrendy>("frontend/product-section", {
+export async function getSectionCollection() {
+  return privateApi<ISection>("/sections", {
     next: { revalidate: 1800 },
   });
 }
 
 async function getPromtions() {
-  return privateApi<Promotion[]>("/promotion", {
+  return privateApi<Promotion[]>("/promotions", {
     // next: { revalidate: 1800 },
     cache: "no-store",
   });
@@ -79,8 +80,8 @@ export default async function Page() {
   // console.log(wishlistData)
   const [popularProducts] = await getPopularProducts();
   // console.log(popularProducts.data)
-  const [trendyProducts] = await getTrendyCollection();
-  // console.log(trendyProducts.data.map((data)=>data.products));
+  const [sectionProducts] = await getSectionCollection();
+  // sectionProducts.map((section) => console.log(section.products));
   const [promotion] = await getPromtions();
   // console.log(promotion)
   const banner = await getBanner();
@@ -133,10 +134,7 @@ export default async function Page() {
       </GlobalSection>
 
       <GlobalSection className="px-3 lg:px-0 my-6 md:my-20">
-        <Trendy
-          trendyProducts={trendyProducts?.data}
-          wishlistData={wishlistData}
-        />
+        <Trendy trendyProducts={sectionProducts} wishlistData={wishlistData} />
       </GlobalSection>
 
       <GlobalSection className="h-full mt-4 md:mt-20 px-3 lg:px-0">

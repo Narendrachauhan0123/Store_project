@@ -729,43 +729,35 @@ export interface Children {
   path: string;
 }
 
-export interface ITrendy {
-  data: TrendyCollection[];
-}
+export type ISection = SectionCollection[]
 
-export interface TrendyCollection {
+export interface SectionCollection {
   id: number;
   name: string;
   slug: string;
-  status: number;
-  products: TrendyProducts[];
+  products: SectionProduct[];
 }
 
-export interface TrendyProducts {
-  id: number;
-  name: string;
-  short_description: any;
-  slug: string;
-  currency_price: string;
-  cover: any;
-  flash_sale: boolean;
-  is_offer: boolean;
-  offer_discount: number;
-  offer_discount_percentage: number;
-  discount: number;
-  review_average: any;
-  rating_star: any;
-  rating_star_count: number;
-  wishlist: boolean;
-  mrp_price: number;
-  reviews: any[];
-  taxes: Tax[];
-  buying_price: any;
-  selling_price: number;
-  variation_price: string;
-  product_category: any;
-  variations: Variation[];
-  total_tax: number;
+export interface SectionProduct {
+  id: number
+  name: string
+  slug: string
+  sku: string
+  short_desc: string
+  category_id: any
+  brand_id: any
+  price: string
+  mrp_price: string
+  show_stock_out: number
+  refundable: number
+  mpq: number
+  lsqw: number
+  shipping_cost: string
+  max_quantity: number
+  min_quantity: number
+  tax: number
+  age_group: number
+  cover: string
 }
 
 export interface IPromotion {

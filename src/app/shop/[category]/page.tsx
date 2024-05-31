@@ -5,7 +5,12 @@ import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import RecentlyViewed from "@components/productDetails/recentlyViewed";
 import Category from "@components/seeAll/category";
-import { DifferentProducts, ICategory, ICategoryWiseProducts, IWishlist } from "@interfaces/index";
+import {
+  DifferentProducts,
+  ICategory,
+  ICategoryWiseProducts,
+  IWishlist,
+} from "@interfaces/index";
 
 export async function generateMetadata({ params }: any) {
   const categoryName = params.category
@@ -24,8 +29,6 @@ export async function generateMetadata({ params }: any) {
   };
 }
 
-
-
 export default async function Page({
   params,
   searchParams,
@@ -43,16 +46,16 @@ export default async function Page({
     page: number
   ) => {
     "use server";
-    // console.log(category)
+    // console.log({category})
+    // console.log({sort_by})
+    // console.log({page})
     try {
       const [res] = await privateApi<DifferentProducts>(
-        `/category-wise-products?category=${category}&page=${page}`,
-        body({
-          sort_by: sort_by,
-        }),
-        { method: "POST" }
+        `/category-wise-products?categories=${category}&sortBy=${sort_by}&page=${page}`, {
+          method:"GET"
+        }
       );
-      // console.log(res.data, "res")
+      console.log(res.data.length, "res");
       return res;
     } catch (error) {
       console.log(error);
