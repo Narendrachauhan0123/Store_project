@@ -1,6 +1,5 @@
 import {
   getPopularProducts,
-  getTrendyCollection,
   getWishlistData,
 } from "@app/page";
 import GlobalSection from "@components/globalSection";
@@ -30,16 +29,16 @@ export default async function AllBooksPage({
   //   console.log(params.type);
 
   const [popularProducts] = await getPopularProducts();
-  const [trendyProducts] = await getTrendyCollection();
+  // const [trendyProducts] = await getTrendyCollection();
   const [wishlistData] = await getWishlistData();
 
   return (
     <GlobalSection className="mt-6 mb-20 md:my-20 px-3 lg:px-0">
       <Books
-        popularProducts={popularProducts.data}
-        trendyProducts={trendyProducts.data}
+        popularProducts={popularProducts}
+        // trendyProducts={trendyProducts.data}
         type={params.type}
-        wishlistData={wishlistData.data}
+        wishlistData={wishlistData}
       />
     </GlobalSection>
   );

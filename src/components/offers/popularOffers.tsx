@@ -26,11 +26,11 @@ const PopularOffers = ({ offers }: IOffer) => {
           <BookCard
             bookTitle={book.name!}
             mrp_price={book.mrp_price!}
-            selling_price={book.selling_price!}
+            selling_price={book.price!}
             book={book}
             slug={book.slug!}
             id={book.id}
-            rating={Number(book.review_average!)}
+            // rating={Number(book.review_average!)}
             image={book.cover}
           />
         )}

@@ -12,7 +12,6 @@ import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import { ILogin, ILoginOtp } from "@interfaces/index";
 import { setAuth, setAuth as setServerAuth } from "@auth/server";
-import { useRouter } from "next/navigation";
 import CheckoutAddress from "@components/address/checkoutAddress";
 import CustomModal from "@components/modal";
 import PhoneTick from "@Icons/phoneTick";
@@ -20,12 +19,11 @@ import Cross from "@Icons/cross";
 
 interface ILoginForm {
   phone: string;
-  token: string;
+  otp: string;
 }
 
 const Checkout = ({
   setActiveTab,
-  onEdit,
   onSubmit,
   addressData,
   couponData,
@@ -57,7 +55,7 @@ const Checkout = ({
     setIsNumberLoading(true);
     try {
       const [res] = await privateApi<ILoginOtp>(
-        "auth/signup/otp-phone",
+        "/send-otp",
         body({ phone: mobile }),
         {
           method: "POST",
@@ -83,7 +81,7 @@ const Checkout = ({
     setIsOtpLoading(true)
     try {
       const [res] = await privateApi<ILogin>(
-        "auth/signup/verify-phone",
+        "/login",
         body(formData),
         {
           method: "POST",
@@ -180,12 +178,12 @@ const Checkout = ({
                   type="tel"
                   placeholder="Enter OTP"
                   className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-                  {...register("token", VALIDATOR.otp)}
+                  {...register("otp", VALIDATOR.otp)}
                 />
 
-                {errors.token && (
+                {errors.otp && (
                   <p className="text-sm text-red-500">
-                    {errors.token?.message}
+                    {errors.otp?.message}
                   </p>
                 )}
 
@@ -248,13 +246,6 @@ const Checkout = ({
               Saved Address
             </h1>
 
-            {/* <AddressList
-              addressData={addressData}
-              onSubmit={onSubmit}
-              onEdit={onEdit}
-              isCheckout
-              isCross
-            /> */}
             <CheckoutAddress
               addressData={addressData}
               isCheckout

@@ -12,7 +12,6 @@ import useOrderStore from "@store/order";
 import useTokenStore from "@store/token";
 
 export default function CartPrice({
-  setActiveTab,
   couponData,
   isCheckout,
 }: any) {
@@ -21,8 +20,6 @@ export default function CartPrice({
   const [couponDiscount, setCouponDiscount] = useState<number | null>(null);
   const [selectedCoupon, setSelectedCoupon] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
-
-  const { token } = useTokenStore();
 
   const router = useRouter();
 
@@ -100,10 +97,6 @@ export default function CartPrice({
     shipping_charges
   ).toFixed(2);
 
-  useEffect(() => {
-    console.log("isLoading state changed:", isLoading);
-  }, [isLoading]);
-
   const handlePlaceOrder = async () => {
     setIsLoading(true);
     try {
@@ -118,7 +111,7 @@ export default function CartPrice({
         addAmountDetail(items);
         setIsLoading(false);
         router.push("/cart/checkout");
-      }, 1000);
+      }, 0);
     } catch (error) {
       console.log(error);
       setIsLoading(false);
@@ -158,7 +151,7 @@ export default function CartPrice({
           </div>
         )}
         <div
-          className={`px-8 bg-[#F4F4FC] mt-8 pt-8 rounded-md ${
+          className={`px-8 bg-[#F4F4FC] mt-8 pt-8 pb-5 rounded-md ${
             isCheckout ? "w-full" : "w-full"
           } `}
         >

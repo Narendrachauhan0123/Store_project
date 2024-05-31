@@ -30,11 +30,11 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
   const [selectedTag, setSelectedTag] = useState("Hindi");
   const [quantity, setQuantity] = useState(1);
 
-  const handleIncrement = (quantity: any) => {
-    if (quantity < data?.stock!) {
-      setQuantity(quantity + 1);
-    }
-  };
+  // const handleIncrement = (quantity: any) => {
+  //   if (quantity < data?.stock!) {
+  //     setQuantity(quantity + 1);
+  //   }
+  // };
 
   const handleDecrement = (quantity: any) => {
     if (quantity > 1) {
@@ -50,7 +50,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
     <>
       <div className="mt-4 flex  items-center">
         <ReactStarRatings
-          rating={4}
+          // rating={4}
           starRatedColor="#E9A426"
           starEmptyColor="#C4C4C4"
           numberOfStars={5}
@@ -68,7 +68,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
           onClick={() => setShowSample(true)}
         />
 
-        {data?.stock > 0 ? (
+        {/* {data?.stock > 0 ? (
           <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
             <div className="flex items-center ">
               <Tick />
@@ -79,27 +79,27 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
           <div className=" px-5 py-2 w-fit  rounded-lg bg-blue-50    ">
             <div className="  text-red-500 ">out of stock</div>
           </div>
-        )}
+        )} */}
       </div>
 
       <div className="mt-5 flex">
-        {Number(data.mrp_price) !== Number(data.selling_price) ? (
+        {Number(data.mrp_price) !== Number(data.price) ? (
           <div className="mr-7 flex items-center">
             <p className="mr-2 text-[#666] opacity-70 font-extrabold text-lg line-through">
               <span>&#8377;</span>
               {Number(data?.mrp_price).toFixed(2)}
             </p>
             <p className="font-extrabold text-xl">
-              &#8377;{Number(data?.selling_price).toFixed(2)}
+              &#8377;{Number(data?.price).toFixed(2)}
             </p>
           </div>
         ) : (
           <p className="font-extrabold text-xl">
-            &#8377;{Number(data?.selling_price).toFixed(2)}
+            &#8377;{Number(data?.price).toFixed(2)}
           </p>
         )}
       </div>
-      <div>
+      {/* <div>
         {data?.stock > 0 ? (
           <div className="mt-5 sm:flex">
             <div className="flex">
@@ -118,7 +118,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
                 </div>
               </div>
             </div>
-            {/* <div className="mt-8 flex items-center sm:mt-0 ">
+            <div className="mt-8 flex items-center sm:mt-0 ">
               <div className="flex items-center md:hidden xl:flex">
                 <p className="mr-4  font-bold sm:ml-6">Select Language</p>
                 <div className="flex ">
@@ -159,13 +159,13 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
                   </select>
                 </div>
               </div>
-            </div> */}
+            </div>
           </div>
         ) : null}
-      </div>
+      </div> */}
 
       <div className="">
-        {data?.stock > 0 && (
+        {/* {data?.stock > 0 && (
           <div className="mt-8 flex">
             <CartFunctionality
               buttonName="Buy Now"
@@ -188,7 +188,7 @@ export default function PriceDetails({ data, wishlistData }: IPrice) {
               isOnClick
             />
           </div>
-        )}
+        )} */}
       </div>
 
       <CustomModal

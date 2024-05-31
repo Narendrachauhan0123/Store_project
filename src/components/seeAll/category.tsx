@@ -41,12 +41,12 @@ const Category = ({
   const url = usePathname();
   const pathname = url?.split("/")[2];
   // console.log(pathname);
-  const params = useSearchParams()
-  const page = params.get('page')
+  const params = useSearchParams();
+  const page = params.get("page");
 
   const [filter, setFilter] = useState(() => ({
     category: pathname || "Select Category",
-    sortBy: SORT_BY[0]?.name,
+    sortBy: SORT_BY[0]?.value,
     lang: "Select Language",
   }));
 
@@ -60,7 +60,8 @@ const Category = ({
   const handleLoadProduct = async () => {
     try {
       setIsLoading(true);
-      const sortBy = SORT_BY.find((sort) => sort.name === filter.sortBy)?.value;
+      const sortBy = SORT_BY.find((sort) => sort.name === filter.sortBy)?.value || filter.sortBy;
+      setSortByValue(sortBy!);
       // console.log(filter.category, "category");
       // console.log(sortBy)
       const res = await handleProductByCategory(
@@ -69,7 +70,7 @@ const Category = ({
         Number(page)
       );
       // console.log(res);
-      setProducts(res.data.products);
+      setProducts(res.data);
       setFilteredData(res.data);
       setIsLoading(false);
     } catch (e) {
@@ -79,7 +80,7 @@ const Category = ({
   };
   useEffect(() => {
     handleLoadProduct();
-  }, [pathname,page, filter.sortBy]);
+  }, [pathname, page, filter.sortBy]);
 
   // console.log(pathname, "pathname");
 
@@ -90,6 +91,15 @@ const Category = ({
     );
   }
 
+  function getSortByTitle() {
+    return (
+      SORT_BY?.find((datum: any) => datum.value == filter.sortBy)?.name ||
+      "Latest"
+    );
+  }
+  const [sortByValue, setSortByValue] = useState("newest");
+
+  // console.log(products)
   // console.log(filteredData);
   return (
     <>
@@ -139,22 +149,22 @@ const Category = ({
                         <DropDown
                           title={
                             <>
-                              <b>Sort By :</b> {filter.sortBy}
+                              <b>Sort By :</b> {getSortByTitle()}
                             </>
                           }
                           data={SORT_BY}
-                          onClickItem={(sort) =>
+                          onClickItem={(sort) => {
                             setFilter((filter) => ({
                               ...filter,
-                              sortBy: sort.name,
-                            }))
-                          }
+                              sortBy: sort.value,
+                            }));
+                          }}
                         />
                       </div>
                     </div>
                   </div>
                   <Empty
-                    isEmpty={products.length === 0}
+                    isEmpty={products?.length === 0}
                     EmptyComponent={
                       <div className="mx-40 my-20">
                         <div>
@@ -182,14 +192,13 @@ const Category = ({
                           key={index}
                           bookTitle={book.name}
                           mrp_price={book.mrp_price}
-                          selling_price={book.selling_price}
+                          selling_price={book.price}
                           book={book}
                           slug={book.slug}
                           id={book.id}
-                          rating={Number(book.review_average)}
+                          // rating={Number(book.review_average)}
                           apiData={wishlistData}
                           image={book.cover}
-                          
                         />
                       ))}
                     </div>

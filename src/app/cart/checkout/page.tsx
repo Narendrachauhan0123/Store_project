@@ -1,27 +1,16 @@
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import { getAddress } from "@app/saved-addresses/page";
 import { SaveAddress } from "@components/address/addressForm";
 import { FormData } from "@components/address/checkoutAddress";
 import Breadcrumbs from "@components/breadcrumb";
 import Checkout from "@components/cart/checkout";
 import GlobalSection from "@components/globalSection";
-import { IAddress, ICoupon } from "@interfaces/index";
+import {  ICoupon, IPostAddress } from "@interfaces/index";
 import { CITIES, STATES } from "@utils/constant";
 import { getTokenFromCookies } from "@utils/helper";
 import { revalidateTag } from "next/cache";
 import React from "react";
-
-
-async function getAddress() {
-  try {
-    return privateApi<IAddress>("frontend/address", {
-      cache: "no-store",
-    });
-  } catch (error: any) {
-    console.log({ error });
-    return [];
-  }
-}
 
 async function getCoupon() {
   try {
@@ -49,7 +38,7 @@ const CheckoutPage = async () => {
     const phone = form.phone;
     const address = form.address;
     const appartment = form.appartment;
-    const zip_code = form.zip_code;
+    const zip_code = form.pincode;
     const city = form.city;
     const state = form.state;
 
@@ -68,8 +57,8 @@ const CheckoutPage = async () => {
       };
       // console.log(payload)
       
-      const [res] = await privateApi<IAddress>(
-        "frontend/address",
+      const [res] = await privateApi<IPostAddress>(
+        "/address",
         body(payload),
         { method: "POST" }
       );
@@ -94,7 +83,7 @@ const CheckoutPage = async () => {
       <GlobalSection className="px-3">
         <Checkout
           onSubmit={onSubmit}
-          addressData={address ? address.data : []}
+          addressData={address ? address : []}
           // onEdit={onEdit}
           couponData={couponData}
         />

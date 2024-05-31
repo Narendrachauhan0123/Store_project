@@ -1,13 +1,10 @@
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import { getWishlistData } from "@app/page";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import WishlistPage from "@components/wishlist/wishlistPage";
-import { IWishlist, RemoveWishlist } from "@interfaces/index";
-
-async function getWishlistData() {
-  return privateApi<IWishlist>('frontend/product/wishlist-products',{cache:'no-store'})
-}
+import { RemoveWishlist } from "@interfaces/index";
 
 export default async function Page() {
   // const token = await getTokenFromCookies();
@@ -17,9 +14,9 @@ export default async function Page() {
     try {
       if (!id) return;
       const response = await privateApi<RemoveWishlist>(
-        "frontend/wishlist/toggle",
+        "/wishlist",
         body({ product_id: id, toggle: false }),
-        { method: "POST" },
+        { method: "POST" }
       );
     } catch (error: any) {
       console.error("Delete request failed:", error);
@@ -33,7 +30,7 @@ export default async function Page() {
 
       <GlobalSection>
         <WishlistPage
-          wishlistData={wishlistData.data}
+          wishlistData={wishlistData}
           removeWishlist={removeWishlist}
         />
       </GlobalSection>

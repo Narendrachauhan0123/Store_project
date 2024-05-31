@@ -4,9 +4,9 @@ import BookCard from "@components/cards/bookCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import {
   PopularProduct,
- 
 } from "@interfaces/index";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
+import FALLBACK_IMAGE from "@utils/fallbackImage";
 
 interface IProducts {
   popularProducts: PopularProduct[];
@@ -17,6 +17,8 @@ export default function PopularSection({
     popularProducts,
   wishlistData,
 }: IProducts) {
+
+  // console.log(wishlistData)
   return (
     <div>
       <DataSectionCarousel
@@ -33,13 +35,14 @@ export default function PopularSection({
           <BookCard
             bookTitle={book.name!}
             mrp_price={book.mrp_price!}
-            selling_price={book.selling_price!}
+            selling_price={book.price!}
             book={book}
             slug={book.slug!}
             id={book.id}
-            rating={Number(book.review_average!) || 0}
+            // rating={Number(book.review_average!) || 0}
             apiData={wishlistData}
-            image={book.cover}
+            // image={book.cover}
+            image={FALLBACK_IMAGE}
           />
         )}
       </DataSectionCarousel>

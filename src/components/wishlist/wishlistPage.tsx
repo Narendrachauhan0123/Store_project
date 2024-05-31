@@ -72,11 +72,11 @@ const WishlistPage = ({ wishlistData, removeWishlist }: IData) => {
                     key={index}
                     bookTitle={book.name}
                     mrp_price={book.mrp_price}
-                    selling_price={book.selling_price}
+                    selling_price={book.price}
                     book={book}
                     slug={book.slug}
                     id={book.id}
-                    rating={Number(book.review_average)}
+                    // rating={Number(book.review_average)}
                     apiData={wishlistData}
                     image={book.cover}
                   />

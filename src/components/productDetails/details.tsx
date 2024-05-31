@@ -9,7 +9,7 @@ const Details = ({ data }: IData) => {
   // console.log(data);
   return (
     <div className="rounded-lg   pl-5 ">
-      {data && (
+      {/* {data && (
         <div className="w-10/12">
           <h1 className="text-2xl font-semibold mb-10 mt-12">Product Detail</h1>
 
@@ -55,7 +55,7 @@ const Details = ({ data }: IData) => {
             </p>
           )}
         </div>
-      )}
+      )} */}
     </div>
   );
 };
