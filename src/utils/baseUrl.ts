@@ -1,3 +1,3 @@
-const API_URL = "https://khanglobalstudies.com/api/";
+const BASE_URL = "https://admin3.khanglobalstudies.com/api/";
 
-export default API_URL;
+export default BASE_URL;

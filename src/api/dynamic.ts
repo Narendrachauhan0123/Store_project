@@ -17,10 +17,12 @@ export class Api {
   private options: RequestInit;
   private query: Record<string, string> = {};
   private headers: Record<string, string> = {};
+
   constructor({ baseUrl = "", options }: ICons) {
     this.baseUrl = baseUrl;
     this.options = { ...options, method: "GET", headers: DEFAULT_HEADERS };
   }
+  
   private parseResponse<T>(res: Response) {
     this.query = {};
     return new Promise(async (resolve: (value: T) => void, reject) => {

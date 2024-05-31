@@ -1,6 +1,6 @@
 import { privateApi } from "@api/privateApi";
 import Breadcrumbs from "@components/breadcrumb";
-import { ICoupon,  IWishlist } from "@interfaces/index";
+import { ICoupon } from "@interfaces/index";
 import Cart from "@components/cart/cart";
 import GlobalSection from "@components/globalSection";
 import PopularSection from "@components/home/popularSection";
@@ -12,7 +12,6 @@ async function getCoupon() {
       next: { revalidate: 1800 },
     });
   } catch (error: any) {
-    console.log({ error });
     return [];
   }
 }

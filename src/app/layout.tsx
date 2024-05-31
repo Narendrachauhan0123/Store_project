@@ -12,28 +12,13 @@ import AppLayout from "@app/appLayout";
 import { ToastContainer } from "react-toastify";
 import { getAuth } from "@auth/index";
 import { AuthProvider } from "@auth/provider";
-import { privateApi } from "@api/privateApi";
-import { IHeader } from "@interfaces/index";
+import Providers from "./provider/provider";
 
 export const metadata: Metadata = {
   title: "KGS STORE",
   description: "KGS STORE",
 };
 
-async function getCategory(){
-  try {
-    const [res] = await privateApi<IHeader[]>(
-      "frontend/product-category/tree",
-      {
-        next: { revalidate: 1800 },
-      }
-    );
-
-    return res
-  } catch (error) {
-    console.log(error)
-  }
-}
 
 export default async function RootLayout({
   children,
@@ -41,18 +26,18 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const auth = await getAuth();
-  const headerCategories = await getCategory()
-  // console.log(headerCategories)
 
   return (
     <html lang="en">
       <body>
+      <Providers>
         <AuthProvider value={auth}>
-          <AppLayout user={auth?.user} tokenValue={auth?.token} category={headerCategories!}>
+          <AppLayout user={auth?.user} tokenValue={auth?.token}>
             {children}
           </AppLayout>
           <ToastContainer />
         </AuthProvider>
+        </Providers>
       </body>
     </html>
   );

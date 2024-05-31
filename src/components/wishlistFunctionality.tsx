@@ -70,7 +70,6 @@ const WishlistFunctionality = ({ product_id, apiData,wishlistIcon }: IAddWishlis
 
   const [auth] = useContext(AuthContext);
   const router = useRouter();
-  // console.log(auth?.token)
 
   const handleWishlist = async (id: number, e:any) => {
     e.preventDefault()
@@ -96,7 +95,6 @@ const WishlistFunctionality = ({ product_id, apiData,wishlistIcon }: IAddWishlis
         }
         router.refresh();
       } catch (error: any) {
-        console.error("Error adding item to cart:", error.message);
         toast.error("something went wrong");
       }
     } else {
@@ -110,13 +108,13 @@ const WishlistFunctionality = ({ product_id, apiData,wishlistIcon }: IAddWishlis
         className="cursor-pointer"
         onClick={(e) => handleWishlist(product_id,e)}
       >
-        {apiData?.some((wishlist: any) => wishlist.id === product_id) ? (
+        {/* {apiData && apiData?.some((wishlist: any) => wishlist.id === product_id) ? (
           <WishlistFill />
         ) : (
           <div >
             {wishlistIcon}
           </div>
-        )}
+        )} */}
       </div>
     </>
   );

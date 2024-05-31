@@ -24,7 +24,6 @@ export interface ILoginForm {
 export default function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-
   const [auth, setAuth] = useContext(AuthContext);
   const [isLoading, setIsLoading] = useState(false);
   const {
@@ -46,7 +45,6 @@ export default function LoginForm() {
       toast.success("Logged In successfully!");
       const redirectTo = params.get("redirect") || "";
       router.replace("/" + redirectTo);
-      // router.forward()
       router.refresh();
       setIsLoading(false);
     } catch (error) {

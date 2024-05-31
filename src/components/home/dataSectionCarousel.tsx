@@ -1,22 +1,20 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, {useRef} from "react";
 import { PrevArrow, NextArrow } from "@Icons/index";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
-import { ProductData } from "@interfaces/index";
-import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
+import { IProduct } from "@interfaces/Product";
 
 type TProp = {
-  id?: string;
   heading?: string;
   slug?: string;
   subHeading?: any;
-  bookData?: any;
+  products?: IProduct[];
   styleClass?: string;
-  unerlineImage?: boolean;
+  underlineImage?: boolean;
   breakpoints?: any;
   headingStyle?: string;
   children?: (book?: any) => React.ReactNode;
@@ -25,12 +23,9 @@ type TProp = {
 };
 
 const DataSectionCarousel: React.FC<TProp> = ({
-  id,
-  bookData,
+  products,
   heading,
-  subHeading,
   breakpoints,
-  unerlineImage,
   slug,
   styleClass = "w-full mt-7 ",
   headingStyle,
@@ -60,8 +55,6 @@ const DataSectionCarousel: React.FC<TProp> = ({
     }
   };
 
-  // console.log(breakpoints)
-
   return (
     <div className={styleClass}>
       <div className=" flex justify-between items-center py-1 ">
@@ -89,8 +82,8 @@ const DataSectionCarousel: React.FC<TProp> = ({
           className="mySwiper w-full"
           style={{ paddingBottom: 25 }}
         >
-          {bookData &&
-            bookData?.map((book: any) => (
+          {products &&
+            products?.map((book: any) => (
               <div key={book.id}>
                 <SwiperSlide>
                   <div className="cursor-pointer">{children!(book)}</div>
@@ -99,12 +92,6 @@ const DataSectionCarousel: React.FC<TProp> = ({
             ))}
         </Swiper>
       </div>
-      {/* {!isCheckout && <Link
-        href={"/shop/" + slug}
-        className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
-      >
-        View All
-      </Link>} */}
 
       {!isCheckout && (
         <Link

@@ -19,7 +19,7 @@ interface IProp {
   children: any;
   tokenValue: any;
   user?: IUser;
-  category:IHeader[]
+  category?:IHeader[]
 }
 
 export default function AppLayout({ children, tokenValue, user,category }: IProp) {
@@ -82,7 +82,6 @@ export default function AppLayout({ children, tokenValue, user,category }: IProp
   return (
     <div className="font-family ">
         {!isLogin && !isRegister && <Header user={user} />}
-        {/* {!isLogin && !isRegister && <CategoryHeader category={category} />} */}
       <React.StrictMode>
         <div className="">{children}</div>
       </React.StrictMode>

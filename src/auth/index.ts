@@ -1,4 +1,4 @@
-export const AUTH_KEY = "Auth-Key";
+export const AUTH_KEY = "auth_token";
 
 import clientCookies from "js-cookie";
 import { Auth } from "@auth/provider";
