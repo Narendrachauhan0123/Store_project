@@ -1,7 +1,7 @@
 "use client";
 
 import React, { ReactElement, useEffect, useState } from "react";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
 import AppAlert from "@components/appAlert";

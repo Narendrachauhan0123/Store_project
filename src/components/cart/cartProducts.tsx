@@ -3,13 +3,14 @@
 import AppDialog from "@components/appDialog";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import useCartStore from "@store/bookStore";
 import Image from "next/image";
 import CartCross from "@Icons/cartCross";
 import Button from "@components/customButton";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { IProduct } from "@interfaces/Product";
+import useCartStore from "@store/cartStore";
+import { ICartItem } from "@interfaces/Cart";
 
 interface ICart {
   isCheckout?: boolean;
@@ -19,11 +20,8 @@ export default function CartProducts({ isCheckout }: ICart) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isClearCartOpen, setIsClearCartOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
-
   const router = useRouter();
-
-  const { products, removeFromCart, incrementQuantity, decrementQuantity } =
-    useCartStore((state: any) => state);
+  const { products, removeFromCart, incrementQuantity, decrementQuantity } = useCartStore((state: any) => state);
 
   const handleOpenDialog = (id: number) => {
     setSelectedId(id);
@@ -65,7 +63,7 @@ export default function CartProducts({ isCheckout }: ICart) {
           </div>
         )}
         <div className={`${isCheckout ? "mt-0" : "mt-8"}`}>
-          {products.map((data: IProduct) => {
+          {products.map((data: ICartItem) => {
             const cartItem = products.find((item: any) => item.id === data.id);
             const quantity = cartItem ? cartItem.quantity : 0;
             const subtotal = cartItem
@@ -99,9 +97,9 @@ export default function CartProducts({ isCheckout }: ICart) {
                         {data.name}
                       </h2>
 
-                      <p className="mt-3 text-[#A1A8C1] text-xs sm:text-sm font-normal">
+                      {/* <p className="mt-3 text-[#A1A8C1] text-xs sm:text-sm font-normal">
                         Language : Hindi
-                      </p>
+                      </p> */}
                     </div>
                   </div>
 
@@ -146,7 +144,7 @@ export default function CartProducts({ isCheckout }: ICart) {
                     } `}
                   >
                     <p className="text-sm sm:text-base font-semibold text-[#15245E]">
-                      &#8377;{Number(subtotal).toFixed(2)}
+                      &#8377;{data.total}
                     </p>
                   </div>
                 </div>

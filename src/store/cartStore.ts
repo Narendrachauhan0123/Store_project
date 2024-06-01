@@ -1,31 +1,20 @@
 "use client";
 
+import { ICartItem } from "@interfaces/Cart";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-interface IProduct {
-  id: number;
-  quantity: number;
-  subtotal: number;
-  total: number;
-  mrp_price: number;
-  selling_price: number;
-  variation_id: number;
-  variation_names: string;
-  total_tax: number;
-  taxes:any;
-}
 
 interface IProductStore {
-  products: IProduct[];
+  products: ICartItem[];
   pending: number[];
-  addToCart: (products: IProduct, quantity: number) => void;
+  addToCart: (item: ICartItem) => void;
   removeFromCart: (id: number) => void;
-  incrementQuantity: (id: number, stock: number) => void;
-  decrementQuantity: (id: number) => void;
+  incrementQuantity: (item: ICartItem, stock: number) => void;
+  decrementQuantity: (item: ICartItem) => void;
   setPendingItem: (id: number) => void;
   removeFromPending: (id: number) => void;
-  getCartById: (id: number) => IProduct;
+  getCartById: (id: number) => ICartItem;
 }
 
 const useCartStore = create(
@@ -33,18 +22,14 @@ const useCartStore = create(
     (set, get) => ({
       products: [],
       pending: [],
-
-      addToCart: (item: IProduct, quantity: number) => {
+      addToCart: (item: ICartItem) => {
         const existingItem = get().products.find((product) => product.id === item.id);
         if (existingItem) {
           set((state) => ({
             products: state.products.map((product) => {
               if (product.id == item.id) {
                 return {
-                  ...product,
-                  quantity: product.quantity + quantity,
-                  subtotal: (product.quantity + quantity) * product.selling_price,
-                  total: (product.quantity + quantity) * product.mrp_price,
+                  ...product
                 };
               }
               return product;
@@ -55,19 +40,7 @@ const useCartStore = create(
             products: [
               ...state.products,
               {
-                ...item,
-                quantity: quantity,
-                variation_id: item.id,
-                variation_names: "",
-                total_tax: 0,
-                taxes: item.taxes?.map((tax:any) => {
-                  return {
-                    ...tax,
-                    tax_amount: 0,
-                  };
-                }),
-                subtotal: 1 * item.selling_price,
-                total: 1 * item.mrp_price,
+                ...item
               },
             ],
           }));
@@ -78,29 +51,23 @@ const useCartStore = create(
           products: state.products.filter((item) => item.id !== id),
         }));
       },
-      incrementQuantity: (id: number, stock) => {
+      incrementQuantity: (item: ICartItem, stock) => {
         set((state) => ({
           products: state.products.map((product) =>
-            product.id === id && product.quantity < stock
+            product.id === item.id && product.quantity < stock
               ? {
-                  ...product,
-                  quantity: product.quantity + 1,
-                  subtotal: (product.quantity + 1) * product.selling_price,
-                  total: (product.quantity + 1) * product.mrp_price,
+                  ...item
                 }
               : product
           ),
         }));
       },
-      decrementQuantity: (id: number) => {
+      decrementQuantity: (item: ICartItem) => {
         set((state) => ({
           products: state.products.map((product) =>
-            product.id === id && product.quantity > 1
+            product.id === item.id && product.quantity > 1
               ? {
-                  ...product,
-                  quantity: product.quantity - 1,
-                  subtotal: (product.quantity - 1) * product.selling_price,
-                  total: (product.quantity - 1) * product.mrp_price,
+                  ...item
                 }
               : product
           ),

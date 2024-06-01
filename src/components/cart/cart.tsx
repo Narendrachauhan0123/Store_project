@@ -1,28 +1,19 @@
 "use client";
 
-import React, { useEffect } from "react";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import Empty from "@components/Empty";
 import CartBooks from "@components/cart/cartProducts";
 import CartPrice from "@components/cart/cartPrice";
 import Image from "next/image";
 import { ICoupon } from "@interfaces/Order";
 
-interface IProps{
-  couponData?:ICoupon[];
-  setActiveTab?:any;
+interface IProps {
+  couponData?: ICoupon[];
+  setActiveTab?: any;
 }
 
-const Cart = ({ setActiveTab,  couponData }: IProps) => {
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, []);
+const Cart = ({ setActiveTab, couponData }: IProps) => {
   const { products } = useCartStore((state: any) => state);
-
   return (
     <div>
       <Empty

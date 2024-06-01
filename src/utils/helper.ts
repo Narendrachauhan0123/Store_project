@@ -17,3 +17,7 @@ export async function getTokenFromCookies() {
 export async function removeTokenFromCookies() {
   return cookies().delete("token");
 }
+
+export const parsePrice = (price: number):number => {
+  return +price.toFixed(2);
+}

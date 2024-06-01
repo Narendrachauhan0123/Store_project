@@ -7,7 +7,7 @@ import {
 import Link from "next/link";
 import recentlyViewedStore from "@store/recentlyViewed";
 import ReactStarRatings from "react-star-ratings";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import { toast } from "react-toastify";
 import WishlistFunctionality from "@components/wishlistFunctionality";
 

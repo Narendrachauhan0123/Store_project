@@ -3,7 +3,7 @@
 import "@styles/.nProgress.css";
 import React, { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import useWishlistStore from "@store/wishlistStore";
 import useOrderStore from "@store/order";
 import api from "@api/dynamic";

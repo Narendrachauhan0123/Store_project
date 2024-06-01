@@ -6,29 +6,12 @@ import { FormData } from "@components/address/checkoutAddress";
 import Breadcrumbs from "@components/breadcrumb";
 import Checkout from "@components/cart/checkout";
 import GlobalSection from "@components/globalSection";
-import {  ICoupon, IPostAddress } from "@interfaces/index";
-import { CITIES, STATES } from "@utils/constant";
-import { getTokenFromCookies } from "@utils/helper";
 import { revalidateTag } from "next/cache";
 import React from "react";
 
-async function getCoupon() {
-  try {
-    const token = await getTokenFromCookies();
-    if (!token) return [];
-    return privateApi<ICoupon>("frontend/coupon", {
-      next: { revalidate: 1800 },
-    });
-  } catch (error: any) {
-    console.log({ error });
-    return [];
-  }
-}
 
 const CheckoutPage = async () => {
   const [address] = await getAddress();
-  // console.log({ address });
-  const [couponData] = await getCoupon();
 
   const onSubmit = async (form: FormData) => {
     "use server";
@@ -41,10 +24,6 @@ const CheckoutPage = async () => {
     const zip_code = form.pincode;
     const city = form.city;
     const state = form.state;
-
-    // const city = CITIES.find((city) => String(city.id) == city_code);
-    // const state = STATES.find((state) => String(state.id) == state_code);
-
     const data = { phone, zip_code };
 
     try {
@@ -63,7 +42,6 @@ const CheckoutPage = async () => {
         { method: "POST" }
       );
       revalidateTag("saved-address");
-      // console.log(res);
       return res;
     } catch (error) {
       console.log(error);
@@ -84,7 +62,6 @@ const CheckoutPage = async () => {
         <Checkout
           onSubmit={onSubmit}
           addressData={address ? address : []}
-          // onEdit={onEdit}
           couponData={couponData}
         />
       </GlobalSection>

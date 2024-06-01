@@ -1,15 +1,15 @@
 "use client";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
+
 import Button from "@components/customButton";
 import { Cross, SafePayment } from "@Icons/index";
-import { ICouponData } from "@interfaces/index";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import useOrderStore from "@store/order";
 import useTokenStore from "@store/token";
+import { ICoupon } from "@interfaces/Order";
+import { getCartSummary } from "@utils/generate-cart-item";
 
 export default function CartPrice({
   couponData,
@@ -20,40 +20,38 @@ export default function CartPrice({
   const [couponDiscount, setCouponDiscount] = useState<number | null>(null);
   const [selectedCoupon, setSelectedCoupon] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
-
-  const router = useRouter();
-
   const { products } = useCartStore((state: any) => state);
-
+  const router = useRouter();
+  const summary = getCartSummary(products)
   const { addAmountDetail } = useOrderStore((state: any) => state);
 
-  useEffect(() => {
-    const getCoupon = localStorage.getItem("COUPEN");
-    if (getCoupon) {
-      const coupon = JSON.parse(getCoupon);
-      setSelectedCoupon(coupon.code);
-      setCouponDiscount(coupon.discount);
-    }
-  }, []);
+  // useEffect(() => {
+  //   const getCoupon = localStorage.getItem("COUPEN");
+  //   if (getCoupon) {
+  //     const coupon = JSON.parse(getCoupon);
+  //     setSelectedCoupon(coupon.code);
+  //     setCouponDiscount(coupon.discount);
+  //   }
+  // }, []);
 
   const handleCoupon = async () => {
-    try {
-      const [res] = await privateApi<ICouponData>(
-        "frontend/coupon/coupon-checking",
-        body({ total: totalMRP, code: selectedCoupon }),
-        { method: "POST" }
-      );
-      setCouponDiscount(res.data.discount);
-      setApplyCoupon(false);
-      localStorage.setItem("COUPEN", JSON.stringify(res.data));
-      toast.success("Coupon Applied to Cart");
-    } catch (error) {
-      console.log(error);
-      setCouponDiscount(null);
-      setApplyCoupon(false);
-      localStorage.setItem("COUPEN", "s");
-      toast.error("No Coupon Applied!");
-    }
+    // try {
+    //   const [res] = await privateApi(
+    //     "coupons/coupon-checking",
+    //     body({ total: totalMRP, code: selectedCoupon }),
+    //     { method: "POST" }
+    //   );
+    //   setCouponDiscount(res.data.discount);
+    //   setApplyCoupon(false);
+    //   localStorage.setItem("COUPEN", JSON.stringify(res.data));
+    //   toast.success("Coupon Applied to Cart");
+    // } catch (error) {
+    //   console.log(error);
+    //   setCouponDiscount(null);
+    //   setApplyCoupon(false);
+    //   localStorage.setItem("COUPEN", "s");
+    //   toast.error("No Coupon Applied!");
+    // }
   };
 
   const handleCheckCoupon = () => {
@@ -68,53 +66,26 @@ export default function CartPrice({
     }
   };
 
-  const totalMRP = products.reduce(
-      (sum: any, item: any) =>
-        sum + (item.quantity || 1) * Number(item.mrp_price),
-      0
-    )
-    .toFixed(2);
-
-  const discount = products
-    .reduce((sum: number, item: any) => {
-      return (
-        sum +
-        (item.quantity || 1) *
-          (Number(item.mrp_price) -
-            Number(item.selling_price?.replace(/[^\d.-]/g, "")))
-      );
-    }, 0)
-    .toFixed(2);
-  const tax = 0;
-  const shipping_charges = 0;
-
-  const total = (
-    totalMRP -
-    discount -
-    (couponDiscount !== null ? couponDiscount : 0) +
-    tax +
-    shipping_charges
-  ).toFixed(2);
 
   const handlePlaceOrder = async () => {
-    setIsLoading(true);
-    try {
-      setTimeout(async () => {
-        const items = {
-          subtotal: totalMRP,
-          discount: discount,
-          tax: tax,
-          shipping_charge: shipping_charges,
-          total: total,
-        };
-        addAmountDetail(items);
-        setIsLoading(false);
-        router.push("/cart/checkout");
-      }, 0);
-    } catch (error) {
-      console.log(error);
-      setIsLoading(false);
-    }
+    // setIsLoading(true);
+    // try {
+    //   setTimeout(async () => {
+    //     const items = {
+    //       subtotal: totalMRP,
+    //       discount: discount,
+    //       tax: tax,
+    //       shipping_charge: shipping_charges,
+    //       total: total,
+    //     };
+    //     addAmountDetail(items);
+    //     setIsLoading(false);
+    //     router.push("/cart/checkout");
+    //   }, 0);
+    // } catch (error) {
+    //   console.log(error);
+    //   setIsLoading(false);
+    // }
   };
 
   const handleAddress = () => {
@@ -158,7 +129,7 @@ export default function CartPrice({
               Total MRP
             </span>
             <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{totalMRP}
+              &#8377;{summary.totalMRP}
             </span>
           </p>
 
@@ -168,11 +139,11 @@ export default function CartPrice({
               Discount on MRP
             </span>
             <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{discount}
+              &#8377;{(summary.totalMRP - (summary.total + summary.totalTax)).toFixed(2)}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
-          <p className="flex justify-between ">
+          {/* <p className="flex justify-between ">
             <span className="text-[#1D3178] text-lg font-medium">
               Discount Code
             </span>
@@ -196,11 +167,11 @@ export default function CartPrice({
               </p>
               <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
             </div>
-          )}
+          )}  */}
 
           <p className="flex justify-between ">
             <span className="text-[#1D3178] text-lg font-medium">Tax</span>{" "}
-            <span className=" font-semibold text-[#15245E] text-md">{tax}</span>
+            <span className=" font-semibold text-[#15245E] text-md">&#8377;{summary.totalTax}</span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
           <p className="flex justify-between ">
@@ -208,7 +179,7 @@ export default function CartPrice({
               Shipping Charges
             </span>
             <span className=" font-semibold text-[#15245E] text-md">
-              {shipping_charges === 0 ? "Free" : shipping_charges}
+              {summary.shipping === 0 ? "Free" : summary.shipping}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
@@ -217,7 +188,7 @@ export default function CartPrice({
               Total Amount
             </span>
             <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{total}
+              &#8377;{summary.total}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>

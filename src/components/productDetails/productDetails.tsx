@@ -6,7 +6,7 @@ import MultipleItems from "@components/productDetails/multiImageCarousel";
 import PriceDetails from "@components/productDetails/priceDetails";
 import { toast } from "react-toastify";
 import { useUrl } from "nextjs-current-url";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { IProduct } from "@interfaces/Product";
 
 interface IProps {
@@ -14,6 +14,8 @@ interface IProps {
 }
 
 export default function ProductDetails({ product }: IProps) {
+  const [quantity, setQuantity] = useState(1);
+
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -70,7 +72,11 @@ export default function ProductDetails({ product }: IProps) {
                 </p>
                 
               </div>
-              <PriceDetails product={product} />
+              <PriceDetails 
+                product={product}
+                quantity={quantity}
+                setQuantity={setQuantity}
+              />
             </div>
           )}
           <div className="flex mt-12 items-center">

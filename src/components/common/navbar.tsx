@@ -15,7 +15,7 @@ import DownIcon from "@Icons/downIcon";
 import Button from "@components/customButton";
 import { Cart, Shop, WishList } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import { toast } from "react-toastify";
 import { privateApi } from "@api/privateApi";
 import { removeAuth } from "@auth/server";

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import useOrderStore from "@store/order";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import Empty from "@components/Empty";
 import { useRouter } from "next/navigation";
 import { IPlaceOrder } from "@interfaces/index";

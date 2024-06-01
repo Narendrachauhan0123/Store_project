@@ -5,33 +5,35 @@ import CartFunctionality from "@components/cartFunctionality";
 import {
   DownArrow,
   MultiImagePrevArrow,
-  Tick,
   UpArrow,
 } from "@Icons/index";
 import { useState } from "react";
 import Button from "@components/customButton";
 import CustomModal from "@components/modal";
 import { IProduct } from "@interfaces/Product";
-import { LANGUAGE } from "@utils/constant";
 
 interface IProps {
   product: IProduct;
+  quantity: number;
+  setQuantity: any;
 }
 
-export default function PriceDetails({ product }: IProps) {
-  // const [selectedTag, setSelectedTag] = useState("Hindi");
-  const [quantity, setQuantity] = useState(1);
+export default function PriceDetails({ product, setQuantity, quantity }: IProps) {
 
-  const handleIncrement = (quantity: any) => {
-    if(product?.stock < 1) return;
-    setQuantity(quantity + 1);
+  const handleIncrement = (quantity: number) => {
+    if (quantity < 5) {
+      setQuantity(quantity + 1);
+    }else{
+      console.log("stock not mention")
+    }
   };
 
-  const handleDecrement = (quantity: any) => {
+  const handleDecrement = (quantity: number) => {
     if (quantity > 1) {
       setQuantity(quantity - 1);
     }
   };
+
   const [showSample, setShowSample] = useState(false);
 
   return (
@@ -89,24 +91,24 @@ export default function PriceDetails({ product }: IProps) {
       </div>
 
       <div>
-          <div className="mt-5 sm:flex">
-            <div className="flex">
-              <p className="flex items-center font-bold">Quantity</p>
-              <div className="ml-6 flex rounded-md bg-blue-50 px-4 py-2">
-                <p className="flex items-center pr-3">{quantity}</p>
-                <div>
-                  <UpArrow
-                    onClick={() => handleIncrement(quantity)}
-                    color={quantity == product.stock ? "#D3D3D3" : "#A2A6B0"}
-                  />
-                  <DownArrow
-                    onClick={() => handleDecrement(quantity)}
-                    color={quantity == 1 ? "#D3D3D3" : "#A2A6B0"}
-                  />
-                </div>
+        <div className="mt-5 sm:flex">
+          <div className="flex">
+            <p className="flex items-center font-bold">Quantity</p>
+            <div className="ml-6 flex rounded-md bg-blue-50 px-4 py-2">
+              <p className="flex items-center pr-3">{quantity}</p>
+              <div>
+                <UpArrow
+                  onClick={() => handleIncrement(quantity)}
+                  color={quantity == product.stock ? "#D3D3D3" : "#A2A6B0"}
+                />
+                <DownArrow
+                  onClick={() => handleDecrement(quantity)}
+                  color={quantity == 1 ? "#D3D3D3" : "#A2A6B0"}
+                />
               </div>
             </div>
-            {/* <div className="mt-8 flex items-center sm:mt-0 ">
+          </div>
+          {/* <div className="mt-8 flex items-center sm:mt-0 ">
               <div className="flex items-center md:hidden xl:flex">
                 <p className="mr-4  font-bold sm:ml-6">Select Language</p>
                 <div className="flex ">
@@ -148,32 +150,32 @@ export default function PriceDetails({ product }: IProps) {
                 </div>
               </div>
             </div> */}
-          </div>
+        </div>
       </div>
 
       <div className="">
-          <div className="mt-8 flex">
-            <CartFunctionality
-              buttonName="Buy Now"
-              className="rounded-md px-4 py-2 font-bold w-1/3"
-              buttonType="filled"
-              data={product}
-              id={product?.id!}
-              quantity={quantity}
-              buyNow={true}
-              isOnClick
-            />
+        <div className="mt-8 flex">
+          <CartFunctionality
+            buttonName="Buy Now"
+            className="rounded-md px-4 py-2 font-bold w-1/3"
+            buttonType="filled"
+            data={product}
+            id={product?.id!}
+            quantity={quantity}
+            buyNow={true}
+            isOnClick
+          />
 
-            <CartFunctionality
-              buttonName="Add to Cart"
-              className="ml-3 px-4 py-2 rounded-md w-1/3"
-              buttonType="empty"
-              data={product}
-              id={product?.id!}
-              quantity={quantity}
-              isOnClick
-            />
-          </div>
+          <CartFunctionality
+            buttonName="Add to Cart"
+            className="ml-3 px-4 py-2 rounded-md w-1/3"
+            buttonType="empty"
+            data={product}
+            id={product?.id!}
+            quantity={quantity}
+            isOnClick
+          />
+        </div>
       </div>
 
       <CustomModal

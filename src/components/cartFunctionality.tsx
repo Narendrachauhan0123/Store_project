@@ -3,13 +3,14 @@
 import React, { ReactElement } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
-import useCartStore from "@store/bookStore";
+import useCartStore from "@store/cartStore";
 import { toast } from "react-toastify";
 import { IProduct } from "@interfaces/Product";
+import { generateCartItem } from "@utils/generate-cart-item";
 
-interface ICartItem {
+interface IProps {
   id: number;
-  quantity?: number;
+  quantity: number;
   data: IProduct;
   buttonName: string;
   icon?: ReactElement;
@@ -21,7 +22,6 @@ interface ICartItem {
 }
 
 const CartFunctionality = ({
-  id,
   quantity,
   buttonName,
   icon,
@@ -31,18 +31,19 @@ const CartFunctionality = ({
   buttonType,
   isOnClick,
   notClickable,
-}: ICartItem) => {
+}: IProps) => {
   const router = useRouter();
 
   const { addToCart } = useCartStore((state: any) => state);
 
   const handleAddToCart = async () => {
-    addToCart(data, quantity);
-    {
-      !buyNow && toast.success("Book added to cart");
-    }
+    const item = generateCartItem(data, quantity);
+    console.log(item);
+    addToCart(item, quantity);
     if (buyNow) {
       router.push("/cart");
+      toast.success("Book added to cart");
+    }else{
       toast.success("Book added to cart");
     }
     localStorage.setItem("ACTIVE_TAB", "1");
