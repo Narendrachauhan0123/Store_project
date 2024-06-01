@@ -11,28 +11,21 @@ import ImageCard from "@components/cards/imageCard";
 
 type IProps = {
   heading?: string;
-  slug?: string;
   subHeading?: any;
   categories?: ICategory[];
   styleClass?: string;
-  underlineImage?: boolean;
   breakpoints?: any;
   headingStyle?: string;
-  children?: (book?: any) => React.ReactNode;
   childrenStyles?: string;
-  isCheckout?: boolean;
 };
 
 const CategoriesSection: React.FC<IProps> = ({
   categories,
   heading,
   breakpoints,
-  slug,
   styleClass = "w-full mt-7 ",
   headingStyle,
-  children,
   childrenStyles,
-  isCheckout,
 }) => {
   const swiperRef = useRef<SwiperClass | null>(null);
 
@@ -84,7 +77,7 @@ const CategoriesSection: React.FC<IProps> = ({
           style={{ paddingBottom: 25 }}
         >
           {categories &&
-            categories?.map(cat => (
+            categories?.map((cat) => (
               <div key={cat.id}>
                 <SwiperSlide>
                   <div className="cursor-pointer">
@@ -99,15 +92,6 @@ const CategoriesSection: React.FC<IProps> = ({
             ))}
         </Swiper>
       </div>
-
-      {!isCheckout && (
-        <Link
-          href={"/all-books/" + slug}
-          className="text-md  flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
-        >
-          View All
-        </Link>
-      )}
     </div>
   );
 };

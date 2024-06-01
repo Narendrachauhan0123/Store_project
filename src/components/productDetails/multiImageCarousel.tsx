@@ -18,12 +18,13 @@ const MultipleItems = ({ images, cover }: IProps) => {
   };
 
   return (
-    <div className="flex flex-row gap-6  w-full h-1/2">
+    <div className="flex flex-row gap-6  w-full" style={{height:"87%"}}>
       <div className="flex flex-col gap-2 w-1/5 overflow-scroll">
-        {images?.map(image =>
+        {images?.map((image,index) =>
           <div
             onClick={() => handleCardImage(image)}
             className="bg-[#EDEDED] p-5 cursor-pointer"
+            key={index}
           >
             <div className="rounded flex items-center justify-center align-middle mx-auto">
               <Image

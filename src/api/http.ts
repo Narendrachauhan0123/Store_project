@@ -1,6 +1,7 @@
 import { autoErrorHandle } from './error-handling';
 import axios from 'axios';
 import { getToken } from './get-token';
+import { getAuth } from '@auth/index';
 
 export const BASE_URL = "https://admin3.khanglobalstudies.com/api/";
 
@@ -14,10 +15,10 @@ const http = axios.create({
 });
 
 http.interceptors.request.use(
-  (config: any) => {
-    const token = getToken();
-    if(token){
-      config.headers.Authorization = `Bearer ${token ? token : ''}`;
+  async (config: any) => {
+    const auth = await getAuth();
+    if(auth?.token){
+      config.headers.Authorization = `Bearer ${auth.token}`;
     }
     return config;
   },
@@ -25,6 +26,7 @@ http.interceptors.request.use(
     return Promise.reject(error);
   }
 );
+
 
 http.interceptors.response.use(
   response => {
