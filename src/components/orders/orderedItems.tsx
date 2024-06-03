@@ -10,8 +10,6 @@ import SubmitReview, {
 import Image from "next/image";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
 import { GetOrder } from "@interfaces/Order";
 
 interface IOrderData {
@@ -23,25 +21,25 @@ const OrderedItems = ({ orderData }: IOrderData) => {
   const [reviewId, setReviewId] = useState<number | null>(null);
 
   const handleSubmitReview = async (form: ISubmitReview) => {
-    try {
-      if (form.policy === true) {
-        const payload = {
-          star: form.star,
-          review: form.review,
-          product_id: reviewId,
-        };
-        const [res] = await privateApi(
-          `frontend/product-review`,
-          body(payload),
-          { method: "POST" }
-        );
-        return res;
-      } else {
-        toast.error("Checkbox should be ticked !");
-      }
-    } catch (error) {
-      console.log(error);
-    }
+    // try {
+    //   if (form.policy === true) {
+    //     const payload = {
+    //       star: form.star,
+    //       review: form.review,
+    //       product_id: reviewId,
+    //     };
+    //     const [res] = await privateApi(
+    //       `frontend/product-review`,
+    //       body(payload),
+    //       { method: "POST" }
+    //     );
+    //     return res;
+    //   } else {
+    //     toast.error("Checkbox should be ticked !");
+    //   }
+    // } catch (error) {
+    //   console.log(error);
+    // }
   };
 
   return (

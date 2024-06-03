@@ -5,7 +5,6 @@ import {
   OfferBanner,
   OfferBanner2,
 } from "@Image/index";
-import { privateApi } from "@api/privateApi";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import CategoriesSection from "@components/home/categoriesSection";
@@ -31,14 +30,14 @@ export async function generateMetadata() {
 }
 
 async function getOffers(){
-  return privateApi<IProduct[]>("/product/offer-products", {
-    next:{revalidate:1800}
-  })
+  // return privateApi<IProduct[]>("/product/offer-products", {
+  //   next:{revalidate:1800}
+  // })
 }
 
 const Offers = async () => {
   // const [categories] = await getCategories();
-  const [offers] = await getOffers()
+  const offers: IProduct[] = [];
 
   // console.log(Offers)
 

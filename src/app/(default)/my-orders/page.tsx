@@ -1,4 +1,3 @@
-import { privateApi } from "@api/privateApi";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import OrderedItems from "@components/orders/orderedItems";
@@ -6,11 +5,11 @@ import OrderFilters from "@components/orders/orderFilters";
 import { IOrder } from "@interfaces/Order";
 
 async function getOrders() {
-  try {
-    return privateApi<IOrder>("frontend/order", { cache: "no-store" });
-  } catch (error) {
-    console.log(error);
-  }
+  // try {
+  //   return privateApi<IOrder>("frontend/order", { cache: "no-store" });
+  // } catch (error) {
+  //   console.log(error);
+  // }
 }
 
 export default async function Page() {

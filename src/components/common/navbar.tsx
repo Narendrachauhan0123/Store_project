@@ -16,9 +16,6 @@ import Button from "@components/customButton";
 import { Cart, Shop, WishList } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
 import useCartStore from "@store/cartStore";
-import { toast } from "react-toastify";
-import { privateApi } from "@api/privateApi";
-import { removeAuth } from "@auth/server";
 import { useRouter } from "next/navigation";
 
 const Navbar = ({ isScroll }: any) => {
@@ -26,8 +23,7 @@ const Navbar = ({ isScroll }: any) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const [auth, setAuth] = useContext(AuthContext);
-  const router = useRouter();
+  const [isAuthenticated, user] = useContext(AuthContext);
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {
@@ -80,34 +76,32 @@ const Navbar = ({ isScroll }: any) => {
   ];
 
   const handleLogout = async () => {
-    try {
-      if (auth?.token) {
-        toast.success("Please wait while Logging out", { delay: 10 });
-        setDropdownOpen(false);
-        const res = await privateApi("/logout", { method: "POST" });
-        localStorage.clear();
-        toast.success("Logged Out successfully!");
-        removeAuth();
-        setAuth(null);
-        router.refresh();
-      }
-    } catch (error) {
-      console.log("error", error);
-    }
+    // try {
+    //   if (user) {
+    //     toast.success("Please wait while Logging out", { delay: 10 });
+    //     setDropdownOpen(false);
+    //     const res = await privateApi("/logout", { method: "POST" });
+    //     localStorage.clear();
+    //     toast.success("Logged Out successfully!");
+    //     removeAuth();
+    //     setAuth(null);
+    //     router.refresh();
+    //   }
+    // } catch (error) {
+    //   console.log("error", error);
+    // }
   };
 
   return (
     <div
-      className={` grid-rows grid border-[#C2C2C2] border-b-2 ${
-        isScroll
+      className={` grid-rows grid border-[#C2C2C2] border-b-2 ${isScroll
           ? "fixed top-0 w-full bg-white z-[12] animatedNavbar stickyNavbar"
           : ""
-      }`}
+        }`}
     >
       <div
-        className={`flex items-center ${
-          isScroll ? "py-1 lg:py-0.5" : "py-2.5"
-        } `}
+        className={`flex items-center ${isScroll ? "py-1 lg:py-0.5" : "py-2.5"
+          } `}
       >
         <div className="w-full mx-3 lg:w-10/12 flex lg:mx-auto justify-between max-w-[1446px] ">
           <div className="flex">
@@ -121,7 +115,7 @@ const Navbar = ({ isScroll }: any) => {
                 id="menu-container"
                 className="z-50 fixed left-0 top-0 block h-screen w-4/5 transform overflow-hidden bg-white transition-transform sm:hidden"
               >
-                {auth?.token ? (
+                {user ? (
                   <ul>
                     <div>
                       <Image
@@ -136,10 +130,10 @@ const Navbar = ({ isScroll }: any) => {
                         <LoginProfileIcon />
                         <div className="ml-3 ">
                           <p className="text-md font-bold text-indigo-900">
-                            {auth.user?.name}
+                            {user?.name}
                           </p>
                           <span className="text-sm text-indigo-900">
-                            {auth.user?.email}
+                            {user?.email}
                           </span>
                         </div>
                       </div>
@@ -250,7 +244,7 @@ const Navbar = ({ isScroll }: any) => {
                 </div>
               </div>
 
-              {auth?.token ? (
+              {isAuthenticated ? (
                 <div className="z-10 hidden sm:block">
                   <button
                     onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -262,7 +256,7 @@ const Navbar = ({ isScroll }: any) => {
                       <Profile />
                     </div>
                     <span className="text-sm text-[#020887] font-bold">
-                      {auth.user?.name.split(" ")[0]}
+                      {user?.name?.split(" ")[0]}
                     </span>
                     <div className="ml-10 text-indigo-700">
                       <DownIcon width="9" height="5" />

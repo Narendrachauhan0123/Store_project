@@ -1,7 +1,5 @@
 
 
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
 import { FormData } from "@components/address/checkoutAddress";
 import Breadcrumbs from "@components/breadcrumb";
 import Checkout from "@components/cart/checkout";

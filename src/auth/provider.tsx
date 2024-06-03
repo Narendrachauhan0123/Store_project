@@ -1,5 +1,7 @@
 "use client";
 
+import { IUser } from "@interfaces/Order";
+
 import {
   Dispatch,
   ReactNode,
@@ -8,28 +10,13 @@ import {
   useState,
 } from "react";
 
-export interface IUser {
-  id: number;
-  name: string;
-  phone: string;
-  email: string;
-  username: string;
-  balance: string;
-  currency_balance: string;
-  image: string;
-  role_id: number;
-  country_code: string;
-  order: number;
-  create_date: string;
-  update_date: string;
+
+export interface IAuth {
+  user?: IUser;
+  isAuthenticated:boolean;
 }
 
-export interface Auth {
-  user: IUser;
-  token: string;
-}
-
-type AuthState = [Auth | null, Dispatch<SetStateAction<Auth | null>>];
+type AuthState = [IAuth | null, Dispatch<SetStateAction<IAuth | null>>];
 
 export const AuthContext = createContext<AuthState>([null, () => {}]);
 
@@ -38,10 +25,10 @@ export function AuthProvider({
   value,
 }: {
   children: ReactNode;
-  value: Auth | null;
+  value: IAuth | null;
 }) {
   return (
-    <AuthContext.Provider value={useState<Auth | null>(value)}>
+    <AuthContext.Provider value={useState<IAuth | null>(value)}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,17 +1,33 @@
-import { AUTH_KEY, getAuth } from "src/auth";
+import { IUser } from "./interfaces/Order.d";
+import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+interface IResponseProp {
+  user?: IUser;
+  isAuthenticated: boolean;
+}
+
+export function getAuth(): IResponseProp {
+  const userStr = headers().get("x-user");
+  let isAuthenticated = false;
+  let user = {} as IUser;
+  if (userStr) {
+    user = JSON.parse(userStr);
+    isAuthenticated = true;
+  }
+  return { user, isAuthenticated };
+}
+
 export async function middleware(request: NextRequest) {
-  // console.log({cookie:request.cookies.get(AUTH_KEY)},'------------------------------------------>>>>>>>>>>>>>>>>>>>')
-  if (!request.cookies.get(AUTH_KEY)) {
-    // console.log(request.cookies.get(AUTH_KEY))
-    // console.log(request.nextUrl,"path")
+  const authorization = getAuth;
+  console.log(authorization)
+  if (!authorization) {
     return NextResponse.redirect(
       new URL(
         "/login?redirect=" + request.nextUrl.pathname.replace("/", ""),
-        request.url,
-      ),
+        request.url
+      )
     );
   }
   return NextResponse.next();

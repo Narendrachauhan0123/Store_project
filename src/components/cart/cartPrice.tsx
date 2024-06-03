@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import useCartStore from "@store/cartStore";
 import useOrderStore from "@store/order";
-import useTokenStore from "@store/token";
 import { ICoupon } from "@interfaces/Order";
 import { getCartSummary } from "@utils/generate-cart-item";
 

@@ -1,10 +1,7 @@
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
 import AddAddress from "@components/address/addAddress";
 import { SaveAddress } from "@components/address/addressForm";
 import AddressList from "@components/address/addressList";
 import Breadcrumbs from "@components/breadcrumb";
-// import { Address,  IPostAddress } from "@interfaces/index";
 import { revalidateTag } from "next/cache";
 import { CITIES, STATES } from "@utils/constant";
 import GlobalSection from "@components/globalSection";
@@ -54,47 +51,47 @@ export default async function Page() {
   };
 
   const onEdit = async (editForm: SaveAddress) => {
-    "use server";
-    const id = editForm.id;
-    const full_name = editForm.full_name;
-    const email = editForm.email;
-    const phone = editForm.phone;
-    const address = editForm.address;
-    const pincode = editForm.pincode;
-    const city_code = editForm.city;
-    const state_code = editForm.state;
+    // "use server";
+    // const id = editForm.id;
+    // const full_name = editForm.full_name;
+    // const email = editForm.email;
+    // const phone = editForm.phone;
+    // const address = editForm.address;
+    // const pincode = editForm.pincode;
+    // const city_code = editForm.city;
+    // const state_code = editForm.state;
 
-    const city = CITIES.find((city) => String(city.id) == city_code);
-    const state = STATES.find((state) => String(state.id) == state_code);
+    // const city = CITIES.find((city) => String(city.id) == city_code);
+    // const state = STATES.find((state) => String(state.id) == state_code);
 
-    const data = { full_name, email, phone, address, pincode };
-    try {
-      const payload = {
-        ...data,
-        city: city?.name,
-        state: state?.name,
-      };
-      const [res] = await privateApi(`/address/${id}`, body(payload), {
-        method: "POST",
-      });
-      revalidateTag("saved-address");
-      return res;
-    } catch (error) {
-      console.log(error);
-    }
+    // const data = { full_name, email, phone, address, pincode };
+    // try {
+    //   const payload = {
+    //     ...data,
+    //     city: city?.name,
+    //     state: state?.name,
+    //   };
+    //   const [res] = await privateApi(`/address/${id}`, body(payload), {
+    //     method: "POST",
+    //   });
+    //   revalidateTag("saved-address");
+    //   return res;
+    // } catch (error) {
+    //   console.log(error);
+    // }
   };
 
   const onDelete = async (id: number) => {
-    "use server";
-    try {
-      const [res] = await privateApi(`/address/${id}`, {
-        method: "DELETE",
-      });
-      revalidateTag("saved-address");
-      return res;
-    } catch (error) {
-      console.log(error);
-    }
+    // "use server";
+    // try {
+    //   const [res] = await privateApi(`/address/${id}`, {
+    //     method: "DELETE",
+    //   });
+    //   revalidateTag("saved-address");
+    //   return res;
+    // } catch (error) {
+    //   console.log(error);
+    // }
   };
   return (
     <div className="mx-3 lg:mx-auto mb-96">

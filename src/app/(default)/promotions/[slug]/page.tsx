@@ -1,9 +1,6 @@
-import { privateApi } from "@api/privateApi";
-// import { getWishlistData } from "@app/page";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import ShowPromotions from "@components/promotion/showPromotions";
-// import { IPromotionData } from "@interfaces/index";
 import React from "react";
 
 export async function generateMetadata({ params }: any) {

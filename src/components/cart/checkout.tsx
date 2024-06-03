@@ -5,12 +5,8 @@ import Button from "@components/customButton";
 import { toast } from "react-toastify";
 import CartBooks from "./cartProducts";
 import CartPrice from "./cartPrice";
-import { useAuth } from "@auth/useAuth";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
-import { setAuth, setAuth as setServerAuth } from "@auth/server";
 import CheckoutAddress from "@components/address/checkoutAddress";
 import CustomModal from "@components/modal";
 import PhoneTick from "@Icons/phoneTick";
@@ -51,62 +47,16 @@ const Checkout = ({
     trigger,
   } = useForm<ILoginForm>();
 
-  const auth = useAuth();
-  // console.log(auth?.token)
-
   const handlePhoneLogin = async () => {
     setIsNumberLoading(true);
-    try {
-      const [res] = await privateApi<IOtpLogin>(
-        "/send-otp",
-        body({ phone: mobile }),
-        {
-          method: "POST",
-        }
-      );
-      if (res.status == true) {
-        toast.success(res.message);
-        setISOtp(true);
-        setIsNumberLoading(false);
-      }
-    } catch (error) {
-      console.log(error);
-      setIsNumberLoading(false);
-    }
-    // console.log(mobile);
-
-    // console.log(res);
+    
   };
 
   const handleLogin: SubmitHandler<ILoginForm> = async (
     formData: ILoginForm
   ) => {
     setIsOtpLoading(true)
-    try {
-      const [res] = await privateApi<ILogin>(
-        "/login",
-        body(formData),
-        {
-          method: "POST",
-        }
-      );
-
-      if (res.token) {
-        await setServerAuth({ user: res.user, token: res.token });
-        setAuth({ user: res.user, token: res.token });
-        setShowModal(true);
-        setIsOtpLoading(false)
-      } else {
-        toast.error("The Code is Invalid!");
-        setIsOtpLoading(false)
-      }
-    } catch (error) {
-      console.log(error);
-      setIsOtpLoading(false)
-    }
-    // console.log(formData)
-
-    // console.log(res);
+    
   };
 
   useEffect(() => {
