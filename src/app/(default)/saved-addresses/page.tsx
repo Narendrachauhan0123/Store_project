@@ -4,19 +4,20 @@ import AddAddress from "@components/address/addAddress";
 import { SaveAddress } from "@components/address/addressForm";
 import AddressList from "@components/address/addressList";
 import Breadcrumbs from "@components/breadcrumb";
-import { Address,  IPostAddress } from "@interfaces/index";
+// import { Address,  IPostAddress } from "@interfaces/index";
 import { revalidateTag } from "next/cache";
 import { CITIES, STATES } from "@utils/constant";
 import GlobalSection from "@components/globalSection";
+import  { IPostAddress } from "@interfaces/Address"
 
-export async function getAddress() {
-  return privateApi<Address[]>("/address", {
-    next: { tags: ["saved-address"] },
-  });
-}
+// export async function getAddress() {
+//   return privateApi<Address[]>("/address", {
+//     next: { tags: ["saved-address"] },
+//   });
+// }
 
 export default async function Page() {
-  const [address] = await getAddress();
+  // const [address] = await getAddress();
 
   const onSubmit = async (form: SaveAddress) => {
     "use server";
@@ -25,14 +26,14 @@ export default async function Page() {
     const email = form.email;
     const phone = form.phone;
     const address = form.address;
-    const zip_code = form.pincode;
+    const pincode = form.pincode;
     const city_code = form.city;
     const state_code = form.state;
 
     const city = CITIES.find((city) => String(city.id) == city_code);
     const state = STATES.find((state) => String(state.id) == state_code);
 
-    const data = { full_name, email, phone, address, zip_code };
+    const data = { full_name, email, phone, address, pincode };
 
     try {
       const payload = {
@@ -59,14 +60,14 @@ export default async function Page() {
     const email = editForm.email;
     const phone = editForm.phone;
     const address = editForm.address;
-    const zip_code = editForm.pincode;
+    const pincode = editForm.pincode;
     const city_code = editForm.city;
     const state_code = editForm.state;
 
     const city = CITIES.find((city) => String(city.id) == city_code);
     const state = STATES.find((state) => String(state.id) == state_code);
 
-    const data = { full_name, email, phone, address, zip_code };
+    const data = { full_name, email, phone, address, pincode };
     try {
       const payload = {
         ...data,
@@ -113,7 +114,7 @@ export default async function Page() {
           <AddressList
             isCross
             showEditAddress
-            addressData={address}
+            // addressData={address}
             onEdit={onEdit}
             onDelete={onDelete}
           />

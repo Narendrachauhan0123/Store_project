@@ -1,3 +1,5 @@
+export type IWishlist = Wishlist[]
+
 export interface Wishlist {
   id: number
   user_id: number

@@ -1,11 +1,11 @@
 "use client";
-import Button from "@components/customButton";
+
 import CustomField from "@components/customField";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import {  useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
+import { useProfileDataQuery } from "@api/profile/getProfileDetails";
 
 export interface IProfileData {
   name: string;
@@ -15,6 +15,9 @@ export interface IProfileData {
 }
 
 export default function ProfileForm({ onSubmit, data }: any) {
+  const { data: profileData } = useProfileDataQuery();
+
+  // console.log(profileData);
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -31,69 +34,49 @@ export default function ProfileForm({ onSubmit, data }: any) {
     setValue,
   } = useForm<IProfileData>();
 
-  const handleProfile: SubmitHandler<IProfileData> = async (
-    formData: IProfileData,
-  ) => {
-    setIsLoading(true);
-    try {
-      const res = await onSubmit(formData);
-      // console.log(res)
-      if (res) {
-        toast.success("Profile Updated Successfully");
-        router.refresh();
-        setIsLoading(false);
-      } else {
-        toast.error("Something went wrong");
-        setIsLoading(false);
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Something went wrong");
-      setIsLoading(false);
-    }
-  };
+  // const handleProfile: SubmitHandler<IProfileData> = async (
+  //   formData: IProfileData
+  // ) => {
+  //   setIsLoading(true);
+  //   try {
+  //     const res = await onSubmit(formData);
+  //     // console.log(res)
+  //     if (res) {
+  //       toast.success("Profile Updated Successfully");
+  //       router.refresh();
+  //       setIsLoading(false);
+  //     } else {
+  //       toast.error("Something went wrong");
+  //       setIsLoading(false);
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //     toast.error("Something went wrong");
+  //     setIsLoading(false);
+  //   }
+  // };
 
   return (
     <>
-      <form onSubmit={handleSubmit(handleProfile)} className="mb-96">
+      <form  className="mb-96">
         <div className="mb-7 rounded-lg border px-10 pb-12 pt-7 box-shadow">
           <h2 className="mb-9 text-3xl font-semibold">Profile Detail</h2>
 
           <h4 className="mb-4 text-lg font-semibold">Personal Detail:</h4>
 
-          <div className=" w-11/12 sm:flex">
-            <div className="w-full sm:w-1/2">
-              <CustomField
-                title="NAME"
-                register={register}
-                field="name"
-                validator={VALIDATOR.name}
-                errors={errors}
-                message={errors.name?.message}
-                placeholder="Name"
-                type="text"
-                defaultValue={data?.name}
-                basicInput
-                isTwoFields
-              />
-            </div>
-
-            <div className="w-1/2">
-              <CustomField
-                title="USER NAME"
-                register={register}
-                field="username"
-                validator="text"
-                errors={errors}
-                message={errors.username?.message}
-                placeholder="User Name"
-                type="text"
-                defaultValue={data?.username}
-                lockIcon
-                readonly
-                basicInput
-              />
-            </div>
+          <div className="w-11/12 ">
+            <CustomField
+              title="NAME"
+              register={register}
+              field="name"
+              validator={VALIDATOR.name}
+              errors={errors}
+              message={errors.name?.message}
+              placeholder="Name"
+              type="text"
+              defaultValue={profileData?.name}
+              basicInput
+            />
           </div>
 
           <div className="w-11/12 mt-3">
@@ -106,7 +89,7 @@ export default function ProfileForm({ onSubmit, data }: any) {
               message={errors.email?.message}
               placeholder="Email"
               type="email"
-              defaultValue={data?.email}
+              defaultValue={profileData?.email}
               basicInput
             />
             <div className=" mt-3">
@@ -119,22 +102,21 @@ export default function ProfileForm({ onSubmit, data }: any) {
                 message={errors.phone?.message}
                 placeholder="Phone Number"
                 type="text"
-                defaultValue={data?.phone}
+                defaultValue={profileData?.phone}
                 lockIcon
                 readonly
                 basicInput
               />
             </div>
-
           </div>
-          <div>
+          {/* <div>
             <Button
               name="Save"
               type="filled"
               className="mt-4 rounded-lg font-semibold py-2.5  px-8 text-2xl flex justify-center items-center"
               isLoading={isLoading}
             />
-          </div>
+          </div> */}
         </div>
       </form>
     </>

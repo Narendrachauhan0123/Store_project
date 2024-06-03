@@ -160,3 +160,14 @@ export interface ICategory {
   image: string
   all_children?: ICategory[]
 }
+
+export interface IProfile{
+  id: number
+  name: string
+  email: any
+  phone: string
+  email_verified_at: any
+  phone_verified_at: any
+  status: number
+  country_code: string
+}

@@ -3,31 +3,28 @@ import { body } from "@api/request";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import ProfileForm, { IProfileData } from "@components/profile/profileForm";
+import { revalidateTag } from "next/cache";
 
-async function getProfile() {
-  return privateApi<IGetProfile>("/profile", { next: { tags: ["my-profile"] } });
-}
 
 export default async function Page() {
-  const [profileData] = await getProfile();
 
-  const profileSubmit = async (profileForm: IProfileData) => {
-    "use server";
-    const name = profileForm.name;
-    const email = profileForm.email;
-    const phone = profileForm.phone;
-    const username = profileForm.username;
-    try {
-      const payload = { name, email, phone, username };
-      const [res] = await privateApi("/profile", body(payload), {
-        method: "POST",
-      });
-      revalidateTag("my-profile");
-      return res;
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const profileSubmit = async (profileForm: IProfileData) => {
+  //   "use server";
+  //   const name = profileForm.name;
+  //   const email = profileForm.email;
+  //   const phone = profileForm.phone;
+  //   const username = profileForm.username;
+  //   try {
+  //     const payload = { name, email, phone, username };
+  //     const [res] = await privateApi("/profile", body(payload), {
+  //       method: "POST",
+  //     });
+  //     revalidateTag("my-profile");
+  //     return res;
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   return (
     <div className=" mx-3 lg:mx-auto ">
@@ -36,7 +33,7 @@ export default async function Page() {
       </div>
 
       <GlobalSection>
-        <ProfileForm data={profileData} onSubmit={profileSubmit} />
+        <ProfileForm />
       </GlobalSection>
     </div>
   );

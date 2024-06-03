@@ -4,11 +4,11 @@ import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import { setAuth, setAuth as setServerAuth } from "@auth/server";
 import Button from "@components/customButton";
-import { ILogin, ILoginOtp } from "@interfaces/index";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import { ILogin, IOtpLogin } from "@interfaces/Login"
 
 const OtpLogin = () => {
   useEffect(() => {
@@ -44,7 +44,7 @@ const OtpLogin = () => {
     // console.log(mobileNumber);
     setIsLoading(true);
     try {
-      const [res] = await privateApi<ILoginOtp>(
+      const [res] = await privateApi<IOtpLogin>(
         "/send-otp",
         body({ phone: mobileNumber }),
         { method: "POST" }

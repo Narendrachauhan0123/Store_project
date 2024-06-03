@@ -5,7 +5,7 @@ import { useQuery } from 'react-query';
 
 const fetchAddress = async () => {
   const { data } = await http.get(API_ENDPOINTS.ADDRESS);
-  return data?.data;
+  return data;
 };
 
 const useAddressQuery = () => {

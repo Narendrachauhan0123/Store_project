@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { WishlistFill, WishList } from "@Icons/index";
 import { toast } from "react-toastify";
 import { privateApi } from "@api/privateApi";
@@ -19,61 +19,14 @@ const WishlistFunctionality = ({
   apiData,
   wishlistIcon,
 }: IAddWishlist) => {
-  // const { token } = useTokenStore.getState();
-
-  // const {
-  //   wishlistBooks,
-  //   addToWishlist,
-  //   removeFromWishlist,
-  //   wishlistPending,
-  //   setWishlistPendingItem,
-  //   removeWishlistFromPending,
-  // } = useWishlistStore();
-
-  // const handleWishlistAction = async (id: number) => {
-  //   if (token) {
-  //     try {
-  //       const existingWishlistItem = apiData.find(
-  //         (wishlist: any) => wishlist.id === id
-  //       );
-  //       if (existingWishlistItem) {
-  //         await privateApi(
-  //           "frontend/wishlist/toggle",
-  //           body({ product_id: id, toggle: false }),
-  //           { method: "POST" }
-  //         );
-  //         toast.success("Book removed from wishlist");
-  //       } else {
-  //         await privateApi(
-  //           "frontend/wishlist/toggle",
-  //           body({ product_id: id, toggle: true }),
-  //           { method: "POST" }
-  //         );
-  //         toast.success("Book added to wishlist");
-  //       }
-  //       reload();
-  //     } catch (error: any) {
-  //       console.error("Error adding item to cart:", error.message);
-  //       toast.error("something went wrong");
-  //     }
-  //   } else {
-  //     const isBookInWishlist = wishlistBooks.some(
-  //       (wishlistBook) => wishlistBook.id === id
-  //     );
-  //     if (isBookInWishlist) {
-  //       removeFromWishlist(id);
-  //       removeWishlistFromPending(id);
-  //       toast.success("Book removed from wishlist");
-  //     } else {
-  //       addToWishlist(book);
-  //       setWishlistPendingItem(id);
-  //       toast.success("Book added to wishlist");
-  //     }
-  //   }
-  // };
 
   const [auth] = useContext(AuthContext);
   const router = useRouter();
+
+
+  useEffect(() => {
+    console.log(router);
+  }, [router]);
 
   const handleWishlist = async (id: number, e: any) => {
     e.preventDefault();
@@ -82,8 +35,8 @@ const WishlistFunctionality = ({
         const existingWishlistItem = apiData.find(
           (wishlist: any) => wishlist?.products?.id === id
         );
-        console.log(product_id);
-        console.log(apiData);
+        // console.log(product_id);
+        // console.log(apiData);
 
         if (existingWishlistItem) {
           const [res] = await privateApi(
