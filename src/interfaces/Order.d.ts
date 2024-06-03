@@ -41,3 +41,19 @@ export interface IOrder {
       updated_at?: string
       resource_url?: string
   }
+
+  export interface GetOrder {
+    id: number;
+    order_serial_no: string;
+    user_id: number;
+    total_amount_price: string;
+    total_currency_price: string;
+    payment_status: number;
+    status: number;
+    status_name: string;
+    order_items: number;
+    order_products: OrderProduct[];
+    order_datetime: string;
+    user: UserData;
+    shipping: ShippingAddress[];
+  }

@@ -10,12 +10,13 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
-import { ILogin, ILoginOtp } from "@interfaces/index";
 import { setAuth, setAuth as setServerAuth } from "@auth/server";
 import CheckoutAddress from "@components/address/checkoutAddress";
 import CustomModal from "@components/modal";
 import PhoneTick from "@Icons/phoneTick";
 import Cross from "@Icons/cross";
+import { ILogin, IOtpLogin } from "@interfaces/Login";
+import { useAddressQuery } from "@api/address/address";
 
 interface ILoginForm {
   phone: string;
@@ -25,7 +26,6 @@ interface ILoginForm {
 const Checkout = ({
   setActiveTab,
   onSubmit,
-  addressData,
   couponData,
 }: any) => {
   useEffect(() => {
@@ -41,6 +41,9 @@ const Checkout = ({
   const [isNumberLoading, setIsNumberLoading] = useState(false);
   const [isOtpLoading, setIsOtpLoading] = useState(false);
 
+  const { data: addressData } = useAddressQuery();
+
+
   const {
     register,
     handleSubmit,
@@ -54,7 +57,7 @@ const Checkout = ({
   const handlePhoneLogin = async () => {
     setIsNumberLoading(true);
     try {
-      const [res] = await privateApi<ILoginOtp>(
+      const [res] = await privateApi<IOtpLogin>(
         "/send-otp",
         body({ phone: mobile }),
         {

@@ -5,7 +5,6 @@ import useOrderStore from "@store/order";
 import useCartStore from "@store/cartStore";
 import Empty from "@components/Empty";
 import { useRouter } from "next/navigation";
-import { IPlaceOrder } from "@interfaces/index";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import Button from "@components/customButton";
@@ -51,18 +50,18 @@ const Payment = ({ setActiveTab, paymentOption }: any) => {
         coupon_id: 0,
         source: 5,
         payment_method: paymentMethod.id,
-        products: JSON.stringify(books),
+        // products: JSON.stringify(books),
       };
-      const [response] = await privateApi<IPlaceOrder>(
-        "frontend/order",
-        body(data),
-        { method: "POST" },
-      );
+      // const [response] = await privateApi<IPlaceOrder>(
+      //   "frontend/order",
+      //   body(data),
+      //   { method: "POST" },
+      // );
       setIsLoading(false)
       return
-      router.push(
-        `https://store.khanglobalstudies.com/payment/${paymentMethod.slug}/pay/${response.data.id}`,
-      );
+      // router.push(
+      //   `https://store.khanglobalstudies.com/payment/${paymentMethod.slug}/pay/${response.data.id}`,
+      // );
     } catch (error) {
       console.log(error);
       setIsLoading(false)

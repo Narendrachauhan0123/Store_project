@@ -3,7 +3,6 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import useCartStore from "@store/cartStore";
-import { Address, IGetProfile } from "@interfaces/index";
 import { useRouter } from "next/navigation";
 import { removeAuth } from "@auth/server";
 import { AuthContext, IUser } from "@auth/provider";

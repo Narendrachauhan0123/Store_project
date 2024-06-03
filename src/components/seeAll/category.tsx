@@ -1,9 +1,5 @@
 "use client";
-import {
-  CategoryWiseProducts,
-  DifferentProducts,
-  PopularProduct,
-} from "@interfaces/index";
+
 import React, { useEffect, useState } from "react";
 import Empty from "@components/Empty";
 import { LANGUAGE, SORT_BY } from "@utils/constant";
@@ -18,7 +14,7 @@ import Pagination from "@components/pagination";
 
 interface IData {
   category: any;
-  wishlistData: PopularProduct[];
+  wishlistData: any[];
   handleProductByCategory: any;
 }
 
@@ -34,8 +30,8 @@ const Category = ({
     });
   }, []);
   const [isLoading, setIsLoading] = useState(true);
-  const [products, setProducts] = useState<CategoryWiseProducts[]>([]);
-  const [filteredData, setFilteredData] = useState<DifferentProducts>();
+  const [products, setProducts] = useState<any[]>([]);
+  const [filteredData, setFilteredData] = useState<any>();
 
   const router = useRouter();
   const url = usePathname();

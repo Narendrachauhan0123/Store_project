@@ -13,16 +13,15 @@ import Header from "@components/common/Header";
 import nProgress from "nprogress";
 import { IUser } from "@auth/provider";
 import recentlyViewedStore from "@store/recentlyViewed";
-import {  IHeader } from "@interfaces/index";
 
 interface IProp {
   children: any;
   tokenValue: any;
   user?: IUser;
-  category?:IHeader[]
+  // category?:IHeader[]
 }
 
-export default function AppLayout({ children, tokenValue, user,category }: IProp) {
+export default function AppLayout({ children, tokenValue, user }: IProp) {
   useEffect(() => {
     const { token, addToken } = useTokenStore.getState();
     if (!token) {
