@@ -1,6 +1,5 @@
 
 
-import { useAddressQuery } from "@api/address/address";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 import { FormData } from "@components/address/checkoutAddress";
@@ -34,7 +33,6 @@ const CheckoutPage = async () => {
         city: city,
         state: state,
       };
-      // console.log(payload)
       
       const [res] = await privateApi<IPostAddress>(
         "/address",

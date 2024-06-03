@@ -25,33 +25,7 @@ export default function CartPrice({
   const summary = getCartSummary(products)
   const { addAmountDetail } = useOrderStore((state: any) => state);
 
-  // useEffect(() => {
-  //   const getCoupon = localStorage.getItem("COUPEN");
-  //   if (getCoupon) {
-  //     const coupon = JSON.parse(getCoupon);
-  //     setSelectedCoupon(coupon.code);
-  //     setCouponDiscount(coupon.discount);
-  //   }
-  // }, []);
-
   const handleCoupon = async () => {
-    // try {
-    //   const [res] = await privateApi(
-    //     "coupons/coupon-checking",
-    //     body({ total: totalMRP, code: selectedCoupon }),
-    //     { method: "POST" }
-    //   );
-    //   setCouponDiscount(res.data.discount);
-    //   setApplyCoupon(false);
-    //   localStorage.setItem("COUPEN", JSON.stringify(res.data));
-    //   toast.success("Coupon Applied to Cart");
-    // } catch (error) {
-    //   console.log(error);
-    //   setCouponDiscount(null);
-    //   setApplyCoupon(false);
-    //   localStorage.setItem("COUPEN", "s");
-    //   toast.error("No Coupon Applied!");
-    // }
   };
 
   const handleCheckCoupon = () => {
@@ -68,24 +42,13 @@ export default function CartPrice({
 
 
   const handlePlaceOrder = async () => {
-    // setIsLoading(true);
-    // try {
-    //   setTimeout(async () => {
-    //     const items = {
-    //       subtotal: totalMRP,
-    //       discount: discount,
-    //       tax: tax,
-    //       shipping_charge: shipping_charges,
-    //       total: total,
-    //     };
-    //     addAmountDetail(items);
-    //     setIsLoading(false);
-    //     router.push("/cart/checkout");
-    //   }, 0);
-    // } catch (error) {
-    //   console.log(error);
-    //   setIsLoading(false);
-    // }
+    setIsLoading(true);
+    try {
+      router.push("/checkout");
+      setIsLoading(false);
+    } catch (error) {
+      setIsLoading(false);
+    }
   };
 
   const handleAddress = () => {
