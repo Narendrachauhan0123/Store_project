@@ -4,11 +4,17 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import CustomField from "@components/customField";
 import Button from "@components/customButton";
-import { City } from "@interfaces/index";
 import { CITIES, STATES, VALIDATOR } from "@utils/constant";
 import { SubmitHandler, UseFormReturn, UseFormSetValue } from "react-hook-form";
 import { toast } from "react-toastify";
 import { Cross } from "@Icons/index";
+
+interface City {
+  id: number;
+  name: string;
+  state_id: number;
+}
+
 interface IAddressForm {
   title: string;
   register: any;
@@ -51,10 +57,11 @@ const AddressForm = ({
 }: IAddressForm) => {
   const router = useRouter();
   const [filterCity, setFilterCity] = useState<number | null>(null);
-  const [stateId, setStateId] = useState();
   const [cities, setCities] = useState<City[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCity, setSelectedCity] = useState();
+
+  // console.log(data)
 
   // console.log({ setFormValue });
 
@@ -123,7 +130,7 @@ const AddressForm = ({
         setIsLoading(false);
         reset();
         router.refresh();
-        // window.location.reload();
+        window.location.reload();
       }
       if (!res) {
         toast.error("something went wrong!");
@@ -271,7 +278,7 @@ const AddressForm = ({
                   <CustomField
                     title="PINCODE"
                     register={register}
-                    field="pincodee"
+                    field="pincode"
                     validator={VALIDATOR.zip_code}
                     errors={errors}
                     message={errors.pincode?.message}

@@ -60,7 +60,7 @@ export default function Page() {
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4">Cookies</h2>
-            <p>We use cookies to enhance your experience on our site. Cookies are small files that a site or its service provider transfers to your computer's hard drive through your web browser (if you allow) that enables the site's or service provider's systems to recognize your browser and capture and remember certain information.</p>
+            <p>We use cookies to enhance your experience on our site. Cookies are small files that a site or its service provider transfers to your computers hard drive through your web browser (if you allow) that enables the sites or service providers systems to recognize your browser and capture and remember certain information.</p>
           </section>
 
           <section className="mb-8">
@@ -70,7 +70,7 @@ export default function Page() {
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4">Your Consent</h2>
-            <p>By using our site, you consent to our website's privacy policy.</p>
+            <p>By using our site, you consent to our websites privacy policy.</p>
           </section>
 
           <section className="mb-8">

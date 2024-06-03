@@ -44,7 +44,7 @@ const CartTabs = ({
       child: (
         <Cart
           couponData={couponData}
-          popularProducts={popularProducts}
+          // popularProducts={popularProducts}
           setActiveTab={handleActiveTab}
         />
       ),

@@ -2,27 +2,28 @@
 
 import BookCard from "@components/cards/bookCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
-import { PopularProduct } from "@interfaces/index";
+import { IProduct } from "@interfaces/Product";
+// import { PopularProduct } from "@interfaces/index";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import React from "react";
 
 interface IOffer {
-  offers: PopularProduct[];
+  offers: IProduct[];
 }
 
 const PopularOffers = ({ offers }: IOffer) => {
   return (
     <div>
       <DataSectionCarousel
-        id={offers?.map((data: any) => data.id).toString()}
+        // id={offers?.map((data: any) => data.id).toString()}
         subHeading={offers.map((data: any) => data.product_category?.name)}
         heading={"Popular Offers"}
         headingStyle="text-lg md:text-2xl"
-        bookData={offers}
+        // bookData={offers}
         breakpoints={BOOK_SECTION_RESPONSIVE_CAROUSEL}
         isCheckout
       >
-        {(book: PopularProduct) => (
+        {(book: IProduct) => (
           <BookCard
             bookTitle={book.name!}
             mrp_price={book.mrp_price!}

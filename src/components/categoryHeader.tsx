@@ -5,10 +5,9 @@ import React, { useEffect, useState } from "react";
 import GlobalSection from "./globalSection";
 import { useRouter } from "next/navigation";
 import { privateApi } from "@api/privateApi";
-import { Children, IHeader } from "@interfaces/index";
 
 interface IData{
-  category:IHeader[]
+  category:any[]
 }
 
 const CategoryHeader = ({category}:IData) => {
@@ -55,7 +54,7 @@ const CategoryHeader = ({category}:IData) => {
                     boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)",
                   }}
                 >
-                  {category.children?.map((product: Children, i: number) => (
+                  {/* {category.children?.map((product: Children, i: number) => (
                     <div key={i}>
                       <Link href={"/category/" + product.slug}>
                         <div className="  px-4 py-2 hover:bg-gray-100">
@@ -65,7 +64,7 @@ const CategoryHeader = ({category}:IData) => {
                         </div>
                       </Link>
                     </div>
-                  ))}
+                  ))} */}
                 </div>
               )}
             </div>

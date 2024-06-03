@@ -5,7 +5,7 @@ interface IProps {
 }
 
 const Details = ({ product }: IProps) => {
-  const {detail} = product;
+  const { detail } = product ?? {};
   return (
     <div className="rounded-lg pl-5 ">
       <div className="w-10/12">
@@ -16,30 +16,43 @@ const Details = ({ product }: IProps) => {
           {product?.brand || "KGS"}
         </p>
 
-        <p className="mb-4 flex">
-          <span className="w-28">Age Group - </span>
-          {product?.age_group}
-        </p>
+        {product?.age_group && (
+          <p className="mb-4 flex">
+            <span className="w-28">Age Group - </span>
+            {product?.age_group}
+          </p>
+        )}
 
-        <p className="mb-4 flex">
-          <span className="w-28">Category - </span>
-          {product?.category?.name}
-        </p>
+        {product?.category?.name && (
+          <p className="mb-4 flex">
+            <span className="w-28">Category - </span>
+            {product?.category?.name}
+          </p>
+        )}
 
-        <p className="mb-4 flex">
-          <span className="w-28">Product Weight - </span>
-          {detail?.product_weight}
-        </p>
+        {detail?.product_weight && (
+          <p className="mb-4 flex">
+            <span className="w-28">Product Weight - </span>
+            {detail?.product_weight}
+          </p>
+        )}
 
-        <p className="mb-4 flex">
-          <span className="w-28">Product Dimension - </span>
-          {detail?.product_length} L * {detail?.product_breadth} B * {detail?.product_height} H
-        </p>
+        {detail?.product_length &&
+          detail?.product_breadth &&
+          detail?.product_height && (
+            <p className="mb-4 flex">
+              <span className="w-28">Product Dimension - </span>
+              {detail?.product_length} L * {detail?.product_breadth} B *{" "}
+              {detail?.product_height} H
+            </p>
+          )}
 
-        <p className="mb-4 flex">
+        {product?.unit && (
+          <p className="mb-4 flex">
             <span className="w-28">Net Quantity - </span>
             {product?.unit}{" "}
-        </p>
+          </p>
+        )}
       </div>
     </div>
   );

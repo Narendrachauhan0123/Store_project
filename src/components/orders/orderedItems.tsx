@@ -7,12 +7,12 @@ import CustomModal from "@components/modal";
 import SubmitReview, {
   ISubmitReview,
 } from "@components/productDetails/submitReview";
-import { GetOrder } from "@interfaces/index";
 import Image from "next/image";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
+import { GetOrder } from "@interfaces/Order";
 
 interface IOrderData {
   orderData: GetOrder[] | undefined;

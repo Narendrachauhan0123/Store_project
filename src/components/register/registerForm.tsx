@@ -8,7 +8,6 @@ import React, { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
 import { toast } from "react-toastify";
-import { IRegister } from "@interfaces/index";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
 
@@ -43,17 +42,17 @@ const RegisterForm = () => {
   ) => {
     setIsLoading(true);
     try {
-      const payload = { ...formData, country_code: "+91" };
-      const [res] = await privateApi<IRegister>(
-        "auth/signup/register",
-        body(payload),
-        { method: "POST" },
-      );
-      if (res?.status == true) {
-        toast.success("Registered successfully!");
-        router.push("/login");
-        setIsLoading(false);
-      }
+      // const payload = { ...formData, country_code: "+91" };
+      // const [res] = await privateApi<IRegister>(
+      //   "auth/signup/register",
+      //   body(payload),
+      //   { method: "POST" },
+      // );
+      // if (res?.status == true) {
+      //   toast.success("Registered successfully!");
+      //   router.push("/login");
+      //   setIsLoading(false);
+      // }
     } catch (error: any) {
       // if(res?.message == "The email has already been taken."){
       //   toast.error("This email is already registered")

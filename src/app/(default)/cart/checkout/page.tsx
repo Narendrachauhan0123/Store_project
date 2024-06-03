@@ -1,18 +1,18 @@
+
+
+import { useAddressQuery } from "@api/address/address";
 import { privateApi } from "@api/privateApi";
 import { body } from "@api/request";
-import { getAddress } from "@app/(default)/saved-addresses/page";
-import { SaveAddress } from "@components/address/addressForm";
 import { FormData } from "@components/address/checkoutAddress";
 import Breadcrumbs from "@components/breadcrumb";
 import Checkout from "@components/cart/checkout";
 import GlobalSection from "@components/globalSection";
+import { IPostAddress } from "@interfaces/Address";
 import { revalidateTag } from "next/cache";
 import React from "react";
 
 
 const CheckoutPage = async () => {
-  const [address] = await getAddress();
-
   const onSubmit = async (form: FormData) => {
     "use server";
 
@@ -61,8 +61,7 @@ const CheckoutPage = async () => {
       <GlobalSection className="px-3">
         <Checkout
           onSubmit={onSubmit}
-          addressData={address ? address : []}
-          couponData={couponData}
+          // couponData={couponData}
         />
       </GlobalSection>
     </div>

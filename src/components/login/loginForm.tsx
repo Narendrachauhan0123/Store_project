@@ -8,7 +8,6 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
-import { ILogin } from "@interfaces/index";
 import { setAuth as setServerAuth } from "@auth/server";
 import { AuthContext } from "@auth/provider";
 import { useSearchParams } from "next/navigation";
@@ -36,21 +35,21 @@ export default function LoginForm() {
     formData: ILoginForm
   ) => {
     setIsLoading(true);
-    try {
-      const [res] = await privateApi<ILogin>("auth/login", body(formData), {
-        method: "POST",
-      });
-      await setServerAuth({ user: res.user, token: res.token });
-      setAuth({ user: res.user, token: res.token });
-      toast.success("Logged In successfully!");
-      const redirectTo = params.get("redirect") || "";
-      router.replace("/" + redirectTo);
-      router.refresh();
-      setIsLoading(false);
-    } catch (error) {
-      toast.error("Please enter a valid email address or password !!");
-      setIsLoading(false);
-    }
+    // try {
+    //   const [res] = await privateApi<ILogin>("auth/login", body(formData), {
+    //     method: "POST",
+    //   });
+    //   await setServerAuth({ user: res.user, token: res.token });
+    //   setAuth({ user: res.user, token: res.token });
+    //   toast.success("Logged In successfully!");
+    //   const redirectTo = params.get("redirect") || "";
+    //   router.replace("/" + redirectTo);
+    //   router.refresh();
+    //   setIsLoading(false);
+    // } catch (error) {
+    //   toast.error("Please enter a valid email address or password !!");
+    //   setIsLoading(false);
+    // }
   };
 
   return (

@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { CART_ADDRESS_RESPONSIVE_CAROUSEL, VALIDATOR } from "@utils/constant";
-import { Address } from "@interfaces/index";
 import { SubmitHandler, useForm } from "react-hook-form";
 import useOrderStore from "@store/order";
 import { toast } from "react-toastify";
@@ -11,6 +10,7 @@ import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
 import DisplayAddress from "./displayAddress";
 import Edit from "@Icons/edit";
+import { Address } from "@interfaces/Address";
 
 interface IData {
   addressData: Address[];
@@ -121,13 +121,13 @@ const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
     <div>
       {addressData && (
         <DataSectionCarousel
-          id={addressData?.map((data: any) => data.id).toString()}
+          // id={addressData?.map((data: any) => data.id).toString()}
           subHeading={addressData.map(
             (data: any) => data.product_category?.name
           )}
           heading={"Select from the saved Address"}
           headingStyle="text-[#8A91AB] !text-base font-medium"
-          bookData={addressData}
+          // bookData={addressData}
           breakpoints={CART_ADDRESS_RESPONSIVE_CAROUSEL}
           childrenStyles="w-full"
           isCheckout

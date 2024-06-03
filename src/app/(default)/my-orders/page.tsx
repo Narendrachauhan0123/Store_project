@@ -3,11 +3,11 @@ import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import OrderedItems from "@components/orders/orderedItems";
 import OrderFilters from "@components/orders/orderFilters";
-import { IGetOrder } from "@interfaces/index";
+import { IOrder } from "@interfaces/Order";
 
 async function getOrders() {
   try {
-    return privateApi<IGetOrder>("frontend/order", { cache: "no-store" });
+    return privateApi<IOrder>("frontend/order", { cache: "no-store" });
   } catch (error) {
     console.log(error);
   }
@@ -33,7 +33,7 @@ export default async function Page() {
               </div>
             </div>
 
-            {orders && <OrderedItems orderData={orders[0]?.data} />}
+            {/* {orders && <OrderedItems orderData={orders[0]} />} */}
           </div>
         </div>
       </GlobalSection>

@@ -3,14 +3,13 @@
 import { NoData } from "@Image/index";
 import Empty from "@components/Empty";
 import BookCard from "@components/cards/bookCard";
-import { PopularProduct, PromotionData } from "@interfaces/index";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 interface IData {
   slug: string;
-  promotionData: PromotionData[];
-  wishlistData: PopularProduct[];
+  promotionData: any[];
+  wishlistData: any[];
 }
 
 const ShowPromotions = ({ slug, promotionData, wishlistData }: IData) => {

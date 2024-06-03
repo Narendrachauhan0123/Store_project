@@ -16,14 +16,15 @@ const ImageCard = ({ image, title="KGS Books", height, width, className, slug }:
     <div>
       {title ? (
         <div className="w-full h-full">
-          <Link href={`/products/${slug}`}>
+          <Link href={`/products?categories=${slug}`}>
             <div className="flex justify-center ">
               <Image
                 src={image}
                 alt={title}
+                referrerPolicy="no-referrer"
                 width={0}
                 height={0}
-                className="w-8/12 md:w-10/12 lg:w-full"
+                className="w-fit min-h-[6rem] max-h-[6rem] md:min-h-[7rem] md:max-h-[7rem] lg:min-h-[9rem] lg:max-h-[9rem] object-contain"
               />
             </div>
             <div className="text-center bg-white mt-6">

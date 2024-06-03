@@ -7,11 +7,12 @@ export const API_ENDPOINTS = {
   BRANDS: '/brands',
   PRODUCTS: '/category-wise-products',
   PRODUCT: '/products',
+  PROFILE:'/profile',
   SECTIONS: '/sections',
   SLIDERS: '/sliders',
   CATEGORIES: '/categories',
   TREE: '/tree',
-  WISHLIST:'/wishlists',
+  WISHLIST:'/wishlist',
   //order
   ORDERS: '/orders',
 

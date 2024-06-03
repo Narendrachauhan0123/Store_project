@@ -2,11 +2,7 @@
 
 import ReactStarRatings from "react-star-ratings";
 import CartFunctionality from "@components/cartFunctionality";
-import {
-  DownArrow,
-  MultiImagePrevArrow,
-  UpArrow,
-} from "@Icons/index";
+import { DownArrow, MultiImagePrevArrow, Tick, UpArrow } from "@Icons/index";
 import { useState } from "react";
 import Button from "@components/customButton";
 import CustomModal from "@components/modal";
@@ -47,9 +43,7 @@ export default function PriceDetails({ product, setQuantity, quantity }: IProps)
           starDimension="15px"
           starSpacing="2px"
         />
-        <p className="pl-2 text-[#151875] font-normal pt-1 text-base">
-          ({9})
-        </p>
+        <p className="pl-2 text-[#151875] font-normal pt-1 text-base">({9})</p>
 
         <Button
           type="empty"

@@ -2,15 +2,15 @@
 
 import BookCard from "@components/cards/bookCard";
 import GlobalSection from "@components/globalSection";
-import { PopularProduct } from "@interfaces/index";
+// import { PopularProduct } from "@interfaces/index";
 import FALLBACK_IMAGE from "@utils/fallbackImage";
 import React from "react";
 
 interface IBookType {
   type: string;
-  popularProducts: PopularProduct[];
+  popularProducts: any[];
   // trendyProducts?: TrendyCollection[];
-  wishlistData: PopularProduct[];
+  wishlistData: any[];
 }
 
 const Books = ({

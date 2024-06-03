@@ -10,10 +10,9 @@ import { Bin, Edit } from "@Icons/index";
 import AppDialog from "@components/appDialog";
 import AppAlert from "@components/appAlert";
 import { toast } from "react-toastify";
-import { Address } from "@interfaces/index";
+import { useAddressQuery } from "@api/address/address";
 
 interface IAddressData {
-  addressData: Address[];
   onEdit: any;
   onSubmit?: any;
   onDelete?: any;
@@ -23,7 +22,6 @@ interface IAddressData {
 }
 
 export default function AddressList({
-  addressData,
   onEdit,
   onSubmit,
   onDelete,
@@ -31,6 +29,9 @@ export default function AddressList({
   isCross,
   showEditAddress,
 }: IAddressData) {
+  const { data: addressData } = useAddressQuery();
+
+  // console.log(addressData)
   const [editAdd, setEditAdd] = useState<number | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
@@ -63,7 +64,7 @@ export default function AddressList({
       editReset();
       setEditAdd(null);
       router.refresh();
-      window.location.reload()
+      window.location.reload();
       return res;
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -77,7 +78,7 @@ export default function AddressList({
         setIsDialogOpen(false);
         toast.success("Deleted Address Successfully");
         router.refresh();
-        window.location.reload()
+        window.location.reload();
       }
     } catch (error) {
       console.log(error);
@@ -85,7 +86,7 @@ export default function AddressList({
     }
   };
 
-  const [defaultAddress, setDefaultAddress] = useState<string | null>(null);
+  const [defaultAddress, setDefaultAddress] = useState<string  | null>(null);
 
   const handleDefaultAddress = (id: string) => {
     localStorage.setItem("DEFAULT-ADDRESS", id);
@@ -97,8 +98,8 @@ export default function AddressList({
     // console.log(address);
     if (address) {
       setDefaultAddress(address);
-    } else if (addressData && addressData.length > 0) {
-      setDefaultAddress(addressData[0]?.id.toString()!);
+    } else if (address && address.length > 0) {
+      setDefaultAddress(addressData[0]?.id);
     } else {
       setDefaultAddress(null);
     }
@@ -108,7 +109,7 @@ export default function AddressList({
     <>
       <div>
         <Empty
-          isEmpty={!addressData.length}
+          isEmpty={!addressData?.length}
           EmptyComponent={
             <h1 className="text-2xl">No Saved Address Available</h1>
           }
@@ -137,9 +138,11 @@ export default function AddressList({
                 <div
                   key={data.id}
                   className={`mb-7   rounded-3xl border px-3 pb-8 pt-7 box-shadow hover:cursor-pointer  flex `}
-                  
                 >
-                  <label className="" onClick={() => handleDefaultAddress(data.id.toString())}>
+                  <label
+                    className=""
+                    onClick={() => handleDefaultAddress(data.id.toString())}
+                  >
                     <input
                       type="radio"
                       className="form-radio h-5 w-5 text-blue-600 mt-2"

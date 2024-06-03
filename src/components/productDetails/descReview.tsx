@@ -11,21 +11,21 @@ type IProps = {
 };
 
 const DescReview = ({ product }: IProps) => {
-  const {reviews, detail, brand, category} = product;
+  const {reviews, detail} = product ?? {}
   const [activeTab, setActiveTab] = useState("1");
   const handleTabChange = (key: any) => {
     setActiveTab(key);
   };
 
   return (
-    <div className="mt-15 bg-[#F9F8FE]">
+    <div className="mt-16 bg-[#F9F8FE]">
       <div className="w-full px-3 lg:px-0 lg:w-10/12 lg:mx-auto pt-12 pb-32 max-w-[1446px] mx-auto">
         <div className="text-xs md:text-lg font-medium text-center  text-[#5F5F5F] mb-6">
           <ul className="flex flex-wrap">
             <li className="md:me-2">
               <div
                 className={` tab ${activeTab === "1" ? "active" : ""} ${
-                  reviews.length === 0 ? "disabled" : ""
+                  reviews?.length === 0 ? "disabled" : ""
                 }`}
                 onClick={() => handleTabChange("1")}
               >
@@ -43,24 +43,24 @@ const DescReview = ({ product }: IProps) => {
             <li className="md:me-2">
               <div
                 className={` tab ${activeTab === "3" ? "active" : ""} ${
-                  reviews.length == 0 && "text-[#DFDFDF]"
+                  reviews?.length == 0 && "text-[#DFDFDF]"
                 }`}
                 onClick={() => {
-                  if (reviews.length > 0) {
+                  if (reviews?.length! > 0) {
                     handleTabChange("3");
                   }
                 }}
               >
-                Reviews ({reviews.length})
+                Reviews ({reviews?.length})
               </div>
             </li>
             
           </ul>
         </div>
         <div className="tab-content">
-          {activeTab === "1" && <ProductDesc detail={detail} />}
+          {activeTab === "1" && <ProductDesc detail={detail!} />}
           {activeTab === "2" && <Details product={product} />}
-          {activeTab === "3" && <Review reviews={reviews} />}
+          {activeTab === "3" && <Review reviews={reviews!} />}
         </div>
       </div>
     </div>

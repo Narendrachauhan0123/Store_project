@@ -1,9 +1,9 @@
 import { privateApi } from "@api/privateApi";
-import { getWishlistData } from "@app/page";
+// import { getWishlistData } from "@app/page";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import ShowPromotions from "@components/promotion/showPromotions";
-import { IPromotionData } from "@interfaces/index";
+// import { IPromotionData } from "@interfaces/index";
 import React from "react";
 
 export async function generateMetadata({ params }: any) {
@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: any) {
   };
 }
 
-function getPromotionData(slug: string) {
-  return privateApi<IPromotionData>(`frontend/promotion/products/${slug}`, {
-    // next:{revalidate:1800}
-    cache: "no-store",
-  });
-}
+// function getPromotionData(slug: string) {
+//   return privateApi<IPromotionData>(`frontend/promotion/products/${slug}`, {
+//     // next:{revalidate:1800}
+//     cache: "no-store",
+//   });
+// }
 
 export default async function Promotions({
   params,
@@ -33,8 +33,8 @@ export default async function Promotions({
 }) {
   // console.log(params.slug)
   // console.log({searchParams})
-  const [promotion] = await getPromotionData(params.slug);
-  const [wishlistData] = await getWishlistData();
+  // const [promotion] = await getPromotionData(params.slug);
+  // const [wishlistData] = await getWishlistData();
   // console.log(promotion)
   return (
     <>
@@ -42,13 +42,13 @@ export default async function Promotions({
         <Breadcrumbs currentPageTitle={params.slug} />
       </div>
 
-      <GlobalSection>
+      {/* <GlobalSection>
         <ShowPromotions
           slug={params.slug}
           promotionData={promotion.data}
           wishlistData={wishlistData}
         />
-      </GlobalSection>
+      </GlobalSection> */}
     </>
   );
 }
