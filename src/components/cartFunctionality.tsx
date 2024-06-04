@@ -39,14 +39,14 @@ const CartFunctionality = ({
   const handleAddToCart = async () => {
     const item = generateCartItem(data, quantity);
     console.log(item);
-    addToCart(item, quantity);
-    if (buyNow) {
-      router.push("/cart");
-      toast.success("Book added to cart");
-    }else{
-      toast.success("Book added to cart");
-    }
-    localStorage.setItem("ACTIVE_TAB", "1");
+    // addToCart(item, quantity);
+    // if (buyNow) {
+    //   router.push("/cart");
+    //   toast.success("Book added to cart");
+    // }else{
+    //   toast.success("Book added to cart");
+    // }
+    // localStorage.setItem("ACTIVE_TAB", "1");
   };
 
   return (

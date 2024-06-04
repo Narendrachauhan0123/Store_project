@@ -40,7 +40,6 @@ export default function CartProducts({ isCheckout }: ICart) {
   const handleConfirm = (id: any) => {
     removeFromCart(id);
     handleCloseDialog();
-    toast.success("Book Deleted From Cart");
     router.refresh();
   };
 
@@ -64,7 +63,7 @@ export default function CartProducts({ isCheckout }: ICart) {
         )}
         <div className={`${isCheckout ? "mt-0" : "mt-8"}`}>
           {products.map((data: ICartItem) => {
-            const cartItem = products.find((item: any) => item.id === data.id);
+            const cartItem = products.find((item:ICartItem) => item.id === data.id);
             const quantity = cartItem ? cartItem.quantity : 0;
             const subtotal = cartItem
               ? cartItem.quantity *
@@ -77,7 +76,7 @@ export default function CartProducts({ isCheckout }: ICart) {
                   <div className={`flex ${isCheckout ? "w-8/12" : "w-5/12"}`}>
                     <div className="relative">
                       <Image
-                        src="/images/book-image.png"
+                        src={data.cover || "/images/book-image.png"}
                         alt="book-image"
                         className="min-w-16 max-w-16  sm:min-w-20 sm:max-w-20 xl:min-w-24 xl:max-w-24 rounded-lg"
                         width={0}
