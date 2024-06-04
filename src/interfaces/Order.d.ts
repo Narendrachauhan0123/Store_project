@@ -1,3 +1,30 @@
+export interface IOrderProduct{
+  product_id:number;
+  quantity:number;
+}
+
+export interface IOrderList {
+  current_page: number
+  data: IOrder[]
+  first_page_url: string
+  from: number
+  last_page: number
+  last_page_url: string
+  links: ILink[]
+  next_page_url: any
+  path: string
+  per_page: number
+  prev_page_url: any
+  to: number
+  total: number
+}
+
+export interface ILink {
+  url?: string
+  label: string
+  active: boolean
+}
+
 export interface IOrder {
     user_id: number
     status: number

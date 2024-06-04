@@ -1,50 +1,145 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import AddressForm, { SaveAddress } from "@components/address/addressForm";
-import { useEffect } from "react";
+import React, { useEffect, useState } from 'react';
+import { Form, Input, Select, Col, Row, Button, message, Space } from 'antd';
+import { API_ENDPOINTS } from '@api/api-endpoints';
+import http from '@api/http';
+import { usePinCodeQuery } from '@api/address/pincode';
+import Loader from '@components/loader';
 
-// export interface SaveAddress {
-//   full_name: string;
-//   phone: number;
-//   email: string;
-//   address: string;
-//   city: string;
-//   state: string;
-//   zip_code: string;
-//   country: string;
-//   country_code: number;
-// }
+const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress = null }: any) => {
+  const { data, isLoading } = usePinCodeQuery();
+  const [selectedState, setSelectedState] = useState(selectedAddress?.state || "");
+  const [selectedCity, setSelectCity] = useState(selectedAddress?.city || "");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-export default function AddAddress({ onSubmit, isCross, onClick }: any) {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, []);
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-    setValue,
-  } = useForm<SaveAddress>();
+  const onFinish = async (values: any) => {
+    setIsSubmitting(true);
+    try {
+      if (selectedAddress && selectedAddress.id) {
+        const { data } = await http.put(API_ENDPOINTS.ADDRESS + "/" + selectedAddress.id, values);
+        handleNewAddress(data?.address)
+      } else {
+        const { data } = await http.post(API_ENDPOINTS.ADDRESS, values);
+        handleNewAddress(data?.address)
+      }
+      setEditable(false);
+      message.success("Address Successful Saved");
+      setIsSubmitting(false);
+    } catch (error) {
+      setIsSubmitting(false);
+    }
+  };
 
-  // console.log({setValue},'add address')
+  const handlePinCodeChange = (value: number) => {
+    if (value.toString().length === 6 && data) {
+      if (!data) return;
+      const pincode_states = data.filter(f => f.pincode == value);
+      if (pincode_states) {
+        setSelectCity(pincode_states[0]?.districtName);
+        setSelectedState(pincode_states[0]?.stateName);
+      }
+    }
+  }
 
+  return isLoading ? <Loader /> :
+    <>
+      {editable && <Form
+        name="complex-form"
+        onFinish={onFinish}
+        layout="vertical"
+        className='my-5'
+        size="large"
+      >
+        <Row gutter={16}>
+          <Col span={12}>
+            <Form.Item
+              label="Contact Name"
+              name="full_name" initialValue={selectedAddress?.full_name}
+              rules={[{ required: true, message: 'Contact Name is required' }]}
+            >
+              <Input placeholder="Please enter contact name" />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              label="Contact Mobile Number"
+              name="phone"
+              initialValue={selectedAddress?.phone}
+              rules={[
+                { required: true, message: 'Please enter your mobile number!' },
+              ]}
+            >
+              <Input showCount addonBefore="+91" maxLength={10} />
+            </Form.Item>
+          </Col>
+        </Row>
 
-  return (
-    <AddressForm
-      setFormValue={setValue}
-      errors={errors}
-      handleSubmit={handleSubmit}
-      register={register}
-      reset={reset}
-      title="Add Delivery Address"
-      submit={onSubmit}
-      isCross={isCross}
-      onClick={onClick}
-    />
-  );
+        <Form.Item
+          label="Address" name="address"
+          initialValue={selectedAddress?.address}
+          rules={[{ required: true, message: 'Address detail is required' }]}
+        >
+          <Input.TextArea />
+        </Form.Item>
+
+        <Row gutter={16}>
+          <Col span={12}>
+            <Form.Item
+              label="Pin Code" 
+              name={"pincode"}
+              initialValue={selectedAddress.pin_code}
+              rules={[
+                { required: true, message: 'Pincode is required' },
+                { max: 6, message: 'Enter Valid Pincode, Pincode must be 6 digit' },
+              ]}
+            >
+              <Input type="number" maxLength={6} onChange={(e) => handlePinCodeChange(+e.target.value)} />
+            </Form.Item>
+          </Col>
+
+          <Col span={12}>
+            <Form.Item
+              label="Select City"
+              name={"city"}
+              initialValue={selectedCity}
+            >
+              <Select showSearch placeholder="Select a city/district" defaultValue={selectedCity}>
+                <Select.Option value={selectedCity}>{selectedCity}</Select.Option>
+              </Select>
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              label="Select State"
+              name="state"
+              initialValue={selectedState}
+            >
+              <Select showSearch placeholder="Select a state" defaultValue={selectedState}>
+                <Select.Option value={selectedState}>{selectedState}</Select.Option>
+              </Select>
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item label="Select Country" name={"country"} initialValue={"in"}>
+              <Select disabled>
+                <Select.Option value="in">India</Select.Option>
+              </Select>
+            </Form.Item>
+          </Col>
+          <Space direction="horizontal">
+            {/* {selectedAddress && <Button
+              onClick={() => setEditable(false)}
+              size="large" htmlType="button" loading={isSubmitting}>
+              Cancel
+            </Button>} */}
+            <Button type="primary" size="large" htmlType="submit" loading={isSubmitting}>
+              Save & Proceed To Checkout
+            </Button>
+          </Space>
+        </Row>
+      </Form>}
+    </>
 }
+
+export default AddAddress;

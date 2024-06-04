@@ -3,50 +3,17 @@
 import Empty from "@components/Empty";
 import Button from "@components/customButton";
 import { Delivered, DoubleTick, InTransit } from "@Icons/index";
-import CustomModal from "@components/modal";
-import SubmitReview, {
-  ISubmitReview,
-} from "@components/productDetails/submitReview";
 import Image from "next/image";
-import React, { useState } from "react";
-import { toast } from "react-toastify";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
-import { GetOrder } from "@interfaces/Order";
+import { useOrdersQuery } from "@api/order/get-all-orders";
+import Loader from "@components/loader";
 
-interface IOrderData {
-  orderData: GetOrder[] | undefined;
-}
-
-const OrderedItems = ({ orderData }: IOrderData) => {
-  const [modal, setModal] = useState(false);
-  const [reviewId, setReviewId] = useState<number | null>(null);
-
-  const handleSubmitReview = async (form: ISubmitReview) => {
-    try {
-      if (form.policy === true) {
-        const payload = {
-          star: form.star,
-          review: form.review,
-          product_id: reviewId,
-        };
-        const [res] = await privateApi(
-          `frontend/product-review`,
-          body(payload),
-          { method: "POST" }
-        );
-        return res;
-      } else {
-        toast.error("Checkbox should be ticked !");
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
+const OrderedItems = () => {
+  const {data, isLoading} = useOrdersQuery();
+  console.log(data);
+  if(isLoading) return <Loader />
   return (
     <Empty
-      isEmpty={orderData?.length === 0}
+      isEmpty={!data?.data}
       EmptyComponent={
         <div className="mt-10">
           <div>
@@ -67,7 +34,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
       }
     >
       <div>
-        {orderData?.map((order, index) => (
+        {data?.data?.map((order, index) => (
           <div
             key={index}
             className="mt-8 divide-y divide-dashed rounded-lg border border-gray-300 md:px-4 lg:px-6 py-4"
@@ -79,7 +46,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
                     Order Number
                   </h6>
                   <p className="text-center font-semibold text-gray-600">
-                    {"#" + order.order_serial_no}
+                    {"#" + order?.s_no}
                   </p>
                 </div>
               </div>
@@ -88,7 +55,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
                   <div className="w-fit px-3 md:px-0">
                     <h6 className="lg:text-lg xl:text-xl">Total Amount</h6>
                     <p className="text-center font-semibold text-gray-600">
-                      &#8377;{order.total_amount_price}
+                      &#8377;{order?.total}
                     </p>
                   </div>
                 </div>
@@ -96,7 +63,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
                   <div className=" ">
                     <h6 className="text-lg  xl:text-xl">Ship To</h6>
                     <p className="text-sm lg:text-base font-semibold text-gray-600">
-                      {order.shipping.map(
+                      {order?.shipping?.map(
                         (address) =>
                           address.address +
                           ", " +
@@ -114,7 +81,7 @@ const OrderedItems = ({ orderData }: IOrderData) => {
               </div>
             </div>
 
-            {order.order_products.map((product, index) => (
+            {/* {order?.products?.map((product, index) => (
               <div key={index} className="">
                 <div className=" ">
                   <div className="mx-2 md:mx-0 mt-5 md:mt-4 grid grid-cols-12 grid-rows-1 ">
@@ -158,31 +125,16 @@ const OrderedItems = ({ orderData }: IOrderData) => {
                           type="empty"
                           name="Write a Product Review"
                           className="md:text-sm h-fit w-auto xl:text-lg rounded-xl  hover:bg-indigo-900 hover:text-white px-3 py-4 xl:px-4 "
-                          onClick={() => {
-                            setModal(!modal);
-                            setReviewId(product.product_id);
-                          }}
+                          onClick={() => {}}
                         />
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            ))}
+            ))} */}
           </div>
         ))}
-
-        <CustomModal
-          show={modal}
-          className="h-fit"
-          data={
-            <SubmitReview
-              close={true}
-              onClick={() => setModal(false)}
-              onSubmit={handleSubmitReview}
-            />
-          }
-        />
       </div>
     </Empty>
   );

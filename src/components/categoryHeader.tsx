@@ -4,7 +4,6 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import GlobalSection from "./globalSection";
 import { useRouter } from "next/navigation";
-import { privateApi } from "@api/privateApi";
 
 interface IData{
   category:any[]
@@ -12,11 +11,6 @@ interface IData{
 
 const CategoryHeader = ({category}:IData) => {
   const router = useRouter();
-  // const [categories, setCategories] = useState<IHeader[]>([]);
-
-
-  // console.log(categories);s
-
   return (
     <div className="border-b border-[#A6A6A6] hidden md:block">
       <GlobalSection className=" w-fit">

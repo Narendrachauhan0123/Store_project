@@ -1,274 +1,127 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Button from "@components/customButton";
-import { toast } from "react-toastify";
-import CartBooks from "./cartProducts";
-import CartPrice from "./cartPrice";
-import { useAuth } from "@auth/useAuth";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { VALIDATOR } from "@utils/constant";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
-import { setAuth, setAuth as setServerAuth } from "@auth/server";
+import React, { useContext, useEffect, useState } from "react";
 import CheckoutAddress from "@components/address/checkoutAddress";
-import CustomModal from "@components/modal";
-import PhoneTick from "@Icons/phoneTick";
-import Cross from "@Icons/cross";
-import { ILogin, IOtpLogin } from "@interfaces/Login";
-import { useAddressQuery } from "@api/address/address";
+import CheckoutItems from "./checkoutItems";
+import CheckoutSummaryPayment from "./checkoutSummaryPayment";
+import { AuthContext } from "@auth/provider";
+import useRazorpay, { RazorpayOptions } from 'react-razorpay';
+import http from "@api/http";
+import { IOrder } from "@interfaces/Order";
+import { Button, message } from "antd";
+import useCartStore from "@store/cartStore";
+import { getOrderProductMetaArray } from "@utils/generate-cart-item";
 
-interface ILoginForm {
-  phone: string;
-  otp: string;
-}
+const Checkout = () => {
+  const [isAuthenticated] = useContext(AuthContext);
+  const [shippingAddressId, setShippingAddressId] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [order, setOrder] = useState({} as IOrder);
+  const {products} = useCartStore();
+  const [Razorpay] = useRazorpay();
 
-const Checkout = ({
-  setActiveTab,
-  onSubmit,
-  couponData,
-}: any) => {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
+  const createOrderAndAcceptPayment = async () => {
+    if (shippingAddressId < 1) return message.error("Please Add or Select Shipping Address");
+    setIsSubmitting(true); 
+    try {
+      const { data } = await http.post(`orders`, {
+        "shipping_id": shippingAddressId,
+        "billing_id": shippingAddressId,
+        "products": getOrderProductMetaArray(products)
+      });
+      setOrder(data.order);
+      handlePayment(data.order);
+      setIsSubmitting(false);
+    } catch (error) {
+      setIsSubmitting(false);
+    }
+  };
+
+  const updateRazorPayment = async (res: any) => {
+    console.log(res);
+    try {
+      localStorage.removeItem("ProductCartStore");
+      setIsSubmitting(true);
+      await http.post(`orders/${order.id}/payment`, res);
+      setIsSubmitting(false);
+      window.location.href = `/track-order?ouuid=${order.id}`;
+      return;
+    } catch (error) {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handlePayment = async (order: IOrder) => {
+    if (!order.gatway_id) {
+      return;
+    }
+    const RzOrderId = order.gatway_id;
+    const userName = order?.user?.name;
+    const userPhone = order?.user?.phone;
+    const userEmail = order?.user?.email || 'void@khanglobalstudies.com';
+    const amount = +order.price * 100;
+    if (amount < 1) {
+      return;
+    }
+    const options: RazorpayOptions = {
+      key: "rzp_live_mqedeCiU8xMBCp",
+      amount: amount?.toString(),
+      currency: 'INR',
+      name: 'KGS - Khan Global Studies',
+      description: 'Khan Global Studies',
+      image: 'https://khanglobalstudies.com/icons/kgs.png',
+      order_id: RzOrderId,
+      handler: function (response) {
+        updateRazorPayment(response);
+      },
+      prefill: {
+        name: userName,
+        email: userEmail,
+        contact: userPhone,
+      },
+      notes: {
+        address:
+          'Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Sector 62, Noida, Uttar Pradesh 201309',
+      },
+      theme: {
+        color: '#3399cc',
+      },
+    };
+    const rzp1 = new Razorpay(options);
+    rzp1.on('payment.failed', function (response: any) {
+      console.log(response, "response");
     });
-  }, []);
-  const [isOtp, setISOtp] = useState(false);
-
-  const [mobile, setMobile] = useState("");
-  const [showModal, setShowModal] = useState(false);
-  const [isNumberLoading, setIsNumberLoading] = useState(false);
-  const [isOtpLoading, setIsOtpLoading] = useState(false);
-
-  const { data: addressData } = useAddressQuery();
-
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    trigger,
-  } = useForm<ILoginForm>();
-
-  const auth = useAuth();
-  // console.log(auth?.token)
-
-  const handlePhoneLogin = async () => {
-    setIsNumberLoading(true);
-    try {
-      const [res] = await privateApi<IOtpLogin>(
-        "/send-otp",
-        body({ phone: mobile }),
-        {
-          method: "POST",
-        }
-      );
-      if (res.status == true) {
-        toast.success(res.message);
-        setISOtp(true);
-        setIsNumberLoading(false);
-      }
-    } catch (error) {
-      console.log(error);
-      setIsNumberLoading(false);
-    }
-    // console.log(mobile);
-
-    // console.log(res);
-  };
-
-  const handleLogin: SubmitHandler<ILoginForm> = async (
-    formData: ILoginForm
-  ) => {
-    setIsOtpLoading(true)
-    try {
-      const [res] = await privateApi<ILogin>(
-        "/login",
-        body(formData),
-        {
-          method: "POST",
-        }
-      );
-
-      if (res.token) {
-        await setServerAuth({ user: res.user, token: res.token });
-        setAuth({ user: res.user, token: res.token });
-        setShowModal(true);
-        setIsOtpLoading(false)
-      } else {
-        toast.error("The Code is Invalid!");
-        setIsOtpLoading(false)
-      }
-    } catch (error) {
-      console.log(error);
-      setIsOtpLoading(false)
-    }
-    // console.log(formData)
-
-    // console.log(res);
+    rzp1.open();
   };
 
   useEffect(() => {
-    if (showModal) {
-      setTimeout(() => {
-        setShowModal(false);
-        window.location.reload();
-      }, 5000);
+    if (!isAuthenticated) {
+      window.location.assign("https://app.khanglobalstudies.com/login");
     }
-  }, [showModal]);
-
-  // const handleSelectAddress = (id: any, address: any) => {
-  //   if (isChecked === id) {
-  //     setIsChecked(null);
-  //     setSelectedAddress(null);
-  //   } else {
-  //     setIsChecked(id);
-  //     setSelectedAddress(address);
-  //   }
-  // };
+  }, []);
 
   return (
     <div className="lg:flex lg:flex-row gap-8">
       <div className="w-full sm:w-11/12 sm:mx-auto lg:w-3/5 px-10 py-8 bg-[#F8F8FD] lg:mb-96">
-        {!auth?.token ? (
-          <div>
-            <h1 className="text-[#1D3178] text-2xl font-semibold">
-              Contact Information
-            </h1>
-
-            <form onSubmit={handleSubmit(handleLogin)} className="mt-8">
-              <div className="relative ">
-                <input
-                  type="tel"
-                  placeholder="mobile number"
-                  className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-                  {...register("phone", VALIDATOR.phone)}
-                  onChange={(e) => {
-                    setMobile(e.target.value);
-                  }}
-                />
-                {errors.phone && (
-                  <p className="text-sm text-red-500">
-                    {errors.phone?.message}
-                  </p>
-                )}
-
-                <div
-                  className={`absolute right-0 ${
-                    errors.phone ? "bottom-7" : "bottom-2"
-                  }`}
-                >
-                  <Button
-                    type="filled"
-                    buttonType="button"
-                    name="Send OTP"
-                    className="py-2 px-4 w-fit rounded-md font-medium flex items-center justify-center"
-                    onClick={() => {
-                      trigger("phone").then((isValid) => {
-                        if (isValid) {
-                          handlePhoneLogin();
-                        }
-                      });
-                    }}
-                    isLoading={isNumberLoading}
-                  />
-                </div>
-              </div>
-
-              <div className="relative mt-10">
-                <input
-                  type="tel"
-                  placeholder="Enter OTP"
-                  className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-                  {...register("otp", VALIDATOR.otp)}
-                />
-
-                {errors.otp && (
-                  <p className="text-sm text-red-500">
-                    {errors.otp?.message}
-                  </p>
-                )}
-
-                {isOtp && (
-                  <div className="absolute right-0 bottom-2">
-                    <Button
-                      type="filled"
-                      buttonType="submit"
-                      name="Verify OTP"
-                      className="py-2 px-4 rounded-md font-medium flex items-center justify-center"
-                      isLoading={isOtpLoading}
-                    />
-                  </div>
-                )}
-              </div>
-
-              <label htmlFor="checkbox" className="mt-8 flex items-center">
-                <input
-                  type="checkbox"
-                  id="checkbox"
-                  checked
-                  className="h-5 sm:w-5 w-10 rounded  text-white bg-[#19D16F] focus:ring-[#19D16F] "
-                />
-                <span className="ml-2 text-md font-medium text-[#8A91AB]">
-                  Keep me up to date on news and exclusive offers
-                </span>
-              </label>
-            </form>
-
-            <CustomModal
-              show={showModal}
-              data={
-                <div className=" w-full">
-                  <div className="w-full">
-                    <div
-                      onClick={() => setShowModal(false)}
-                      className="text-[#AAAAAA] cursor-pointer flex justify-end py-5 px-3"
-                    >
-                      <Cross height={15} width={15} />
-                    </div>
-                    <div className="py-10 flex justify-center w-4/12 mx-auto">
-                      <div className="grid justify-items-center text-center">
-                        <PhoneTick />
-                        <h1 className="text-3xl text-[#575757] font-bold mt-6">
-                          Phone Number Verified
-                        </h1>
-                        <p className="mt-3 text-lg text-[#444444]">
-                          You will be redirected to the main page in few minutes
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              }
-            />
-          </div>
-        ) : (
-          <div className=""> 
-            <h1 className="text-[#1D3178] text-2xl font-semibold">
-              Saved Address
-            </h1>
-
-            <CheckoutAddress
-              addressData={addressData}
-              isCheckout
-              onSubmit={onSubmit}
-            />
-          </div>
-        )}
+        <CheckoutAddress
+          shippingAddressId={shippingAddressId}
+          setShippingAddressId={setShippingAddressId}
+        />
       </div>
-      <div className="w-full sm:w-11/12 sm:mx-auto lg:w-2/5  my-10 lg:my-0">
-        <div>
-          <CartBooks isCheckout />
-        </div>
 
-        <div className="mt-8">
-          <CartPrice
-            couponData={couponData}
-            setActiveTab={setActiveTab}
-            isCheckout
-          />
-        </div>
+      <div className="w-full sm:w-11/12 sm:mx-auto lg:w-2/5 lg:my-0">
+        <CheckoutItems />
+        <CheckoutSummaryPayment>
+          <Button
+            type="primary"
+            className="mt-5 py-3 mb-8 w-full rounded-lg text-sm font-bold flex items-center justify-center"
+            onClick={createOrderAndAcceptPayment}
+            loading={isSubmitting}
+            size="large"
+          >
+            Proceed To Checkout
+          </Button>
+        </CheckoutSummaryPayment>
       </div>
     </div>
   );

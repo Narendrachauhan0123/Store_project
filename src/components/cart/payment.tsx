@@ -5,8 +5,6 @@ import useOrderStore from "@store/order";
 import useCartStore from "@store/cartStore";
 import Empty from "@components/Empty";
 import { useRouter } from "next/navigation";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
 import Button from "@components/customButton";
 
 const Payment = ({ setActiveTab, paymentOption }: any) => {

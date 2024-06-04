@@ -43,8 +43,8 @@ const Cart = ({ setActiveTab, couponData }: IProps) => {
             <CartBooks />
           </div>
 
-          <div className="w-full sm:w-10/12 mx-auto lg:w-2/5 lg:mt-0 mt-10 ">
-            <CartPrice couponData={couponData} setActiveTab={setActiveTab} />
+          <div className="w-full sm:w-10/12 mx-auto lg:w-2/5">
+            <CartPrice />
           </div>
         </div>
       </Empty>

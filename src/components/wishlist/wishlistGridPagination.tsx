@@ -1,5 +1,4 @@
 import { EmptyWishlist } from "@Image/index";
-import { useAuth } from "@auth/useAuth";
 import Empty from "@components/Empty";
 import BookCard from "@components/cards/bookCard";
 import {  Wishlist } from "@interfaces/Wishlist";
@@ -7,8 +6,6 @@ import Image from "next/image";
 import React from "react";
 
 const WishlistGridPagination = ({ wishlistData }: { wishlistData : Wishlist[] }) => {
-    const auth = useAuth();
-    // console.log(wishlistData)
   return (
     <Empty
       isEmpty={wishlistData.length===0}
@@ -36,7 +33,7 @@ const WishlistGridPagination = ({ wishlistData }: { wishlistData : Wishlist[] })
       <div className="mb-7   pb-12 pt-10 ">
         <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
         <div className="mb-16 mt-5 grid grid-cols-2  gap-x-4 lg:gap-x-8 2xl:gap-x-16 gap-y-8 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 ">
-          {auth?.token &&
+          {/* {auth?.token &&
             wishlistData?.map((book:Wishlist, index: number) => {
               return (
                 <BookCard
@@ -52,7 +49,7 @@ const WishlistGridPagination = ({ wishlistData }: { wishlistData : Wishlist[] })
                   image={book.products.cover}
                 />
               );
-            })}
+            })} */}
         </div>
       </div>
     </Empty>

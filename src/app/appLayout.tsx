@@ -6,28 +6,20 @@ import { usePathname, useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
 import useWishlistStore from "@store/wishlistStore";
 import useOrderStore from "@store/order";
-import api from "@api/dynamic";
 import useTokenStore from "@store/token";
 import Footer from "@components/common/Footer";
 import Header from "@components/common/Header";
 import nProgress from "nprogress";
-import { IUser } from "@auth/provider";
 import recentlyViewedStore from "@store/recentlyViewed";
+import { IUser } from "@interfaces/Order";
+import http from "@api/http";
 
 interface IProp {
   children: any;
-  tokenValue: any;
   user?: IUser;
-  // category?:IHeader[]
 }
 
-export default function AppLayout({ children, tokenValue, user }: IProp) {
-  useEffect(() => {
-    const { token, addToken } = useTokenStore.getState();
-    if (!token) {
-      addToken(tokenValue);
-    }
-  }, [tokenValue]);
+export default function AppLayout({ children, user }: IProp) {
 
   useEffect(() => {
     useCartStore.persist.rehydrate();
@@ -35,24 +27,22 @@ export default function AppLayout({ children, tokenValue, user }: IProp) {
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
     recentlyViewedStore.persist.rehydrate()
-    const { wishlistPending, removeWishlistFromPending } =
-      useWishlistStore.getState();
-    const { token } = useTokenStore.getState();
+    const { wishlistPending, removeWishlistFromPending } = useWishlistStore.getState();
 
     const fetchWishlistData = async () => {
-      if (token && wishlistPending.length) {
-        wishlistPending.forEach(async (id: any) => {
-          try {
-            const res = await api.post(`frontend/wishlist/toggle`, {
-              id: id,
-              toggle: true,
-            });
-            removeWishlistFromPending(id);
-          } catch (error) {
-            console.error("Error making POST request:", error);
-          }
-        });
-      }
+      // if (token && wishlistPending.length) {
+      //   wishlistPending.forEach(async (id: any) => {
+      //     try {
+      //       const res = await http.post(`frontend/wishlist/toggle`, {
+      //         id: id,
+      //         toggle: true,
+      //       });
+      //       removeWishlistFromPending(id);
+      //     } catch (error) {
+      //       console.error("Error making POST request:", error);
+      //     }
+      //   });
+      // }
     };
 
     fetchWishlistData();

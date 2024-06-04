@@ -1,20 +1,10 @@
-import { privateApi } from "@api/privateApi";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import OrderedItems from "@components/orders/orderedItems";
 import OrderFilters from "@components/orders/orderFilters";
-import { IOrder } from "@interfaces/Order";
 
-async function getOrders() {
-  try {
-    return privateApi<IOrder>("frontend/order", { cache: "no-store" });
-  } catch (error) {
-    console.log(error);
-  }
-}
 
-export default async function Page() {
-  const orders = await getOrders();
+export default function Page() {
   return (
     <div className="mx-3 lg:mx-auto mb-96 ">
       <div className="mb-10 mt-8">
@@ -32,8 +22,7 @@ export default async function Page() {
                 <OrderFilters />
               </div>
             </div>
-
-            {/* {orders && <OrderedItems orderData={orders[0]} />} */}
+            <OrderedItems />
           </div>
         </div>
       </GlobalSection>

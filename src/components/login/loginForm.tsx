@@ -8,11 +8,8 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
-import { setAuth as setServerAuth } from "@auth/server";
 import { AuthContext } from "@auth/provider";
 import { useSearchParams } from "next/navigation";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
 import Image from "next/image";
 
 export interface ILoginForm {

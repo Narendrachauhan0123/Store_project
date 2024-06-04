@@ -1,8 +1,5 @@
 "use client";
 
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
-import { setAuth, setAuth as setServerAuth } from "@auth/server";
 import Button from "@components/customButton";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -42,24 +39,24 @@ const OtpLogin = () => {
 
   const generateOTP = async () => {
     // console.log(mobileNumber);
-    setIsLoading(true);
-    try {
-      const [res] = await privateApi<IOtpLogin>(
-        "/send-otp",
-        body({ phone: mobileNumber }),
-        { method: "POST" }
-      );
-      // console.log(res);
+    // setIsLoading(true);
+    // try {
+    //   const [res] = await privateApi<IOtpLogin>(
+    //     "/send-otp",
+    //     body({ phone: mobileNumber }),
+    //     { method: "POST" }
+    //   );
+    //   // console.log(res);
 
-      if (res.status == true) {
-        toast.success(res.message);
-        setOtpGenerate(true);
-        setIsLoading(false);
-      }
-    } catch (error) {
-      console.log(error);
-      setIsLoading(false);
-    }
+    //   if (res.status == true) {
+    //     toast.success(res.message);
+    //     setOtpGenerate(true);
+    //     setIsLoading(false);
+    //   }
+    // } catch (error) {
+    //   console.log(error);
+    //   setIsLoading(false);
+    // }
   };
 
   const handleOtpInputChange = (index: number, value: string) => {
@@ -88,27 +85,27 @@ const OtpLogin = () => {
   };
 
   const login = async () => {
-    setIsLoading(true);
-    try {
-      const otpNumber = otpInputs.join("");
+    // setIsLoading(true);
+    // try {
+    //   const otpNumber = otpInputs.join("");
 
-      const [res] = await privateApi<ILogin>(
-        "/login",
-        body({ phone: mobileNumber, otp: otpNumber }),
-        { method: "POST" }
-      );
-      // console.log(res);
-      if (res.token) {
-        await setServerAuth({ user: res.user, token: res.token });
-        await setAuth({ user: res.user, token: res.token });
-        toast.success(res.message);
-        setIsLoading(false);
-        window.location.pathname = "/";
-      }
-    } catch (error) {
-      console.log(error);
-      setIsLoading(false);
-    }
+    //   const [res] = await privateApi<ILogin>(
+    //     "/login",
+    //     body({ phone: mobileNumber, otp: otpNumber }),
+    //     { method: "POST" }
+    //   );
+    //   // console.log(res);
+    //   if (res.token) {
+    //     await setServerAuth({ user: res.user, token: res.token });
+    //     await setAuth({ user: res.user, token: res.token });
+    //     toast.success(res.message);
+    //     setIsLoading(false);
+    //     window.location.pathname = "/";
+    //   }
+    // } catch (error) {
+    //   console.log(error);
+    //   setIsLoading(false);
+    // }
   };
 
   return (

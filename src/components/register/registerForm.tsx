@@ -8,8 +8,6 @@ import React, { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
 import { toast } from "react-toastify";
-import { privateApi } from "@api/privateApi";
-import { body } from "@api/request";
 
 export interface IRegisterForm {
   name: string;

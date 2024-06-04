@@ -1,289 +1,80 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import DataSectionCarousel from "@components/home/dataSectionCarousel";
-import { CART_ADDRESS_RESPONSIVE_CAROUSEL, VALIDATOR } from "@utils/constant";
-import { SubmitHandler, useForm } from "react-hook-form";
-import useOrderStore from "@store/order";
-import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
-import Button from "@components/customButton";
-import DisplayAddress from "./displayAddress";
-import Edit from "@Icons/edit";
-import { Address } from "@interfaces/Address";
+import { Button, Radio, Space } from "antd";
+import AddAddress from "./addAddress";
+import { useAddressQuery } from "@api/address/address";
+import { IAddress } from "@interfaces/Address";
 
-interface IData {
-  addressData: Address[];
-  isCheckout: boolean;
-  onSubmit: any;
+interface IProps{
+  shippingAddressId: number;
+  setShippingAddressId: any;
 }
 
-const DEFAULT_FIELDS = {
-  full_name: "",
-  first_name: "",
-  last_name: "",
-  phone: "",
-  address: "",
-  appartment: "",
-  city: "",
-  state: "",
-  pincode: "",
-};
-
-export type FormData = typeof DEFAULT_FIELDS;
-
-const CheckoutAddress = ({ addressData, isCheckout, onSubmit }: IData) => {
-  const router = useRouter();
-  const [isChecked, setIsChecked] = useState(null);
-  const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
+const CheckoutAddress = ({setShippingAddressId, shippingAddressId}:IProps) => {
+  const [selectedAddress, setSelectedAddress] = useState({} as IAddress);
+  const { data: savedAddress } = useAddressQuery();
   const [isLoading, setIsLoading] = useState(false);
+  const [editable, setEditable] = useState(savedAddress?.length ? true : false);
 
-  const handleSelectAddress = (id: any, address: any) => {
-    if (isChecked === id) {
-      setIsChecked(null);
-      setSelectedAddress(null);
+  useEffect(() => {
+    if (savedAddress) setShippingAddressId(savedAddress?.[0]?.id)
+  }, [savedAddress])
+
+  const handleNewAddress = (item: any) => {
+    let list = savedAddress || [];
+    list?.push(item);
+    setSelectedAddress(item);
+    setShippingAddressId();
+  }
+
+  const handleEditOrCreateAddress = (value: number) => {
+    const item = savedAddress?.find(f => f.id == value);
+    if (item) {
+      setSelectedAddress(item);
+      setShippingAddressId(value)
+      setEditable(true);
     } else {
-      setIsChecked(id);
-      setSelectedAddress(address);
+      setShippingAddressId(0);
+      setEditable(!editable);
+      setSelectedAddress({} as IAddress);
     }
-  };
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors: error },
-    setValue,
-    reset,
-    ...form
-  } = useForm<FormData>();
-
-  const { addAddressDetails, address } = useOrderStore((state: any) => state);
-  // console.log(address)
-
-  const handleAddressSubmit: SubmitHandler<FormData> = async (
-    formData: FormData
-  ) => {
-    setIsLoading(true);
-    console.log(isLoading);
-    try {
-      setTimeout(async() => {
-        if (selectedAddress == null) {
-          const res = await onSubmit(formData);
-          // console.log(res);
-          if (res) {
-            addAddressDetails({ id: res.id });
-            toast.success("Address Saved Successfully");
-            setIsLoading(false);
-            router.push("/cart/payment");
-          } else {
-            toast.error("Input Fields are not Correct!");
-            setIsLoading(false);
-          }
-        } else {
-          const add = addressData.find(
-            (data: any) => data.id === selectedAddress?.id
-          )?.id;
-          // console.log(add);
-          addAddressDetails({ id: Number(add!) });
-          toast.success("Address Saved Successfully");
-          setIsLoading(false);
-          router.push("/cart/payment");
-        }
-      }, 1000);
-    } catch (error) {
-      console.log(error);
-      toast.error("Something went wrong!");
-      setIsLoading(false);
-    }
-  };
-
-  // useEffect(() => {
-  //   if (selectedAddress == null) {
-  //     Object.keys(DEFAULT_FIELDS).forEach((key) => {
-  //       setValue(key as keyof FormData, "");
-  //     });
-  //     return;
-  //   }
-
-  //   Object.keys(selectedAddress!).forEach((key) => {
-  //     if (key == "full_name") {
-  //       const [first, last] =
-  //         selectedAddress![key as keyof Address]!.split(" ");
-  //       setValue("first_name", first);
-  //       setValue("last_name", last);
-  //       return;
-  //     }
-  //     setValue(key as keyof FormData, selectedAddress![key as keyof Address]);
-  //   });
-  // }, [selectedAddress, isChecked, setValue]);
+  }
 
   return (
     <div>
-      {addressData && (
-        <DataSectionCarousel
-          // id={addressData?.map((data: any) => data.id).toString()}
-          subHeading={addressData.map(
-            (data: any) => data.product_category?.name
-          )}
-          heading={"Select from the saved Address"}
-          headingStyle="text-[#8A91AB] !text-base font-medium"
-          // bookData={addressData}
-          breakpoints={CART_ADDRESS_RESPONSIVE_CAROUSEL}
-          childrenStyles="w-full"
-          isCheckout
+      <h1 className="text-[#1D3178] text-lg font-semibold mb-5">Shipping Address</h1>
+      {savedAddress && <div className="mb-5 flex flex-col">
+        <h5 className="mb-4">Select Shipping Address</h5>
+        <Radio.Group
+          value={shippingAddressId} 
+          size="large" 
+          onChange={(e) => setShippingAddressId(e.target.value)}
+          name="shipping_id"
         >
-          {(data) => (
-            <div
-              className="bg-[#F4F4FC] px-4 pt-5 pb-20  rounded-md "
-              onClick={() => handleSelectAddress(data.id, data)}
-            >
-              <DisplayAddress
-                data={data}
-                editIcon={<Edit />}
-                editOnclick={() => router.push("/saved-addresses")}
-                isCheckout={isCheckout ? true : false}
-                isChecked={isChecked!}
-              />
-            </div>
-          )}
-        </DataSectionCarousel>
-      )}
-
-      <div className="mt-12">
-        <h1 className="text-[#1D3178] text-2xl font-semibold">
-          Shipping Address
-        </h1>
-
-        <form className="mt-12" onSubmit={handleSubmit(handleAddressSubmit)}>
-          <div className="flex gap-8">
-            <div className="w-1/2">
-              <input
-                placeholder="First Name"
-                type="text"
-                {...register("first_name", VALIDATOR.name)}
-                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-              />
-              {error.first_name && (
-                <p className="text-sm text-red-500">
-                  {error.first_name?.message}
-                </p>
-              )}
-            </div>
-            <div className="w-1/2">
-              <input
-                placeholder="Last Name(Optional)"
-                type="text"
-                {...register("last_name", {
-                  minLength: {
-                    value: 2,
-                    message: "Name must be at least 2 characters long",
-                  },
-                  pattern: {
-                    value: /^[A-Za-z]+$/,
-                    message: "Name must contain only letters",
-                  },
-                  required: false,
-                })}
-                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-              />
-              {error.last_name && (
-                <p className="text-sm text-red-500">
-                  {error.last_name?.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-10">
-            <input
-              type="number"
-              placeholder="Phone Number"
-              className="w-full border-b border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-              {...register("phone", VALIDATOR.phone)}
-            />
-            {error.phone && (
-              <p className="text-sm text-red-500">{error.phone?.message}</p>
+          <Space direction="vertical">
+            {savedAddress?.map(address =>
+              <Radio value={address.id}>
+                  {address.full_name}, {address.address}, {address.phone} {address.city}, {address.state}, IN
+              </Radio>
             )}
-          </div>
+          </Space>
+        </Radio.Group>
+        <Button 
+          type="link" 
+          className="mt-3"
+          htmlType="button"
+          onClick={() => handleEditOrCreateAddress(0)}
+        > + Add New Address</Button>
+      </div>}
 
-          <div className="flex gap-8 mt-10">
-            <div className="w-1/2">
-              <input
-                placeholder="Address"
-                type="text"
-                {...register("address", VALIDATOR.address)}
-                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-              />
-              {error.address && (
-                <p className="text-sm text-red-500">{error.address?.message}</p>
-              )}
-            </div>
 
-            <div className="w-1/2">
-              <input
-                placeholder="Appartment etc.(optional)"
-                type="text"
-                {...register("appartment")}
-                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-              />
-              {error.appartment && (
-                <p className="text-sm text-red-500">
-                  {error.appartment?.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-10">
-            <input
-              placeholder="City"
-              type="text"
-              {...register("city", VALIDATOR.city)}
-              className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-            />
-            {error.city && (
-              <p className="text-sm text-red-500">{error.city?.message}</p>
-            )}
-          </div>
-
-          <div className="flex gap-8 mt-10">
-            <div className="w-1/2">
-              <input
-                placeholder="State"
-                type="text"
-                {...register("state", VALIDATOR.state)}
-                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-              />
-              {error.state && (
-                <p className="text-sm text-red-500">{error.state?.message}</p>
-              )}
-            </div>
-            <div className="w-1/2">
-              <input
-                placeholder="Postal Code"
-                type="number"
-                // value={selectedAddress?.zip_code && selectedAddress?.zip_code}
-                {...register("pincode", VALIDATOR.zip_code)}
-                className="w-full border-b-2 border-[#BFC6E0] placeholder-[#C1C8E1] bg-transparent text-lg font-semibold  outline-none px-2 py-1.5"
-              />
-              {error.pincode && (
-                <p className="text-sm text-red-500">
-                  {error.pincode?.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div>
-            <Button
-              type="filled"
-              name="Continue Shopping"
-              className="px-10 py-4 rounded-md text-lg w-fit mt-12 font-medium flex items-center justify-center"
-              isLoading={isLoading}
-            />
-          </div>
-        </form>
-      </div>
+      <AddAddress
+        editable={editable}
+        selectedAddress={selectedAddress}
+        setEditable={setEditable}
+        handleNewAddress={handleNewAddress}
+      />
     </div>
   );
 };

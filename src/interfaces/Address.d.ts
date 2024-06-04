@@ -8,9 +8,7 @@ export interface IPinCode {
   stateName: string
 }
 
-export type IAddress = Address[]
-
-export interface Address {
+export interface IAddress {
   id: number
   user_id: number
   full_name: string
@@ -21,14 +19,21 @@ export interface Address {
   address: string
   state: string
   city: string
-  pincode?: string
-  created_at: string
-  updated_at: string
-  resource_url?: string
+  pincode: string
 }
 
 export interface IPostAddress{
   address: Address
   status: boolean
   message: string
+}
+
+export type IPinCodeList = IPinCode[]
+
+export interface IPinCode {
+  officeName: string
+  pincode: number
+  taluk: string
+  districtName: string
+  stateName: string
 }
