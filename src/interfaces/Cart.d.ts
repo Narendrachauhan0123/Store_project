@@ -10,7 +10,7 @@ export interface ICartItem {
     cover: string;
     total: number | string;
     subtotal: number | string;
-    tax: number | string;
+    tax: number;
     taxPrice: number | string;
 }
 

@@ -11,7 +11,6 @@ interface IProductStore {
   addToCart: (item: ICartItem) => void;
   removeFromCart: (id: number) => void;
   incrementQuantity: (item: ICartItem, stock: number) => void;
-  decrementQuantity: (item: ICartItem) => void;
   setPendingItem: (id: number) => void;
   removeFromPending: (id: number) => void;
   getCartById: (id: number) => ICartItem;
@@ -55,17 +54,6 @@ const useCartStore = create(
         set((state) => ({
           products: state.products.map((product) =>
             product.id === item.id && product.quantity < stock
-              ? {
-                  ...item
-                }
-              : product
-          ),
-        }));
-      },
-      decrementQuantity: (item: ICartItem) => {
-        set((state) => ({
-          products: state.products.map((product) =>
-            product.id === item.id && product.quantity > 1
               ? {
                   ...item
                 }

@@ -30,12 +30,13 @@ export default function HomePageOtherList() {
       )}
 
       {sections?.slice(0, 2)?.map((section) => (
-        <GlobalSection className="px-3 lg:px-0 my-6 md:my-20" key={section.id}>
+        <GlobalSection className="px-3 lg:px-0" key={section.id}>
           <ProductsCarousel section={section} wishlistData = {wishlist!} />
         </GlobalSection>
       ))}
-      <GlobalSection className="mt-5 md:mt-16 px-3 lg:px-0">
-        <div className=" grid grid-cols-3 gap-4 md:gap-8 lg:gap-12">
+
+      <GlobalSection className="px-3 lg:px-0">
+        <div className="grid grid-cols-3 gap-4 md:gap-8 lg:gap-12">
           {promotions
             ?.filter((data: any) => data.type == 0)
             ?.map((image: any, index: number) => (
@@ -55,7 +56,7 @@ export default function HomePageOtherList() {
       </GlobalSection>
 
       {sections?.slice(2)?.map((section) => (
-        <GlobalSection className="px-3 lg:px-0 my-6 md:my-20" key={section.id}>
+        <GlobalSection className="px-3" key={section.id}>
           <ProductsCarousel section={section} wishlistData = {wishlist!}  />
         </GlobalSection>
       ))}

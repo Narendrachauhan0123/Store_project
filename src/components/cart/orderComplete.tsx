@@ -12,6 +12,7 @@ const OrderComplete = () => {
       behavior: "smooth",
     });
   }, []);
+  
   const router = useRouter();
   const toggleToHomePage = () => {
     localStorage.removeItem("bookStore");

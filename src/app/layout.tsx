@@ -14,7 +14,8 @@ import { AuthProvider } from "@auth/provider";
 import Providers from "./provider/provider";
 import { headers } from "next/headers";
 import { IUser } from "@interfaces/Order";
-
+import { AntdRegistry } from "@ant-design/nextjs-registry";
+import { ConfigProvider } from "antd";
 interface IResponseProp {
   user?: IUser;
   isAuthenticated: boolean;
@@ -47,10 +48,20 @@ export default async function RootLayout({
       <body>
       <Providers>
         <AuthProvider value={authData}>
-          <AppLayout user={authData.user}>
-            {children}
-          </AppLayout>
+          <AntdRegistry>
+          <ConfigProvider
+          theme={{
+            token: {
+              colorPrimary: "#031287",
+              borderRadius: 6,
+              fontFamily: "Lato, sans-serif"
+            }
+          }}
+        >
+            <AppLayout user={authData.user}>{children}</AppLayout>
+            </ConfigProvider>
           <ToastContainer />
+          </AntdRegistry>
         </AuthProvider>
         </Providers>
       </body>

@@ -7,6 +7,7 @@ import useCartStore from "@store/cartStore";
 import { toast } from "react-toastify";
 import { IProduct } from "@interfaces/Product";
 import { generateCartItem } from "@utils/generate-cart-item";
+import { message } from "antd";
 
 interface IProps {
   id: number;
@@ -33,20 +34,18 @@ const CartFunctionality = ({
   notClickable,
 }: IProps) => {
   const router = useRouter();
-
   const { addToCart } = useCartStore((state: any) => state);
 
   const handleAddToCart = async () => {
     const item = generateCartItem(data, quantity);
-    console.log(item);
-    // addToCart(item, quantity);
-    // if (buyNow) {
-    //   router.push("/cart");
-    //   toast.success("Book added to cart");
-    // }else{
-    //   toast.success("Book added to cart");
-    // }
-    // localStorage.setItem("ACTIVE_TAB", "1");
+    addToCart(item, quantity);
+    if (buyNow) {
+      router.push("/cart");
+      message.success("Book added to cart");
+    }else{
+      message.success("Book added to cart");
+    }
+    localStorage.setItem("ACTIVE_TAB", "1");
   };
 
   return (

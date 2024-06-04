@@ -1,3 +1,5 @@
+const STATIC_END_POINT = "https://store.khanglobalstudies.com/";
+
 export const API_ENDPOINTS = {
   LOGIN: '/login',
   SEND_OTP: '/send-otp',
@@ -13,11 +15,15 @@ export const API_ENDPOINTS = {
   CATEGORIES: '/categories',
   TREE: '/tree',
   WISHLIST:'/wishlist',
+  
   //order
   ORDERS: '/orders',
 
   ADDRESS: '/address',
   SEARCH: '/search',
   PROMOTIONS: '/promotions',
-  COUPONS: '/coupons'
+  COUPONS: '/coupons',
+
+  //static json APIs
+  PINCODE: STATIC_END_POINT + '/api/pincodes.json',
 };

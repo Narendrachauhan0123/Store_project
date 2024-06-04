@@ -29,9 +29,6 @@ input[type="number"] {
   .swiper-pagination-clickable,
   .swiper-pagination-horizontal {
     margin-bottom: -14px !important;
-    /* border: 2px solid red; */
-    /* position: relative; */
-    /* z-index: auto; */
   }
 
   .cart-inline > svg {
