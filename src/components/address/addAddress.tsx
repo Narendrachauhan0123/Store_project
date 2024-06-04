@@ -34,10 +34,10 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
   const handlePinCodeChange = (value: number) => {
     if (value.toString().length === 6 && data) {
       if (!data) return;
-      const pincode_states = data?.filter(f => f.pincode == value);
+      const pincode_states = data.filter(f => f.pincode == value);
       if (pincode_states) {
-        setSelectCity(pincode_states?.[0].districtName);
-        setSelectedState(pincode_states?.[0].stateName);
+        setSelectCity(pincode_states[0]?.districtName);
+        setSelectedState(pincode_states[0]?.stateName);
       }
     }
   }
