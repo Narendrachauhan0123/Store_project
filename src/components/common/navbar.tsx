@@ -205,10 +205,8 @@ const Navbar = ({ isScroll }: any) => {
             <SearchBar />
 
             <div className="mx-4">
-              <div className="flex items-center  sm:hidden">
-                <div>
-                  <MobileSearch />
-                </div>
+              <div className="flex items-center  sm:!hidden">
+                <MobileSearch />
               </div>
 
               {isAuthenticated ? (

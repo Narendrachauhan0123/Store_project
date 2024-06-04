@@ -8,6 +8,7 @@ import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
 import { ICategory } from "@interfaces/index";
 import ImageCard from "@components/cards/imageCard";
+import { Shimmer } from "react-shimmer";
 
 type IProps = {
   heading?: string;
@@ -81,11 +82,19 @@ const CategoriesSection: React.FC<IProps> = ({
               <div key={cat.id}>
                 <SwiperSlide>
                   <div className="cursor-pointer">
-                    <ImageCard
-                      image={cat.image}
-                      title={cat.name}
-                      slug={cat.slug}
-                    />
+                    {categories!==undefined ? (
+                      <ImageCard
+                        image={cat.image}
+                        title={cat.name}
+                        slug={cat.slug}
+                      />
+                    ) : (
+                      <Shimmer
+                        width={150}
+                        height={150}
+                        className="rounded-full"
+                      />
+                    )}
                   </div>
                 </SwiperSlide>
               </div>

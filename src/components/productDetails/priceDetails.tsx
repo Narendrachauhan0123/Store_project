@@ -34,7 +34,7 @@ export default function PriceDetails({ product, setQuantity, quantity }: IProps)
 
   return (
     <>
-      <div className="mt-4 flex  items-center">
+      <div className="mt-2 lg:mt-4 flex  items-center">
         <ReactStarRatings
           rating={4}
           starRatedColor="#E9A426"
@@ -48,7 +48,7 @@ export default function PriceDetails({ product, setQuantity, quantity }: IProps)
         <Button
           type="empty"
           name="Read Sample"
-          className=" px-7 py-2 rounded-lg mx-4 md:mx-1 lg:mx-6 sample-button-shadow text-xs lg:text-base"
+          className="px-4 py-1 lg:px-7 lg:py-2 rounded-lg mx-4 md:mx-1 lg:mx-6 sample-button-shadow text-xs lg:text-base"
           onClick={() => setShowSample(true)}
         />
 
@@ -69,26 +69,26 @@ export default function PriceDetails({ product, setQuantity, quantity }: IProps)
       <div className="mt-5 flex">
         {Number(product.mrp_price) !== Number(product.price) ? (
           <div className="mr-7 flex items-center">
-            <p className="mr-2 text-[#666] opacity-70 font-extrabold text-lg line-through">
+            <p className="mr-2 text-[#666] opacity-70 font-extrabold text-base lg:text-lg line-through">
               <span>&#8377;</span>
               {Number(product?.mrp_price).toFixed(2)}
             </p>
-            <p className="font-extrabold text-xl">
+            <p className="font-extrabold text-base lg:text-lg">
               &#8377;{Number(product?.price).toFixed(2)}
             </p>
           </div>
         ) : (
-          <p className="font-extrabold text-xl">
+          <p className="font-extrabold text-base lg:text-lg">
             &#8377;{Number(product?.price).toFixed(2)}
           </p>
         )}
       </div>
 
       <div>
-        <div className="mt-5 sm:flex">
+        <div className=" mt-2 lg:mt-5 sm:flex">
           <div className="flex">
             <p className="flex items-center font-bold">Quantity</p>
-            <div className="ml-6 flex rounded-md bg-blue-50 px-4 py-2">
+            <div className="ml-6 flex rounded-md bg-blue-50 py-1 px-4 lg:py-2">
               <p className="flex items-center pr-3">{quantity}</p>
               <div>
                 <UpArrow
@@ -148,10 +148,10 @@ export default function PriceDetails({ product, setQuantity, quantity }: IProps)
       </div>
 
       <div className="">
-        <div className="mt-8 flex">
+        <div className="mt-4 lg:mt-8 flex">
           <CartFunctionality
             buttonName="Buy Now"
-            className="rounded-md px-4 py-2 font-bold w-1/3"
+            className="rounded-md px-4 py-2 font-bold w-1/2 md:w-1/3"
             buttonType="filled"
             data={product}
             id={product?.id!}
@@ -162,7 +162,7 @@ export default function PriceDetails({ product, setQuantity, quantity }: IProps)
 
           <CartFunctionality
             buttonName="Add to Cart"
-            className="ml-3 px-4 py-2 rounded-md w-1/3"
+            className="ml-3 px-4 py-2 rounded-md w-1/2 md:w-1/3"
             buttonType="empty"
             data={product}
             id={product?.id!}
