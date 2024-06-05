@@ -5,9 +5,8 @@ import DataSectionCarousel from "./dataSectionCarousel";
 import { BOOK_SECTION_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import BookCard from "@components/cards/bookCard";
 import { memo } from "react";
-import { Wishlist } from "@interfaces/Wishlist";
 
-const ProductsCarousel = ({ section, wishlistData }: { section: ISection, wishlistData:Wishlist[] }) => {
+const ProductsCarousel = ({ section }: { section: ISection }) => {
     return (
         <div>
             <DataSectionCarousel
@@ -27,7 +26,6 @@ const ProductsCarousel = ({ section, wishlistData }: { section: ISection, wishli
                         slug={book.slug!}
                         id={book.id}
                         image={book.cover}
-                        apiData={wishlistData}
                     />
                 )}
             </DataSectionCarousel>

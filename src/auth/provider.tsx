@@ -13,22 +13,29 @@ import {
 
 export interface IAuth {
   user?: IUser;
-  isAuthenticated:boolean;
+  isAuthenticated: boolean;
 }
 
-type AuthState = [IAuth | null, Dispatch<SetStateAction<IAuth | null>>];
+type AuthState = IAuth;
 
-export const AuthContext = createContext<AuthState>([null, () => {}]);
+const initialAuthData = {
+  user: {},
+  isAuthenticated: false
+}
+
+export const AuthContext = createContext(initialAuthData as IAuth);
 
 export function AuthProvider({
   children,
   value,
 }: {
   children: ReactNode;
-  value: IAuth | null;
+  value: IAuth;
 }) {
+
+
   return (
-    <AuthContext.Provider value={useState<IAuth | null>(value)}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

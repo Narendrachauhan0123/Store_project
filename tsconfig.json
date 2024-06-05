@@ -39,7 +39,7 @@
   },
   "include": [
     "next-env.d.ts",
-    // "**/*.ts",
+    "**/*.ts",
     "**/*.tsx",
     "**/*.mjs",
     "jest.config.js",
@@ -47,7 +47,8 @@
     "src/components/home/navbarCarousel.tsx",
     "pages/[category]/product-detail/[id]/index.tsx",
     "tailwind.config.js",
-    "next.config.js"
-, "src/utils/debounce.ts"  ],
+    "next.config.js",
+    "src/utils/debounce.ts"
+  ],
   "exclude": ["node_modules"]
 }

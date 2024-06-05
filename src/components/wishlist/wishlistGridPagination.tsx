@@ -1,14 +1,15 @@
+"use client";
+
 import { EmptyWishlist } from "@Image/index";
 import Empty from "@components/Empty";
 import BookCard from "@components/cards/bookCard";
-import {  Wishlist } from "@interfaces/Wishlist";
+import { IWishlist} from "@interfaces/Wishlist";
 import Image from "next/image";
-import React from "react";
 
-const WishlistGridPagination = ({ wishlistData }: { wishlistData : Wishlist[] }) => {
+const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] }) => {
   return (
     <Empty
-      isEmpty={wishlistData.length===0}
+      isEmpty={wishlistData?.length === 0}
       EmptyComponent={
         <div className="mb-40">
           <div>
@@ -30,26 +31,21 @@ const WishlistGridPagination = ({ wishlistData }: { wishlistData : Wishlist[] })
         </div>
       }
     >
-      <div className="mb-7   pb-12 pt-10 ">
+      <div className="mb-7 pb-12 pt-10 ">
         <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
         <div className="mb-16 mt-5 grid grid-cols-2  gap-x-4 lg:gap-x-8 2xl:gap-x-16 gap-y-8 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 ">
-          {/* {auth?.token &&
-            wishlistData?.map((book:Wishlist, index: number) => {
-              return (
-                <BookCard
-                  key={index}
-                  bookTitle={book.products.name}
-                  mrp_price={book.products.mrp_price}
-                  selling_price={book.products.price}
-                  book={book.products}
-                  slug={book.products.slug}
-                  id={book.product_id}
-                  // rating={Number(book.review_average)}
-                  apiData={wishlistData}
-                  image={book.products.cover}
-                />
-              );
-            })} */}
+          {wishlistData?.map((item: IWishlist, index: number) => {
+            return item.product ? <BookCard
+              key={index}
+              bookTitle={item?.product?.name}
+              mrp_price={item.product.mrp_price!}
+              selling_price={item.product.price.toString()!}
+              book={item.product}
+              slug={item.product.slug!}
+              id={item.product.id}
+              image={item.product.cover}
+            /> : <></>
+          })}
         </div>
       </div>
     </Empty>
