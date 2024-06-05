@@ -18,6 +18,7 @@ export const API_ENDPOINTS = {
   
   //order
   ORDERS: '/orders',
+  ORDER_STATUS: '/orders',
 
   ADDRESS: '/address',
   SEARCH: '/search',

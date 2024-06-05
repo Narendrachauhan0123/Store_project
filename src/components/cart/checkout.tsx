@@ -13,7 +13,7 @@ import useCartStore from "@store/cartStore";
 import { getOrderProductMetaArray } from "@utils/generate-cart-item";
 
 const Checkout = (props: any) => {
-  const [isAuthenticated] = useContext(AuthContext);
+  const {isAuthenticated} = useContext(AuthContext);
   const [shippingAddressId, setShippingAddressId] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [order, setOrder] = useState({} as IOrder);
@@ -59,7 +59,7 @@ const Checkout = (props: any) => {
     const userName = order?.user?.name;
     const userPhone = order?.user?.phone;
     const userEmail = order?.user?.email || "void@khanglobalstudies.com";
-    const amount = +order.price * 100;
+    const amount = +order.total * 100;
     if (amount < 1) {
       return;
     }
