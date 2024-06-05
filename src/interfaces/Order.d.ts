@@ -1,3 +1,5 @@
+import { IAddress } from "./Address";
+
 export interface IOrderProduct {
   product_id: number;
   quantity: number;
@@ -42,7 +44,9 @@ export interface IOrder {
     id: number
     s_no: string
     gatway_id: string
-    user: IUser
+    user: IUser;
+    shipping?:IAddress;
+    billing?:IAddress;
   }
   
   export interface IUser {

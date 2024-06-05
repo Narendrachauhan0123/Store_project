@@ -62,7 +62,7 @@ const OrderedItems = () => {
                 <div className="col-span-7 sm:col-span-7 md:col-span-8  0 sm:pt-0 pb-2">
                   <div className=" ">
                     <h6 className="text-lg  xl:text-xl">Ship To</h6>
-                    <p className="text-sm lg:text-base font-semibold text-gray-600">
+                    {/* <p className="text-sm lg:text-base font-semibold text-gray-600">
                       {order?.shipping?.map(
                         (address) =>
                           address.address +
@@ -75,7 +75,7 @@ const OrderedItems = () => {
                           ", " +
                           address.zip_code
                       )}
-                    </p>
+                    </p> */}
                   </div>
                 </div>
               </div>
