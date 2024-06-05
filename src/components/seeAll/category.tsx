@@ -36,7 +36,6 @@ const Category = ({
   const router = useRouter();
   const url = usePathname();
   const pathname = url?.split("/")[2];
-  // console.log(pathname);
   const params = useSearchParams();
   const page = params.get("page");
 

@@ -1,19 +1,12 @@
 "use client";
 
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import useCartStore from "@store/cartStore";
-import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
-import { Location, Offers } from "@Icons/index";
+import { Offers } from "@Icons/index";
 import Navbar from "./navbar";
 import { IUser } from "@interfaces/Order";
 
-interface IHeaderProps {
-  user: IUser | undefined
-}
-
-export default function Header({user}: IHeaderProps) {
+export default function Header() {
   
   const [pin, setPin] = useState<string | null>(null);
 

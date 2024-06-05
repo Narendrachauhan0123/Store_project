@@ -12,14 +12,12 @@ import Header from "@components/common/Header";
 import nProgress from "nprogress";
 import recentlyViewedStore from "@store/recentlyViewed";
 import { IUser } from "@interfaces/Order";
-import http from "@api/http";
 
 interface IProp {
   children: any;
-  user?: IUser;
 }
 
-export default function AppLayout({ children, user }: IProp) {
+export default function AppLayout({ children }: IProp) {
 
   useEffect(() => {
     useCartStore.persist.rehydrate();
@@ -27,42 +25,41 @@ export default function AppLayout({ children, user }: IProp) {
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
     recentlyViewedStore.persist.rehydrate()
-    const { wishlistPending, removeWishlistFromPending } = useWishlistStore.getState();
+    // const { wishlistPending, removeWishlistFromPending } = useWishlistStore.getState();
 
-    const fetchWishlistData = async () => {
-      // if (token && wishlistPending.length) {
-      //   wishlistPending.forEach(async (id: any) => {
-      //     try {
-      //       const res = await http.post(`frontend/wishlist/toggle`, {
-      //         id: id,
-      //         toggle: true,
-      //       });
-      //       removeWishlistFromPending(id);
-      //     } catch (error) {
-      //       console.error("Error making POST request:", error);
-      //     }
-      //   });
-      // }
-    };
+    // const fetchWishlistData = async () => {
+    //   // if (token && wishlistPending.length) {
+    //   //   wishlistPending.forEach(async (id: any) => {
+    //   //     try {
+    //   //       const res = await http.post(`frontend/wishlist/toggle`, {
+    //   //         id: id,
+    //   //         toggle: true,
+    //   //       });
+    //   //       removeWishlistFromPending(id);
+    //   //     } catch (error) {
+    //   //       console.error("Error making POST request:", error);
+    //   //     }
+    //   //   });
+    //   // }
+    // };
 
-    fetchWishlistData();
+    // fetchWishlistData();
   }, []);
 
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const isLogin = pathname === "/login";
-  const isRegister = pathname === "/register";
 
   useEffect(() => {
     nProgress.start();
   }, [pathname]);
+
   useEffect(() => {
     nProgress.done();
   }, [searchParams]);
 
   useEffect(() => {
     window.scrollTo({
-      top:0,
+      top: 0,
       behavior: "smooth",
     });
   }, []);
@@ -70,11 +67,11 @@ export default function AppLayout({ children, user }: IProp) {
 
   return (
     <div className="font-family ">
-        {!isLogin && !isRegister && <Header user={user} />}
+      <Header />
       <React.StrictMode>
-        <div className="">{children}</div>
+        <div>{children}</div>
       </React.StrictMode>
-      {!isLogin && !isRegister && <Footer />}
+      <Footer />
     </div>
   );
 }
