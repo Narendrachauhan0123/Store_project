@@ -6,14 +6,7 @@ import CheckoutPage from "@components/cart/checkout";
 import PaymentPage from "@components/cart/payment";
 import OrderComplete from "@components/cart/orderComplete";
 
-const CartTabs = ({
-  popularProducts,
-  couponData,
-  paymentOption,
-  onSubmit,
-  addressData,
-  onEdit,
-}: any) => {
+const CartTabs = ({ popularProducts, couponData, paymentOption, onSubmit, addressData, onEdit }: any) => {
   const [activeTab, setActiveTab] = useState(1);
   const [visited, setVisited] = useState<number[]>([1]);
 
@@ -51,23 +44,11 @@ const CartTabs = ({
     },
     {
       heading: "Checkout",
-      child: (
-        <CheckoutPage
-          onSubmit={onSubmit}
-          addressData={addressData}
-          onEdit={onEdit}
-          setActiveTab={handleActiveTab}
-        />
-      ),
+      child: <CheckoutPage onSubmit={onSubmit} addressData={addressData} onEdit={onEdit} setActiveTab={handleActiveTab} />,
     },
     {
       heading: "Payments",
-      child: (
-        <PaymentPage
-          paymentOption={paymentOption}
-          setActiveTab={handleActiveTab}
-        />
-      ),
+      child: <PaymentPage paymentOption={paymentOption} setActiveTab={handleActiveTab} />,
     },
     { heading: "Order Complete", child: <OrderComplete /> },
   ];
@@ -78,18 +59,8 @@ const CartTabs = ({
       onClick={() => visited.includes(index + 1) && handleActiveTab(index + 1)}
       className="mr-8 cursor-pointer rounded-3xl px-6 py-1  md:mr-0 "
       style={{
-        backgroundColor:
-          activeTab === index + 1
-            ? "#2E3192"
-            : visited.includes(index + 1)
-            ? "rgba(36, 155, 62, 1)"
-            : "#E1E2FF",
-        color:
-          activeTab === index + 1
-            ? "#FFFFFF"
-            : visited.includes(index + 1)
-            ? "white"
-            : "#2E3192",
+        backgroundColor: activeTab === index + 1 ? "#2E3192" : visited.includes(index + 1) ? "rgba(36, 155, 62, 1)" : "#E1E2FF",
+        color: activeTab === index + 1 ? "#FFFFFF" : visited.includes(index + 1) ? "white" : "#2E3192",
       }}
     >
       {tab.heading}
@@ -97,10 +68,7 @@ const CartTabs = ({
   ));
 
   const tabData = tabHeading.map((tab, index) => (
-    <div
-      key={index}
-      className={`${activeTab === index + 1 ? "block" : "hidden"}`}
-    >
+    <div key={index} className={`${activeTab === index + 1 ? "block" : "hidden"}`}>
       {tab.child}
     </div>
   ));

@@ -5,29 +5,29 @@ import CheckoutAddress from "@components/address/checkoutAddress";
 import CheckoutItems from "./checkoutItems";
 import CheckoutSummaryPayment from "./checkoutSummaryPayment";
 import { AuthContext } from "@auth/provider";
-import useRazorpay, { RazorpayOptions } from 'react-razorpay';
+import useRazorpay, { RazorpayOptions } from "react-razorpay";
 import http from "@api/http";
 import { IOrder } from "@interfaces/Order";
 import { Button, message } from "antd";
 import useCartStore from "@store/cartStore";
 import { getOrderProductMetaArray } from "@utils/generate-cart-item";
 
-const Checkout = () => {
+const Checkout = (props: any) => {
   const [isAuthenticated] = useContext(AuthContext);
   const [shippingAddressId, setShippingAddressId] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [order, setOrder] = useState({} as IOrder);
-  const {products} = useCartStore();
+  const { products } = useCartStore();
   const [Razorpay] = useRazorpay();
 
   const createOrderAndAcceptPayment = async () => {
     if (shippingAddressId < 1) return message.error("Please Add or Select Shipping Address");
-    setIsSubmitting(true); 
+    setIsSubmitting(true);
     try {
       const { data } = await http.post(`orders`, {
-        "shipping_id": shippingAddressId,
-        "billing_id": shippingAddressId,
-        "products": getOrderProductMetaArray(products)
+        shipping_id: shippingAddressId,
+        billing_id: shippingAddressId,
+        products: getOrderProductMetaArray(products),
       });
       setOrder(data.order);
       handlePayment(data.order);
@@ -58,7 +58,7 @@ const Checkout = () => {
     const RzOrderId = order.gatway_id;
     const userName = order?.user?.name;
     const userPhone = order?.user?.phone;
-    const userEmail = order?.user?.email || 'void@khanglobalstudies.com';
+    const userEmail = order?.user?.email || "void@khanglobalstudies.com";
     const amount = +order.price * 100;
     if (amount < 1) {
       return;
@@ -66,10 +66,10 @@ const Checkout = () => {
     const options: RazorpayOptions = {
       key: "rzp_live_mqedeCiU8xMBCp",
       amount: amount?.toString(),
-      currency: 'INR',
-      name: 'KGS - Khan Global Studies',
-      description: 'Khan Global Studies',
-      image: 'https://khanglobalstudies.com/icons/kgs.png',
+      currency: "INR",
+      name: "KGS - Khan Global Studies",
+      description: "Khan Global Studies",
+      image: "https://khanglobalstudies.com/icons/kgs.png",
       order_id: RzOrderId,
       handler: function (response) {
         updateRazorPayment(response);
@@ -80,15 +80,14 @@ const Checkout = () => {
         contact: userPhone,
       },
       notes: {
-        address:
-          'Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Sector 62, Noida, Uttar Pradesh 201309',
+        address: "Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Sector 62, Noida, Uttar Pradesh 201309",
       },
       theme: {
-        color: '#3399cc',
+        color: "#3399cc",
       },
     };
     const rzp1 = new Razorpay(options);
-    rzp1.on('payment.failed', function (response: any) {
+    rzp1.on("payment.failed", function (response: any) {
       console.log(response, "response");
     });
     rzp1.open();
@@ -103,10 +102,7 @@ const Checkout = () => {
   return (
     <div className="lg:flex lg:flex-row gap-8">
       <div className="w-full sm:w-11/12 sm:mx-auto lg:w-3/5 px-10 py-8 bg-[#F8F8FD] lg:mb-96">
-        <CheckoutAddress
-          shippingAddressId={shippingAddressId}
-          setShippingAddressId={setShippingAddressId}
-        />
+        <CheckoutAddress shippingAddressId={shippingAddressId} setShippingAddressId={setShippingAddressId} />
       </div>
 
       <div className="w-full sm:w-11/12 sm:mx-auto lg:w-2/5 lg:my-0">
