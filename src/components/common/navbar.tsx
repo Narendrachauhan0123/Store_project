@@ -22,7 +22,7 @@ const Navbar = ({ isScroll }: any) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const {isAuthenticated, user} = useContext(AuthContext);
+  const { isAuthenticated, user } = useContext(AuthContext);
   const { products } = useCartStore((state: any) => state);
 
   const loginMenu = [
@@ -61,18 +61,20 @@ const Navbar = ({ isScroll }: any) => {
 
   return (
     <div
-      className={` grid-rows grid border-[#C2C2C2] border-b-2 ${isScroll
-        ? "fixed top-0 w-full bg-white z-[12] animatedNavbar stickyNavbar"
-        : ""
-        }`}
+      className={` grid-rows grid border-[#C2C2C2] border-b-2 ${
+        isScroll
+          ? "fixed top-0 w-full bg-white z-[12] animatedNavbar stickyNavbar"
+          : ""
+      }`}
     >
       <div
-        className={`flex items-center ${isScroll ? "py-1 lg:py-0.5" : "py-2.5"
-          } `}
+        className={`flex items-center ${
+          isScroll ? "py-1 lg:py-0.5" : "py-2.5"
+        } `}
       >
         <div className="w-full mx-3 lg:w-10/12 flex lg:mx-auto justify-between max-w-[1446px] ">
           <div className="flex">
-            <div className="mr-4 flex items-center justify-items-end sm:hidden">
+            <div className="mr-4 flex items-center justify-items-end sm:!hidden">
               <div onClick={() => setMenuOpen(true)}>
                 <Hamburger />
               </div>
@@ -238,18 +240,9 @@ const Navbar = ({ isScroll }: any) => {
                           onClick={() => {
                             setDropdownOpen(false);
                           }}
-                          className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
+                          className="block px-4 py-2 hover:bg-[#E7EBFC]  "
                         >
                           My Profile
-                        </Link>
-                      </div>
-                      <div className="py-2 text-sm ">
-                        <Link
-                          href="/my-profile"
-                          onClick={() => setDropdownOpen(false)}
-                          className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
-                        >
-                          Saved Address
                         </Link>
                       </div>
 
@@ -257,7 +250,7 @@ const Navbar = ({ isScroll }: any) => {
                         <Link
                           href="/my-orders"
                           onClick={() => setDropdownOpen(false)}
-                          className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
+                          className="block px-4 py-2 hover:bg-[#E7EBFC]  "
                         >
                           My Orders
                         </Link>
@@ -266,7 +259,7 @@ const Navbar = ({ isScroll }: any) => {
                         <Link
                           href="#"
                           onClick={handleLogout}
-                          className="block px-4 py-2 hover:bg-[#E7EBFC]  hover:rounded-lg"
+                          className="block px-4 py-2 hover:bg-[#E7EBFC]  "
                         >
                           Logout
                         </Link>
@@ -289,10 +282,7 @@ const Navbar = ({ isScroll }: any) => {
 
             <div className="lg:divide-x divide-[#D9D9D9] flex   md:ml-1 xl:ml-3  items-center">
               <div className="">
-                <Link
-                  href={`/shop`}
-                  className="md:mr-3 flex items-center"
-                >
+                <Link href={`/shop`} className="md:mr-3 flex items-center">
                   <div className="w-7 lg:w-6">
                     <Shop />
                   </div>
@@ -314,9 +304,13 @@ const Navbar = ({ isScroll }: any) => {
 
               <div className="pl-4 lg:pl-5">
                 <Link href="/cart" className="relative flex items-center">
-                  {products?.length > 0 ? <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-3 ">
-                    {products?.length || 0}
-                  </span> : <></>}
+                  {products?.length > 0 ? (
+                    <span className="absolute left-4 top-0 h-4 w-4 text-center rounded-full bg-red-600 px-1 text-xs font-bold text-white xl:left-3 ">
+                      {products?.length || 0}
+                    </span>
+                  ) : (
+                    <></>
+                  )}
                   <div className="w-8 lg:w-7">
                     <Cart />
                   </div>
@@ -325,7 +319,6 @@ const Navbar = ({ isScroll }: any) => {
                   </p>
                 </Link>
               </div>
-
             </div>
           </div>
         </div>

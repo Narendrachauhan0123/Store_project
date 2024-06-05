@@ -2,6 +2,8 @@ import AppCards from "@components/home/appCards";
 import FooterSection from "@components/home/footerSection";
 import HomePageOtherList from "./other-home-list";
 import HomeSliders from "./home-sliders";
+import { Button } from "antd";
+import PaymentDoneModal from "@components/cart/paymentDoneModal";
 
 export async function generateMetadata() {
   return {
@@ -23,6 +25,8 @@ export default async function Page() {
       <div className="mt-20 md:mt-48 ">
         <FooterSection />
       </div>
+
+      
     </div>
   );
 }

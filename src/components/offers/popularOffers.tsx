@@ -1,5 +1,6 @@
-"use client"
+"use client";
 
+import { useGetOffersQuery } from "@api/offers/getOffers";
 import BookCard from "@components/cards/bookCard";
 import DataSectionCarousel from "@components/home/dataSectionCarousel";
 import { IProduct } from "@interfaces/Product";
@@ -11,12 +12,14 @@ interface IOffer {
   offers: IProduct[];
 }
 
-const PopularOffers = ({ offers }: IOffer) => {
+const PopularOffers = () => {
+  const { data: offers } = useGetOffersQuery();
   return (
     <div>
       <DataSectionCarousel
+        products={offers}
         // id={offers?.map((data: any) => data.id).toString()}
-        subHeading={offers.map((data: any) => data.product_category?.name)}
+        subHeading={offers?.map((data: any) => data.product_category?.name)}
         heading={"Popular Offers"}
         headingStyle="text-lg md:text-2xl"
         // bookData={offers}

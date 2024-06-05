@@ -33,7 +33,7 @@ const Checkout = () => {
       handlePayment(data.order);
       setIsSubmitting(false);
     } catch (error) {
-      setIsSubmitting(false);
+      setIsSubmitting(false);CheckoutAddress
     }
   };
 

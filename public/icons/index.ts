@@ -41,7 +41,6 @@ import Linkedin from "@Icons/social-media/linkedin";
 import Youtube from "@Icons/social-media/youtube";
 import Telegram from "@Icons/social-media/telegram";
 import DownArrow from "@Icons/navigation-arrow/downArrow";
-import UpArrow from "@Icons/navigation-arrow/upArrow";
 import MultiImageNextArrow from "@Icons/navigation-arrow/multiImageNextArrow";
 import NextArrow from "@Icons/navigation-arrow/nextArrow";
 import RoundNext from "@Icons/navigation-arrow/roundNext";
@@ -67,6 +66,7 @@ import BackwardIcon from "@Icons/navigation-arrow/backwardIcon"
 import ForwardIcon from "@Icons/navigation-arrow/forwardIcon"
 import Shop from "@Icons/shop"
 import Shipping from "@Icons/shipping"
+import UpArrow from "@Icons/upArrow"
 
 export {
   Shipping,

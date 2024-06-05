@@ -9,6 +9,7 @@ import { Swiper as SwiperClass } from "swiper";
 import { ICategory } from "@interfaces/index";
 import ImageCard from "@components/cards/imageCard";
 import { Shimmer } from "react-shimmer";
+import ShimmerComponent from "@components/shimmerComponent";
 
 type IProps = {
   heading?: string;
@@ -89,11 +90,7 @@ const CategoriesSection: React.FC<IProps> = ({
                         slug={cat.slug}
                       />
                     ) : (
-                      <Shimmer
-                        width={150}
-                        height={150}
-                        className="rounded-full"
-                      />
+                      <ShimmerComponent type="circle" />
                     )}
                   </div>
                 </SwiperSlide>

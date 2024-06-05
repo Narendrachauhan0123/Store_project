@@ -3,6 +3,7 @@
 import { useSlidersQuery } from "@api/home/slider";
 import GlobalSection from "@components/globalSection";
 import Carousel from "@components/home/carousel";
+import ShimmerComponent from "@components/shimmerComponent";
 import { ISlider } from "@interfaces/index";
 import FALLBACK_IMAGE from "@utils/fallbackImage";
 import Image from "next/image";
@@ -17,7 +18,8 @@ const HomeSliders = () => {
   return (
     <GlobalSection className="px-3 lg:px-0">
       {!data ? (
-        <ShimmerThumbnail height={500} rounded />
+        // <ShimmerThumbnail height={500} rounded />
+        <ShimmerComponent type="banner" />
       ) : (
         <Carousel
           numberOfItems={1}
