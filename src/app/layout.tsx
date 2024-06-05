@@ -6,31 +6,14 @@ import "react-toastify/dist/ReactToastify.css";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
-
 import { Metadata } from "next";
 import AppLayout from "@app/appLayout";
 import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "@auth/provider";
 import Providers from "./provider/provider";
-import { headers } from "next/headers";
 import { IUser } from "@interfaces/Order";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { ConfigProvider } from "antd";
-interface IResponseProp {
-  user?: IUser;
-  isAuthenticated: boolean;
-}
-
-function getAuth(): IResponseProp {
-  const userStr = headers().get("x-user");
-  let isAuthenticated = false;
-  let user = {} as IUser;
-  if (userStr) {
-    user = JSON.parse(userStr);
-    isAuthenticated = true;
-  }
-  return { user, isAuthenticated };
-}
 
 export const metadata: Metadata = {
   title: "KGS STORE",
@@ -42,12 +25,12 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const authData = getAuth();
+
   return (
     <html lang="en">
       <body>
         <Providers>
-          <AuthProvider value={authData}>
+          <AuthProvider>
             <AntdRegistry>
               <ConfigProvider
                 theme={{
@@ -58,7 +41,7 @@ export default async function RootLayout({
                   }
                 }}
               >
-                <AppLayout user={authData.user}>{children}</AppLayout>
+                <AppLayout>{children}</AppLayout>
               </ConfigProvider>
               <ToastContainer />
             </AntdRegistry>
