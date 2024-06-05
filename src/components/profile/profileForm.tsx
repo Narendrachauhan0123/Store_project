@@ -1,124 +1,42 @@
 "use client";
 
-import CustomField from "@components/customField";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import {  useForm } from "react-hook-form";
-import { VALIDATOR } from "@utils/constant";
-import { useProfileDataQuery } from "@api/profile/getProfileDetails";
+import { useContext } from "react";
+import { AuthContext } from "@auth/provider";
+import { Avatar, Button, Descriptions, Divider, List } from "antd";
+import { useAddressQuery } from "@api/address/address";
+import { PlusCircleOutlined, } from '@ant-design/icons';
 
-export interface IProfileData {
-  name: string;
-  email: string;
-  phone: number;
-  username: string;
-}
-
-export default function ProfileForm({ onSubmit, data }: any) {
-  const { data: profileData } = useProfileDataQuery();
-
-  // console.log(profileData);
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, []);
-  const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-    setValue,
-  } = useForm<IProfileData>();
-
-  // const handleProfile: SubmitHandler<IProfileData> = async (
-  //   formData: IProfileData
-  // ) => {
-  //   setIsLoading(true);
-  //   try {
-  //     const res = await onSubmit(formData);
-  //     // console.log(res)
-  //     if (res) {
-  //       toast.success("Profile Updated Successfully");
-  //       router.refresh();
-  //       setIsLoading(false);
-  //     } else {
-  //       toast.error("Something went wrong");
-  //       setIsLoading(false);
-  //     }
-  //   } catch (error) {
-  //     console.log(error);
-  //     toast.error("Something went wrong");
-  //     setIsLoading(false);
-  //   }
-  // };
+export default function ProfileForm() {
+  const { isAuthenticated, user } = useContext(AuthContext);
+  const { data, isLoading } = useAddressQuery();
 
   return (
-    <>
-      <form  className="mb-96">
-        <div className="mb-7 rounded-lg border px-10 pb-12 pt-7 box-shadow">
-          <h2 className="mb-9 text-3xl font-semibold">Profile Detail</h2>
+    <div className="mb-7 rounded-lg border px-10 pb-12 pt-7 box-shadow">
+      <h2 className="mb-9 text-3xl font-semibold">Welcome {user?.name}</h2>
+      <Descriptions colon={false}>
+        <Descriptions.Item label="Phone">+91 {user?.phone}</Descriptions.Item>
+        <Descriptions.Item label="Email">{user?.email}</Descriptions.Item>
+      </Descriptions>
 
-          <h4 className="mb-4 text-lg font-semibold">Personal Detail:</h4>
-
-          <div className="w-11/12 ">
-            <CustomField
-              title="NAME"
-              register={register}
-              field="name"
-              validator={VALIDATOR.name}
-              errors={errors}
-              message={errors.name?.message}
-              placeholder="Name"
-              type="text"
-              defaultValue={profileData?.name}
-              basicInput
+      <h3 className="mt-9 mb-3 text-sm">Saved Address :</h3>
+      <List
+        className="mb-10"
+        loading={isLoading}
+        itemLayout="horizontal"
+        dataSource={data}
+        renderItem={(item, index) => (
+          <List.Item>
+            <List.Item.Meta
+              avatar={<Avatar src={`/images/location.png`} />}
+              title={item.full_name}
+              description={`${item.phone}, ${item.address}, ${item.city}, ${item.state}, India`}
             />
-          </div>
-
-          <div className="w-11/12 mt-3">
-            <CustomField
-              title="EMAIL ID"
-              register={register}
-              field="email"
-              validator={VALIDATOR.email}
-              errors={errors}
-              message={errors.email?.message}
-              placeholder="Email"
-              type="email"
-              defaultValue={profileData?.email}
-              basicInput
-            />
-            <div className=" mt-3">
-              <CustomField
-                title="PHONE NUMBER"
-                register={register}
-                field="phone"
-                validator={VALIDATOR.phone}
-                errors={errors}
-                message={errors.phone?.message}
-                placeholder="Phone Number"
-                type="text"
-                defaultValue={profileData?.phone}
-                lockIcon
-                readonly
-                basicInput
-              />
-            </div>
-          </div>
-          {/* <div>
-            <Button
-              name="Save"
-              type="filled"
-              className="mt-4 rounded-lg font-semibold py-2.5  px-8 text-2xl flex justify-center items-center"
-              isLoading={isLoading}
-            />
-          </div> */}
-        </div>
-      </form>
-    </>
+            <p>Pincode : {item.pincode}</p>
+          </List.Item>
+        )}
+      />
+      <Divider />
+      <Button type="primary" icon={<PlusCircleOutlined />} >Add New Address</Button>
+    </div>
   );
 }

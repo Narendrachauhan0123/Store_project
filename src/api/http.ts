@@ -21,7 +21,6 @@ http.interceptors.request.use(
   }
 );
 
-
 http.interceptors.response.use(
   response => {
       return response;

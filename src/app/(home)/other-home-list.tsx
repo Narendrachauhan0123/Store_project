@@ -3,7 +3,6 @@
 import { useCategoriesQuery } from "@api/category/get-all-categories";
 import { useSectionalProductsQuery } from "@api/product/get-sectional-products";
 import { useAllPromotionProductsQuery } from "@api/promotions/get-all-promotions";
-import { useWishlistDataQuery } from "@api/wishlist/getWishlist";
 import GlobalSection from "@components/globalSection";
 import ProductsCarousel from "@components/home/ProductsCarousel";
 import CategoriesSection from "@components/home/categoriesSection";
@@ -15,7 +14,6 @@ export default function HomePageOtherList() {
   const { data: categories } = useCategoriesQuery();
   const { data: sections } = useSectionalProductsQuery();
   const { data: promotions } = useAllPromotionProductsQuery();
-  const { data: wishlist } = useWishlistDataQuery();
 
   return (
     <>
@@ -31,7 +29,7 @@ export default function HomePageOtherList() {
 
       {sections?.slice(0, 2)?.map((section) => (
         <GlobalSection className="px-3 lg:px-0" key={section.id}>
-          <ProductsCarousel section={section} wishlistData = {wishlist!} />
+          <ProductsCarousel section={section} />
         </GlobalSection>
       ))}
 
@@ -57,7 +55,7 @@ export default function HomePageOtherList() {
 
       {sections?.slice(2)?.map((section) => (
         <GlobalSection className="px-3" key={section.id}>
-          <ProductsCarousel section={section} wishlistData = {wishlist!}  />
+          <ProductsCarousel section={section}  />
         </GlobalSection>
       ))}
     </>

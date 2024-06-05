@@ -1,29 +1,9 @@
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
-import ProfileForm, { IProfileData } from "@components/profile/profileForm";
-import { revalidateTag } from "next/cache";
-
+import ProfileForm from "@components/profile/profileForm";
 
 export default async function Page() {
-
-  // const profileSubmit = async (profileForm: IProfileData) => {
-  //   "use server";
-  //   const name = profileForm.name;
-  //   const email = profileForm.email;
-  //   const phone = profileForm.phone;
-  //   const username = profileForm.username;
-  //   try {
-  //     const payload = { name, email, phone, username };
-  //     const [res] = await privateApi("/profile", body(payload), {
-  //       method: "POST",
-  //     });
-  //     revalidateTag("my-profile");
-  //     return res;
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
-
+  
   return (
     <div className=" mx-3 lg:mx-auto ">
       <div className="mb-10 mt-8">

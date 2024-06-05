@@ -46,23 +46,23 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
-      <Providers>
-        <AuthProvider value={authData}>
-          <AntdRegistry>
-          <ConfigProvider
-          theme={{
-            token: {
-              colorPrimary: "#031287",
-              borderRadius: 6,
-              fontFamily: "Lato, sans-serif"
-            }
-          }}
-        >
-            <AppLayout user={authData.user}>{children}</AppLayout>
-            </ConfigProvider>
-          <ToastContainer />
-          </AntdRegistry>
-        </AuthProvider>
+        <Providers>
+          <AuthProvider value={authData}>
+            <AntdRegistry>
+              <ConfigProvider
+                theme={{
+                  token: {
+                    colorPrimary: "#031287",
+                    borderRadius: 6,
+                    fontFamily: "Lato, sans-serif"
+                  }
+                }}
+              >
+                <AppLayout user={authData.user}>{children}</AppLayout>
+              </ConfigProvider>
+              <ToastContainer />
+            </AntdRegistry>
+          </AuthProvider>
         </Providers>
       </body>
     </html>
