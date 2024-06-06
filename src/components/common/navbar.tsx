@@ -7,7 +7,7 @@ import { LogoImage } from "@Image/index";
 import { LOGOUT_MENU } from "@utils/constant";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useContext, useRef, useState } from "react";
+import React, { memo, useContext, useRef, useState } from "react";
 import SearchBar from "./searchBar";
 import MobileSearch from "@Icons/mobileSearch";
 import Profile from "@Icons/profile";
@@ -16,6 +16,7 @@ import Button from "@components/customButton";
 import { Cart, Shop, WishList } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
 import useCartStore from "@store/cartStore";
+import { redirectToLogin } from "@utils/helper";
 
 const Navbar = ({ isScroll }: any) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -207,8 +208,10 @@ const Navbar = ({ isScroll }: any) => {
             <SearchBar />
 
             <div className="mx-4">
-              <div className="flex items-center  sm:!hidden">
-                <MobileSearch />
+              <div className="flex items-center sm:hidden">
+                <div>
+                  <MobileSearch />
+                </div>
               </div>
 
               {isAuthenticated ? (
@@ -269,13 +272,13 @@ const Navbar = ({ isScroll }: any) => {
                 </div>
               ) : (
                 <div className="hidden sm:block md:flex md:items-center">
-                  <Link href="/login">
+                  <a href={redirectToLogin("/")}>
                     <Button
                       name="Login"
                       type="filled"
                       className="rounded-lg sm:px-5 sm:py-1 md:px-8 md:py-1.5 font-medium"
                     />
-                  </Link>
+                  </a>
                 </div>
               )}
             </div>
@@ -327,4 +330,4 @@ const Navbar = ({ isScroll }: any) => {
   );
 };
 
-export default Navbar;
+export default memo(Navbar);

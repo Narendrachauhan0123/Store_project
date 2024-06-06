@@ -101,16 +101,15 @@ const DataSectionCarousel: React.FC<IProps> = ({
           <ShimmerComponent type="banner" />
         )}
 
-        {!isCheckout && (
-          <Link
-            href={"/products?categories=" + slug}
-            className="text-md mt-3 flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
-          >
-            View All
-          </Link>
-        )}
-      </div>
-    )
+      {!isCheckout && (
+        <Link
+          href={"/shop?category=" + slug}
+          className="text-md flex items-center justify-end text-[#2E3192] sm:text-lg font-medium"
+        >
+          View All
+        </Link>
+      )}
+    </div>
   );
 };
 

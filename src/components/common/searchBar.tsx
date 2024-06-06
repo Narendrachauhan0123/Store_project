@@ -70,7 +70,7 @@ const SearchBar = () => {
                     <Link
                       key={index}
                       onClick={() => setShowDropdown(false)}
-                      href={`/${result.slug}/product-detail?id=${result.id}`}
+                      href={`/products/${result.slug}`}
                       className="flex items-center"
                     >
                       <div>

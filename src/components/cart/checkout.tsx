@@ -11,6 +11,7 @@ import { IOrder } from "@interfaces/Order";
 import { Button, message } from "antd";
 import useCartStore from "@store/cartStore";
 import { getOrderProductMetaArray } from "@utils/generate-cart-item";
+import { redirectToLogin } from "@utils/helper";
 
 const Checkout = () => {
   const {isAuthenticated} = useContext(AuthContext);
@@ -95,7 +96,7 @@ const Checkout = () => {
 
   useEffect(() => {
     if (!isAuthenticated) {
-      window.location.assign("https://app.khanglobalstudies.com/login");
+      window.location.assign(redirectToLogin("checkout"));
     }
   }, []);
 

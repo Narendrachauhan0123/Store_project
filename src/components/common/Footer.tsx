@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { CATEGORIES, KNOW_US, USEFULL_LINKS } from "@utils/constant";
+import { CATEGORIES, KNOW_US, SUPPORTS, USEFULL_LINKS } from "@utils/constant";
 import Image from "next/image";
 import { LogoImage } from "public/images";
 
@@ -22,9 +22,7 @@ export default function Footer() {
     const handleResize = () => {
       setShowSubscribe(window.innerWidth > 600);
     };
-
     handleResize();
-
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
@@ -76,7 +74,7 @@ export default function Footer() {
               <Link
                 href={"mailto:enquiry@khanglobalstudies.com"}
                 type="email"
-                className="my-8 flex items-center cursor-pointer gap-2"
+                className="my-3 flex items-center cursor-pointer gap-2"
               >
                 <Mail /> enquiry@khanglobalstudies.com
               </Link>
@@ -92,13 +90,12 @@ export default function Footer() {
                 className="button-size-md flex items-center gap-2 p-2 rounded-3xl bg-[#ec7954] font-semibold text-white"
               >
                 <Phone />{" "}
-                {/* Place your icon component directly within the button */}
-                <span>8757354880</span>
+                <span>+91 8757354880</span>
               </button>
             </div>
-            <p className="font-weight-600 sub-font-family pb-4 text-white">
+            {/* <p className="font-weight-600 sub-font-family pb-4 text-white">
               Subscribe to the Newsletter
-            </p>
+            </p> */}
             {/* <div className="relative flex md:w-4/5   xl:w-3/5">
               <input
                 type="search"
@@ -109,7 +106,7 @@ export default function Footer() {
                 Subscribe
               </button>
             </div> */}
-            <div className="mt-10 flex">
+            <div className="mt-5 flex">
               {socialMedia.map((item, index) => (
                 <div
                   key={index}
@@ -127,9 +124,9 @@ export default function Footer() {
 
         <div className="mb-0 sm:mb-10  justify-center sm:px-4 text-white  ">
           <div>
-            <p className="mb-3 text-xl font-bold">Categories</p>
-            {CATEGORIES.map((item: any, index: any) => (
-              <div key={index} className="mb-1.5 cursor-pointer">
+            <p className="mb-3 text-xl font-bold">Links</p>
+            {SUPPORTS.map((item: any, index: any) => (
+              <div key={index} className="mb-3 cursor-pointer">
                 <Link href={item.link}>{item.name}</Link>
               </div>
             ))}
@@ -137,9 +134,9 @@ export default function Footer() {
         </div>
         <div className="mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
           <div>
-            <p className="mb-3 text-xl font-bold">Get to know us</p>
+            <p className="mb-3 text-xl font-bold">Explore</p>
             {KNOW_US.map((item: any, index: number) => (
-              <div key={index} className="mb-1.5 cursor-pointer">
+              <div key={index} className="mb-3 cursor-pointer">
                 <Link href={item.link}>{item.name}</Link>
               </div>
             ))}
@@ -147,10 +144,10 @@ export default function Footer() {
         </div>
         <div className="sm:mt-0 mt-10 mb-10 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
           <div>
-            <p className="mb-3 text-xl  font-bold">Quick Links</p>
+            <p className="mb-3 text-xl  font-bold">Our APP</p>
             {USEFULL_LINKS.map((item: any, index: any) => (
-              <div className="mb-1.5 cursor-pointer" key={index}>
-                <Link href={item.link}>{item.name}</Link>
+              <div className="mb-3 cursor-pointer" key={index}>
+                <a target="_blank" href={item.link}>{item.name}</a>
               </div>
             ))}
           </div>
