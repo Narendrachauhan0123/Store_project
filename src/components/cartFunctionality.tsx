@@ -45,7 +45,6 @@ const CartFunctionality = ({
     }else{
       message.success("Book added to cart");
     }
-    localStorage.setItem("ACTIVE_TAB", "1");
   };
 
   return (

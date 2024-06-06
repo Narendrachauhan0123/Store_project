@@ -64,7 +64,7 @@ export default function CartProducts() {
 
   return (
     <div className="">
-      <div className="">
+      <div className="mb-5">
         <div className="text-[#1D3178] text-sm sm:text-base xl:text-xl font-semibold flex flex-row">
           <p className="w-5/12 ">Product</p>
           <p className="flex justify-center w-2/12 ">Price</p>
