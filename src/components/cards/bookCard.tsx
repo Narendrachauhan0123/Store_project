@@ -1,20 +1,18 @@
 import React from "react";
 import Image from "next/image";
-import {
-  CartWithBackground,
-  WishList,
-} from "@Icons/index";
+import { CartWithBackground, WishList } from "@Icons/index";
 import Link from "next/link";
 import recentlyViewedStore from "@store/recentlyViewed";
 import ReactStarRatings from "react-star-ratings";
 import useCartStore from "@store/cartStore";
-import { toast } from "react-toastify";
 import WishlistFunctionality from "@components/wishlistFunctionality";
+import { generateCartItem } from "@utils/generate-cart-item";
+import { message } from "antd";
 
 interface IBookCard {
   bookTitle: string;
   mrp_price: string | number;
-  selling_price: string| number;
+  selling_price: string | number;
   book?: any;
   slug: string;
   id: number;
@@ -42,19 +40,18 @@ const BookCard = ({
 
   const { addToCart } = useCartStore((state: any) => state);
 
-  const handleAddToCart = async (e: any) => {
+  const handleAddToCart = async (e:any) => {
     e.preventDefault();
-    addToCart(book, 1);
-    toast.success("Book added to cart");
+    const item = generateCartItem(book, 1);
+    addToCart(item, 1);
+    message.success("Book added to cart");
+    localStorage.setItem("ACTIVE_TAB", "1");
   };
 
   return (
     <div className="">
       <div className="border border-transparent  hover:border-[#2E3192] rounded-xl card-onhover   overflow-hidden">
-        <Link
-          href={`/products/${slug}`}
-          onClick={() => handleAddToView(book)}
-        >
+        <Link href={`/products/${slug}`} onClick={() => handleAddToView(book)}>
           <div className="relative  bg-[#F6F7FB] ">
             <div className="absolute items-center p-1.5 hidden card-functions">
               <div className="mr-1" onClick={handleAddToCart}>

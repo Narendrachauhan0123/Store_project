@@ -19,7 +19,7 @@ const Cart = ({ setActiveTab, couponData }: IProps) => {
       <Empty
         isEmpty={!products.length}
         EmptyComponent={
-          <div>
+          <div className="mb-40">
             <div>
               <Image
                 src="/images/empty-cart.png"

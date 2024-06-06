@@ -12,7 +12,7 @@ const Success = () => {
         <div className="grid justify-items-center">
           <ContentCard
             buttonType="fail-success"
-            icon={<SuccessIcon />}
+            icon={<SuccessIcon height={70} width={70} />}
             heading="SUCCESS!"
             content={text}
             button="Continue"

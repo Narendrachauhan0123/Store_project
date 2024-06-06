@@ -9,21 +9,26 @@ import CategoriesSection from "@components/home/categoriesSection";
 import { CATEGORY_RESPONSIVE_CAROUSEL } from "@utils/constant";
 import Image from "next/image";
 import Link from "next/link";
+import { Shimmer } from 'react-shimmer'
 
 export default function HomePageOtherList() {
   const { data: categories } = useCategoriesQuery();
   const { data: sections } = useSectionalProductsQuery();
   const { data: promotions } = useAllPromotionProductsQuery();
 
+  // console.log(categories);
+  // console.log(sections);
+
   return (
     <>
       {categories && (
         <GlobalSection className="px-3 lg:px-0">
+         
           <CategoriesSection
             categories={categories}
             heading="Browse By Categories"
             breakpoints={CATEGORY_RESPONSIVE_CAROUSEL}
-          />
+          /> 
         </GlobalSection>
       )}
 

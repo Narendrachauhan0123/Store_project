@@ -43,13 +43,13 @@ const SearchBar = () => {
   return (
     <>
       <div ref={searcRef} className="hidden sm:block relative">
-        <div className="py-2.5 pl-3 pr-16 lg:pr-28 xl:pr-60 2xl:pr-80 flex items-center bg-[#F2F3FF]  rounded-lg  ">
-          <div className="ml-1 mr-2 sm:text-gray-400">
+        <div className="py-2.5  flex items-center bg-[#F2F3FF]  rounded-lg  ">
+          <div className="ml-3 sm:text-gray-400">
             <Search />
           </div>
 
           <input
-            className=" w-full  text-sm placeholder-[#666666] font-medium outline-none sm:bg-transparent "
+            className="pl-3 pr-16 lg:pr-28 xl:pr-60 2xl:pr-80 w-full text-sm placeholder-[#666666] font-medium outline-none sm:bg-transparent "
             type="text"
             placeholder="Search for a Product .."
             aria-label="Search"

@@ -36,62 +36,60 @@ export default function ProductDetails({ product }: IProps) {
   };
 
   return (
-      <div className="md:flex gap-3 lg:gap-8" style={{maxHeight:"65vh"}}>
-        <div className="md:w-1/2 lg::w-5/12 ">
-          <MultipleItems images={product?.images} cover={product?.cover} />
-        </div>
-
-        <div className="md:w-1/2 lg:w-7/12">
-          {product && (
-            <div>
-              <div className="mt-10 md:mt-0">
-                <div className="flex ">
-                  <h1 className="flex items-center text-xl lg:text-3xl font-semibold text-[#0D134E]">
-                    {product?.name}
-                  </h1>
-                  <div className="flex mt-2 ml-3">
-                    <WishlistFunctionality
-                      product_id={product?.id!}
-                      apiData={[]}
-                      wishlistIcon={<WishlistEmpty />}
-                    />
-                    <div
-                      className="ml-2 cursor-pointer"
-                      onClick={handleShareClick}
-                    >
-                      <Share />
-                    </div>
+    <div className="h-fit md:grid  md:grid-cols-[50%_50%] xl:grid-cols-[45%_50%] gap-3 lg:gap-7">
+      <div className="  h-fit">
+        <MultipleItems images={product?.images} cover={product?.cover} />
+      </div>
+      <div className="">
+        {product && (
+          <div>
+            <div className="mt-10 md:mt-0">
+              <div className="flex ">
+                <h1 className="flex items-center text-lg lg:text-xl  xl:text-2xl 2xl:text-3xl font-bold text-[#0D134E]">
+                  {product?.name}
+                </h1>
+                <div className="flex mt-2 ml-3">
+                  <WishlistFunctionality
+                    product_id={product?.id!}
+                    apiData={[]}
+                    wishlistIcon={<WishlistEmpty />}
+                  />
+                  <div
+                    className="ml-2 cursor-pointer"
+                    onClick={handleShareClick}
+                  >
+                    <Share />
                   </div>
                 </div>
-
-                <p className="mt-4 text-base font-medium  ">
-                  {product?.short_desc}
-                </p>
-                <p className="mt-2 text-base font-semibold leading-8">
-                  By Khan Global Studies
-                </p>
-                
               </div>
-              <PriceDetails 
-                product={product}
-                quantity={quantity}
-                setQuantity={setQuantity}
-              />
+
+              <p className="mt-4 text-xs lg:text-sm xl:text-base font-medium  ">
+                {product?.short_desc}
+              </p>
+              <p className="mt-2 text-base font-semibold leading-8">
+                By Khan Global Studies
+              </p>
             </div>
-          )}
-          <div className="flex mt-12 items-center">
-            <Offers height={30} width={30} />
-            <p className="font-medium text-lg ml-5">
-              Enjoy 15% off on our summer sale collection!
-            </p>
+            <PriceDetails
+              product={product}
+              quantity={quantity}
+              setQuantity={setQuantity}
+            />
           </div>
-          <div className="flex mt-5 items-center">
-            <Shipping />
-            <p className="font-medium text-lg ml-5">
-              Free Shipping on orders above Rs.500
-            </p>
-          </div>
+        )}
+        <div className="flex mt-8 lg:mt-12 items-center">
+          <Offers height={30} width={30} />
+          <p className="font-medium text-base lg:text-lg ml-5">
+            Enjoy 15% off on our summer sale collection!
+          </p>
+        </div>
+        <div className="flex mt-5 items-center">
+          <Shipping />
+          <p className="font-medium text-base lg:text-lg ml-5">
+            Free Shipping on orders above Rs.500
+          </p>
         </div>
       </div>
+    </div>
   );
 }
