@@ -1,6 +1,7 @@
 "use client";
 
 import { API_ENDPOINTS } from "@api/api-endpoints";
+import { getToken } from "@api/get-token";
 import http from "@api/http";
 import { IUser } from "@interfaces/Order";
 import { ReactNode, createContext, useEffect, useState } from "react";
@@ -27,8 +28,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [authData, setAuthData] = useState({} as IResponseProp)
 
   const getUser = async () => {
+    console.log(getToken(), "token to check login")
     try {
       const { data } = await http.get(API_ENDPOINTS.USER);
+      console.log(data, getToken())
       setAuthData({
         user: data as IUser,
         isAuthenticated: true

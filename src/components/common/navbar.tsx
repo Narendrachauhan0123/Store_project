@@ -25,8 +25,6 @@ const Navbar = ({ isScroll }: any) => {
   const {isAuthenticated, user} = useContext(AuthContext);
   const { products } = useCartStore((state: any) => state);
 
-  console.log(isAuthenticated, user)
-
   const loginMenu = [
     { name: "My Profile", link: "/my-profile" },
     { name: "Wishlist", link: "/my-wishlist" },
