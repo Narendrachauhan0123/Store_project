@@ -28,14 +28,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [authData, setAuthData] = useState({} as IResponseProp)
 
   const getUser = async () => {
-    console.log(getToken(), "token to check login")
     try {
       const { data } = await http.get(API_ENDPOINTS.USER);
-      console.log(data, getToken())
+      if (data.user) {
+        setAuthData({
+          user: data.user as IUser,
+          isAuthenticated: true
+        })
+      }
       setAuthData({
         user: data as IUser,
         isAuthenticated: true
-      });
+      })
     } catch (error) {
       setAuthData({
         isAuthenticated: false,
