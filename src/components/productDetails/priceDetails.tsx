@@ -2,11 +2,12 @@
 
 import ReactStarRatings from "react-star-ratings";
 import CartFunctionality from "@components/cartFunctionality";
-import { DownArrow, MultiImagePrevArrow, Tick, UpArrow } from "@Icons/index";
+import { MultiImagePrevArrow } from "@Icons/index";
 import { useState } from "react";
 import Button from "@components/customButton";
 import CustomModal from "@components/modal";
 import { IProduct } from "@interfaces/Product";
+import { InputNumber } from "antd";
 
 interface IProps {
   product: IProduct;
@@ -14,22 +15,7 @@ interface IProps {
   setQuantity: any;
 }
 
-export default function PriceDetails({ product, setQuantity, quantity }: IProps) {
-
-  const handleIncrement = (quantity: number) => {
-    if (quantity < 5) {
-      setQuantity(quantity + 1);
-    }else{
-      console.log("stock not mention")
-    }
-  };
-
-  const handleDecrement = (quantity: number) => {
-    if (quantity > 1) {
-      setQuantity(quantity - 1);
-    }
-  };
-
+export default function PriceDetails({ product, quantity, setQuantity }: IProps) {
   const [showSample, setShowSample] = useState(false);
 
   return (
@@ -88,18 +74,15 @@ export default function PriceDetails({ product, setQuantity, quantity }: IProps)
         <div className=" mt-2 lg:mt-5 sm:flex">
           <div className="flex">
             <p className="flex items-center font-bold">Quantity</p>
-            <div className="ml-6 flex rounded-md bg-blue-50 py-1 px-4 lg:py-2">
-              <p className="flex items-center pr-3">{quantity}</p>
-              <div>
-                <UpArrow
-                  onClick={() => handleIncrement(quantity)}
-                  color={quantity == product.stock ? "#D3D3D3" : "#A2A6B0"}
-                />
-                <DownArrow
-                  onClick={() => handleDecrement(quantity)}
-                  color={quantity == 1 ? "#D3D3D3" : "#A2A6B0"}
-                />
-              </div>
+            <div className="ml-6 flex rounded-md bg-blue-50 p-2">
+              <InputNumber
+                controls={true}
+                size="large"
+                min={1}
+                max={5}
+                defaultValue={quantity}
+                onChange={(value) => setQuantity(value)}
+              />
             </div>
           </div>
           {/* <div className="mt-8 flex items-center sm:mt-0 ">
