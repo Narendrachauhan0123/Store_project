@@ -27,9 +27,9 @@ const Pagination: React.FC<PaginationProps> = ({
     });
 
     let newPageNo;
-    if (page.label === "&laquo; Previous") {
+    if (page.label === "pagination.previous") {
       newPageNo = +currentPage - 1;
-    } else if (page.label === "Next &raquo;") {
+    } else if (page.label === "pagination.next") {
       newPageNo = +currentPage + 1;
     } else {
       newPageNo = Number(page.label);
@@ -53,20 +53,20 @@ const Pagination: React.FC<PaginationProps> = ({
           disabled={p.url === null}
           style={{ minWidth: "fit-content" }}
         >
-          {p.label === "&laquo; Previous" && (
+          {p.label === "pagination.previous" && (
             <BackwardIcon className={`fill-black  lg:!w-4 lg:!h-4 !w-4 !h-4 ${
               p.url === null ? "cursor-not-allowed opacity-15 " : ""
             }`} />
           )}
-          {p.label === "Next &raquo;" && (
+          {p.label === "pagination.next" && (
             <ForwardIcon
               className={`fill-black  lg:!w-4 lg:!h-4 !w-4 !h-4 ${
                 p.url === null ? "cursor-not-allowed opacity-15 " : ""
               }`}
             />
           )}
-          {p.label !== "&laquo; Previous" &&
-            p.label !== "Next &raquo;" &&
+          {p.label !== "pagination.previous" &&
+            p.label !== "pagination.next" &&
             p.label}
         </button>
       ))}
