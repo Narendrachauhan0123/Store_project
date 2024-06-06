@@ -2,7 +2,7 @@
 
 import "@styles/.nProgress.css";
 import React, { useEffect } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { redirect, usePathname, useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
 import useWishlistStore from "@store/wishlistStore";
 import useOrderStore from "@store/order";
@@ -11,13 +11,38 @@ import Footer from "@components/common/Footer";
 import Header from "@components/common/Header";
 import nProgress from "nprogress";
 import recentlyViewedStore from "@store/recentlyViewed";
-import { IUser } from "@interfaces/Order";
+import { simpleDecrypt, simpleEncrypt } from "@utils/helper";
+import { setAuthToken } from "@api/get-token";
 
 interface IProp {
   children: any;
 }
 
 export default function AppLayout({ children }: IProp) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const authToken = searchParams.get('auth_token');
+  const rSlug = searchParams.get('r_slug');
+
+  const handleAuthToken = () => {
+    if (!authToken) return;
+    const encrypted = simpleEncrypt(authToken);
+    if(encrypted){
+      const decrypted_token = simpleDecrypt(encrypted);
+      if(decrypted_token) setAuthToken(decrypted_token);
+      console.log("Auth Token Setup", decrypted_token);
+    }
+
+    if(rSlug){
+      return redirect(rSlug)
+    }
+
+    return redirect("/");
+  }
+
+  useEffect(() => {
+    handleAuthToken();
+  }, [authToken]);
 
   useEffect(() => {
     useCartStore.persist.rehydrate();
@@ -25,29 +50,7 @@ export default function AppLayout({ children }: IProp) {
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
     recentlyViewedStore.persist.rehydrate()
-    // const { wishlistPending, removeWishlistFromPending } = useWishlistStore.getState();
-
-    // const fetchWishlistData = async () => {
-    //   // if (token && wishlistPending.length) {
-    //   //   wishlistPending.forEach(async (id: any) => {
-    //   //     try {
-    //   //       const res = await http.post(`frontend/wishlist/toggle`, {
-    //   //         id: id,
-    //   //         toggle: true,
-    //   //       });
-    //   //       removeWishlistFromPending(id);
-    //   //     } catch (error) {
-    //   //       console.error("Error making POST request:", error);
-    //   //     }
-    //   //   });
-    //   // }
-    // };
-
-    // fetchWishlistData();
   }, []);
-
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   useEffect(() => {
     nProgress.start();
@@ -56,14 +59,6 @@ export default function AppLayout({ children }: IProp) {
   useEffect(() => {
     nProgress.done();
   }, [searchParams]);
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, []);
-
 
   return (
     <div className="font-family ">

@@ -1,7 +1,7 @@
 import { autoErrorHandle } from './error-handling';
 import axios from 'axios';
-
-export const BASE_URL = "https://api.khanglobalstudies.com/v1/store/";
+import { getToken } from './get-token';
+import BASE_URL from '@utils/baseUrl';
 
 const http = axios.create({
   baseURL: BASE_URL,
@@ -14,6 +14,10 @@ const http = axios.create({
 
 http.interceptors.request.use(
   async (config: any) => {
+    const token = getToken();
+    if(token){
+      config.headers.Authorization = `Bearer ${token ? token : ''}`;
+    }
     return config;
   },
   (error) => {
