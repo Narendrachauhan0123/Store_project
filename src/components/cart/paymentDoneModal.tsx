@@ -36,7 +36,7 @@ const PaymentDoneModal = () => {
             </h2>
 
             <div className="flex items-center justify-center my-5">
-              <SuccessIcon />
+              <SuccessIcon height={70} width={70} />
             </div>
 
             <h2 className="text-2xl font-semibold  text-center">

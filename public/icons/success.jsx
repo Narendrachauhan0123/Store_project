@@ -1,8 +1,8 @@
-export default function SuccessIcon() {
+export default function SuccessIcon({width, height}) {
   return (
     <svg
-      width="70"
-      height="70"
+      width={width}
+      height={height}
       viewBox="0 0 94 94"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

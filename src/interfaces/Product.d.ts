@@ -55,6 +55,7 @@ export interface IDataList {
     detail?:IDetail;
     reviews?: any[];
     category?: ICategory;
+    review_average?: string,
   }
   
   export interface ILink {
