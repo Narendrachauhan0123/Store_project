@@ -1,6 +1,6 @@
 import { autoErrorHandle } from './error-handling';
 import axios from 'axios';
-import { getToken } from './get-token';
+import { getToken, getTokenLocal } from './get-token';
 import BASE_URL from '@utils/baseUrl';
 
 const http = axios.create({
@@ -14,8 +14,9 @@ const http = axios.create({
 
 http.interceptors.request.use(
   async (config: any) => {
-    const token = getToken();
+    const token = getTokenLocal() || getToken();
     if(token){
+      console.log("Added Bearer")
       config.headers.Authorization = `Bearer ${token ? token : ''}`;
     }
     return config;

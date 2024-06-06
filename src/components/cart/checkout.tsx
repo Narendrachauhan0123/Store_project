@@ -12,7 +12,7 @@ import { Button, message } from "antd";
 import useCartStore from "@store/cartStore";
 import { getOrderProductMetaArray } from "@utils/generate-cart-item";
 
-const Checkout = (props: any) => {
+const Checkout = () => {
   const {isAuthenticated} = useContext(AuthContext);
   const [shippingAddressId, setShippingAddressId] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
