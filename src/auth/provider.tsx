@@ -11,8 +11,6 @@ export interface IAuth {
   isAuthenticated: boolean;
 }
 
-type AuthState = IAuth;
-
 const initialAuthData = {
   user: {},
   isAuthenticated: false
@@ -30,14 +28,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const getUser = async () => {
     try {
-      const { data } = await http.get(API_ENDPOINTS.LOGIN);
-      console.log(data)
+      const { data } = await http.get(API_ENDPOINTS.USER);
       setAuthData({
-        user: data.user,
+        user: data as IUser,
         isAuthenticated: true
       });
     } catch (error) {
-      console.log(error)
       setAuthData({
         isAuthenticated: false,
         user: {} as IUser,

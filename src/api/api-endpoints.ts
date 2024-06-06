@@ -1,7 +1,8 @@
-const STATIC_END_POINT = "https://store.khanglobalstudies.com/";
+import { STATIC_END_POINT } from "@utils/baseUrl";
 
 export const API_ENDPOINTS = {
   LOGIN: '/login',
+  USER: '/user',
   SEND_OTP: '/send-otp',
   REGISTER: '/signup',
   LOGOUT: '/logout',

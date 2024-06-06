@@ -11,7 +11,6 @@ import AppLayout from "@app/appLayout";
 import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "@auth/provider";
 import Providers from "./provider/provider";
-import { IUser } from "@interfaces/Order";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { ConfigProvider } from "antd";
 
