@@ -1,7 +1,12 @@
-import ShoppingPage from '@components/shop/shopping-page';
+import ShoppingPage from "@components/shop/shopping-page";
+import { Suspense } from "react";
 
 const Page = () => {
-    return <ShoppingPage />
-}
+  return (
+    <Suspense>
+      <ShoppingPage />
+    </Suspense>
+  );
+};
 
 export default Page;

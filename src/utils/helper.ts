@@ -19,7 +19,7 @@ export const simpleEncrypt = (plaintext: string):string|null => {
   for (let i = 0; i < plaintext.length; i++) {
     let char = plaintext[i];
     let keyChar = key[i % keyLength];
-    let encryptedChar = char.charCodeAt(0) + keyChar.charCodeAt(0);
+    let encryptedChar = char!.charCodeAt(0) + keyChar!.charCodeAt(0);
     ciphertext += String.fromCharCode(encryptedChar);
   }
 
@@ -36,7 +36,7 @@ export const simpleDecrypt = (ciphertext: string):string|null => {
   for (let i = 0; i < ciphertext.length; i++) {
     let char = ciphertext[i];
     let keyChar = key[i % keyLength];
-    let decryptedChar = char.charCodeAt(0) - keyChar.charCodeAt(0);
+    let decryptedChar = char!.charCodeAt(0) - keyChar!.charCodeAt(0);
     plaintext += String.fromCharCode(decryptedChar);
   }
 

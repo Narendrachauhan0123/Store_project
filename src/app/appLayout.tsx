@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
 import useWishlistStore from "@store/wishlistStore";
@@ -11,7 +11,7 @@ import Header from "@components/common/Header";
 import recentlyViewedStore from "@store/recentlyViewed";
 import { simpleDecrypt, simpleEncrypt } from "@utils/helper";
 import { setAuthToken } from "@api/get-token";
-import { AppProgressBar as ProgressBar } from 'next-nprogress-bar';
+import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 
 interface IProp {
   children: any;
@@ -20,8 +20,8 @@ interface IProp {
 export default function AppLayout({ children }: IProp) {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const authToken = searchParams.get('auth_token');
-  const rSlug = searchParams.get('r_slug');
+  const authToken = searchParams.get("auth_token");
+  const rSlug = searchParams.get("r_slug");
 
   const handleAuthToken = () => {
     if (!authToken) return;
@@ -33,7 +33,7 @@ export default function AppLayout({ children }: IProp) {
       return router.replace(rSlug);
     }
     return router.replace("/");
-  }
+  };
 
   useEffect(() => {
     handleAuthToken();
@@ -44,7 +44,7 @@ export default function AppLayout({ children }: IProp) {
     useWishlistStore.persist.rehydrate();
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
-    recentlyViewedStore.persist.rehydrate()
+    recentlyViewedStore.persist.rehydrate();
   }, []);
 
   return (
@@ -52,12 +52,14 @@ export default function AppLayout({ children }: IProp) {
       <Header />
       <React.StrictMode>
         <div>{children}</div>
-        <ProgressBar
-          height="4px"
-          color="#031287"
-          options={{ showSpinner: false }}
-          shallowRouting
-        />
+        <Suspense>
+          <ProgressBar
+            height="4px"
+            color="#031287"
+            options={{ showSpinner: false }}
+            shallowRouting
+          />
+        </Suspense>
       </React.StrictMode>
       <Footer />
     </div>

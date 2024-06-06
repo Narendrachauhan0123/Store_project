@@ -13,6 +13,7 @@ import { AuthProvider } from "@auth/provider";
 import Providers from "./provider/provider";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { ConfigProvider } from "antd";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "KGS STORE",
@@ -24,7 +25,6 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-
   return (
     <html lang="en">
       <body>
@@ -36,16 +36,18 @@ export default async function RootLayout({
                   token: {
                     colorPrimary: "#031287",
                     borderRadius: 6,
-                    fontFamily: "Lato, sans-serif"
+                    fontFamily: "Lato, sans-serif",
                   },
                   components: {
                     Steps: {
-                      colorPrimary:"bg-green-800"
+                      colorPrimary: "bg-green-800",
                     },
                   },
                 }}
               >
-                <AppLayout>{children}</AppLayout>
+                <Suspense>
+                  <AppLayout>{children}</AppLayout>
+                </Suspense>
               </ConfigProvider>
               <ToastContainer />
             </AntdRegistry>
