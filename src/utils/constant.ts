@@ -86,28 +86,16 @@ export const BOOK_SECTION_RESPONSIVE_CAROUSEL = {
   },
   768: {
     slidesPerView: 3,
-    spaceBetween: 15,
+    spaceBetween: 10,
   },
   992: {
     slidesPerView: 4,
-    spaceBetween: 20,
+    spaceBetween: 10,
   },
   1200: {
     slidesPerView: 5,
-    spaceBetween: 30,
-  },
-  1401: {
-    slidesPerView: 5,
-    spaceBetween: 30,
-  },
-  1601: {
-    slidesPerView: 5,
-    spaceBetween: 30,
-  },
-  1800: {
-    slidesPerView: 5,
-    spaceBetween: 30,
-  },
+    spaceBetween: 10,
+  }
 };
 
 export const MULTI_IMAGE_RESPONSIVE_CAROUSEL = {

@@ -46,7 +46,7 @@ const ProductGridPagination = ({ products, isLoading }: IProps) => {
                         </div>
                     }
                 >
-                    <div className=" mt-8 w-full grid grid-cols-2 gap-x-4  sm:gap-x-14 gap-y-8 md:gap-y-14 lg:gap-y-20 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 ">
+                    <div className=" mt-8 w-full grid gap-x-4 gap-y-8 md:gap-y-14 lg:gap-y-20 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-5 ">
                         {products?.map(product => (
                             <BookCard
                                 key={product.id}

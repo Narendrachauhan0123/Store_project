@@ -8,9 +8,6 @@ import { ISlider } from "@interfaces/index";
 import FALLBACK_IMAGE from "@utils/fallbackImage";
 import Image from "next/image";
 import Link from "next/link";
-//@ts-ignore
-import {  ShimmerThumbnail } from "react-shimmer-effects";
-
 
 const HomeSliders = () => {
   const { data } = useSlidersQuery();
@@ -18,7 +15,6 @@ const HomeSliders = () => {
   return (
     <GlobalSection className="px-3 lg:px-0">
       {!data ? (
-        // <ShimmerThumbnail height={500} rounded />
         <ShimmerComponent type="banner" />
       ) : (
         <Carousel
