@@ -40,7 +40,7 @@ const BookCard = ({
 
   const { addToCart } = useCartStore((state: any) => state);
 
-  const handleAddToCart = async (e:any) => {
+  const handleAddToCart = async (e: any) => {
     e.preventDefault();
     const item = generateCartItem(book, 1);
     addToCart(item, 1);
@@ -75,11 +75,11 @@ const BookCard = ({
                 alt="book"
                 width={0}
                 height={0}
-                className=" w-28 h-36 sm:h-28 sm:w-20 md:h-40 md:w-28 lg:h-44 lg:w-36 xl:h-52 xl:w-36 2xl:h-56 2xl:w-40 text-black"
+                className="w-28 h-36 sm:h-28 sm:w-20 md:h-40 md:w-28 lg:h-40 lg:w-36 xl:h-52 xl:w-36 2xl:h-56 2xl:w-40 text-black"
               />
             </div>
 
-            <div className="viewdetail-button hidden absolute  justify-center w-full bottom-3">
+            <div className="viewdetail-button hidden absolute justify-center w-full bottom-3">
               {/* <Link
               href={`/shop/${slug}/product-detail?id=${id}`}
               onClick={() => handleAddToView(book)}
@@ -92,22 +92,20 @@ const BookCard = ({
           </div>
           <div className="px-3 border-b  border-l border-r border-[#EAEAEA] rounded-bl-xl rounded-br-xl ">
             <div className="pt-4 pb-3">
-              <h3 className="line-clamp-3 font-bold text-sm md:text-base text-[#2E3192] min-h-[3.8rem] md:min-h-[4.5rem]">
+              <h3 className="line-clamp-2 font-bold text-sm text-[#2E3192] min-h-[3.2rem] md:min-h-[3.5rem]">
                 {bookTitle}
               </h3>
 
-              <div className="my-3">
-                <ReactStarRatings
-                  rating={rating}
-                  starRatedColor="#E9A426"
-                  starEmptyColor="#C4C4C4"
-                  numberOfStars={5}
-                  starDimension="15px"
-                  starSpacing="2px"
-                />
-              </div>
+              <ReactStarRatings
+                rating={rating}
+                starRatedColor="#E9A426"
+                starEmptyColor="#C4C4C4"
+                numberOfStars={5}
+                starDimension="15px"
+                starSpacing="2px"
+              />
 
-              <div className=" flex items-center  mt-2 ">
+              <div className=" flex items-center mt-1">
                 <p className="font-normal text-[#151875] text-sm ">
                   &#8377;{Number(selling_price)}
                 </p>

@@ -81,32 +81,32 @@ export const CART_ADDRESS_RESPONSIVE_CAROUSEL = {
 
 export const BOOK_SECTION_RESPONSIVE_CAROUSEL = {
   300: {
-    slidesPerView: 1.5,
-    spaceBetween: 10,
+    slidesPerView: 2,
+    spaceBetween: 8,
   },
   768: {
-    slidesPerView: 2.5,
-    spaceBetween: 20,
+    slidesPerView: 3,
+    spaceBetween: 15,
   },
   992: {
-    slidesPerView: 2.5,
-    spaceBetween: 30,
+    slidesPerView: 4,
+    spaceBetween: 20,
   },
   1200: {
-    slidesPerView: 3,
-    spaceBetween: 35,
+    slidesPerView: 5,
+    spaceBetween: 30,
   },
   1401: {
-    slidesPerView: 3,
-    spaceBetween: 40,
+    slidesPerView: 5,
+    spaceBetween: 30,
   },
   1601: {
-    slidesPerView: 4,
-    spaceBetween: 50,
+    slidesPerView: 5,
+    spaceBetween: 30,
   },
   1800: {
-    slidesPerView: 4,
-    spaceBetween: 50,
+    slidesPerView: 5,
+    spaceBetween: 30,
   },
 };
 
