@@ -13,7 +13,7 @@ export default function PhoneTick() {
         d="M27 47.6923L45.7826 65L75 38"
         stroke="white"
         stroke-width="7"
-        stroke-linecap="round"
+        strokeLinecap="round"
       />
     </svg>
   );

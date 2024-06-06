@@ -11,7 +11,7 @@ export default function MultiImagePrevArrow() {
         d="M15.75 4.5L8.25 12L15.75 19.5"
         stroke="black"
         stroke-width="1.5"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
       />
     </svg>

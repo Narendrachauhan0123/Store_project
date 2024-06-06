@@ -17,6 +17,8 @@ import { Cart, Shop, WishList } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
 import useCartStore from "@store/cartStore";
 import { redirectToLogin } from "@utils/helper";
+import { useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 
 const Navbar = ({ isScroll }: any) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -25,6 +27,7 @@ const Navbar = ({ isScroll }: any) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { isAuthenticated, user } = useContext(AuthContext);
   const { products } = useCartStore((state: any) => state);
+  const router = useRouter();
 
   const loginMenu = [
     { name: "My Profile", link: "/my-profile" },
@@ -44,20 +47,12 @@ const Navbar = ({ isScroll }: any) => {
   ];
 
   const handleLogout = async () => {
-    // try {
-    //   if (user) {
-    //     toast.success("Please wait while Logging out", { delay: 10 });
-    //     setDropdownOpen(false);
-    //     const res = await privateApi("/logout", { method: "POST" });
-    //     localStorage.clear();
-    //     toast.success("Logged Out successfully!");
-    //     removeAuth();
-    //     setAuth(null);
-    //     router.refresh();
-    //   }
-    // } catch (error) {
-    //   console.log("error", error);
-    // }
+    try {
+      Cookies.remove("auth_token");
+      localStorage.removeItem("auth_token")
+      router.refresh();
+    } catch (error) {
+    }
   };
 
   return (
@@ -154,7 +149,7 @@ const Navbar = ({ isScroll }: any) => {
                           width={0}
                           height={0}
                           className="w-11/12"
-                        />
+                        />ut
                       </div>
 
                       <div

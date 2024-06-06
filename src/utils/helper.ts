@@ -6,7 +6,7 @@ export const parsePrice = (price: number): number => {
 }
 
 export const redirectToLogin = (response_slug: string): string => {
-  return `${KGS_WEBSITE}/login?redirect=https://store.khanglobalstudies.com&r_slug=${response_slug}&isAuth=1`
+  return `${KGS_WEBSITE}?redirect=https://store.khanglobalstudies.com&r_slug=${response_slug}&isAuth=1`
 }
 
 export const simpleEncrypt = (plaintext: string):string|null => {

@@ -14,10 +14,12 @@ const http = axios.create({
 
 http.interceptors.request.use(
   async (config: any) => {
-    const token = getTokenLocal() || getToken();
+    const token = getTokenLocal();
+    console.log(token, "header");
     if(token){
-      console.log("Added Bearer")
-      config.headers.Authorization = `Bearer ${token ? token : ''}`;
+      config.headers.Authorization = `Bearer 30937219|l1VVwlenpTSBByvrwcU7kkVXOX9KoqpsA7V3OZvp7817626c`;
+    }else{
+      config.headers.Authorization = `Bearer 30937219|l1VVwlenpTSBByvrwcU7kkVXOX9KoqpsA7V3OZvp7817626c`;
     }
     return config;
   },

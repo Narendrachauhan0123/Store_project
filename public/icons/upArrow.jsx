@@ -11,7 +11,7 @@ export default function UpArrow() {
         d="M12.8113 6L7.22121 1L1.63115 6"
         stroke="#020887"
         stroke-width="2"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
       />
     </svg>

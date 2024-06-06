@@ -25,13 +25,10 @@ export default function AppLayout({ children }: IProp) {
 
   const handleAuthToken = () => {
     if (!authToken) return;
+    setAuthToken(authToken);
     // const encrypted = simpleEncrypt(authToken);
-    // if (encrypted) {
-    //   const decrypted_token = simpleDecrypt(encrypted);
-    //   if (decrypted_token) setAuthToken(decrypted_token);
-    // }
-    const decrypted_token = simpleDecrypt(authToken);
-    if (decrypted_token) setAuthToken(decrypted_token);
+    // const decrypted_token = simpleDecrypt(authToken);
+    // if (decrypted_token) setAuthToken(decrypted_token);
     if (rSlug) {
       return router.replace(rSlug);
     }
