@@ -15,7 +15,11 @@ export const API_ENDPOINTS = {
   SLIDERS: '/sliders',
   CATEGORIES: '/categories',
   TREE: '/tree',
-  WISHLIST:'/wishlist?with_product=1',
+
+  // wishlist
+  WISHLIST:'/wishlist',
+  WISHLIST_WITH_PRODUCT:'/wishlist?with_product=1',
+  ADD_TO_WISHLIST:'/wishlist/toggle',
   OFFERS:'/offer-products',
   
   //order

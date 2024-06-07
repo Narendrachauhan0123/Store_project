@@ -20,18 +20,17 @@ export default function CartProducts() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isClearCartOpen, setIsClearCartOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const { products, removeFromCart, incrementQuantity, } = useCartStore((state: any) => state);
   const router = useRouter();
-  const { products, removeFromCart, incrementQuantity} = useCartStore((state: any) => state);
-  console.log(products)
 
   const onChangeQuantity = (value:number|null, item:ICartItem) => {
     if(!value) return;
     if(item.stock < 1) return message.error("Sorry!, Stock Not Available");
-    if(value > 4) return message.error("Max Quantity Reached");
+    if(value > 5) return message.error("Max Quantity Reached");
     if(value < 1) return message.error("Min Quantity Required");
     const cartItem  = generateCartItem(item, value);
     incrementQuantity(cartItem, value);
-    console.log("added", cartItem);
+    console.log(value,cartItem)
   };
 
   const handleOpenDialog = (id: number) => {

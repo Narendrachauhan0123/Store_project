@@ -12,7 +12,7 @@ interface IProps {
   setActiveTab?: any;
 }
 
-const Cart = ({ setActiveTab, couponData }: IProps) => {
+const Cart = () => {
   const { products } = useCartStore((state: any) => state);
   return (
     <div>

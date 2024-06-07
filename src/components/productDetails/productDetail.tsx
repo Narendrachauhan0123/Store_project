@@ -22,12 +22,13 @@ export default function ProductDetail({ slug }: IProps) {
         <ProductDetails product={product} />
       </GlobalSection>
 
-      <div className=" mt-16 md:mt-40  ">
-        <DescReview product={product} />
-      </div>
-      <GlobalSection className="mt-10 md:mt-20 lg:mt-28 px-3 lg:px-0">
+      <GlobalSection className="mt-10 md:mt-20 lg:mt-20 px-3 lg:px-0">
         <RecentlyViewed />
       </GlobalSection>
+
+      <div className="mt-10">
+        <DescReview product={product} />
+      </div>
 
       <GlobalSection className="my-10 md:my-20 xl:my-32 px-3 lg:px-0">
         <DiscoverStore />

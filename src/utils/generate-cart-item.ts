@@ -6,9 +6,7 @@ export function generateCartItem(item: IProduct | ICartItem, quantity: number): 
   const { id, name, cover, price, mrp_price, unit = 1, stock = 5 } = item;
   const image = cover;
   const taxPrice = +((item.price / 100) * item.tax * quantity).toFixed(2);
-  const price_minus_tax = ((item.price * quantity) - taxPrice).toFixed(2);
   const total = (item.price * quantity).toFixed(2);
-  const subtotal = (+price_minus_tax * quantity).toFixed(2);
   return {
     id,
     name,
@@ -19,7 +17,6 @@ export function generateCartItem(item: IProduct | ICartItem, quantity: number): 
     mrp_price,
     quantity,
     total,
-    subtotal,
     tax: item.tax,
     taxPrice,
   };
@@ -41,7 +38,7 @@ export const getCartSummary = (items?: ICartItem[]): ISummary => {
     tax = 0;
   items.map((item) => {
     total = total + +item.total;
-    totalSubTotal = totalSubTotal + +item.subtotal;
+    totalSubTotal = totalSubTotal - +item.taxPrice;
     mrp = mrp + +(item.mrp_price * item.quantity);
     tax = tax + +item.taxPrice;
   });

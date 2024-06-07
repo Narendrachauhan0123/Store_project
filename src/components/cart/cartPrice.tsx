@@ -2,16 +2,23 @@
 
 import { SafePayment } from "@Icons/index";
 import { useRouter } from "next/navigation";
-import {useState } from "react";
+import {useEffect, useState } from "react";
 import useCartStore from "@store/cartStore";
 import { getCartSummary } from "@utils/generate-cart-item";
 import { Button } from "antd";
+import { ISummary } from "@interfaces/Cart";
 
 export default function CartPrice() {
   const [isLoading, setIsLoading] = useState(false);
+  const [cartSummary, setCartSummary] = useState({} as ISummary);
   const { products } = useCartStore((state: any) => state);
   const router = useRouter();
   const summary = getCartSummary(products)
+
+  useEffect(() => {
+    const summary = getCartSummary(products);
+    setCartSummary(summary);
+  }, [products]);
 
   const goToCheckout = async () => {
     setIsLoading(true);
@@ -31,7 +38,7 @@ export default function CartPrice() {
               Total MRP
             </span>
             <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{summary.totalMRP}
+              &#8377;{cartSummary.totalMRP}
             </span>
           </p>
 
@@ -41,7 +48,7 @@ export default function CartPrice() {
               Discount on MRP
             </span>
             <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{(summary.totalMRP - (summary.total + summary.totalTax)).toFixed(2)}
+              &#8377;{(cartSummary.totalMRP - (cartSummary.total + cartSummary.totalTax)).toFixed(2)}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
@@ -73,7 +80,7 @@ export default function CartPrice() {
 
           <p className="flex justify-between ">
             <span className="text-[#1D3178] text-lg font-medium">Tax</span>{" "}
-            <span className=" font-semibold text-[#15245E] text-md">&#8377;{summary.totalTax}</span>
+            <span className=" font-semibold text-[#15245E] text-md">&#8377;{cartSummary.totalTax}</span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
           <p className="flex justify-between ">
@@ -81,7 +88,7 @@ export default function CartPrice() {
               Shipping Charges
             </span>
             <span className=" font-semibold text-[#15245E] text-md">
-              {summary.shipping === 0 ? "Free" : summary.shipping}
+              {cartSummary.shipping === 0 ? "Free" : cartSummary.shipping}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
@@ -90,7 +97,7 @@ export default function CartPrice() {
               Total Amount
             </span>
             <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{summary.total}
+              &#8377;{cartSummary.total}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>

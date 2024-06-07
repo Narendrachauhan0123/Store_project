@@ -15,7 +15,7 @@ const Review = ({reviews}: IProps) => {
     <div className="rounded-lg  ">
       {viewAllReviews ? (
         <div className="px-10 review-height hideScrollbar">
-          <h2 className="text-2xl font-semibold mb-10 mt-12">Reviews</h2>
+          {/* <h2 className="text-2xl font-semibold mb-10 mt-12">Reviews</h2> */}
           <div className="w-full ">
             <div className="mt-7 block">
               {userReviews
