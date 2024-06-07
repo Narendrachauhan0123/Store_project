@@ -1,14 +1,35 @@
 "use client";
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "@auth/provider";
 import { Avatar, Button, Descriptions, Divider, List } from "antd";
 import { useAddressQuery } from "@api/address/address";
-import { PlusCircleOutlined, } from '@ant-design/icons';
+import { PlusCircleOutlined } from "@ant-design/icons";
+import AddAddress from "@components/address/addAddress";
+import { IAddress } from "@interfaces/Address";
 
 export default function ProfileForm() {
   const { isAuthenticated, user } = useContext(AuthContext);
   const { data, isLoading } = useAddressQuery();
+  const [editable, setEditable] = useState(data?.length ? true : false);
+  const [selectedAddress, setSelectedAddress] = useState({} as IAddress);
+
+  const handleNewAddress = (item: any) => {
+    let list = data || [];
+    list?.push(item);
+    setSelectedAddress(item);
+  };
+
+  const handleEditOrCreateAddress = (value: number) => {
+    const item = data?.find((f) => f.id == value);
+    if (item) {
+      setSelectedAddress(item);
+      setEditable(true);
+    } else {
+      setEditable(!editable);
+      setSelectedAddress({} as IAddress);
+    }
+  };
 
   return (
     <div className="mb-7 rounded-lg border px-10 pb-12 pt-7 box-shadow">
@@ -36,7 +57,21 @@ export default function ProfileForm() {
         )}
       />
       <Divider />
-      <Button type="primary" icon={<PlusCircleOutlined />} >Add New Address</Button>
+      <Button
+        type="primary"
+        icon={<PlusCircleOutlined />}
+        onClick={() => handleEditOrCreateAddress(0)}
+        className="mb-10"
+      >
+        Add New Address
+      </Button>
+
+      <AddAddress
+        editable={editable}
+        selectedAddress={selectedAddress}
+        setEditable={setEditable}
+        handleNewAddress={handleNewAddress}
+      />
     </div>
   );
 }

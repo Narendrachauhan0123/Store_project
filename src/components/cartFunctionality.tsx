@@ -4,7 +4,6 @@ import React, { ReactElement } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@components/customButton";
 import useCartStore from "@store/cartStore";
-import { toast } from "react-toastify";
 import { IProduct } from "@interfaces/Product";
 import { generateCartItem } from "@utils/generate-cart-item";
 import { message } from "antd";

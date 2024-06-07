@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { VALIDATOR } from "@utils/constant";
-import { toast } from "react-toastify";
+import { message } from "antd";
 
 export interface IRegisterForm {
   name: string;
@@ -47,25 +47,25 @@ const RegisterForm = () => {
       //   { method: "POST" },
       // );
       // if (res?.status == true) {
-      //   toast.success("Registered successfully!");
+      //   message.success("Registered successfully!");
       //   router.push("/login");
       //   setIsLoading(false);
       // }
     } catch (error: any) {
       // if(res?.message == "The email has already been taken."){
-      //   toast.error("This email is already registered")
+      //   message.error("This email is already registered")
       //   setIsLoading(false)
       // }
       // if(res?.message == "The phone has already been taken."){
-      //   toast.error("This phone number is already registered")
+      //   message.error("This phone number is already registered")
       //   setIsLoading(false)
       // }
       // if(res?.message == "The email has already been taken. (and 1 more error)"){
-      //   toast.error("The email id and phone number are already registered")
+      //   message.error("The email id and phone number are already registered")
       //   setIsLoading(false)
       // }
       console.log(error);
-      toast.error("something went wrong");
+      message.error("something went wrong");
       setIsLoading(false);
     }
   };

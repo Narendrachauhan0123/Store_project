@@ -4,7 +4,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import Button from "@components/customButton";
 import { useRouter } from "next/navigation";
 import useTokenStore from "@store/token";
-import { toast } from "react-toastify";
+import { message } from "antd";
 
 interface IReview {
   close?: boolean;
@@ -50,7 +50,7 @@ const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
       if (token) {
         const res = await onSubmit(formData);
         if (res) {
-          toast.success("Added Review Successfully");
+          message.success("Added Review Successfully");
           reset();
           router.refresh();
         }
@@ -59,6 +59,7 @@ const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
       }
     } catch (error) {
       console.log(error);
+      message.error("Something went wrong")
     }
   };
 
