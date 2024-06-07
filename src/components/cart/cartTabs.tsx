@@ -35,10 +35,7 @@ const CartTabs = ({ popularProducts, couponData, paymentOption, onSubmit, addres
     {
       heading: "My Cart",
       child: (
-        <Cart
-          couponData={couponData}
-          setActiveTab={handleActiveTab}
-        />
+        <Cart />
       ),
     },
     {

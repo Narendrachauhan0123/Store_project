@@ -56,7 +56,13 @@ export const getOrderProductMetaArray = (products:ICartItem[]) => {
   if(products.length < 1) return [];
   let res:IOrderProduct[] = [];
   products?.map(product=> 
-    res.push({product_id:product.id, quantity:product.quantity})
+    res.push({
+      product_id: product.id, quantity: product.quantity,
+      created_at: "",
+      id: 0,
+      order_id: 0,
+      updated_at: ""
+    })
   );
   return res;
 }

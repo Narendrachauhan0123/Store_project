@@ -60,12 +60,6 @@ const BookCard = ({
 
               <WishlistFunctionality
                 product_id={id}
-                apiData={apiData}
-                wishlistIcon={
-                  <div className="w-5 h-5">
-                    <WishList />
-                  </div>
-                }
               />
             </div>
             <div className="flex justify-center pt-8 pb-4 lg:pt-10">

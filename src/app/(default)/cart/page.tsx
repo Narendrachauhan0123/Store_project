@@ -10,7 +10,7 @@ export default function Page() {
       </div>
 
       <GlobalSection className="px-3">
-        <Cart couponData={[]} />
+        <Cart />
       </GlobalSection>
 
       {/* <GlobalSection className="px-3 lg:px-0 mt-20 my-60">
