@@ -1,42 +1,33 @@
 "use client";
 
-import React, { useContext, useEffect } from "react";
-import { WishlistFill, WishList } from "@Icons/index";
+import React, { memo, useContext } from "react";
+import { WishlistEmpty, WishlistFill } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
-import { redirect, useRouter } from "next/navigation";
-import { redirectToLogin } from "@utils/helper";
 import http from "@api/http";
 import { API_ENDPOINTS } from "@api/api-endpoints";
 import { message } from "antd";
 
 interface IAddWishlist {
   product_id: number;
-  apiData: any;
-  wishlistIcon: any;
 }
 
 const WishlistFunctionality = ({
   product_id,
-  apiData,
-  wishlistIcon,
 }: IAddWishlist) => {
 
-  const { isAuthenticated } = useContext(AuthContext);
-  const router = useRouter();
+  const { isAuthenticated, wishlistProductIds } = useContext(AuthContext);
 
   const handleWishlist = async (id: number, toggle: "add" | "delete" = "add") => {
     if (isAuthenticated) {
       try {
-        http.post(API_ENDPOINTS.WISHLIST + "/toggle", {
+        const { data } = await http.post(API_ENDPOINTS.ADD_TO_WISHLIST, {
           product_id: id,
           toggle: toggle
-        })
-        router.refresh();
-      } catch (error: any) {
-        message.error("something went wrong");
+        });
+        if (data) message.success("Products added to your wishlist")
+      } catch (error) {
+
       }
-    } else {
-      return window.location.assign(redirectToLogin("my-wishlist"));
     }
   };
 
@@ -46,17 +37,15 @@ const WishlistFunctionality = ({
         className="cursor-pointer"
         onClick={(e) => handleWishlist(product_id, "add")}
       >
-        {apiData &&
-          apiData?.some(
-            (wishlist: any) => wishlist?.products?.id === product_id
-          ) ? (
-          <WishlistFill />
-        ) : (
-          <div>{wishlistIcon}</div>
-        )}
+        {
+          wishlistProductIds?.find(p => p == product_id)
+            ? <WishlistFill />
+            :
+            <WishlistEmpty />
+        }
       </div>
     </>
   );
 };
 
-export default WishlistFunctionality;
+export default memo(WishlistFunctionality);

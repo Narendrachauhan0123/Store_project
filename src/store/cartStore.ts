@@ -50,14 +50,9 @@ const useCartStore = create(
           products: state.products.filter((item) => item.id !== id),
         }));
       },
-      incrementQuantity: (item: ICartItem, stock) => {
+      incrementQuantity: (item: ICartItem) => {
         set((state) => ({
-          products: state.products.map((product) =>
-            product.id === item.id && product.quantity < stock
-              ? {
-                  ...item
-                }
-              : product
+            products: state.products.map((product) => product.id === item.id ? {...item} : product
           ),
         }));
       },

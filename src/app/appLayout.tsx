@@ -12,6 +12,7 @@ import recentlyViewedStore from "@store/recentlyViewed";
 import { simpleDecrypt, simpleEncrypt } from "@utils/helper";
 import { setAuthToken } from "@api/get-token";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
+import { STATIC_END_POINT } from "@utils/baseUrl";
 
 interface IProp {
   children: any;
@@ -30,9 +31,9 @@ export default function AppLayout({ children }: IProp) {
     // const decrypted_token = simpleDecrypt(authToken);
     // if (decrypted_token) setAuthToken(decrypted_token);
     if (rSlug) {
-      return router.replace(rSlug);
+      return window.location.assign(STATIC_END_POINT + rSlug);
     }
-    return router.replace("/");
+    return window.location.assign(STATIC_END_POINT);
   };
 
   useEffect(() => {
@@ -41,7 +42,6 @@ export default function AppLayout({ children }: IProp) {
 
   useEffect(() => {
     useCartStore.persist.rehydrate();
-    useWishlistStore.persist.rehydrate();
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
     recentlyViewedStore.persist.rehydrate();

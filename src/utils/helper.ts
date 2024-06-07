@@ -1,3 +1,5 @@
+import { STATIC_END_POINT } from "./baseUrl";
+
 const ENC_KEY = 'HELLO_RAJNISH_SINGH_1_05_1997';
 const KGS_WEBSITE = "https://app.khanglobalstudies.com";
 
@@ -6,7 +8,7 @@ export const parsePrice = (price: number): number => {
 }
 
 export const redirectToLogin = (response_slug: string): string => {
-  return `${KGS_WEBSITE}?redirect=https://store.khanglobalstudies.com&r_slug=${response_slug}&isAuth=1`
+  return `${KGS_WEBSITE}?redirect=${STATIC_END_POINT}&r_slug=${response_slug}&isAuth=1`
 }
 
 export const simpleEncrypt = (plaintext: string):string|null => {

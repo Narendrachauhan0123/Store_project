@@ -7,7 +7,6 @@ import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
 import { ICategory } from "@interfaces/index";
 import ImageCard from "@components/cards/imageCard";
-import { Shimmer } from "react-shimmer";
 import ShimmerComponent from "@components/shimmerComponent";
 
 type IProps = {

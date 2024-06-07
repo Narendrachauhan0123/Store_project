@@ -10,11 +10,13 @@ import { ReactNode, createContext, useEffect, useState } from "react";
 export interface IAuth {
   user?: IUser;
   isAuthenticated: boolean;
+  wishlistProductIds: Array<number>;
 }
 
 const initialAuthData = {
   user: {},
-  isAuthenticated: false
+  isAuthenticated: false,
+  wishlistProductIds: []
 }
 
 export const AuthContext = createContext(initialAuthData as IAuth);
@@ -22,10 +24,20 @@ export const AuthContext = createContext(initialAuthData as IAuth);
 interface IResponseProp {
   user: IUser;
   isAuthenticated: boolean;
+  wishlistProductIds: Array<number>;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [authData, setAuthData] = useState({} as IResponseProp)
+  const [authData, setAuthData] = useState({} as IResponseProp);
+  const [wishlist, setWishlist] = useState([] as Array<number>);
+
+  const getWishlist = async () => {
+    const { data } = await http.get(API_ENDPOINTS.WISHLIST);
+    if (data & data.lenght) {
+      const ids = data?.map((a: any) => a.product_id);
+      setWishlist(ids);
+    }
+  }
 
   const getUser = async () => {
     try {
@@ -33,22 +45,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data.user) {
         setAuthData({
           user: data.user as IUser,
-          isAuthenticated: true
+          isAuthenticated: true,
+          wishlistProductIds: wishlist,
         })
       }
       setAuthData({
         user: data as IUser,
-        isAuthenticated: true
+        isAuthenticated: true,
+        wishlistProductIds: wishlist,
       })
     } catch (error) {
       setAuthData({
         isAuthenticated: false,
         user: {} as IUser,
+        wishlistProductIds: wishlist,
       })
     }
   }
 
   useEffect(() => {
+    getWishlist();
     getUser()
   }, [])
 

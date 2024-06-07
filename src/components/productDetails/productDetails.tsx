@@ -1,7 +1,7 @@
 "use client";
 
 import WishlistFunctionality from "@components/wishlistFunctionality";
-import { Offers, Share, Shipping, WishlistEmpty } from "@Icons/index";
+import { Offers, Share, Shipping } from "@Icons/index";
 import MultipleItems from "@components/productDetails/multiImageCarousel";
 import PriceDetails from "@components/productDetails/priceDetails";
 import { useUrl } from "nextjs-current-url";
@@ -51,8 +51,6 @@ export default function ProductDetails({ product }: IProps) {
                 <div className="flex mt-2 ml-3">
                   <WishlistFunctionality
                     product_id={product?.id!}
-                    apiData={[]}
-                    wishlistIcon={<WishlistEmpty />}
                   />
                   <div
                     className="ml-2 cursor-pointer"
