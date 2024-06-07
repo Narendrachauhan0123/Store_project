@@ -17,9 +17,9 @@ http.interceptors.request.use(
     const token = getTokenLocal();
     // console.log(token, "header");
     if(token){
-      config.headers.Authorization = `Bearer 30937219|l1VVwlenpTSBByvrwcU7kkVXOX9KoqpsA7V3OZvp7817626c`;
+      config.headers.Authorization = `Bearer 31053316|Yvi0e84SODjWSMlaK9Mc43qoiMabVQ2MUgyWGVmj098ad855`;
     }else{
-      config.headers.Authorization = `Bearer 30937219|l1VVwlenpTSBByvrwcU7kkVXOX9KoqpsA7V3OZvp7817626c`;
+      config.headers.Authorization = `Bearer 31053316|Yvi0e84SODjWSMlaK9Mc43qoiMabVQ2MUgyWGVmj098ad855`;
     }
     return config;
   },

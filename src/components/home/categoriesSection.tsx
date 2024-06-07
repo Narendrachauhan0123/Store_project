@@ -2,7 +2,6 @@
 
 import React, { memo, useRef } from "react";
 import { PrevArrow, NextArrow } from "@Icons/index";
-import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
@@ -83,7 +82,7 @@ const CategoriesSection: React.FC<IProps> = ({
               <div key={cat.id}>
                 <SwiperSlide>
                   <div className="cursor-pointer">
-                    {categories!==undefined ? (
+                    {categories !== undefined ? (
                       <ImageCard
                         image={cat.image}
                         title={cat.name}

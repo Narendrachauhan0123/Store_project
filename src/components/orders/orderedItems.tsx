@@ -6,19 +6,20 @@ import { Delivered, DoubleTick, InTransit } from "@Icons/index";
 import Image from "next/image";
 import { useOrdersQuery } from "@api/order/get-all-orders";
 import Loader from "@components/loader";
+import { NoOrder } from "@Image/index";
 
 const OrderedItems = () => {
   const { data, isLoading } = useOrdersQuery();
-  // console.log(data?.data);
+  console.log(data?.data);
   if (isLoading) return <Loader />;
   return (
     <Empty
-      isEmpty={!data?.data}
+      isEmpty={!data?.data.length}
       EmptyComponent={
         <div className="mt-10">
           <div>
             <Image
-              src="/images/no-order.png"
+              src={NoOrder}
               alt="no-order placed"
               width={384}
               height={384}
@@ -97,24 +98,24 @@ const OrderedItems = () => {
                       </div>
                       <div className=" col-span-9 sm:col-span-8 md:col-span-9 xl:col-span-8 ml-3  lg:ml-3  ">
                         <h2 className="text-xl font-semibold order-book-name">
-                          {/* {product.product_name} */}
+                          {/* {product.product_name} */} Khan sir book
                         </h2>
                         <p className="order-book-name mt-2 w-10/12">
-                          {/* {product.short_description} */}
+                          {/* {product.short_description} */} Lorem ipsum dolor sit amet consectetur adipisicing elit.
                         </p>
                         <p className=" mt-2 font-semibold text-[#797979]">
-                          Quantity -
+                          Quantity - 1
                         </p>
                       </div>
                     </div>
                     <div className=" mt-2 sm:mt-0 col-span-12 sm:col-span-6 grid grid-cols-12  mr-0 xl:mr-24 items-center  justify-end">
                       <div className=" col-span-4 sm:col-span-12 md:col-span-6  flex md:justify-end justify-center  ">
-                        {/* {order.status_name == "Delivered" ? (
+                        {/* {order.status_name == "Delivered" ? ( */}
                             <div className="flex ">
                               <DoubleTick />
                               <Delivered />
                             </div>
-                          ) : (
+                          {/* ) : (
                             <div>
                               <InTransit />
                             </div>

@@ -101,12 +101,13 @@ const BookCard = ({
               />
 
               <div className=" flex items-center mt-3">
-                <p className="font-normal text-[#151875] text-sm ">
-                  &#8377;{Number(selling_price)}
-                </p>
-                <p className=" text-[#757575] text-sm font-normal line-through px-3">
+                <p className=" text-[#757575] text-sm font-normal line-through ">
                   &#8377;{Number(mrp_price)}
                 </p>
+                <p className="font-normal text-[#151875] text-sm px-3">
+                  &#8377;{Number(selling_price)}
+                </p>
+
                 <p className="saveprice-onhover text-[#249B3E] text-sm font-medium hidden sm:block">
                   Save - &#8377;{Number(mrp_price) - Number(selling_price!)}
                 </p>
