@@ -3,13 +3,11 @@
 import React, { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
-import useWishlistStore from "@store/wishlistStore";
 import useOrderStore from "@store/order";
 import useTokenStore from "@store/token";
 import Footer from "@components/common/Footer";
 import Header from "@components/common/Header";
 import recentlyViewedStore from "@store/recentlyViewed";
-import { simpleDecrypt, simpleEncrypt } from "@utils/helper";
 import { setAuthToken } from "@api/get-token";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { STATIC_END_POINT } from "@utils/baseUrl";
@@ -20,7 +18,6 @@ interface IProp {
 
 export default function AppLayout({ children }: IProp) {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const authToken = searchParams.get("auth_token");
   const rSlug = searchParams.get("r_slug");
 
