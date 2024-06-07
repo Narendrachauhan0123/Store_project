@@ -2,13 +2,11 @@ import "@styles/globals.css";
 import "@styles/.nProgress.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import "react-toastify/dist/ReactToastify.css";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
 import { Metadata } from "next";
 import AppLayout from "@app/appLayout";
-import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "@auth/provider";
 import Providers from "./provider/provider";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
@@ -49,7 +47,6 @@ export default async function RootLayout({
                   <AppLayout>{children}</AppLayout>
                 </Suspense>
               </ConfigProvider>
-              <ToastContainer />
             </AntdRegistry>
           </AuthProvider>
         </Providers>

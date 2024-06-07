@@ -4,10 +4,10 @@ import WishlistFunctionality from "@components/wishlistFunctionality";
 import { Offers, Share, Shipping, WishlistEmpty } from "@Icons/index";
 import MultipleItems from "@components/productDetails/multiImageCarousel";
 import PriceDetails from "@components/productDetails/priceDetails";
-import { toast } from "react-toastify";
 import { useUrl } from "nextjs-current-url";
 import { useEffect, useState } from "react";
 import { IProduct } from "@interfaces/Product";
+import { message } from "antd";
 
 interface IProps {
   product?: IProduct;
@@ -29,9 +29,9 @@ export default function ProductDetails({ product }: IProps) {
     try {
       const url = currentUrl;
       await navigator.clipboard.writeText(url!);
-      toast.success("URL copied to clipboard");
+      message.success("URL copied to clipboard");
     } catch (error) {
-      toast.error("Error copying URL");
+      message.error("Error copying URL");
     }
   };
 

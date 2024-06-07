@@ -82,19 +82,19 @@ export const CART_ADDRESS_RESPONSIVE_CAROUSEL = {
 export const BOOK_SECTION_RESPONSIVE_CAROUSEL = {
   300: {
     slidesPerView: 2,
-    spaceBetween: 8,
+    spaceBetween: 15,
   },
   768: {
     slidesPerView: 3,
-    spaceBetween: 10,
+    spaceBetween: 20,
   },
   992: {
     slidesPerView: 4,
-    spaceBetween: 10,
+    spaceBetween: 20,
   },
   1200: {
     slidesPerView: 5,
-    spaceBetween: 10,
+    spaceBetween: 20,
   }
 };
 

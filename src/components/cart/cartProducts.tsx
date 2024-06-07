@@ -2,7 +2,6 @@
 
 import AppDialog from "@components/appDialog";
 import { useState } from "react";
-import { toast } from "react-toastify";
 import Image from "next/image";
 import CartCross from "@Icons/cartCross";
 import Button from "@components/customButton";
@@ -58,7 +57,7 @@ export default function CartProducts() {
   const handleClearCart = () => {
     localStorage.removeItem("ProductCartStore");
     handleCloseDialog();
-    toast.success("Cart cleared successfully");
+    message.success("Cart cleared successfully");
     window.location.reload();
   };
 

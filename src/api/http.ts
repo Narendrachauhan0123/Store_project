@@ -15,7 +15,7 @@ const http = axios.create({
 http.interceptors.request.use(
   async (config: any) => {
     const token = getTokenLocal();
-    console.log(token, "header");
+    // console.log(token, "header");
     if(token){
       config.headers.Authorization = `Bearer 30937219|l1VVwlenpTSBByvrwcU7kkVXOX9KoqpsA7V3OZvp7817626c`;
     }else{

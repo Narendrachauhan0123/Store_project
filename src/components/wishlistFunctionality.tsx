@@ -2,12 +2,12 @@
 
 import React, { useContext, useEffect } from "react";
 import { WishlistFill, WishList } from "@Icons/index";
-import { toast } from "react-toastify";
 import { AuthContext } from "@auth/provider";
 import { redirect, useRouter } from "next/navigation";
 import { redirectToLogin } from "@utils/helper";
 import http from "@api/http";
 import { API_ENDPOINTS } from "@api/api-endpoints";
+import { message } from "antd";
 
 interface IAddWishlist {
   product_id: number;
@@ -33,7 +33,7 @@ const WishlistFunctionality = ({
         })
         router.refresh();
       } catch (error: any) {
-        toast.error("something went wrong");
+        message.error("something went wrong");
       }
     } else {
       return window.location.assign(redirectToLogin("my-wishlist"));
