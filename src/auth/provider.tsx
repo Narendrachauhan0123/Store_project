@@ -1,7 +1,6 @@
 "use client";
 
 import { API_ENDPOINTS } from "@api/api-endpoints";
-import { getToken } from "@api/get-token";
 import http from "@api/http";
 import { IUser } from "@interfaces/Order";
 import { ReactNode, createContext, useEffect, useState } from "react";
@@ -19,7 +18,7 @@ const initialAuthData = {
   wishlistProductIds: []
 }
 
-export const AuthContext = createContext(initialAuthData as IAuth);
+export const AuthContext = createContext(initialAuthData as unknown as IAuth);
 
 interface IResponseProp {
   user: IUser;
