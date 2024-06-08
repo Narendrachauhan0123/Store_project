@@ -29,7 +29,7 @@ export default function AppLayout({ children }: IProp) {
     // if (decrypted_token) setAuthToken(decrypted_token);
 
     if (rSlug && getTokenLocal()) {
-      return window.location.assign(STATIC_END_POINT + rSlug);
+      return window.location.assign(STATIC_END_POINT + "/" + rSlug);
     }
     return window.location.assign(STATIC_END_POINT);
   };
