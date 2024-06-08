@@ -8,7 +8,7 @@ import useTokenStore from "@store/token";
 import Footer from "@components/common/Footer";
 import Header from "@components/common/Header";
 import recentlyViewedStore from "@store/recentlyViewed";
-import { setAuthToken } from "@api/get-token";
+import { getTokenLocal, setAuthToken } from "@api/get-token";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { STATIC_END_POINT } from "@utils/baseUrl";
 
@@ -27,7 +27,8 @@ export default function AppLayout({ children }: IProp) {
     // const encrypted = simpleEncrypt(authToken);
     // const decrypted_token = simpleDecrypt(authToken);
     // if (decrypted_token) setAuthToken(decrypted_token);
-    if (rSlug) {
+
+    if (rSlug && getTokenLocal()) {
       return window.location.assign(STATIC_END_POINT + rSlug);
     }
     return window.location.assign(STATIC_END_POINT);

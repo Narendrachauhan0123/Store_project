@@ -1,7 +1,7 @@
-import { IOrderList } from '@interfaces/Order';
 import http from '@api/http';
 import { API_ENDPOINTS } from '@api/api-endpoints';
 import { useQuery } from 'react-query';
+import { IOrderList } from '@interfaces/Order';
 
 export const fetchOrders = async () => {
   const {data} = await http.get(API_ENDPOINTS.ORDERS);

@@ -133,11 +133,23 @@ export const LOGOUT_MENU = [
 ];
 
 export const ORDER_STATUS = [
-  { name: "All", link: "" },
-  { name: "On the way", link: "" },
-  { name: "Delivered", link: "" },
-  { name: "Cancelled", link: "" },
-  { name: "Returned", link: "" },
+  { name: "All", value: "" },
+  { name: "PENDING", value: 0 },
+  { name: "CONFIRMED", value: 1 },
+  { name: "ON THE WAY", value: 2 },
+  { name: "CANCELED", value: 3},
+  { name: "REJECTED", value: 4 },
+  { name: "RETURN", value: 5 },
+  { name: "DELIVERED", value: 10 },
+];
+
+export const ORDER_PAYMENT_STATUS = [
+  { name: "All", value: "" },
+  { name: "CREATED", value: 0 },
+  { name: "PAID", value: 1 },
+  { name: "FAILED", value: 2 },
+  { name: "UNPAID", value: 3},
+  { name: "ATTEMPT", value: 4 }
 ];
 
 export const ORDER_TIME = [

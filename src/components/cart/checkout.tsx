@@ -14,7 +14,7 @@ import { getOrderProductMetaArray } from "@utils/generate-cart-item";
 import { redirectToLogin } from "@utils/helper";
 
 const Checkout = () => {
-  const {isAuthenticated} = useContext(AuthContext);
+  const { isAuthenticated } = useContext(AuthContext);
   const [shippingAddressId, setShippingAddressId] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [order, setOrder] = useState({} as IOrder);
@@ -22,6 +22,9 @@ const Checkout = () => {
   const [Razorpay] = useRazorpay();
 
   const createOrderAndAcceptPayment = async () => {
+    if (!isAuthenticated) {
+      window.location.assign(redirectToLogin("checkout"));
+    }
     if (shippingAddressId < 1) return message.error("Please Add or Select Shipping Address");
     setIsSubmitting(true);
     try {
@@ -34,11 +37,11 @@ const Checkout = () => {
       handlePayment(data.order);
       setIsSubmitting(false);
     } catch (error) {
-      setIsSubmitting(false);CheckoutAddress
+      setIsSubmitting(false); CheckoutAddress
     }
   };
 
-  const updateRazorPayment = async (res: any) => {
+  const updateRazorPayment = async (order: IOrder, res: any) => {
     console.log(res);
     try {
       localStorage.removeItem("ProductCartStore");
@@ -64,6 +67,7 @@ const Checkout = () => {
     if (amount < 1) {
       return;
     }
+    setOrder(order);
     const options: RazorpayOptions = {
       key: "rzp_live_mqedeCiU8xMBCp",
       amount: amount?.toString(),
@@ -73,7 +77,7 @@ const Checkout = () => {
       image: "https://khanglobalstudies.com/icons/kgs.png",
       order_id: RzOrderId,
       handler: function (response) {
-        updateRazorPayment(response);
+        updateRazorPayment(order, response);
       },
       prefill: {
         name: userName,
@@ -93,12 +97,6 @@ const Checkout = () => {
     });
     rzp1.open();
   };
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      window.location.assign(redirectToLogin("checkout"));
-    }
-  }, []);
 
   return (
     <div className="lg:flex lg:flex-row gap-8">
