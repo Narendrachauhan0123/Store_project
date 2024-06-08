@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Form, Input, Select, Col, Row, Button, message, Space } from 'antd';
 import { API_ENDPOINTS } from '@api/api-endpoints';
 import http from '@api/http';
-import { usePinCodeQuery } from '@api/address/pincode';
-import Loader from '@components/loader';
+import PIN_CODES from '@public/api/pincodes.json';
 
 const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress = null }: any) => {
-  const { data, isLoading } = usePinCodeQuery();
   const [selectedState, setSelectedState] = useState(selectedAddress?.state || "");
   const [selectedCity, setSelectCity] = useState(selectedAddress?.city || "");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,9 +30,9 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
   };
 
   const handlePinCodeChange = (value: number) => {
-    if (value.toString().length === 6 && data) {
-      if (!data) return;
-      const pincode_states = data.filter(f => f.pincode == value);
+    if (value.toString().length === 6 && PIN_CODES) {
+      if (!PIN_CODES) return;
+      const pincode_states = PIN_CODES?.filter(f => f.pincode == value);
       if (pincode_states) {
         setSelectCity(pincode_states[0]?.districtName);
         setSelectedState(pincode_states[0]?.stateName);
@@ -42,8 +40,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
     }
   }
 
-  return isLoading ? <Loader /> :
-    <>
+  return <>
       {editable && <Form
         name="complex-form"
         onFinish={onFinish}
