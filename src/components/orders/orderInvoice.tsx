@@ -64,7 +64,7 @@ const OrderInvoicePage = ({ order }: IProps) => {
         </div>
 
         <div className="">
-          <OrderSummary />
+          <OrderSummary order={order} />
         </div>
       </div>
 

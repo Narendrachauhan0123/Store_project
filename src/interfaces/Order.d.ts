@@ -64,3 +64,20 @@ export interface IOrderList {
   to: number;
   total: number;
 }
+
+export interface ICoupon {
+  id: number;
+  name: string;
+  code: string;
+  discount: string;
+  discount_type: number;
+  start_date: string;
+  end_date: string;
+  minimum_order: string;
+  maximum_discount: string;
+  limit_per_user: number;
+  description?: string;
+  created_at?: string;
+  updated_at?: string;
+  resource_url?: string;
+}
