@@ -42,6 +42,15 @@ export interface IOrderItem {
   item: IProduct
 }
 
+export interface IOrderProduct {
+  created_at: string;
+  id: number;
+  order_id: number;
+  product_id: number;
+  quantity: number;
+  updated_at?: string;
+}
+
 export interface IUser {
   id: number;
   name: string;
