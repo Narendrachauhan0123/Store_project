@@ -2,10 +2,16 @@ import React from "react";
 import OrderTimeLine from "./orderTimeLine";
 import OrderDetail from "./orderDetail";
 import OrderSummary from "./orderSummary";
+import { IOrder } from "@interfaces/Order";
 
-const OrderInvoicePage = () => {
+interface IProps {
+  order: IOrder;
+}
+
+const OrderInvoicePage = ({ order }: IProps) => {
+  if (!order) return <></>
   return (
-    <div className="py-10 px-8 w-7/12 mx-auto">
+    <div className="py-10 mx-auto">
       <div className="mx-auto">
         <h1 className="text-3xl font-bold flex items-center justify-center">
           Thank you!!
@@ -15,7 +21,7 @@ const OrderInvoicePage = () => {
         </p>
         <p className="text-lg flex items-center justify-center">
           Order Id :{" "}
-          <span className="text-[#2E3192] font-semibold">#0606246</span>
+          <span className="text-[#2E3192] font-semibold">#{order.id}</span>
         </p>
       </div>
 
@@ -26,7 +32,7 @@ const OrderInvoicePage = () => {
       <div className="grid grid-cols-2 gap-4 mt-10">
         <div>
           <div>
-            <OrderDetail />
+            <OrderDetail order={order} />
           </div>
 
           <div className="mt-8 rounded-xl py-4 px-3 border border-gray-200 divide-dashed divide-y-2">
@@ -36,21 +42,21 @@ const OrderInvoicePage = () => {
             <div className="pt-5">
               <div className="flex">
                 <p className="font-semibold w-20">Name:</p>{" "}
-                <span>Will Smith</span>
+                <span>{order.shipping_address?.full_name}</span>
               </div>
               <div className="flex">
                 <p className="font-semibold w-20">Phone:</p>{" "}
-                <span>+880 125333344</span>
+                <span>{order.shipping_address?.phone}</span>
               </div>
               <div className="flex">
                 <p className="font-semibold w-20">Email:</p>{" "}
-                <span>customer@example.com</span>
+                <span>{order.shipping_address?.email}</span>
               </div>
               <div className="flex">
                 <p className="font-semibold w-20">Address:</p>{" "}
                 <span>
-                  House :3, Road: 1, Block: C, Mirpur 2
-                  Dhaka,Dhaka,Bangladesh,1216
+                  {order.shipping_address?.address}
+                  {order.shipping_address?.city}, {order.shipping_address?.state}, IN, {order.shipping_address?.pincode}
                 </span>
               </div>
             </div>
@@ -58,7 +64,7 @@ const OrderInvoicePage = () => {
         </div>
 
         <div className="">
-            <OrderSummary />
+          <OrderSummary order={order} />
         </div>
       </div>
 

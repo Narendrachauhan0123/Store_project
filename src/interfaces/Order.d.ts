@@ -1,8 +1,61 @@
 import { IAddress } from "./Address";
+import { IProduct } from "./Product";
+
+export interface IOrder {
+  id: number
+  s_no: any
+  gatway_id: any
+  user_id: number
+  user?: IUser
+  billing_id: number
+  subtotal: string
+  tax: string
+  discount: string
+  shipping_charge: string
+  total: string
+  order_type: number
+  order_datetime: string
+  payment_method: number
+  payment_status: number
+  payment_tid: any
+  status: number
+  created_at: string
+  shipping_address: IShippingAddress
+  products: IOrderItem[]
+}
+
+export interface IShippingAddress {
+  full_name: string
+  email: any
+  country_code: string
+  phone: string
+  country: string
+  address: string
+  state: string
+  city: string
+  pincode: string
+}
+
+export interface IOrderItem {
+  product_id: number
+  quantity: number
+  item: IProduct
+}
 
 export interface IOrderProduct {
+  created_at: string;
+  id: number;
+  order_id: number;
   product_id: number;
   quantity: number;
+  updated_at?: string;
+}
+
+export interface IUser {
+  id: number;
+  name: string;
+  email?: string;
+  phone: string;
 }
 
 export interface IOrderList {
@@ -21,63 +74,6 @@ export interface IOrderList {
   total: number;
 }
 
-export interface ILink {
-  url?: string;
-  label: string;
-  active: boolean;
-}
-
-export interface IOrder {
-  user_id: number;
-  status: number;
-  payment_method: number;
-  payment_status: number;
-  payment_tid: any;
-  order_datetime: string;
-  shipping_charge: string;
-  shipping_id: number;
-  billing_id: number;
-  order_type: number;
-  resource_url: string;
-  updated_at: string;
-  created_at: string;
-  id: number;
-  s_no: string;
-  gatway_id: string;
-  tax: string;
-  discount: string;
-  subtotal: string;
-  total: string;
-  products: IOrderProduct[];
-
-  user: IUser;
-  shipping?: IAddress;
-  billing?: IAddress;
-}
-
-export interface IOrderProduct {
-  created_at: string;
-  id: number;
-  order_id: number;
-  product_id: number;
-  quantity: number;
-  updated_at: string;
-}
-
-export interface IUser {
-  id: number;
-  name: string;
-  email?: string;
-  phone: string;
-}
-
-export interface IUser {
-  id: number;
-  name: string;
-  email: string;
-  phone: string;
-}
-
 export interface ICoupon {
   id: number;
   name: string;
@@ -93,20 +89,4 @@ export interface ICoupon {
   created_at?: string;
   updated_at?: string;
   resource_url?: string;
-}
-
-export interface GetOrder {
-  id: number;
-  order_serial_no: string;
-  user_id: number;
-  total_amount_price: string;
-  total_currency_price: string;
-  payment_status: number;
-  status: number;
-  status_name: string;
-  order_items: number;
-  order_products: OrderProduct[];
-  order_datetime: string;
-  user: UserData;
-  shipping: ShippingAddress[];
 }

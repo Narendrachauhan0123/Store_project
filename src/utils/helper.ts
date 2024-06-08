@@ -1,9 +1,11 @@
 import { STATIC_END_POINT } from "./baseUrl";
+import { ORDER_STATUS } from "./constant";
 
 const ENC_KEY = 'HELLO_RAJNISH_SINGH_1_05_1997';
 const KGS_WEBSITE = "https://app.khanglobalstudies.com";
 
-export const parsePrice = (price: number): number => {
+export const parsePrice = (price?: number): number => {
+  if(!price) return 0;
   return +price.toFixed(2);
 }
 
@@ -43,4 +45,11 @@ export const simpleDecrypt = (ciphertext: string):string|null => {
   }
 
   return plaintext;
+}
+
+export const getOrderStatusData = (orderStatus:number) => {
+  const order:any = ORDER_STATUS.find(f => f.value == order.status);
+  console.log(order);
+
+  return order;
 }

@@ -1,8 +1,9 @@
 import { BookImage } from "@Image/index";
+import { IOrder } from "@interfaces/Order";
 import Image from "next/image";
 import React from "react";
 
-const OrderSummary = () => {
+const OrderSummary = (order:{order:IOrder}) => {
   return (
     <div className="border border-gray-200 rounded-xl py-4 px-3 divide-dashed divide-y-2 ">
       <p className="font-semibold text-center text-xl pb-3">Order Summery</p>
