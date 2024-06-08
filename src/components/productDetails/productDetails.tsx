@@ -1,7 +1,15 @@
 "use client";
 
 import WishlistFunctionality from "@components/wishlistFunctionality";
-import { Offers, Share, Shipping } from "@Icons/index";
+import {
+  Offers,
+  Share,
+  ShareFacebook,
+  ShareInstagram,
+  ShareTwitter,
+  ShareWhatsapp,
+  Shipping,
+} from "@Icons/index";
 import MultipleItems from "@components/productDetails/multiImageCarousel";
 import PriceDetails from "@components/productDetails/priceDetails";
 import { useUrl } from "nextjs-current-url";
@@ -49,19 +57,11 @@ export default function ProductDetails({ product }: IProps) {
                   {product?.name}
                 </h1>
                 <div className="flex mt-2 ml-3">
-                  <WishlistFunctionality
-                    product_id={product?.id!}
-                  />
-                  <div
-                    className="ml-2 cursor-pointer"
-                    onClick={handleShareClick}
-                  >
-                    <Share />
-                  </div>
+                  <WishlistFunctionality product_id={product?.id!} />
                 </div>
               </div>
 
-              <p className="mt-4 text-xs lg:text-sm xl:text-base font-medium  ">
+              <p className="mt-4 text-xs lg:text-sm xl:text-base font-medium">
                 {product?.short_desc}
               </p>
               <p className="mt-2 text-base font-semibold leading-8">
@@ -86,6 +86,24 @@ export default function ProductDetails({ product }: IProps) {
           <p className="font-medium text-base lg:text-lg ml-5">
             Free Shipping on orders above Rs.500
           </p>
+        </div>
+
+        <div className="flex mt-8">
+          <p className="font-medium text-base lg:text-lg">Share: </p>
+          <div className="flex ml-4">
+            <div className="cursor-pointer">
+              <ShareFacebook />
+            </div>
+            <div className="mx-3 cursor-pointer">
+              <ShareInstagram />
+            </div>
+            <div className="cursor-pointer">
+              <ShareTwitter />
+            </div>
+            <div className="ml-3 cursor-pointer">
+              <ShareWhatsapp />
+            </div>
+          </div>
         </div>
       </div>
     </div>

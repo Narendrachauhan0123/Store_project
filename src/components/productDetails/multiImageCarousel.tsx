@@ -9,7 +9,12 @@ import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper as SwiperClass } from "swiper";
 import { DownCircleOutlined, UpCircleOutlined } from "@ant-design/icons";
 import { MULTI_IMAGE_RESPONSIVE_CAROUSEL } from "@utils/constant";
-import { DownArrow, DownIcon, MultiImagePrevArrow, UpArrow } from "@Icons/index";
+import {
+  DownArrow,
+  DownIcon,
+  MultiImagePrevArrow,
+  UpArrow,
+} from "@Icons/index";
 
 interface IProps {
   images?: Array<string>;
@@ -18,7 +23,7 @@ interface IProps {
 
 const MultipleItems = ({ images, cover }: IProps) => {
   const [selectedImage, setSelectedImage] = useState(
-    cover || images?.[0] || FALLBACK_IMAGE
+   images?.[0] || FALLBACK_IMAGE
   );
 
   const handleCardImage = (image: string) => {
@@ -51,9 +56,10 @@ const MultipleItems = ({ images, cover }: IProps) => {
       {/* <div
         className={`mt-5 md:mt-0 flex flex-row md:flex-col gap-2 md:w-full md:overflow-y-scroll mostly-customized-scrollbar md:h-[55vh] lg:h-[65vh]`}
       > */}
-        <div
-          className={`mt-5 md:mt-0  md:h-[55vh] lg:h-[65vh] sm:flex flex-col items-center hidden `}
-        >
+      <div
+        className={`mt-5 md:mt-0  md:h-[55vh] lg:h-[65vh] sm:flex flex-col items-center hidden `}
+      >
+        {(window.innerWidth > 1440 ? images?.length! > 3 : images?.length! > 4) &&   (
           <div
             onClick={goPrev}
             className=" cursor-pointer w-7 md:w-10 flex items-center justify-center flex-shrink-0  "
@@ -61,39 +67,41 @@ const MultipleItems = ({ images, cover }: IProps) => {
           >
             <UpArrow />
           </div>
-          <Swiper
-            onSwiper={(swiper: any) => (swiperRef.current = swiper)}
-            slidesPerView={3}
-            direction="vertical"
-            breakpoints={MULTI_IMAGE_RESPONSIVE_CAROUSEL}
-            spaceBetween={40}
-            freeMode={true}
-            modules={[FreeMode, Pagination]}
-            className="mySwiper w-full "
-            style={{ paddingBottom: 25, height: "90%" }}
-          >
-            {images &&
-              images?.map((image: any, index: number) => (
-                <div key={index}>
-                  <SwiperSlide>
-                    <div
-                      onClick={() => handleCardImage(image)}
-                      className="cursor-pointer rounded flex items-center justify-center align-middle mx-auto"
-                    >
-                      <Image
-                        className="w-full "
-                        referrerPolicy="no-referrer"
-                        src={image}
-                        loading="lazy"
-                        alt="Book"
-                        height={0}
-                        width={0}
-                      />
-                    </div>
-                  </SwiperSlide>
-                </div>
-              ))}
-          </Swiper>
+        )}
+        <Swiper
+          onSwiper={(swiper: any) => (swiperRef.current = swiper)}
+          slidesPerView={3}
+          direction="vertical"
+          breakpoints={MULTI_IMAGE_RESPONSIVE_CAROUSEL}
+          spaceBetween={40}
+          freeMode={true}
+          modules={[FreeMode, Pagination]}
+          className="mySwiper w-full "
+          style={{ paddingBottom: 25, height: "90%" }}
+        >
+          {images &&
+            images.slice(0,4)?.map((image: any, index: number) => (
+              <div key={index}>
+                <SwiperSlide>
+                  <div
+                    onMouseEnter={() => handleCardImage(image)}
+                    className={`cursor-pointer rounded flex items-center justify-center align-middle mx-auto ${image === selectedImage ? "scale-90 border-2 border-black " : ""}`}
+                  >
+                    <Image
+                      className="w-full "
+                      referrerPolicy="no-referrer"
+                      src={image}
+                      loading="lazy"
+                      alt="Book"
+                      height={0}
+                      width={0}
+                    />
+                  </div>
+                </SwiperSlide>
+              </div>
+            ))}
+        </Swiper>
+        {(window.innerWidth > 1440 ? images?.length! > 3 : images?.length! > 4) &&  (
           <div
             onClick={goNext}
             className=" cursor-pointer w-7 md:w-10 mx-auto flex-shrink-0 flex items-center justify-center"
@@ -101,7 +109,8 @@ const MultipleItems = ({ images, cover }: IProps) => {
           >
             <DownIcon height={20} width={20} />
           </div>
-        </div>
+        )}
+      </div>
       <div className="sm:hidden flex flex-row">
         {images &&
           images?.map((image: any, index: number) => (
@@ -111,7 +120,7 @@ const MultipleItems = ({ images, cover }: IProps) => {
                 className="cursor-pointer rounded flex items-center justify-center align-middle mx-1 mt-5"
               >
                 <Image
-                  className="w-full "
+                  className="w-full max-w-[4rem]"
                   referrerPolicy="no-referrer"
                   src={image}
                   loading="lazy"
