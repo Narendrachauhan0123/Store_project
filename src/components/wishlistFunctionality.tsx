@@ -11,22 +11,24 @@ interface IAddWishlist {
   product_id: number;
 }
 
-const WishlistFunctionality = ({
-  product_id,
-}: IAddWishlist) => {
-
+const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
   const { isAuthenticated, wishlistProductIds } = useContext(AuthContext);
 
-  const handleWishlist = async (id: number, toggle: "add" | "delete" = "add") => {
+  const handleWishlist = async (
+    id: number,
+    toggle: "add" | "delete" = "add",
+    e: any
+  ) => {
+    e.preventDefault();
     if (isAuthenticated) {
       try {
         const { data } = await http.post(API_ENDPOINTS.ADD_TO_WISHLIST, {
           product_id: id,
-          toggle: toggle
+          toggle: toggle,
         });
-        if (data) message.success("Products added to your wishlist")
+        if (data) message.success("Products added to your wishlist");
       } catch (error) {
-
+        message.error("Something went wrong");
       }
     }
   };
@@ -35,14 +37,13 @@ const WishlistFunctionality = ({
     <>
       <div
         className="cursor-pointer"
-        onClick={(e) => handleWishlist(product_id, "add")}
+        onClick={(e) => handleWishlist(product_id, "add", e)}
       >
-        {
-          wishlistProductIds?.find(p => p == product_id)
-            ? <WishlistFill />
-            :
-            <WishlistEmpty />
-        }
+        {wishlistProductIds?.find((p) => p == product_id) ? (
+          <WishlistFill />
+        ) : (
+          <WishlistEmpty />
+        )}
       </div>
     </>
   );

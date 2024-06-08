@@ -99,17 +99,7 @@ export const BOOK_SECTION_RESPONSIVE_CAROUSEL = {
 };
 
 export const MULTI_IMAGE_RESPONSIVE_CAROUSEL = {
-  300: {
-    slidesPerView: 3,
-    slidesPerGroup: 3,
-    spaceBetween: 4,
-  },
   768: {
-    slidesPerView: 4,
-    slidesPerGroup: 4,
-    spaceBetween: 40,
-  },
-  992: {
     slidesPerView: 4,
     slidesPerGroup: 4,
     spaceBetween: 40,
@@ -118,13 +108,7 @@ export const MULTI_IMAGE_RESPONSIVE_CAROUSEL = {
     slidesPerView: 3,
     slidesPerGroup: 3,
     spaceBetween: 40,
-  },
-  1601: {
-    slidesPerView: 3,
-    slidesPerGroup: 3,
-    spaceBetween: 40,
-  },
-  
+  }
 };
 
 export const LOGOUT_MENU = [

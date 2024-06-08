@@ -67,8 +67,16 @@ import ForwardIcon from "@Icons/navigation-arrow/forwardIcon"
 import Shop from "@Icons/shop"
 import Shipping from "@Icons/shipping"
 import UpArrow from "@Icons/upArrow"
+import ShareFacebook from "@Icons/shareFacebook"
+import ShareInstagram from "@Icons/shareInstagram"
+import ShareTwitter from "@Icons/shareTwitter"
+import ShareWhatsapp from "@Icons/shareWhatsapp"
 
 export {
+  ShareWhatsapp,
+  ShareTwitter,
+  ShareInstagram,
+  ShareFacebook,
   Shipping,
   Shop,
   ForwardIcon,
