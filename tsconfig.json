@@ -26,6 +26,7 @@
     ],
     "paths": {
       "@components/*": ["src/components/*"],
+      "@public/*": ["public/*"],
       "@api/*": ["src/api/*"],
       "@auth/*": ["src/auth/*"],
       "@interfaces/*": ["src/interfaces/*"],
