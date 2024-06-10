@@ -1,17 +1,17 @@
 "use client";
 
 import React, { useContext, useEffect } from "react";
-import { useWishlistDataQuery } from "@api/wishlist/getWishlist";
 import WishlistGridPagination from "./wishlistGridPagination";
 import { redirectToLogin } from "@utils/helper";
 import { AuthContext } from "@auth/provider";
+import { useWishlistProductsQuery } from "@api/product/get-wishlist-product";
 
 const WishlistPage = () => {
-  const { data: wishlist } = useWishlistDataQuery();
+  const { data: wishlist } = useWishlistProductsQuery();
   const { isAuthenticated} = useContext(AuthContext);
 
   useEffect(() => {
-    if(!isAuthenticated) return window.location.assign(redirectToLogin("my-wishlist"));
+    if(isAuthenticated === false) return window.location.assign(redirectToLogin("my-wishlist"));
   }, [])
   
   return <WishlistGridPagination wishlistData={wishlist!} />;

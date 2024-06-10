@@ -17,7 +17,6 @@ interface IBookCard {
   slug: string;
   id: number;
   rating?: number;
-  apiData?: any[];
   image?: string;
 }
 
@@ -29,7 +28,6 @@ const BookCard = ({
   slug,
   id,
   rating,
-  apiData,
   image,
 }: IBookCard) => {
   const { addToViewed } = recentlyViewedStore((state: any) => state);

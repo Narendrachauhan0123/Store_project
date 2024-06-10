@@ -2,8 +2,6 @@ import AppCards from "@components/home/appCards";
 import FooterSection from "@components/home/footerSection";
 import HomePageOtherList from "./other-home-list";
 import HomeSliders from "./home-sliders";
-import PaymentDoneModal from "@components/cart/paymentDoneModal";
-import OrderInvoicePage from "@components/orders/orderInvoice";
 
 export async function generateMetadata() {
   return {

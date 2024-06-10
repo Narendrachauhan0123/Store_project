@@ -10,6 +10,7 @@ import { NoOrder } from "@Image/index";
 import OrderFilters from "./orderFilters";
 import { parsePrice } from "@utils/helper";
 import { ORDER_STATUS } from "@utils/constant";
+import { useState } from "react";
 
 const OrderedItems = () => {
   const { data, isLoading } = useOrdersQuery();
@@ -103,7 +104,7 @@ const OrderedItems = () => {
                           />
                         </div>
                         <div className=" col-span-9 sm:col-span-8 md:col-span-9 xl:col-span-8 ml-3  lg:ml-3  ">
-                          <h3 className="text-sm font-semibold order-book-name">
+                          <h3 className="text-sm md:text-lg lg:text-xl font-semibold order-book-name">
                             {orderItem.item.name}
                           </h3>
                           <p className="order-book-name mt-2 w-10/12 text-xs">

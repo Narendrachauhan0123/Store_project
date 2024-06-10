@@ -7,7 +7,7 @@ interface IWishlistStore {
   wishlist: Array<number>;
   wishlistPending: number[];
   addToWishlist: (product_id: number) => void;
-  removeFromWishlist: (id: number) => void;
+  removeFromWishlist: (product_id: number) => void;
   setWishlistPendingItem: (id: number) => void;
   removeWishlistFromPending: (id: number) => void;
 }
@@ -17,15 +17,15 @@ const useWishlistStore = create(
     (set, get) => ({
       wishlist: [],
       wishlistPending: [],
-      addToWishlist: (book: any) => {
+      addToWishlist: (product_id: number) => {
         set((state) => ({
-          wishlist: [...state.wishlist, book],
+          wishlist: [...state.wishlist, product_id],
         }));
       },
-      removeFromWishlist: (id) => {
-        // return set((state) => ({
-        //   wishlist: state.wishlist.filter((item) => item.id !== id),
-        // }));
+      removeFromWishlist: (product_id:number) => {
+        return set((state) => ({
+          wishlist: state.wishlist.filter((item) => item !== product_id),
+        }));
       },
       setWishlistPendingItem: (id: number) => {
         // set((state) => ({

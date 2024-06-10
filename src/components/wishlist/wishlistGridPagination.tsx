@@ -7,6 +7,7 @@ import { IWishlist} from "@interfaces/Wishlist";
 import Image from "next/image";
 
 const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] }) => {
+  // console.log(wishlistData)
   return (
     <Empty
       isEmpty={wishlistData?.length === 0}
@@ -33,7 +34,7 @@ const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] })
     >
       <div className="mb-7 pb-12 pt-10 ">
         <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
-        <div className="mb-16 mt-5 grid grid-cols-2  gap-x-4 lg:gap-x-8 2xl:gap-x-16 gap-y-8 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 ">
+        <div className="mb-16 mt-5 grid gap-x-4 gap-y-8 md:gap-y-14 lg:gap-y-20 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-5">
           {wishlistData?.map((item: IWishlist, index: number) => {
             return item.product ? <BookCard
               key={index}

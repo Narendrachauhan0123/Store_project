@@ -1,7 +1,7 @@
 "use client";
 
-import React, { Suspense, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
 import useOrderStore from "@store/order";
 import useTokenStore from "@store/token";
@@ -11,6 +11,8 @@ import recentlyViewedStore from "@store/recentlyViewed";
 import { getTokenLocal, setAuthToken } from "@api/get-token";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { STATIC_END_POINT } from "@utils/baseUrl";
+import { useWishlistDataQuery } from "@api/wishlist/getWishlist";
+import useWishlistStore from "@store/wishlistStore";
 
 interface IProp {
   children: any;
@@ -42,8 +44,36 @@ export default function AppLayout({ children }: IProp) {
     useCartStore.persist.rehydrate();
     useOrderStore.persist.rehydrate();
     useTokenStore.persist.rehydrate();
+    useWishlistStore.persist.rehydrate();
     recentlyViewedStore.persist.rehydrate();
   }, []);
+
+  const { data: wishlistData } = useWishlistDataQuery();
+
+  const { wishlist, addToWishlist, removeFromWishlist } = useWishlistStore(
+    (state) => state
+  );
+
+  useEffect(() => {
+    if (!wishlistData) {
+      wishlist.forEach((id) => removeFromWishlist(id));
+      return;
+    }
+
+    const wishlistProductIds = wishlistData.map((datum) => datum.product_id);
+
+    const newItems = wishlistProductIds.filter(
+      (productId) => !wishlist.includes(productId)
+    );
+    newItems.forEach(addToWishlist);
+
+    const removeItems = wishlist.filter(
+      (productId) => !wishlistProductIds.includes(productId)
+    );
+    removeItems.forEach(removeFromWishlist);
+  }, [wishlistData]);
+
+  // console.log(wishlist);
 
   return (
     <div className="font-family ">

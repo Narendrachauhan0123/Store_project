@@ -102,12 +102,12 @@ export const MULTI_IMAGE_RESPONSIVE_CAROUSEL = {
   768: {
     slidesPerView: 4,
     slidesPerGroup: 4,
-    spaceBetween: 40,
+    spaceBetween: 10,
   },
   1200: {
     slidesPerView: 3,
     slidesPerGroup: 3,
-    spaceBetween: 40,
+    spaceBetween: 10,
   }
 };
 
