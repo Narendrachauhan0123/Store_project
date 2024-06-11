@@ -1,15 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
 import OrderTimeLine from "./orderTimeLine";
 import OrderDetail from "./orderDetail";
 import OrderSummary from "./orderSummary";
 import { IOrder } from "@interfaces/Order";
+import CustomModal from "@components/modal";
+import PrintImage from "./printImage";
+
+
 
 interface IProps {
   order: IOrder;
 }
 
 const OrderInvoicePage = ({ order }: IProps) => {
-  if (!order) return <></>
+  // const handlePrint = () => {
+  //   const printWindow = window.open('https://media.springernature.com/lw703/springer-static/image/art%3A10.1038%2F528452a/MediaObjects/41586_2015_Article_BF528452a_Figg_HTML.jpg', '_blank');
+  //   printWindow!.onload = () => {
+  //     printWindow!.print();
+  //   };
+  // };
+ 
+  const [downloadReciept, setDownloadReciept] = useState(false);
+  if (!order) return <></>;
   return (
     <div className="py-10 mx-auto">
       <div className="mx-auto">
@@ -55,8 +67,10 @@ const OrderInvoicePage = ({ order }: IProps) => {
               <div className="flex">
                 <p className="font-semibold w-20">Address:</p>{" "}
                 <span>
-                  {order.shipping_address?.address}
-                  {order.shipping_address?.city}, {order.shipping_address?.state}, IN, {order.shipping_address?.pincode}
+                  {order.shipping_address?.address},{" "}
+                  {order.shipping_address?.city},{" "}
+                  {order.shipping_address?.state}, IN,{" "}
+                  {order.shipping_address?.pincode}
                 </span>
               </div>
             </div>
@@ -68,14 +82,36 @@ const OrderInvoicePage = ({ order }: IProps) => {
         </div>
       </div>
 
-      <div className="mt-10">
-        <button className="rounded-full bg-[#F23E14] px-6 py-2 text-white font-semibold">
-          Download reciept
-        </button>
+      <div className="mt-10 flex">
+       
+        <PrintImage imageUrl="https://media.springernature.com/lw703/springer-static/image/art%3A10.1038%2F528452a/MediaObjects/41586_2015_Article_BF528452a_Figg_HTML.jpg" />
         <button className="rounded-full border border-[#F23E14] px-6 py-2 ml-4 text-[#F23E14] font-semibold">
           Cancel Order
         </button>
       </div>
+
+      <CustomModal
+        show={downloadReciept}
+        data={
+          <div style={{ height: "100%" }}>
+            <div
+              className="flex p-4 cursor-pointer items-center"
+              onClick={() => setDownloadReciept(false)}
+            >
+              {/* <MultiImagePrevArrow /> */}
+              <p className="text-lg text-gray-700 pl-1">Back to Store</p>
+            </div>
+            <div className="border-b border-gray-200"></div>
+            <div style={{ height: "calc(100% - 40px)" }}>
+              <iframe
+                src="https://s3.ap-northeast-1.wasabisys.com/kgs/ncert/English/Class-6/Geography/lesson-8.pdf"
+                className="w-full h-full"
+              ></iframe>
+            </div>
+          </div>
+        }
+        className="w-9/12 h-5/6"
+      />
     </div>
   );
 };

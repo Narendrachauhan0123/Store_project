@@ -11,9 +11,19 @@ import OrderFilters from "./orderFilters";
 import { parsePrice } from "@utils/helper";
 import { ORDER_STATUS } from "@utils/constant";
 import { useState } from "react";
+import CustomModal from "@components/modal";
+import SubmitReview from "@components/productDetails/submitReview";
+import { API_ENDPOINTS } from "@api/api-endpoints";
+import http from "@api/http";
 
 const OrderedItems = () => {
   const { data, isLoading } = useOrdersQuery();
+  const [submitReview, setSubmitReview] = useState(false);
+
+  const submitreview = () => {
+    const res = http.post(API_ENDPOINTS.PRODUCT_REVIEW);
+    return res;
+  };
   if (isLoading) return <Loader />;
   return (
     <>
@@ -74,7 +84,9 @@ const OrderedItems = () => {
                     <div className=" ">
                       <h6 className="text-sm">Ship To</h6>
                       <p className="text-sm font-semibold text-gray-600">
-                        {order.shipping_address?.full_name}, {order.shipping_address?.address}, {order.shipping_address?.pincode}
+                        {order.shipping_address?.full_name},{" "}
+                        {order.shipping_address?.address},{" "}
+                        {order.shipping_address?.pincode}
                       </p>
                     </div>
                   </div>
@@ -89,7 +101,7 @@ const OrderedItems = () => {
                 </div>
               </div>
 
-              {order?.products?.map(orderItem => (
+              {order?.products?.map((orderItem) => (
                 <div key={orderItem.product_id} className="pb-6">
                   <div className=" ">
                     <div className="mx-2 mt-3 grid grid-cols-12 grid-rows-1 ">
@@ -117,14 +129,21 @@ const OrderedItems = () => {
                       </div>
                       <div className=" mt-2 sm:mt-0 col-span-12 sm:col-span-6 grid grid-cols-12  mr-0 xl:mr-24 items-center justify-end">
                         <div className=" col-span-4 sm:col-span-12 md:col-span-6  flex md:justify-end justify-center  ">
-                          <div className="flex ">{ORDER_STATUS.find(f => f.value == order.status)?.value}</div>
+                          <div className="flex ">
+                            {ORDER_STATUS.find((f) => f.value === order.status)
+                              ?.name === "Delivered" ? (
+                              <Delivered />
+                            ) : (
+                              <InTransit />
+                            )}
+                          </div>
                         </div>
                         <div className="col-span-8 sm:col-span-12  md:col-span-6 flex md:justify-end justify-center ">
                           <Button
                             type="empty"
                             name="Write a Product Review"
                             className="rounded-xl hover:bg-indigo-900 hover:text-white px-4 py-2"
-                            onClick={() => { }}
+                            onClick={() => setSubmitReview(true)}
                           />
                         </div>
                       </div>
@@ -134,6 +153,20 @@ const OrderedItems = () => {
               ))}
             </div>
           ))}
+
+          <CustomModal
+            show={submitReview}
+            data={
+              <div>
+                <SubmitReview
+                  onSubmitReview={submitreview}
+                  close
+                  onClick={() => setSubmitReview(false)}
+                />
+              </div>
+            }
+            className="w-7/12 h-fit"
+          />
         </div>
       </Empty>
     </>
