@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
 import useOrderStore from "@store/order";
@@ -22,6 +22,10 @@ export default function AppLayout({ children }: IProp) {
   const searchParams = useSearchParams();
   const authToken = searchParams.get("auth_token");
   const rSlug = searchParams.get("r_slug");
+  const { data: wishlistData } = useWishlistDataQuery();
+  const { wishlist, addToWishlist, removeFromWishlist } = useWishlistStore(
+    (state) => state
+  );
 
   const handleAuthToken = () => {
     if (!authToken) return;
@@ -29,12 +33,27 @@ export default function AppLayout({ children }: IProp) {
     // const encrypted = simpleEncrypt(authToken);
     // const decrypted_token = simpleDecrypt(authToken);
     // if (decrypted_token) setAuthToken(decrypted_token);
-
     if (rSlug && getTokenLocal()) {
       return window.location.assign(STATIC_END_POINT + "/" + rSlug);
     }
     return window.location.assign(STATIC_END_POINT);
   };
+
+  const handleWishlistData = () => {
+    if (!wishlistData) {
+      wishlist.forEach((id) => removeFromWishlist(id));
+      return;
+    }
+    const wishlistProductIds = wishlistData.map((datum) => datum.product_id);
+    const newItems = wishlistProductIds.filter(
+      (productId) => !wishlist.includes(productId)
+    );
+    newItems.forEach(addToWishlist);
+    const removeItems = wishlist.filter(
+      (productId) => !wishlistProductIds.includes(productId)
+    );
+    removeItems.forEach(removeFromWishlist);
+  }
 
   useEffect(() => {
     handleAuthToken();
@@ -48,35 +67,13 @@ export default function AppLayout({ children }: IProp) {
     recentlyViewedStore.persist.rehydrate();
   }, []);
 
-  const { data: wishlistData } = useWishlistDataQuery();
-
-  const { wishlist, addToWishlist, removeFromWishlist } = useWishlistStore(
-    (state) => state
-  );
 
   useEffect(() => {
-    if (!wishlistData) {
-      wishlist.forEach((id) => removeFromWishlist(id));
-      return;
-    }
-
-    const wishlistProductIds = wishlistData.map((datum) => datum.product_id);
-
-    const newItems = wishlistProductIds.filter(
-      (productId) => !wishlist.includes(productId)
-    );
-    newItems.forEach(addToWishlist);
-
-    const removeItems = wishlist.filter(
-      (productId) => !wishlistProductIds.includes(productId)
-    );
-    removeItems.forEach(removeFromWishlist);
+    handleWishlistData()
   }, [wishlistData]);
 
-  // console.log(wishlist);
-
   return (
-    <div className="font-family ">
+    <div className="font-family">
       <Header />
       <React.StrictMode>
         <div>{children}</div>
