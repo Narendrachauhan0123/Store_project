@@ -91,10 +91,10 @@ const MultipleItems = ({ images, cover }: IProps) => {
                       className="w-full "
                       referrerPolicy="no-referrer"
                       src={image}
-                      loading="lazy"
                       alt="Book"
                       height={0}
                       width={0}
+                      priority
                     />
                   </div>
                 </SwiperSlide>
@@ -141,6 +141,7 @@ const MultipleItems = ({ images, cover }: IProps) => {
             alt="Book"
             height={0}
             width={0}
+            priority
           />
         </div>
       </div>

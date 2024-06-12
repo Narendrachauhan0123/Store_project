@@ -32,7 +32,7 @@ const HomeSliders = () => {
                   width={0}
                   height={0}
                   className="w-full xl:h-[55vh]"
-                  loading="lazy"
+                  priority
                 />
               </Link>
             </div>

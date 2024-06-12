@@ -15,6 +15,7 @@ import CustomModal from "@components/modal";
 import SubmitReview from "@components/productDetails/submitReview";
 import { API_ENDPOINTS } from "@api/api-endpoints";
 import http from "@api/http";
+import Link from "next/link";
 
 const OrderedItems = () => {
   const { data, isLoading } = useOrdersQuery();
@@ -72,15 +73,15 @@ const OrderedItems = () => {
                   </div>
                 </div>
                 <div className="mt-3 sm:mt-0 col-span-12 sm:col-span-8 md:col-span-8 grid grid-cols-12">
-                  <div className="col-span-4 sm:pt-0 pb-2">
-                    <div className="w-fit px-3 md:px-0">
+                  <div className="  col-span-4 sm:pt-0 pb-2">
+                    <div className="w-fit px-1.5 md:px-0">
                       <h6 className="text-sm">Total Amount</h6>
                       <p className="text-center font-semibold text-gray-600">
                         &#8377; {parsePrice(+order?.total)}
                       </p>
                     </div>
                   </div>
-                  <div className="col-span-5 sm:pt-0 pb-2">
+                  <div className=" col-span-4 sm:pt-0 pb-2">
                     <div className=" ">
                       <h6 className="text-sm">Ship To</h6>
                       <p className="text-sm font-semibold text-gray-600">
@@ -90,10 +91,10 @@ const OrderedItems = () => {
                       </p>
                     </div>
                   </div>
-                  <div className="col-span-3 sm:pt-0 pb-2">
-                    <div className=" ">
+                  <div className="flex justify-center col-span-4 sm:pt-0 pb-2">
+                    <div className="w-fit  md:px-0">
                       <h6 className="text-sm">Payment Status</h6>
-                      <p className="text-sm font-semibold text-gray-600">
+                      <p className="text-center font-semibold text-gray-600">
                         {order.payment_status}
                       </p>
                     </div>
@@ -101,56 +102,66 @@ const OrderedItems = () => {
                 </div>
               </div>
 
-              {order?.products?.map((orderItem) => (
-                <div key={orderItem.product_id} className="pb-6">
-                  <div className=" ">
-                    <div className="mx-2 mt-3 grid grid-cols-12 grid-rows-1 ">
-                      <div className="col-span-12 sm:col-span-6 grid grid-cols-12">
-                        <div className="col-span-3 sm:col-span-4 md:col-span-3 xl:col-span-2 ">
-                          <Image
-                            src={orderItem.item.cover}
-                            alt="book-image"
-                            width={0}
-                            height={0}
-                            className="w-50 h-45 xl:w-40 xl:h-36 2xl:w-28 2xl:h-36"
-                          />
-                        </div>
-                        <div className=" col-span-9 sm:col-span-8 md:col-span-9 xl:col-span-8 ml-3  lg:ml-3  ">
-                          <h3 className="text-sm md:text-lg lg:text-xl font-semibold order-book-name">
-                            {orderItem.item.name}
-                          </h3>
-                          <p className="order-book-name mt-2 w-10/12 text-xs">
+              <div>
+                {order?.products?.map((orderItem) => (
+                  <div key={orderItem.product_id} className="pb-6">
+                    <div className=" ">
+                      <div className="mx-2 mt-3 grid grid-cols-12 grid-rows-1 ">
+                        <div className="col-span-12 sm:col-span-6 grid grid-cols-12">
+                          <div className="col-span-3 sm:col-span-4 md:col-span-3 xl:col-span-2 ">
+                            <Image
+                              src={orderItem.item.cover}
+                              alt="book-image"
+                              width={0}
+                              height={0}
+                              className="w-52 h-45 xl:w-40 xl:h-36 2xl:w-28 2xl:h-36"
+                            />
+                          </div>
+                          <div className=" col-span-9 sm:col-span-8 md:col-span-9 xl:col-span-8 ml-3  lg:ml-3  ">
+                            <h3 className="text-sm md:text-lg lg:text-xl font-semibold order-book-name">
+                              {orderItem.item.name}
+                            </h3>
+                            {/* <p className="order-book-name mt-2 w-10/12 text-xs">
                             {orderItem.item?.short_desc}
-                          </p>
-                          <p className="mt-2 font-semibold text-[#797979]">
-                            Quantity - {orderItem.quantity}
-                          </p>
-                        </div>
-                      </div>
-                      <div className=" mt-2 sm:mt-0 col-span-12 sm:col-span-6 grid grid-cols-12  mr-0 xl:mr-24 items-center justify-end">
-                        <div className=" col-span-4 sm:col-span-12 md:col-span-6  flex md:justify-end justify-center  ">
-                          <div className="flex ">
-                            {ORDER_STATUS.find((f) => f.value === order.status)
-                              ?.name === "Delivered" ? (
-                              <Delivered />
-                            ) : (
-                              <InTransit />
-                            )}
+                          </p> */}
+                            <p className="mt-2 font-semibold text-[#797979]">
+                              Quantity - {orderItem.quantity}
+                            </p>
                           </div>
                         </div>
-                        <div className="col-span-8 sm:col-span-12  md:col-span-6 flex md:justify-end justify-center ">
-                          <Button
-                            type="empty"
-                            name="Write a Product Review"
-                            className="rounded-xl hover:bg-indigo-900 hover:text-white px-4 py-2"
-                            onClick={() => setSubmitReview(true)}
-                          />
+                        <div className=" mt-5 sm:mt-0 col-span-12 sm:col-span-6 grid grid-cols-12  mr-0 xl:mr-24 items-center justify-end">
+                          <div className=" col-span-4 sm:col-span-12 md:col-span-4 xl:col-span-6   flex md:justify-end justify-center  ">
+                            <div className="flex ">
+                              {ORDER_STATUS.find(
+                                (f) => f.value === order.status
+                              )?.name === "Delivered" ? (
+                                <Delivered />
+                              ) : (
+                                <InTransit />
+                              )}
+                            </div>
+                          </div>
+                          <div className=" col-span-8 sm:col-span-12 md:col-span-8 xl:col-span-6 flex md:justify-end justify-center ">
+                            <Button
+                              type="empty"
+                              name="Write a Product Review"
+                              className="rounded-xl hover:bg-indigo-900 hover:text-white px-4 py-2"
+                              onClick={() => setSubmitReview(true)}
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+                <Link href={`/my-orders/${order.id}`} className="w-full flex justify-end">
+                  <Button
+                    type="empty"
+                    name="View Details"
+                    className="rounded-lg hover:bg-indigo-900 hover:text-white px-4 py-1 flex justify-end text-sm"
+                  />
+                </Link>
+              </div>
             </div>
           ))}
 
