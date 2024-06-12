@@ -9,19 +9,18 @@ import { message } from "antd";
 interface IReview {
   close?: boolean;
   onClick?: () => void;
-  onSubmit: any;
+  onSubmitReview: any;
 }
 
 export interface ISubmitReview {
   id: number;
   star: number;
-  // headline: string
   review: string;
   product_id: number;
   policy: boolean;
 }
 
-const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
+const SubmitReview = ({ close, onClick, onSubmitReview }: IReview) => {
   const [isChecked, setIsChecked] = useState(false);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -48,7 +47,7 @@ const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
   ) => {
     try {
       if (token) {
-        const res = await onSubmit(formData);
+        const res = await onSubmitReview(formData);
         if (res) {
           message.success("Added Review Successfully");
           reset();
@@ -65,7 +64,7 @@ const SubmitReview = ({ close, onClick, onSubmit }: IReview) => {
 
   return (
     <form onSubmit={handleSubmit(submit)}>
-      <div className="rounded-lg  border border-[#EFF0F6] p-8 product-detail-shadow ">
+      <div className="rounded-lg  p-8 ">
         <div className=" ">
           <div>
             <div className="flex justify-between">

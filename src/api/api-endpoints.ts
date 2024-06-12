@@ -10,6 +10,7 @@ export const API_ENDPOINTS = {
   BRANDS: '/brands',
   PRODUCTS: '/category-wise-products',
   PRODUCT: '/products',
+  PRODUCT_REVIEW: '/product-review',
   PROFILE:'/profile',
   SECTIONS: '/sections',
   SLIDERS: '/sliders',

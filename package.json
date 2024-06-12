@@ -17,6 +17,7 @@
     "antd": "^5.18.0",
     "axios": "^1.7.2",
     "js-cookie": "^3.0.5",
+    "jspdf": "^2.5.1",
     "next": "14.1.4",
     "next-nprogress-bar": "^2.3.12",
     "nextjs-current-url": "^1.0.3",

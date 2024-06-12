@@ -137,7 +137,7 @@ export default function CartProducts() {
           })}
         </div>
 
-        <div className="flex justify-between mt-7 w-full ">
+        <div className="flex justify-between my-7 w-full ">
           <Link href="/" className="w-4/12 sm:w-3/12 xl:w-3/12">
             <Button
               type="empty"

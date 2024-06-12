@@ -73,7 +73,7 @@ const MultipleItems = ({ images, cover }: IProps) => {
           slidesPerView={3}
           direction="vertical"
           breakpoints={MULTI_IMAGE_RESPONSIVE_CAROUSEL}
-          spaceBetween={40}
+          spaceBetween={10}
           freeMode={true}
           modules={[FreeMode, Pagination]}
           className="mySwiper w-full "
@@ -85,7 +85,7 @@ const MultipleItems = ({ images, cover }: IProps) => {
                 <SwiperSlide>
                   <div
                     onMouseEnter={() => handleCardImage(image)}
-                    className={`cursor-pointer rounded flex items-center justify-center align-middle mx-auto ${image === selectedImage ? "scale-90 border-2 border-black " : ""}`}
+                    className={`bg-[#EDEDED] p-3 cursor-pointer rounded flex items-center justify-center align-middle mx-auto ${image === selectedImage ? "   border-2 border-[#2E3192] carousel-image-shadow" : ""}`}
                   >
                     <Image
                       className="w-full "

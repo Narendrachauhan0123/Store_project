@@ -2,7 +2,6 @@
 
 import { API_ENDPOINTS } from "@api/api-endpoints";
 import http from "@api/http";
-import GlobalSection from "@components/globalSection";
 import OrderInvoicePage from "@components/orders/orderInvoice";
 import { IOrder } from "@interfaces/Order";
 import { useEffect, useState } from "react";

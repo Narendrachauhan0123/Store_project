@@ -80,7 +80,7 @@ export default function CartPrice() {
 
           <p className="flex justify-between ">
             <span className="text-[#1D3178] text-lg font-medium">Tax</span>{" "}
-            <span className=" font-semibold text-[#15245E] text-md">&#8377;{cartSummary.totalTax}</span>
+            <span className=" font-semibold text-[#15245E] text-md">&#8377;{Number(cartSummary.totalTax).toFixed(2)}</span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
           <p className="flex justify-between ">

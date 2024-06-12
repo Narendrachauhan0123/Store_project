@@ -56,7 +56,6 @@ const ProductGridPagination = ({ products, isLoading }: IProps) => {
                                 book={product}
                                 slug={product.slug}
                                 id={product.id}
-                                apiData={[]}
                                 image={product.cover}
                             />
                         ))}
