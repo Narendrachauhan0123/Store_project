@@ -33,20 +33,20 @@ export default function HomePageOtherList() {
         </GlobalSection>
       ))}
 
-      <GlobalSection className="px-3 lg:px-0">
+      <GlobalSection className="px-3 lg:px-0 my-10">
         <div className="grid grid-cols-3 gap-4 md:gap-8 lg:gap-12">
           {promotions
             ?.filter((data: any) => data.type == 0)
             ?.map((image: any, index: number) => (
               <Link href={`/promotions/${image.slug}`} key={index}>
                 <Image
-                  src={image.preview}
+                  src={image.image}
                   alt="promotion-image"
                   width={0}
                   height={0}
                   className="w-full"
                   referrerPolicy="no-referrer"
-                  loading="lazy"
+                  priority
                 />
               </Link>
             ))}

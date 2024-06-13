@@ -8,6 +8,7 @@ import { Swiper as SwiperClass } from "swiper";
 import { ICategory } from "@interfaces/index";
 import ImageCard from "@components/cards/imageCard";
 import ShimmerComponent from "@components/shimmerComponent";
+import Link from "next/link";
 
 type IProps = {
   heading?: string;
@@ -65,7 +66,7 @@ const CategoriesSection: React.FC<IProps> = ({
         </div>
       </div>
 
-      <div className={`mt-5 md:mt-8 flex w-full  ${childrenStyles}`}>
+      <div className={` mt-5 md:mt-8 flex w-full  ${childrenStyles}`}>
         <Swiper
           onSwiper={(swiper: any) => (swiperRef.current = swiper)}
           slidesPerView={12}
@@ -74,7 +75,7 @@ const CategoriesSection: React.FC<IProps> = ({
           freeMode={true}
           modules={[FreeMode, Pagination]}
           className="mySwiper w-full"
-          style={{ paddingBottom: 25 }}
+          style={{ paddingBottom: 15 }}
         >
           {categories &&
             categories?.map((cat) => (
@@ -86,7 +87,6 @@ const CategoriesSection: React.FC<IProps> = ({
                         image={cat.image}
                         title={cat.name}
                         slug={cat.slug}
-                        
                       />
                     ) : (
                       <ShimmerComponent type="circle" />
@@ -97,6 +97,13 @@ const CategoriesSection: React.FC<IProps> = ({
             ))}
         </Swiper>
       </div>
+
+      <Link
+        href={"/categories"}
+        className="text-md flex items-center justify-end text-[#2E3192] sm:text-lg font-medium "
+      >
+        View All
+      </Link>
     </div>
   );
 };

@@ -26,15 +26,11 @@ const PrintInvoice = ({ invoiceData }: IProps) => {
     }, 100);
   };
 
-  const handleGenerateInvoice = () => {
-    generateInvoice(invoiceData);
-  };
-
   return (
     <div className="relative">
       <button
         className="rounded-full bg-[#F23E14] px-6 py-2 text-white font-semibold"
-        onClick={handleGenerateInvoice}
+        onClick={()=>generateInvoice(invoiceData)}
       >
         Download reciept
       </button>

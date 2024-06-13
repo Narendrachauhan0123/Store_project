@@ -7,7 +7,7 @@ interface IProductsPrams {
     brands?: string | undefined;
     categories?: string | undefined;
     page?: number| undefined;
-    per_page : number | undefined;
+    per_page? : number | undefined;
     sort_by? : "newest" | "price_low_to_high" | "price_high_to_low" | "top_rated",
 }
 

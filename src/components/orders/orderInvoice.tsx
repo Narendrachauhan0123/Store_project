@@ -3,10 +3,7 @@ import OrderTimeLine from "./orderTimeLine";
 import OrderDetail from "./orderDetail";
 import OrderSummary from "./orderSummary";
 import { IOrder } from "@interfaces/Order";
-import CustomModal from "@components/modal";
 import PrintInvoice from "./printInvoice";
-// import Invoice from "./Invoice";
-// import Invoice from "./Invoice";
 
 interface IProps {
   order: IOrder;
@@ -14,7 +11,6 @@ interface IProps {
 
 const OrderInvoicePage = ({ order }: IProps) => {
   
-  const [downloadReciept, setDownloadReciept] = useState(false);
   if (!order) return <></>;
   return (
     <div className="py-10 mx-auto">
@@ -84,28 +80,7 @@ const OrderInvoicePage = ({ order }: IProps) => {
         </button>
       </div>
 
-      <CustomModal
-        show={downloadReciept}
-        data={
-          <div style={{ height: "100%" }}>
-            <div
-              className="flex p-4 cursor-pointer items-center"
-              onClick={() => setDownloadReciept(false)}
-            >
-              {/* <MultiImagePrevArrow /> */}
-              <p className="text-lg text-gray-700 pl-1">Back to Store</p>
-            </div>
-            <div className="border-b border-gray-200"></div>
-            <div style={{ height: "calc(100% - 40px)" }}>
-              <iframe
-                src="https://s3.ap-northeast-1.wasabisys.com/kgs/ncert/English/Class-6/Geography/lesson-8.pdf"
-                className="w-full h-full"
-              ></iframe>
-            </div>
-          </div>
-        }
-        className="w-9/12 h-5/6"
-      />
+     
     </div>
   );
 };
