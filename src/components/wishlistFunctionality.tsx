@@ -19,11 +19,7 @@ const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
 
   const router = useRouter();
 
-  const handleWishlist = async (
-    id: number,
-    toggle: "add" | "delete" = "add",
-    e: any
-  ) => {
+  const handleWishlist = async (id: number, e: any) => {
     e.preventDefault();
     if (isAuthenticated) {
       try {
@@ -51,7 +47,7 @@ const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
     <>
       <div
         className="cursor-pointer"
-        onClick={(e) => handleWishlist(product_id, "add", e)}
+        onClick={(e) => handleWishlist(product_id, e)}
       >
         {wishlist?.find((p) => p == product_id) ? (
           <WishlistFill />

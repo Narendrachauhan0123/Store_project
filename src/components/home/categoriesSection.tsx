@@ -86,6 +86,7 @@ const CategoriesSection: React.FC<IProps> = ({
                         image={cat.image}
                         title={cat.name}
                         slug={cat.slug}
+                        
                       />
                     ) : (
                       <ShimmerComponent type="circle" />

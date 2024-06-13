@@ -56,9 +56,7 @@ const BookCard = ({
                 <CartWithBackground />
               </div>
 
-              <WishlistFunctionality
-                product_id={id}
-              />
+              <WishlistFunctionality product_id={id} />
             </div>
             <div className="flex justify-center pt-8 pb-4 lg:pt-10">
               <Image
@@ -68,6 +66,7 @@ const BookCard = ({
                 width={0}
                 height={0}
                 className="w-28 h-36 sm:h-28 sm:w-20 md:h-36 md:w-28 lg:h-40 lg:w-36 xl:h-44 xl:w-36 2xl:w-36 "
+                priority
               />
             </div>
 
@@ -83,14 +82,16 @@ const BookCard = ({
                 {bookTitle}
               </h3>
 
-              <ReactStarRatings
-                rating={rating}
-                starRatedColor="#E9A426"
-                starEmptyColor="#C4C4C4"
-                numberOfStars={5}
-                starDimension="15px"
-                starSpacing="2px"
-              />
+              <div className="mt-2">
+                <ReactStarRatings
+                  rating={rating}
+                  starRatedColor="#E9A426"
+                  starEmptyColor="#C4C4C4"
+                  numberOfStars={5}
+                  starDimension="15px"
+                  starSpacing="2px"
+                />
+              </div>
 
               <div className=" flex items-center mt-3">
                 <p className=" text-[#757575] text-sm font-normal line-through ">

@@ -57,7 +57,7 @@ export default function Footer() {
   return (
     <div className="w-full bg-gray-800 ">
       <div className="mx-3 lg:mx-auto  grid  w-11/12 grid-cols-2 sm:grid-cols-3 md:grid-cols-3  lg:grid-cols-5  sm:grid-rows-2 lg:grid-rows-1   py-20 lg:w-10/12 max-w-[1446px] ">
-        <div className="col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
+        <div className=" col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
           <div className="">
             <Link href="/">
               <Image
@@ -66,6 +66,7 @@ export default function Footer() {
                 width={96}
                 height={0}
                 className="mb-3  cursor-pointer"
+                priority
               />
             </Link>
             <div className="w-3/4  text-white">
@@ -122,7 +123,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mb-0 sm:mb-10  justify-center sm:px-4 text-white  ">
+        <div className=" mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
           <div>
             <p className="mb-3 text-xl font-bold">Links</p>
             {SUPPORTS.map((item: any, index: any) => (
@@ -132,7 +133,8 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
+
+        <div className=" mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
           <div>
             <p className="mb-3 text-xl font-bold">Explore</p>
             {KNOW_US.map((item: any, index: number) => (
@@ -142,7 +144,8 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="sm:mt-0 mt-10 mb-10 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
+
+        <div className=" sm:mt-0 mt-10 mb-10 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
           <div>
             <p className="mb-3 text-xl  font-bold">Our APP</p>
             {USEFULL_LINKS.map((item: any, index: any) => (

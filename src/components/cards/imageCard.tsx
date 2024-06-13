@@ -25,6 +25,7 @@ const ImageCard = ({ image, title="KGS Books", height, width, className, slug }:
                 width={0}
                 height={0}
                 className="w-fit min-h-[6rem] max-h-[6rem] md:min-h-[7rem] md:max-h-[7rem] lg:min-h-[9rem] lg:max-h-[9rem] object-contain"
+                priority
               />
             </div>
             <div className="text-center bg-white mt-6">
