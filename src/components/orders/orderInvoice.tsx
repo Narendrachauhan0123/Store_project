@@ -4,13 +4,13 @@ import OrderDetail from "./orderDetail";
 import OrderSummary from "./orderSummary";
 import { IOrder } from "@interfaces/Order";
 import PrintInvoice from "./printInvoice";
+import { Cancel } from "@Icons/index";
 
 interface IProps {
   order: IOrder;
 }
 
 const OrderInvoicePage = ({ order }: IProps) => {
-  
   if (!order) return <></>;
   return (
     <div className="py-10 mx-auto">
@@ -75,12 +75,11 @@ const OrderInvoicePage = ({ order }: IProps) => {
       <div className="mt-10 flex">
         <PrintInvoice invoiceData={order} />
 
-        <button className="rounded-full border border-[#F23E14] px-6 py-2 ml-4 text-[#F23E14] font-semibold">
-          Cancel Order
+        <button className="rounded-full text-lg bg-[#F6F5FF] px-20 py-4 ml-4 text-[#2E3192] font-normal flex items-center  border border-transparent  hover:border-[#2E3192]" >
+          <Cancel />
+          <span className="ml-2">Cancel Order</span>
         </button>
       </div>
-
-     
     </div>
   );
 };
