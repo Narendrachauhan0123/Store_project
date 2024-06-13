@@ -61,7 +61,6 @@ const Books = ({
                       slug={book.slug}
                       id={book.id}
                       // rating={Number(book.review_average)}
-                      apiData={wishlistData}
                       // image={book.cover}
                       image={FALLBACK_IMAGE}
                     />
