@@ -131,14 +131,8 @@ export type Order = {
   payment_gateway: string;
 };
 
-export type IPromotion = {
-  id: number
-  name: string
-  slug: string
-  type: number
-  enabled: number
-  image: string
-}
+
+
 
 export type ISlider = {
   id: number

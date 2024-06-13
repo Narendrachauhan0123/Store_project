@@ -1,13 +1,13 @@
 import React from "react";
 import { invoiceTemplate } from "./Invoice";
 import { IOrder } from "@interfaces/Order";
+import { Download } from "@Icons/index";
 
 interface IProps {
   invoiceData: IOrder;
 }
 
 const PrintInvoice = ({ invoiceData }: IProps) => {
-
   const generateInvoice = (data: any) => {
     const iframe = document.createElement("iframe");
     iframe.style.width = "100%";
@@ -26,17 +26,14 @@ const PrintInvoice = ({ invoiceData }: IProps) => {
     }, 100);
   };
 
-  const handleGenerateInvoice = () => {
-    generateInvoice(invoiceData);
-  };
-
   return (
     <div className="relative">
       <button
-        className="rounded-full bg-[#F23E14] px-6 py-2 text-white font-semibold"
-        onClick={handleGenerateInvoice}
+        className="rounded-full text-lg bg-[#F6F5FF] px-16 py-4  text-[#2E3192] font-normal flex items-center  border border-transparent  hover:border-[#2E3192]"
+        onClick={() => generateInvoice(invoiceData)}
       >
-        Download reciept
+        <Download />
+        <span className="ml-2">Download reciept</span>
       </button>
     </div>
   );

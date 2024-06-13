@@ -2,7 +2,7 @@
 import http from '@api/http';
 import { API_ENDPOINTS } from '@api/api-endpoints';
 import { useQuery } from 'react-query';
-import { IPromotion } from '@interfaces/index';
+import { IPromotion } from '@interfaces/Promotion';
 
 export const fetchAllPromotion = async ({ queryKey }: any) => {
   const [_key, _params] = queryKey;
@@ -12,7 +12,7 @@ export const fetchAllPromotion = async ({ queryKey }: any) => {
 
 export const useAllPromotionProductsQuery = () => {
   return useQuery<IPromotion[], Error>(
-    [`${API_ENDPOINTS.SECTIONS}`],
+    [`${API_ENDPOINTS.PROMOTIONS}`],
     fetchAllPromotion
   );
 };

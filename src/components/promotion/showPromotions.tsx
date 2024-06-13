@@ -1,18 +1,20 @@
 "use client";
 
 import { NoData } from "@Image/index";
+import { usePromotionSlugQuery } from "@api/promotions/get-promotion-by-slug";
 import Empty from "@components/Empty";
 import BookCard from "@components/cards/bookCard";
+import { PromotionProduct } from "@interfaces/Promotion";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 interface IData {
   slug: string;
-  promotionData: any[];
-  wishlistData: any[];
 }
 
-const ShowPromotions = ({ slug, promotionData, wishlistData }: IData) => {
+const ShowPromotions = ({ slug }: IData) => {
+  const { data: promotionsData } = usePromotionSlugQuery(slug);
+
   const [heading, setHeading] = useState("");
   useEffect(() => {
     setHeading(
@@ -22,10 +24,12 @@ const ShowPromotions = ({ slug, promotionData, wishlistData }: IData) => {
 
   return (
     <div>
-      <h1 className="text-black font-semibold text-3xl ">{heading}</h1>
-
+      <h1 className=" text-lg font-semibold text-gray-800  sm:text-2xl ">
+        {heading} ({promotionsData?.products?.length || 0} Products Found)
+      </h1>
+     
       <Empty
-        isEmpty={promotionData.length === 0}
+        isEmpty={promotionsData?.products.length === 0}
         EmptyComponent={
           <div className="mx-40 my-20">
             <div>
@@ -45,18 +49,17 @@ const ShowPromotions = ({ slug, promotionData, wishlistData }: IData) => {
           </div>
         }
       >
-        <div className="my-12 w-full  grid grid-cols-2 gap-x-4 sm:gap-x-14 gap-y-20 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 ">
-          {promotionData.map((data, index) => (
+        <div className="my-12 w-full  grid gap-x-4 gap-y-8 md:gap-y-14 lg:gap-y-20 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-5 ">
+          {promotionsData?.products.map((data, index) => (
             <BookCard
               key={index}
               bookTitle={data.name}
               mrp_price={data.mrp_price}
-              selling_price={data.selling_price.toString()}
+              selling_price={data.price.toString()}
               book={data}
               slug={data.slug}
               id={data.id}
-              rating={Number(data.review_average)}
-              apiData={wishlistData}
+              // rating={Number(data.review_average)}
               image={data.cover}
             />
           ))}

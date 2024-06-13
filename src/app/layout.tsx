@@ -35,12 +35,7 @@ export default async function RootLayout({
                     colorPrimary: "#031287",
                     borderRadius: 6,
                     fontFamily: "Lato, sans-serif",
-                  },
-                  components: {
-                    Steps: {
-                      colorPrimary: "bg-green-800",
-                    },
-                  },
+                  }
                 }}
               >
                 <Suspense>

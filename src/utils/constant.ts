@@ -280,6 +280,10 @@ export const SUPPORTS = [
     name: "Contact Us",
     link: "/shipping-policy",
   },
+  {
+    name: "Shop By Category",
+    link: "/categories",
+  },
 ]
 
 export const CATEGORIES = [

@@ -12,12 +12,12 @@ import Pagination from "@components/pagination";
 import Breadcrumbs from "@components/breadcrumb";
 import ProductGridPagination from "@components/productDetails/product-grid-pagination";
 
-export default function ShoppingPage() {
+export default function ShoppingPage({ params, searchParams: x }: any) {
   const router = useRouter();
   const searchParams = useSearchParams().get("categories");
   const categories = searchParams;
   // const brands: any = searchParams;
-  const [selectedPage, setSelectedPage] = useState(1);
+
   const [sortBy, setSortBy] = useState(
     "newest" as
       | "newest"
@@ -29,8 +29,8 @@ export default function ShoppingPage() {
   const { data: productList, isLoading } = useAllProductsQuery({
     // brands: brands,
     categories: categories!,
-    page: selectedPage,
-    per_page: 20,
+    page: Number(x?.page) || 1,
+    per_page:50,
     sort_by: sortBy,
   });
 
@@ -71,7 +71,6 @@ export default function ShoppingPage() {
     );
   }
 
-
   return (
     <div className="mx-3 lg:mx-auto">
       <div className="mb-10 mt-8">
@@ -96,7 +95,9 @@ export default function ShoppingPage() {
                           data={all_categories || []}
                           onClickItem={(selectedCategory) => {
                             setCategoryId(selectedCategory.id);
-                            router.push(`products?categories=${selectedCategory.slug}`);
+                            router.push(
+                              `products?categories=${selectedCategory.slug}`
+                            );
                           }}
                         />
                       </div>
@@ -124,7 +125,7 @@ export default function ShoppingPage() {
               </GlobalSection>
 
               <PaginationList
-                page={selectedPage}
+                page={Number(x?.page) || 1}
                 links={productList?.links}
                 last_page={productList?.last_page}
               />

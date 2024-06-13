@@ -175,7 +175,6 @@ const Category = ({
                           slug={book.slug}
                           id={book.id}
                           // rating={Number(book.review_average)}
-                          apiData={wishlistData}
                           image={book.cover}
                         />
                       ))}
