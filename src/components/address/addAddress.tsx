@@ -49,7 +49,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
         size="large"
       >
         <Row gutter={16}>
-          <Col span={12}>
+          <Col span={24} md={12}>
             <Form.Item
               label="Contact Name"
               name="full_name" initialValue={selectedAddress?.full_name}
@@ -58,7 +58,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
               <Input placeholder="Please enter contact name" />
             </Form.Item>
           </Col>
-          <Col span={12}>
+          <Col span={24} md={12}>
             <Form.Item
               label="Contact Mobile Number"
               name="phone"
@@ -81,7 +81,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
         </Form.Item>
 
         <Row gutter={16}>
-          <Col span={12}>
+          <Col span={24} md={12}>
             <Form.Item
               label="Pin Code" 
               name={"pincode"}
@@ -95,7 +95,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
             </Form.Item>
           </Col>
 
-          <Col span={12}>
+          <Col span={24} md={12}>
             <Form.Item
               label="Select City"
               name={"city"}
@@ -106,7 +106,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
               </Select>
             </Form.Item>
           </Col>
-          <Col span={12}>
+          <Col span={24} md={12}>
             <Form.Item
               label="Select State"
               name="state"
@@ -117,7 +117,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
               </Select>
             </Form.Item>
           </Col>
-          <Col span={12}>
+          <Col span={24} md={12}>
             <Form.Item label="Select Country" name={"country"} initialValue={"in"}>
               <Select disabled>
                 <Select.Option value="in">India</Select.Option>

@@ -27,15 +27,13 @@ const PrintInvoice = ({ invoiceData }: IProps) => {
   };
 
   return (
-    <div className="relative">
       <button
-        className="rounded-full text-lg bg-[#F6F5FF] px-16 py-4  text-[#2E3192] font-normal flex items-center  border border-transparent  hover:border-[#2E3192]"
+        className="rounded-full text-lg bg-[#F6F5FF] w-full md:w-5/12 lg:w-4/12 xl:w-3/12 py-4  text-[#2E3192] font-normal flex justify-center items-center  border border-transparent  hover:border-[#2E3192]"
         onClick={() => generateInvoice(invoiceData)}
       >
         <Download />
         <span className="ml-2">Download reciept</span>
       </button>
-    </div>
   );
 };
 

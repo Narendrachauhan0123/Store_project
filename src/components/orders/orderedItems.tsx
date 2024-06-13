@@ -154,11 +154,14 @@ const OrderedItems = () => {
                     </div>
                   </div>
                 ))}
-                <Link href={`/my-orders/${order.id}`} className="w-full flex justify-end">
+                <Link
+                  href={`/my-orders/${order.id}`}
+                  className="w-full flex justify-end pr-2 md:pr-0"
+                >
                   <Button
                     type="empty"
                     name="View Details"
-                    className="rounded-lg hover:bg-indigo-900 hover:text-white px-4 py-1 flex justify-end text-sm"
+                    className="rounded-lg hover:bg-indigo-900 hover:text-white px-4 py-1 text-sm"
                   />
                 </Link>
               </div>
