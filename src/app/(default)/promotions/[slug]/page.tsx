@@ -28,7 +28,7 @@ export default async function Promotions({
         <Breadcrumbs currentPageTitle={params.slug} />
       </div>
 
-      <GlobalSection>
+      <GlobalSection className="px-3 lg:px-0">
         <ShowPromotions
           slug={params.slug}
         />

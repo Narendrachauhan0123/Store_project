@@ -89,7 +89,7 @@ export default function ProductDetails({ product }: IProps) {
         </div>
 
         <div className="flex mt-8">
-          <p className="font-medium text-base lg:text-lg">Share: </p>
+          <p className="font-medium text-base lg:text-lg flex items-center">Share: </p>
           <div className="flex ml-4">
             <div className="cursor-pointer">
               <ShareFacebook />

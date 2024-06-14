@@ -72,10 +72,10 @@ const OrderInvoicePage = ({ order }: IProps) => {
         </div>
       </div>
 
-      <div className="mt-10 flex">
+      <div className="mt-10 md:flex">
         <PrintInvoice invoiceData={order} />
 
-        <button className="rounded-full text-lg bg-[#F6F5FF] px-20 py-4 ml-4 text-[#2E3192] font-normal flex items-center  border border-transparent  hover:border-[#2E3192]" >
+        <button className="rounded-full text-lg bg-[#F6F5FF] mt-4 md:mt-0 w-full md:w-5/12 lg:w-4/12 xl:w-3/12 py-4 md:ml-4 text-[#2E3192] font-normal flex justify-center items-center  border border-transparent  hover:border-[#2E3192]" >
           <Cancel />
           <span className="ml-2">Cancel Order</span>
         </button>

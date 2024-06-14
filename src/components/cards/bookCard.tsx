@@ -58,7 +58,7 @@ const BookCard = ({
 
               <WishlistFunctionality product_id={id} />
             </div>
-            <div className="flex justify-center pt-8 pb-4 lg:pt-10">
+            <div className="flex justify-center pt-10 md:pt-8 pb-4 lg:pt-10">
               <Image
                 src={image!}
                 referrerPolicy="no-referrer"

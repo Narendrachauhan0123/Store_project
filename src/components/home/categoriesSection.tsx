@@ -86,7 +86,7 @@ const CategoriesSection: React.FC<IProps> = ({
                       <ImageCard
                         image={cat.image}
                         title={cat.name}
-                        slug={cat.slug}
+                        slug={cat.slug === "all-books" ? "" : cat.slug}
                       />
                     ) : (
                       <ShimmerComponent type="circle" />
