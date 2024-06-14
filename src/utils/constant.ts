@@ -95,7 +95,7 @@ export const BOOK_SECTION_RESPONSIVE_CAROUSEL = {
   1200: {
     slidesPerView: 5,
     spaceBetween: 20,
-  }
+  },
 };
 
 export const MULTI_IMAGE_RESPONSIVE_CAROUSEL = {
@@ -108,7 +108,7 @@ export const MULTI_IMAGE_RESPONSIVE_CAROUSEL = {
     slidesPerView: 3,
     slidesPerGroup: 3,
     spaceBetween: 10,
-  }
+  },
 };
 
 export const LOGOUT_MENU = [
@@ -121,7 +121,7 @@ export const ORDER_STATUS = [
   { name: "PENDING", value: 0 },
   { name: "CONFIRMED", value: 1 },
   { name: "ON THE WAY", value: 2 },
-  { name: "CANCELED", value: 3},
+  { name: "CANCELED", value: 3 },
   { name: "REJECTED", value: 4 },
   { name: "RETURN", value: 5 },
   { name: "DELIVERED", value: 10 },
@@ -132,8 +132,8 @@ export const ORDER_PAYMENT_STATUS = [
   { name: "CREATED", value: 0 },
   { name: "PAID", value: 1 },
   { name: "FAILED", value: 2 },
-  { name: "UNPAID", value: 3},
-  { name: "ATTEMPT", value: 4 }
+  { name: "UNPAID", value: 3 },
+  { name: "ATTEMPT", value: 4 },
 ];
 
 export const ORDER_TIME = [
@@ -173,7 +173,7 @@ export const VALIDATOR = {
   otp: {
     required: "Please input correct OTP number!",
     pattern: {
-      value: /^[0-9]{4}$/, 
+      value: /^[0-9]{4}$/,
       message: "Please input a 4-digit OTP",
     },
   },
@@ -284,7 +284,7 @@ export const SUPPORTS = [
     name: "Shop By Category",
     link: "/categories",
   },
-]
+];
 
 export const CATEGORIES = [
   {
@@ -353,7 +353,7 @@ export const KNOW_US = [
   {
     name: "Blog",
     link: "https://khanglobalstudies.com/blog",
-  }
+  },
 ];
 
 export const Center = [
@@ -412,5 +412,92 @@ export const NOTIFICATIONS = [
     notification:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat doloremque fuga ipsum quos, natus quia voluptatibus! Ipsam Lorem ipsum dolor sit amet consectetur adipisicing elit. ",
     date: "February 1, 2024",
+  },
+];
+
+export const POPULAR_SEARCHES = [
+  {
+    name: "Khan Sir Courses",
+    link: "https://khanglobalstudies.com/explore/khan-sir-courses",
+  },
+  {
+    name: "UPSC and State PSC Course",
+    link: "https://khanglobalstudies.com/explore/upsc-state-psc",
+  },
+  {
+    name: "NEET, JEE and CUET Exam Course",
+    link: "https://khanglobalstudies.com/explore/neet-jee-cuet-exam",
+  },
+  {
+    name: "UPSC Current Affairs",
+    link: "https://khanglobalstudies.com/current-affairs",
+  },
+  {
+    name: "Daily Current Affairs",
+    link: "https://currentaffairs.khanglobalstudies.com/",
+  },
+  {
+    name: "KGS All Courses",
+    link: "https://khanglobalstudies.com/courses",
+  },
+  {
+    name: "Khan Sir Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=khan-sir-books",
+  },
+  {
+    name: "UPSC Monthly Current Affairs Magazine",
+    link: "https://store.khanglobalstudies.com/shop?categories=upsc-monthly-current-affairs-magazine",
+  },
+  {
+    name: "UPSC Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=upsc-books",
+  },
+  {
+    name: "BPSC Preparation Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=bihar-exams-books",
+  },
+  {
+    name: "NEET Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=neet-exams-books",
+  },
+  {
+    name: "CUET Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=cuet-exams-books",
+  },
+  {
+    name: "Railway Preparation Exam Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=rrb-exams-books",
+  },
+  {
+    name: "SSC Preparation Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=ssc-books",
+  },
+  {
+    name: "Gate Exam Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=gate-books",
+  },
+  {
+    name: "Teaching Exam Preparation Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=teaching-exams-book",
+  },
+  {
+    name: "Banking Exam Preparation Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=banking-exams",
+  },
+  {
+    name: "Police Exam Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=police-exams-books",
+  },
+  {
+    name: "MPPSC Exam Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=mpsc-exam-books",
+  },
+  {
+    name: "State PSC Exam Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=state-psc-books",
+  },
+  {
+    name: "NCERT Books",
+    link: "https://store.khanglobalstudies.com/shop?categories=state-psc-books",
   },
 ];

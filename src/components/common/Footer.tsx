@@ -1,6 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import { CATEGORIES, KNOW_US, SUPPORTS, USEFULL_LINKS } from "@utils/constant";
+import {
+  CATEGORIES,
+  KNOW_US,
+  POPULAR_SEARCHES,
+  SUPPORTS,
+  USEFULL_LINKS,
+} from "@utils/constant";
 import Image from "next/image";
 import { LogoImage } from "public/images";
 
@@ -56,48 +62,48 @@ export default function Footer() {
 
   return (
     <div className="w-full bg-gray-800 ">
-      <div className="mx-3 lg:mx-auto  grid  w-11/12 grid-cols-2 sm:grid-cols-3 md:grid-cols-3  lg:grid-cols-5  sm:grid-rows-2 lg:grid-rows-1   py-20 lg:w-10/12 max-w-[1446px] ">
-        <div className=" col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
-          <div className="">
-            <Link href="/">
-              <Image
-                src={LogoImage}
-                alt="logo"
-                width={96}
-                height={0}
-                className="mb-3  cursor-pointer"
-                priority
-              />
-            </Link>
-            <div className="w-3/4  text-white">
-              Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower B,
-              Sector 62, Noida, Uttar Pradesh 201309
-              <Link
-                href={"mailto:enquiry@khanglobalstudies.com"}
-                type="email"
-                className="my-3 flex items-center cursor-pointer gap-2"
-              >
-                <Mail /> enquiry@khanglobalstudies.com
+      <div className="mx-3 lg:mx-auto w-11/12 lg:w-10/12 max-w-[1446px]">
+        <div className="  grid   grid-cols-2 sm:grid-cols-3 md:grid-cols-3  lg:grid-cols-5  sm:grid-rows-2 lg:grid-rows-1   py-20 ">
+          <div className=" col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
+            <div className="">
+              <Link href="/">
+                <Image
+                  src={LogoImage}
+                  alt="logo"
+                  width={96}
+                  height={0}
+                  className="mb-3  cursor-pointer"
+                  priority
+                />
               </Link>
+              <div className="w-3/4  text-white">
+                Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower
+                B, Sector 62, Noida, Uttar Pradesh 201309
+                <Link
+                  href={"mailto:enquiry@khanglobalstudies.com"}
+                  type="email"
+                  className="my-3 flex items-center cursor-pointer gap-2"
+                >
+                  <Mail /> enquiry@khanglobalstudies.com
+                </Link>
+              </div>
             </div>
-          </div>
 
-          <div className="mt-0 flex flex-col">
-            <div className="mb-5 flex h-auto w-full items-center  rounded-md  ">
-              <p className="mr-2 font-semibold text-white">Contact Us</p>
-              <button
-                title="8757354880"
-                onClick={() => (window.location.href = "tel:8757354880")}
-                className="button-size-md flex items-center gap-2 p-2 rounded-3xl bg-[#ec7954] font-semibold text-white"
-              >
-                <Phone />{" "}
-                <span>+91 8757354880</span>
-              </button>
-            </div>
-            {/* <p className="font-weight-600 sub-font-family pb-4 text-white">
+            <div className="mt-0 flex flex-col">
+              <div className="mb-5 flex h-auto w-full items-center  rounded-md  ">
+                <p className="mr-2 font-semibold text-white">Contact Us</p>
+                <button
+                  title="8757354880"
+                  onClick={() => (window.location.href = "tel:8757354880")}
+                  className="button-size-md flex items-center gap-2 p-2 rounded-3xl bg-[#ec7954] font-semibold text-white"
+                >
+                  <Phone /> <span>+91 8757354880</span>
+                </button>
+              </div>
+              {/* <p className="font-weight-600 sub-font-family pb-4 text-white">
               Subscribe to the Newsletter
             </p> */}
-            {/* <div className="relative flex md:w-4/5   xl:w-3/5">
+              {/* <div className="relative flex md:w-4/5   xl:w-3/5">
               <input
                 type="search"
                 className="flex-grow rounded-lg border border-gray-300 bg-gray-50 p-4 text-sm"
@@ -107,15 +113,51 @@ export default function Footer() {
                 Subscribe
               </button>
             </div> */}
-            <div className="mt-5 flex">
-              {socialMedia.map((item, index) => (
-                <div
-                  key={index}
-                  className="ml-1 mr-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:border-2"
-                  onClick={scrollToTop}
-                >
-                  <a href={item.link} target="_blank">
-                    {item.label}
+              <div className="mt-5 flex">
+                {socialMedia.map((item, index) => (
+                  <div
+                    key={index}
+                    className="ml-1 mr-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:border-2"
+                    onClick={scrollToTop}
+                  >
+                    <a href={item.link} target="_blank">
+                      {item.label}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className=" mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
+            <div>
+              <p className="mb-3 text-xl font-bold">Links</p>
+              {SUPPORTS.map((item: any, index: any) => (
+                <div key={index} className="mb-3 cursor-pointer">
+                  <Link href={item.link}>{item.name}</Link>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className=" mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
+            <div>
+              <p className="mb-3 text-xl font-bold">Explore</p>
+              {KNOW_US.map((item: any, index: number) => (
+                <div key={index} className="mb-3 cursor-pointer">
+                  <Link href={item.link}>{item.name}</Link>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className=" sm:mt-0 mt-10 mb-10 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
+            <div>
+              <p className="mb-3 text-xl  font-bold">Our APP</p>
+              {USEFULL_LINKS.map((item: any, index: any) => (
+                <div className="mb-3 cursor-pointer" key={index}>
+                  <a target="_blank" href={item.link}>
+                    {item.name}
                   </a>
                 </div>
               ))}
@@ -123,36 +165,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className=" mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
-          <div>
-            <p className="mb-3 text-xl font-bold">Links</p>
-            {SUPPORTS.map((item: any, index: any) => (
-              <div key={index} className="mb-3 cursor-pointer">
-                <Link href={item.link}>{item.name}</Link>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className=" mb-0 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
-          <div>
-            <p className="mb-3 text-xl font-bold">Explore</p>
-            {KNOW_US.map((item: any, index: number) => (
-              <div key={index} className="mb-3 cursor-pointer">
-                <Link href={item.link}>{item.name}</Link>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className=" sm:mt-0 mt-10 mb-10 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
-          <div>
-            <p className="mb-3 text-xl  font-bold">Our APP</p>
-            {USEFULL_LINKS.map((item: any, index: any) => (
-              <div className="mb-3 cursor-pointer" key={index}>
-                <a target="_blank" href={item.link}>{item.name}</a>
-              </div>
-            ))}
+        <div className="pb-20">
+          <div className="text-white">
+            <p className="mb-3 text-xl font-bold ">Popular Searches</p>
+            <div className="">
+              {POPULAR_SEARCHES.map((item: any, index: number) => (
+                  <span key={index} className="pr-2"><Link href={item.link}>{item.name}</Link> | </span>  
+              ))}
+            </div>
           </div>
         </div>
       </div>
