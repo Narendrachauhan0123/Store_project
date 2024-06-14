@@ -16,7 +16,7 @@ http.interceptors.request.use(
   async (config: any) => {
     const token = getTokenLocal();
     if(token){
-      config.headers.Authorization = `Bearer 31313549|v0MnWEOWgJ3VliCiI5eMI8Iu0nIoG2rwQaW4wmKNb906a8fd`;
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
