@@ -31,12 +31,12 @@ export default function PriceDetails({ product, quantity, setQuantity }: IProps)
         />
         <p className="pl-2 text-[#151875] font-normal pt-1 text-base">({9})</p>
 
-        <Button
+        {product?.detail?.pdf_url && <Button
           type="empty"
           name="Read Sample"
           className="px-4 py-1 lg:px-7 lg:py-2 rounded-lg mx-4 md:mx-1 lg:mx-6 sample-button-shadow text-xs lg:text-base"
           onClick={() => setShowSample(true)}
-        />
+        />}
 
         {/* {product?.stock > 0 ? (
           <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
@@ -169,7 +169,7 @@ export default function PriceDetails({ product, quantity, setQuantity }: IProps)
             <div className="border-b border-gray-200"></div>
             <div style={{ height: "calc(100% - 40px)" }}>
               <iframe
-                src="https://s3.ap-northeast-1.wasabisys.com/kgs/ncert/English/Class-6/Geography/lesson-8.pdf"
+                src={product?.detail?.pdf_url}
                 className="w-full h-full"
               ></iframe>
             </div>

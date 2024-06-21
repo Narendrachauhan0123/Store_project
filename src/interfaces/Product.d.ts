@@ -81,5 +81,7 @@ export interface IDataList {
     country_of_origin: string
     specification: any
     description: string
+    video_url?: string
+    pdf_url?: string
   }
   
