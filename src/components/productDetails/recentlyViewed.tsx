@@ -32,7 +32,7 @@ const RecentlyViewed = () => {
             book={book}
             slug={book.slug!}
             id={book.id}
-            rating={0}
+            rating={5}
             image={book.cover!}
           />
         )}

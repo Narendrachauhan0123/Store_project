@@ -19,7 +19,7 @@ export default async function Page() {
     <div className="mt-3">
       <HomeSliders />
       <HomePageOtherList />
-      {/* <AppCards /> */}
+      <AppCards />
       <div className="mt-20 md:mt-48 ">
         <FooterSection />
       </div>

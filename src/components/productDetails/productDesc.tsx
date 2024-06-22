@@ -9,7 +9,7 @@ const ProductDesc = ({ detail }: { detail: IDetail }) => {
   return (
     <div className="rounded-lg   pl-5 ">
       <div className="w-11/12 xl:w-10/12">
-        <p className=" mb-5">{detail?.description && removeHtmlTags(detail?.description)}</p>
+        <p className="mb-5">{detail?.description && removeHtmlTags(detail?.description)}</p>
       </div>
     </div>
   );

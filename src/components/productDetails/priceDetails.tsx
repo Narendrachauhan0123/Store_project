@@ -22,7 +22,7 @@ export default function PriceDetails({ product, quantity, setQuantity }: IProps)
     <>
       <div className="mt-2 lg:mt-4 flex  items-center">
         <ReactStarRatings
-          rating={4}
+          rating={5}
           starRatedColor="#E9A426"
           starEmptyColor="#C4C4C4"
           numberOfStars={5}

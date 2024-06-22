@@ -17,6 +17,9 @@ const DescReview = ({ product }: IProps) => {
     setActiveTab(key);
   };
 
+  if(!detail) return <></>;
+  if(!detail.description) return <></>;
+
   return (
     <div className="mt-16 bg-[#F9F8FE]">
       <div className="w-full px-3 lg:px-0 lg:w-10/12 lg:mx-auto pt-12 pb-32 max-w-[1446px] mx-auto">
@@ -32,7 +35,7 @@ const DescReview = ({ product }: IProps) => {
                 Product Description
               </div>
             </li>
-            <li className="md:me-2">
+            {/* <li className="md:me-2">
               <div
                 className={` tab ${activeTab === "2" ? "active" : ""}`}
                 onClick={() => handleTabChange("2")}
@@ -53,8 +56,7 @@ const DescReview = ({ product }: IProps) => {
               >
                 Reviews ({reviews?.length})
               </div>
-            </li>
-            
+            </li> */}
           </ul>
         </div>
         <div className="tab-content">
