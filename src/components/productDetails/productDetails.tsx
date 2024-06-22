@@ -78,13 +78,13 @@ export default function ProductDetails({ product }: IProps) {
         <div className="flex mt-8 lg:mt-12 items-center">
           <Offers height={30} width={30} />
           <p className="font-medium text-base lg:text-lg ml-5">
-            Enjoy 15% off on our summer sale collection!
+            The total price includes all taxes, with no additional charges at checkout
           </p>
         </div>
         <div className="flex mt-5 items-center">
           <Shipping />
           <p className="font-medium text-base lg:text-lg ml-5">
-            Free Shipping on orders above Rs.500
+            Enjoy free shipping on all orders! No additional charges apply.
           </p>
         </div>
 
