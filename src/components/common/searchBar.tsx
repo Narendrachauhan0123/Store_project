@@ -31,7 +31,7 @@ const SearchBar = () => {
   const handleSearch = async (searchQuery: any) => {
     if (searchQuery == null) return;
     try {
-      const {data} = await http.get("search?q="+searchQuery);
+      const { data } = await http.get("search?q=" + searchQuery);
       setSearchResults(data.data);
       setShowDropdown(true);
     } catch (error) {
@@ -47,7 +47,6 @@ const SearchBar = () => {
           <div className="ml-3 sm:text-gray-400">
             <Search />
           </div>
-
           <input
             className="pl-3 pr-16 lg:pr-28 xl:pr-60 2xl:pr-80 w-full text-sm placeholder-[#666666] font-medium outline-none sm:bg-transparent "
             type="text"
