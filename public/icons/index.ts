@@ -73,8 +73,16 @@ import ShareTwitter from "@Icons/shareTwitter"
 import ShareWhatsapp from "@Icons/shareWhatsapp"
 import Download from "@Icons/download"
 import Cancel from "@Icons/cancel"
+import AppStore from "@Icons/appStore"
+import PlayStore from "@Icons/playStore"
+import TopIcon from "@Icons/topIcon"
+import Call from "@Icons/call"
 
 export {
+  Call,
+  TopIcon,
+  PlayStore,
+  AppStore,
   Cancel,
   Download,
   ShareWhatsapp,

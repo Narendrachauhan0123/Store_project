@@ -50,6 +50,6 @@
     "tailwind.config.js",
     "next.config.js",
     "src/utils/debounce.ts"
-  ],
+, "src/components/windowSize.jsx", "public/icons/cross.jsx"  ],
   "exclude": ["node_modules"]
 }

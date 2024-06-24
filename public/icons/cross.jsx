@@ -1,3 +1,4 @@
+
 export default function Cross({  width, height }) {
   return (
       <svg

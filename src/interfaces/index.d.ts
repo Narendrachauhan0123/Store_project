@@ -131,6 +131,11 @@ export type Order = {
   payment_gateway: string;
 };
 
+interface ICross{
+  width:number | string;
+  height:number | string;
+  className?:string
+}
 
 
 

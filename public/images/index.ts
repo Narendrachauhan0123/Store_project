@@ -31,10 +31,12 @@ const OfferBanner2 = "/images/offer-banner-2.png";
 const Offer1 = "/images/offer-1.png";
 const Offer2 = "/images/offer-2.png";
 const Offer3 = "/images/offer-3.png";
-const SomethingWrong = "/images/something-wrong.png"
-const NotFound = "/images/not-found.jpg"
+const SomethingWrong = "/images/something-wrong.png";
+const NotFound = "/images/not-found.jpg";
+const FooterImage = "/images/footerImage.png";
 
 export {
+  FooterImage,
   NotFound,
   SomethingWrong,
   Offer1,
