@@ -76,8 +76,8 @@ export default function Page() {
             <h2 className="text-2xl font-semibold mb-4">Customer Service</h2>
             <p>If you have any questions or concerns about our shipping policy, please contact us at:</p>
             <ul className="list-disc list-inside">
-              <li><strong>Email:</strong> <a href="mailto:support@khanglobalstudies.com" className="text-blue-500">support@bookstore.in</a></li>
-              <li><strong>Phone:</strong> 1800-123-456</li>
+              <li><strong>Email:</strong> <a href="mailto:support@khanglobalstudies.com" className="text-blue-500">enquiry@khanglobalstudies.com</a></li>
+              <li><strong>Phone:</strong> 8757354880</li>
               <li><strong>Hours:</strong> Monday to Friday, 9 AM - 7 PM (IST)</li>
             </ul>
           </section>
