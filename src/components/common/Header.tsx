@@ -2,12 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Offers } from "@Icons/index";
+import { Cross, Offers } from "@Icons/index";
 import Navbar from "./navbar";
 import { IUser } from "@interfaces/Order";
 
 export default function Header() {
-  
   const [pin, setPin] = useState<string | null>(null);
 
   // const handlePin = async () => {
@@ -46,8 +45,24 @@ export default function Header() {
     };
   }, []);
 
+  const [showMarquee, setShowMarquee] = useState(true);
+
   return (
     <div className="w-full ">
+      {showMarquee && (
+        <div className="text-white text-lg font-semibold flex justify-between  bg-[#00024C] p-1 px-10">
+            <marquee behavior="scroll" direction="left" scrollamount="12">
+              Big news 🎉 ! We are now accepting Cash On Delivery (COD).
+              Discover a world of knowledge and imagination in one place.
+            </marquee>
+          <button
+            onClick={() => setShowMarquee(false)}
+            className="px-3 text-white"
+          >
+            x
+          </button>
+        </div>
+      )}
       {!isScrollDown && (
         <div className=" bg-[#F5F5F5]  py-1">
           <div className="w-full px-3 lg:px-0 lg:w-10/12 md:mx-auto flex justify-between max-w-[1446px] mx-auto">

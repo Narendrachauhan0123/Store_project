@@ -1,14 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import {
-  CATEGORIES,
   KNOW_US,
   POPULAR_SEARCHES,
   SUPPORTS,
   USEFULL_LINKS,
 } from "@utils/constant";
 import Image from "next/image";
-import { LogoImage } from "public/images";
+import { AppStore, LogoImage, PlayStore } from "public/images";
 
 import {
   Facebook,
@@ -61,7 +60,7 @@ export default function Footer() {
   };
 
   return (
-    <div className="w-full bg-gray-800 ">
+    <div className="w-full bg-[#282747] ">
       <div className="mx-3 lg:mx-auto w-11/12 lg:w-10/12 max-w-[1446px]">
         <div className="  grid   grid-cols-2 sm:grid-cols-3 md:grid-cols-3  lg:grid-cols-5  sm:grid-rows-2 lg:grid-rows-1   py-20 ">
           <div className=" col-span-2 w-full row-start-3 sm:row-start-2 lg:row-start-1  lg:justify-center  xl:grid xl:justify-start">
@@ -161,6 +160,25 @@ export default function Footer() {
                   </a>
                 </div>
               ))}
+
+              <div className="mt-6">
+                <Image
+                  alt="app store"
+                  src={AppStore}
+                  width={0}
+                  height={0}
+                  className="h-1/2 w-1/2"
+                />
+              </div>
+              <div className="mt-4">
+                <Image
+                  alt="app store"
+                  src={PlayStore}
+                  width={0}
+                  height={0}
+                  className="h-1/2 w-1/2"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -170,7 +188,9 @@ export default function Footer() {
             <p className="mb-3 text-xl font-bold ">Popular Searches</p>
             <div className="">
               {POPULAR_SEARCHES.map((item: any, index: number) => (
-                  <span key={index} className="pr-2"><Link href={item.link}>{item.name}</Link> | </span>  
+                <span key={index} className="pr-2">
+                  <Link href={item.link}>{item.name}</Link> |{" "}
+                </span>
               ))}
             </div>
           </div>

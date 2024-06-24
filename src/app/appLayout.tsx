@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
 import useOrderStore from "@store/order";
@@ -13,12 +13,17 @@ import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { STATIC_END_POINT } from "@utils/baseUrl";
 import { useWishlistDataQuery } from "@api/wishlist/getWishlist";
 import useWishlistStore from "@store/wishlistStore";
+import { TopIcon } from "@public/icons";
+import useWindowSize from "@utils/windowResize";
+import FooterSection from "@components/home/footerSection";
 
 interface IProp {
   children: any;
 }
 
 export default function AppLayout({ children }: IProp) {
+  const { windowSize, scrollToPosition } = useWindowSize();
+
   const searchParams = useSearchParams();
   const authToken = searchParams.get("auth_token");
   const rSlug = searchParams.get("r_slug");
@@ -53,7 +58,7 @@ export default function AppLayout({ children }: IProp) {
       (productId) => !wishlistProductIds.includes(productId)
     );
     removeItems.forEach(removeFromWishlist);
-  }
+  };
 
   useEffect(() => {
     handleAuthToken();
@@ -67,10 +72,15 @@ export default function AppLayout({ children }: IProp) {
     recentlyViewedStore.persist.rehydrate();
   }, []);
 
-
   useEffect(() => {
-    handleWishlistData()
+    handleWishlistData();
   }, [wishlistData]);
+
+  const [showTopIcon, setShowTopIcon] = useState(false);
+  useEffect(() => {
+    if (windowSize.scrollY > windowSize.height) setShowTopIcon(true);
+    else setShowTopIcon(false);
+  }, [windowSize.height, windowSize.scrollY]);
 
   return (
     <div className="font-family">
@@ -87,6 +97,19 @@ export default function AppLayout({ children }: IProp) {
         </Suspense>
       </React.StrictMode>
       <Footer />
+
+      {showTopIcon && (
+        <div
+          className={` fixed z-40 right-6 bottom-24 cursor-pointer transition-opacity duration-300 ${
+            showTopIcon ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() =>
+            scrollToPosition({ top: 0, left: 0, behavior: "smooth" })
+          }
+        >
+          <TopIcon />
+        </div>
+      )}
     </div>
   );
 }
