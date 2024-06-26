@@ -92,7 +92,7 @@ export default async function RootLayout({
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-ZBX164JYFS"
         ></Script>
-        <Script>
+        <Script id='google-analytics' strategy='afterInteractive'>
           {`window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
