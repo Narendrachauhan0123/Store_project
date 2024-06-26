@@ -24,8 +24,8 @@ const CheckoutSummaryPayment = ({children}:any) => {
                     <span className="text-[#1D3178] text-sm font-medium">
                         Discount on MRP
                     </span>
-                    <span className="font-semibold text-[#15245E] text-sm">
-                        &#8377;{(summary.totalMRP - (summary.total + summary.totalTax)).toFixed(2)}
+                    <span className="font-semibold text-[#5CD270] text-sm">
+                        - &#8377;{(summary.totalMRP - summary.total + summary.totalTax).toFixed(2)}
                     </span>
                 </p>
                 <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
@@ -39,7 +39,7 @@ const CheckoutSummaryPayment = ({children}:any) => {
                     <span className="text-[#1D3178] text-sm font-medium">
                         Shipping Charges
                     </span>
-                    <span className=" font-semibold text-[#15245E] text-sm">
+                    <span className=" font-semibold text-[#5CD270] text-sm">
                         {summary.shipping === 0 ? "Free" : summary.shipping}
                     </span>
                 </p>
@@ -56,7 +56,7 @@ const CheckoutSummaryPayment = ({children}:any) => {
                 <p className="mt-6 flex items-center justify-center ">
                     <SafePayment />{" "}
                     <span className="ml-1 text-[#8A91AB] text-sm">
-                        Shipping & taxes calculated at checkout
+                        Total price includes all taxes and shipping.
                     </span>
                 </p>
 
