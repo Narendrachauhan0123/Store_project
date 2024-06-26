@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Form, Input, Select, Col, Row, Button, message, Space } from 'antd';
 import { API_ENDPOINTS } from '@api/api-endpoints';
 import http from '@api/http';
 import PIN_CODES from '@public/api/pincodes.json';
+import { AuthContext } from '@auth/provider';
 
 const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress = null }: any) => {
+  const {  user } = useContext(AuthContext);
   const [selectedState, setSelectedState] = useState(selectedAddress?.state || "");
   const [selectedCity, setSelectCity] = useState(selectedAddress?.city || "");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,7 +41,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
       }
     }
   }
-
+  
   return <>
       {editable && <Form
         name="complex-form"
@@ -47,6 +49,10 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
         layout="vertical"
         className='my-5'
         size="large"
+        initialValues={{
+          full_name: user?.name,
+          phone: user?.phone
+        }}
       >
         <Row gutter={16}>
           <Col span={24} md={12}>
