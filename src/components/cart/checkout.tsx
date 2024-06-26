@@ -12,6 +12,7 @@ import { Button, message } from "antd";
 import useCartStore from "@store/cartStore";
 import { getOrderProductMetaArray } from "@utils/generate-cart-item";
 import { redirectToLogin } from "@utils/helper";
+import { redirect } from "next/navigation";
 
 const Checkout = () => {
   const { isAuthenticated } = useContext(AuthContext);
@@ -20,6 +21,15 @@ const Checkout = () => {
   const [order, setOrder] = useState({} as IOrder);
   const { products } = useCartStore();
   const [Razorpay] = useRazorpay();
+
+
+  useEffect(() => {
+    console.log(isAuthenticated)
+    if(!isAuthenticated){
+      message.error("Logged In to place new order.")
+      return redirect("https://app.khanglobalstudies.com/?redirect=https://store.khanglobalstudies.com/&r_slug=checkout&isAuth=1");
+    }
+  }, [isAuthenticated]);
 
   const createOrderAndAcceptPayment = async () => {
     if (!isAuthenticated) {
@@ -42,7 +52,6 @@ const Checkout = () => {
   };
 
   const updateRazorPayment = async (order: IOrder, res: any) => {
-    console.log(res);
     try {
       localStorage.removeItem("ProductCartStore");
       setIsSubmitting(true);
