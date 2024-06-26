@@ -47,8 +47,8 @@ export default function CartPrice() {
             <span className="text-[#1D3178] text-lg font-medium">
               Discount on MRP
             </span>
-            <span className="font-semibold text-[#15245E] text-md">
-              &#8377;{(cartSummary.totalMRP - (cartSummary.total + cartSummary.totalTax)).toFixed(2)}
+            <span className="font-semibold text-[#5CD270] text-md">
+            - &#8377;{(cartSummary.totalMRP - cartSummary.total + cartSummary.totalTax).toFixed(2)}
             </span>
           </p>
           <div className="mt-2 mb-6 border-b-2 border-[#E8E6F1]"></div>
@@ -87,7 +87,7 @@ export default function CartPrice() {
             <span className="text-[#1D3178] text-lg font-medium">
               Shipping Charges
             </span>
-            <span className=" font-semibold text-[#15245E] text-md">
+            <span className=" font-semibold text-[#5CD270] text-md">
               {cartSummary.shipping === 0 ? "Free" : cartSummary.shipping}
             </span>
           </p>
@@ -104,7 +104,7 @@ export default function CartPrice() {
           <p className="mt-6 flex items-center justify-center ">
             <SafePayment />{" "}
             <span className="ml-1 text-[#8A91AB] text-sm">
-              Shipping & taxes calculated at checkout
+            Total price includes all taxes and shipping.
             </span>
           </p>
           {/* <Link
