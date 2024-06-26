@@ -49,7 +49,7 @@ export default function Header() {
 
   return (
     <div className="w-full ">
-      {showMarquee && (
+      {/* {showMarquee && (
         <div className="text-white text-lg font-semibold flex justify-between  bg-[#00024C] p-1 px-10">
             <marquee behavior="scroll" direction="left" scrollamount="12">
               Big news 🎉 ! We are now accepting Cash On Delivery (COD).
@@ -62,7 +62,7 @@ export default function Header() {
             x
           </button>
         </div>
-      )}
+      )} */}
       {!isScrollDown && (
         <div className=" bg-[#F5F5F5]  py-1">
           <div className="w-full px-3 lg:px-0 lg:w-10/12 md:mx-auto flex justify-between max-w-[1446px] mx-auto">

@@ -15,7 +15,6 @@ import { useWishlistDataQuery } from "@api/wishlist/getWishlist";
 import useWishlistStore from "@store/wishlistStore";
 import { TopIcon } from "@public/icons";
 import useWindowSize from "@utils/windowResize";
-import FooterSection from "@components/home/footerSection";
 
 interface IProp {
   children: any;
