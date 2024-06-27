@@ -347,7 +347,7 @@ export const KNOW_US = [
     link: "https://khanglobalstudies.com/contact",
   },
   {
-    name: "Carrer",
+    name: "Career",
     link: "https://khanglobalstudies.com/career",
   },
   {
