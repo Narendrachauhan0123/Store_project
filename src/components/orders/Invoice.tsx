@@ -202,8 +202,8 @@ import { IOrder, IOrderItem } from '@interfaces/Order';
         <tbody>
         ${data.products.map((item:IOrderItem) =>`
           <tr>
-            <td>${item?.quantity}</td>
-            <td>${item?.item?.name}</td>
+            <td>${item.quantity ? item.quantity : "" }</td>
+            <td>${item?.item?.name ? item.item.name : ""}</td>
             <td class="right"> &#8377;${Number(item?.item?.price).toFixed(2)}</td>
             <td class="bold"> &#8377; ${(item?.quantity * item?.item?.price).toFixed(2)}</td>
           </tr>
