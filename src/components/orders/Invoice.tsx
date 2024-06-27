@@ -163,28 +163,28 @@ import { IOrder, IOrderItem } from '@interfaces/Order';
             Client Name
           </td>
           <td>
-            ${data.shipping_address.full_name}
+            ${data?.shipping_address?.full_name}
           </td>
         </tr>
         <tr>
           <td>
-            ${data.shipping_address.address}
+            ${data?.shipping_address?.address}
           </td>
         </tr>
         <tr>
           <td>
-            Invoice Date: <strong>${data.order_datetime}</strong>
+            Invoice Date: <strong>${data?.order_datetime}</strong>
           </td>
           <td>
-            ${data.shipping_address.city}  ${data.shipping_address.state}  ${data.shipping_address.pincode} India
+            ${data?.shipping_address?.city}  ${data?.shipping_address?.state}  ${data?.shipping_address?.pincode} India
           </td>
         </tr>
         <tr>
           <td>
-            Invoice No: <strong>${data.s_no}</strong>
+            Invoice No: <strong>${data?.s_no}</strong>
           </td>
           <td>
-            ${data.shipping_address.email ? data.shipping_address.email : ""}
+            ${data?.shipping_address?.email ? data?.shipping_address?.email : ""}
           </td>
         </tr>
       </table>
@@ -202,10 +202,10 @@ import { IOrder, IOrderItem } from '@interfaces/Order';
         <tbody>
         ${data.products.map((item:IOrderItem) =>`
           <tr>
-            <td>${item.quantity}</td>
-            <td>${item.item.name}</td>
-            <td class="right"> &#8377;${Number(item.item.price).toFixed(2)}</td>
-            <td class="bold"> &#8377; ${(item.quantity * item.item.price).toFixed(2)}</td>
+            <td>${item?.quantity}</td>
+            <td>${item?.item?.name}</td>
+            <td class="right"> &#8377;${Number(item?.item?.price).toFixed(2)}</td>
+            <td class="bold"> &#8377; ${(item?.quantity * item?.item?.price).toFixed(2)}</td>
           </tr>
         `).join('')}
          
@@ -225,20 +225,20 @@ import { IOrder, IOrderItem } from '@interfaces/Order';
           <tr>
             <td class="payment-info">
               <div>
-                Payment Method: <strong>${data.payment_method}</strong>
+                Payment Method: <strong>${data?.payment_method}</strong>
               </div>
               
             </td>
-            <td class="">${data.order_datetime}</td>
-            <td class="large total"> &#8377; ${Number(data.total).toFixed(2)}</td>
+            <td class="">${data?.order_datetime}</td>
+            <td class="large total"> &#8377; ${Number(data?.total).toFixed(2)}</td>
           </tr>
         </tbody>
       </table>
       
       <div class="footer">
         <div class="footer-info">
-           <span>${data.shipping_address.email ? data.shipping_address.email + "|": ""}</span> 
-          <span>${data.shipping_address.phone}</span> 
+           <span>${data?.shipping_address?.email ? data?.shipping_address?.email + "|": ""}</span> 
+          <span>${data?.shipping_address?.phone}</span> 
         </div>
         <div class="footer-thanks">
           <span>Thank you!</span>
