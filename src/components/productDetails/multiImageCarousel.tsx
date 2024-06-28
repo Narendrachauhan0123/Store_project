@@ -15,6 +15,7 @@ import {
   MultiImagePrevArrow,
   UpArrow,
 } from "@Icons/index";
+import { DemoImage } from "@public/images";
 
 interface IProps {
   images?: Array<string>;
@@ -53,9 +54,6 @@ const MultipleItems = ({ images, cover }: IProps) => {
 
   return (
     <div className="  h-fit md:h-full flex flex-col-reverse md:!grid md:grid-cols-[20%_75%] md:gap-2 lg:gap-4 ">
-      {/* <div
-        className={`mt-5 md:mt-0 flex flex-row md:flex-col gap-2 md:w-full md:overflow-y-scroll mostly-customized-scrollbar md:h-[55vh] lg:h-[65vh]`}
-      > */}
       <div
         className={`mt-5 md:mt-0  md:h-[55vh] lg:h-[65vh] sm:flex flex-col items-center hidden `}
       >
@@ -137,7 +135,7 @@ const MultipleItems = ({ images, cover }: IProps) => {
           <Image
             className="w-full h-full p-10"
             referrerPolicy="no-referrer"
-            src={selectedImage!}
+            src={selectedImage ? selectedImage : DemoImage}
             alt="Book"
             height={0}
             width={0}

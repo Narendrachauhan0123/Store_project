@@ -34,8 +34,10 @@ const Offer3 = "/images/offer-3.png";
 const SomethingWrong = "/images/something-wrong.png";
 const NotFound = "/images/not-found.jpg";
 const FooterImage = "/images/footerImage.png";
+const DemoImage = "/images/demo-image.png"
 
 export {
+  DemoImage,
   FooterImage,
   NotFound,
   SomethingWrong,

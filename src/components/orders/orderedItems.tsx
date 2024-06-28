@@ -6,7 +6,7 @@ import { Delivered, DoubleTick, InTransit } from "@Icons/index";
 import Image from "next/image";
 import { useOrdersQuery } from "@api/order/get-all-orders";
 import Loader from "@components/loader";
-import { NoOrder } from "@Image/index";
+import { DemoImage, NoOrder } from "@Image/index";
 import OrderFilters from "./orderFilters";
 import { parsePrice } from "@utils/helper";
 import { ORDER_STATUS } from "@utils/constant";
@@ -110,7 +110,7 @@ const OrderedItems = () => {
                         <div className="col-span-12 sm:col-span-6 grid grid-cols-12">
                           <div className="col-span-3 sm:col-span-4 md:col-span-3 xl:col-span-2 ">
                             <Image
-                              src={orderItem?.item?.cover}
+                              src={orderItem?.item?.cover || DemoImage}
                               alt="book-image"
                               width={0}
                               height={0}

@@ -1,4 +1,5 @@
 import { IOrder } from "@interfaces/Order";
+import { DemoImage } from "@public/images";
 import Image from "next/image";
 import React from "react";
 
@@ -12,7 +13,7 @@ const OrderSummary = (order: { order: IOrder }) => {
             <div className="flex">
               <Image
                 alt="image"
-                src={orderDatum?.item?.cover}
+                src={orderDatum?.item?.cover || DemoImage}
                 height={20}
                 width={60}
                 className="rounded-lg"
