@@ -95,7 +95,7 @@ const OrderedItems = () => {
                     <div className="w-fit  md:px-0">
                       <h6 className="text-sm">Payment Status</h6>
                       <p className="text-center font-semibold text-gray-600">
-                        {order.payment_status}
+                        {order?.payment_status}
                       </p>
                     </div>
                   </div>
@@ -110,7 +110,7 @@ const OrderedItems = () => {
                         <div className="col-span-12 sm:col-span-6 grid grid-cols-12">
                           <div className="col-span-3 sm:col-span-4 md:col-span-3 xl:col-span-2 ">
                             <Image
-                              src={orderItem.item.cover}
+                              src={orderItem?.item?.cover}
                               alt="book-image"
                               width={0}
                               height={0}
@@ -119,21 +119,21 @@ const OrderedItems = () => {
                           </div>
                           <div className=" col-span-9 sm:col-span-8 md:col-span-9 xl:col-span-8 ml-3  lg:ml-3  ">
                             <h3 className="text-sm md:text-lg lg:text-xl font-semibold order-book-name">
-                              {orderItem.item.name}
+                              {orderItem?.item?.name}
                             </h3>
                             {/* <p className="order-book-name mt-2 w-10/12 text-xs">
-                            {orderItem.item?.short_desc}
+                            {orderItem?.item?.short_desc}
                           </p> */}
                             <p className="mt-2 font-semibold text-[#797979]">
-                              Quantity - {orderItem.quantity}
+                              Quantity - {orderItem?.quantity}
                             </p>
                           </div>
                         </div>
                         <div className=" mt-5 sm:mt-0 col-span-12 sm:col-span-6 grid grid-cols-12  mr-0 xl:mr-24 items-center justify-end">
                           <div className=" col-span-4 sm:col-span-12 md:col-span-4 xl:col-span-6   flex md:justify-end justify-center  ">
                             <div className="flex ">
-                              {ORDER_STATUS.find(
-                                (f) => f.value === order.status
+                              {ORDER_STATUS?.find(
+                                (f) => f.value === order?.status
                               )?.name === "Delivered" ? (
                                 <Delivered />
                               ) : (

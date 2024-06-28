@@ -44,23 +44,23 @@ const OrderInvoicePage = ({ order }: IProps) => {
             <div className="pt-5">
               <div className="flex">
                 <p className="font-semibold w-20">Name:</p>{" "}
-                <span>{order.shipping_address?.full_name}</span>
+                <span>{order?.shipping_address?.full_name}</span>
               </div>
               <div className="flex">
                 <p className="font-semibold w-20">Phone:</p>{" "}
-                <span>{order.shipping_address?.phone}</span>
+                <span>{order?.shipping_address?.phone}</span>
               </div>
               <div className="flex">
                 <p className="font-semibold w-20">Email:</p>{" "}
-                <span>{order.shipping_address?.email}</span>
+                <span>{order?.shipping_address?.email}</span>
               </div>
               <div className="flex">
                 <p className="font-semibold w-20">Address:</p>{" "}
                 <span>
-                  {order.shipping_address?.address},{" "}
-                  {order.shipping_address?.city},{" "}
-                  {order.shipping_address?.state}, IN,{" "}
-                  {order.shipping_address?.pincode}
+                  {order?.shipping_address?.address},{" "}
+                  {order?.shipping_address?.city},{" "}
+                  {order?.shipping_address?.state}, IN,{" "}
+                  {order?.shipping_address?.pincode}
                 </span>
               </div>
             </div>
