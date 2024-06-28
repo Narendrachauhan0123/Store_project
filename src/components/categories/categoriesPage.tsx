@@ -3,6 +3,7 @@
 import { useCategoriesQuery } from "@api/category/get-all-categories";
 import ImageCard from "@components/cards/imageCard";
 import ShimmerComponent from "@components/shimmerComponent";
+import { DemoImage } from "@public/images";
 import React from "react";
 
 const CategoriesPage = () => {
@@ -21,7 +22,7 @@ const CategoriesPage = () => {
                 <div className="cursor-pointer">
                   {categories !== undefined ? (
                     <ImageCard
-                      image={cat.image}
+                      image={cat.image ? cat.image : DemoImage}
                       title={cat.name}
                       slug={cat.slug}
                     />

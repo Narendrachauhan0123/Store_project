@@ -11,6 +11,7 @@ import useCartStore from "@store/cartStore";
 import { ICartItem } from "@interfaces/Cart";
 import { InputNumber, message } from "antd";
 import { generateCartItem } from "@utils/generate-cart-item";
+import { DemoImage } from "@public/images";
 
 interface ICart {
   isCheckout?: boolean;
@@ -77,7 +78,7 @@ export default function CartProducts() {
                   <div className={`flex w-5/12`}>
                     <div className="relative">
                       <Image
-                        src={product.cover || "/images/book-image.png"}
+                        src={product.cover ? product.cover : DemoImage}
                         alt="book-image"
                         className="min-w-14 max-w-14 sm:min-w-16 sm:max-w-16 xl:min-w-16 xl:max-w-16 rounded-sm"
                         width={0}

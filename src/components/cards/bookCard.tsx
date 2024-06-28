@@ -8,6 +8,7 @@ import useCartStore from "@store/cartStore";
 import WishlistFunctionality from "@components/wishlistFunctionality";
 import { generateCartItem } from "@utils/generate-cart-item";
 import { message } from "antd";
+import { DemoImage } from "@public/images";
 
 interface IBookCard {
   bookTitle: string;
@@ -60,7 +61,7 @@ const BookCard = ({
             </div>
             <div className="flex justify-center pt-10 md:pt-8 pb-4 lg:pt-10">
               <Image
-                src={image!}
+                src={image ? image : DemoImage }
                 referrerPolicy="no-referrer"
                 alt="book"
                 width={0}
