@@ -77,8 +77,16 @@ import AppStore from "@Icons/appStore"
 import PlayStore from "@Icons/playStore"
 import TopIcon from "@Icons/topIcon"
 import Call from "@Icons/call"
+import NotWishlist from "@Icons/book-icons/notWishlist"
+import WishlistBook from "@Icons/book-icons/wishlistBook"
+import NotCart from "@Icons/book-icons/notCart"
+import AddCart from "@Icons/book-icons/addCart"
 
 export {
+  AddCart,
+  NotCart,
+  WishlistBook,
+  NotWishlist,
   Call,
   TopIcon,
   PlayStore,
