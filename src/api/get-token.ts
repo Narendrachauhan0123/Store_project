@@ -1,10 +1,11 @@
+import { AUTH_TOKEN } from '@auth/index';
 import Cookies from 'js-cookie';
 
 export const getToken = () => {
   if (typeof window === undefined) {
     return null;
   }
-  return Cookies.get('auth_token');
+  return Cookies.get(AUTH_TOKEN);
 };
 
 export const getTokenLocal = () => {
@@ -20,5 +21,5 @@ export const setAuthToken = (token:string) => {
     return null;
   }
   localStorage.setItem("auth_token", token);
-  return Cookies.set('auth_token', token);
+  return Cookies.set(AUTH_TOKEN, token);
 }

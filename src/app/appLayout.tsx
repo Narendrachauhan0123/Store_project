@@ -1,16 +1,13 @@
 "use client";
 
 import React, { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import useCartStore from "@store/cartStore";
 import useOrderStore from "@store/order";
 import useTokenStore from "@store/token";
 import Footer from "@components/common/Footer";
 import Header from "@components/common/Header";
 import recentlyViewedStore from "@store/recentlyViewed";
-import { getTokenLocal, setAuthToken } from "@api/get-token";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
-import { STATIC_END_POINT } from "@utils/baseUrl";
 import { useWishlistDataQuery } from "@api/wishlist/getWishlist";
 import useWishlistStore from "@store/wishlistStore";
 import { TopIcon } from "@public/icons";
@@ -23,25 +20,9 @@ interface IProp {
 export default function AppLayout({ children }: IProp) {
   const { windowSize, scrollToPosition } = useWindowSize();
 
-  const searchParams = useSearchParams();
-  const authToken = searchParams.get("auth_token");
-  const rSlug = searchParams.get("r_slug");
-  const { data: wishlistData } = useWishlistDataQuery();
-  const { wishlist, addToWishlist, removeFromWishlist } = useWishlistStore(
-    (state) => state
-  );
 
-  const handleAuthToken = () => {
-    if (!authToken) return;
-    setAuthToken(authToken);
-    // const encrypted = simpleEncrypt(authToken);
-    // const decrypted_token = simpleDecrypt(authToken);
-    // if (decrypted_token) setAuthToken(decrypted_token);
-    if (rSlug && getTokenLocal()) {
-      return window.location.assign(STATIC_END_POINT + "/" + rSlug);
-    }
-    return window.location.assign(STATIC_END_POINT);
-  };
+  const { data: wishlistData } = useWishlistDataQuery();
+  const { wishlist, addToWishlist, removeFromWishlist } = useWishlistStore();
 
   const handleWishlistData = () => {
     if (!wishlistData) {
@@ -59,9 +40,6 @@ export default function AppLayout({ children }: IProp) {
     removeItems.forEach(removeFromWishlist);
   };
 
-  useEffect(() => {
-    handleAuthToken();
-  }, [authToken]);
 
   useEffect(() => {
     useCartStore.persist.rehydrate();
