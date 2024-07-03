@@ -1,4 +1,3 @@
-import { usePromotionSlugQuery } from "@api/promotions/get-promotion-by-slug";
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import ShowPromotions from "@components/promotion/showPromotions";

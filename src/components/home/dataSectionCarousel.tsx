@@ -20,6 +20,7 @@ type IProps = {
   children?: (book?: any) => React.ReactNode;
   childrenStyles?: string;
   isCheckout?: boolean;
+  type?: string;
 };
 
 const DataSectionCarousel: React.FC<IProps> = ({
@@ -32,6 +33,7 @@ const DataSectionCarousel: React.FC<IProps> = ({
   children,
   childrenStyles,
   isCheckout,
+  type = "shop"
 }) => {
   const swiperRef = useRef<SwiperClass | null>(null);
 
@@ -95,7 +97,7 @@ const DataSectionCarousel: React.FC<IProps> = ({
 
       {!isCheckout && (
         <Link
-          href={"/shop?section=" + slug}
+          href={`/${type}/${slug}`}
           className="text-md flex items-center justify-end text-[#2E3192] sm:text-lg font-medium "
         >
           View All

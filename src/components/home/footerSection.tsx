@@ -25,7 +25,7 @@ const FooterSection = () => {
               <p className="text-[#7A8B94] font-extrabold">Or call us</p>
               <div className="flex items-center">
                 <Call />
-                <span className="ml-2 text-[#3C4852] font-extrabold text-xs md:text-sm lg:text-lg">+8757354880</span>
+                <span className="ml-2 text-[#3C4852] font-extrabold text-xs md:text-sm lg:text-lg">+91 8757354880</span>
               </div>
             </div>
           </div>

@@ -4,7 +4,6 @@ import { NoData } from "@Image/index";
 import { usePromotionSlugQuery } from "@api/promotions/get-promotion-by-slug";
 import Empty from "@components/Empty";
 import BookCard from "@components/cards/bookCard";
-import { PromotionProduct } from "@interfaces/Promotion";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
