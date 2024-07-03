@@ -12,6 +12,7 @@ import "slick-carousel/slick/slick-theme.css";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
+import { getToken } from "@auth/header";
 
 export async function generateMetadata() {
   return {
@@ -65,11 +66,12 @@ export default async function RootLayout({
       },
     ],
   };
-  return (
+
+    return (
     <html lang="en">
       <body>
         <Providers>
-          <AuthProvider>
+          <AuthProvider token={getToken()!}>
             <AntdRegistry>
               <ConfigProvider
                 theme={{

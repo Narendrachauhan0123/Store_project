@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Button, Radio, Space } from "antd";
+import React, { useContext, useEffect, useState } from "react";
+import { Button, Radio, Space, message } from "antd";
 import AddAddress from "./addAddress";
 import { useAddressQuery } from "@api/address/address";
 import { IAddress } from "@interfaces/Address";
+import { AuthContext } from "@auth/provider";
+import { redirect, useSearchParams } from "next/navigation";
 
 interface IProps {
   shippingAddressId: number;
@@ -14,9 +16,20 @@ interface IProps {
 const CheckoutAddress = ({ setShippingAddressId, shippingAddressId }: IProps) => {
   const [selectedAddress, setSelectedAddress] = useState({} as IAddress);
   const { data: savedAddress } = useAddressQuery();
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
   const [editable, setEditable] = useState(savedAddress?.length ? true : false);
-
+  // const { isAuthenticated } = useContext(AuthContext);
+  // console.log({isAuthenticated})
+  const searchParams = useSearchParams();
+  // const authToken = searchParams.get("auth_token");
+  // useEffect(() => {
+  //     // if (!isAuthenticated) {
+  //     //   message.error("Logged In to place new order.");
+  //     //   return redirect(
+  //     //     "https://app.khanglobalstudies.com/?redirect=https://store.khanglobalstudies.com/&r_slug=checkout&isAuth=1"
+  //     //   );
+  //     // }
+  // }, [isAuthenticated, authToken]);
   useEffect(() => {
     if (savedAddress) setShippingAddressId(savedAddress?.[0]?.id);
   }, [savedAddress]);

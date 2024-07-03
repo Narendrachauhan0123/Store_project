@@ -12,9 +12,9 @@ import { Button, message } from "antd";
 import useCartStore from "@store/cartStore";
 import { getOrderProductMetaArray } from "@utils/generate-cart-item";
 import { redirectToLogin } from "@utils/helper";
-import { redirect } from "next/navigation";
 
 const Checkout = () => {
+
   const { isAuthenticated } = useContext(AuthContext);
   const [shippingAddressId, setShippingAddressId] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -23,19 +23,15 @@ const Checkout = () => {
   const [Razorpay] = useRazorpay();
 
 
-  useEffect(() => {
-    console.log(isAuthenticated)
-    if(!isAuthenticated){
-      message.error("Logged In to place new order.")
-      return redirect("https://app.khanglobalstudies.com/?redirect=https://store.khanglobalstudies.com/&r_slug=checkout&isAuth=1");
-    }
-  }, [isAuthenticated]);
+
+
 
   const createOrderAndAcceptPayment = async () => {
     if (!isAuthenticated) {
       window.location.assign(redirectToLogin("checkout"));
     }
-    if (shippingAddressId < 1) return message.error("Please Add or Select Shipping Address");
+    if (shippingAddressId < 1)
+      return message.error("Please Add or Select Shipping Address");
     setIsSubmitting(true);
     try {
       const { data } = await http.post(`orders`, {
@@ -47,7 +43,8 @@ const Checkout = () => {
       handlePayment(data.order);
       setIsSubmitting(false);
     } catch (error) {
-      setIsSubmitting(false); CheckoutAddress
+      setIsSubmitting(false);
+      CheckoutAddress;
     }
   };
 
@@ -94,7 +91,8 @@ const Checkout = () => {
         contact: userPhone,
       },
       notes: {
-        address: "Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Sector 62, Noida, Uttar Pradesh 201309",
+        address:
+          "Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Sector 62, Noida, Uttar Pradesh 201309",
       },
       theme: {
         color: "#3399cc",
@@ -110,7 +108,10 @@ const Checkout = () => {
   return (
     <div className="lg:flex lg:flex-row gap-8">
       <div className="w-full sm:w-11/12 sm:mx-auto lg:w-3/5 px-10 py-8 bg-[#F8F8FD] lg:mb-96">
-        <CheckoutAddress shippingAddressId={shippingAddressId} setShippingAddressId={setShippingAddressId} />
+        <CheckoutAddress
+          shippingAddressId={shippingAddressId}
+          setShippingAddressId={setShippingAddressId}
+        />
       </div>
 
       <div className="w-full sm:w-11/12 sm:mx-auto lg:w-2/5 lg:my-0">

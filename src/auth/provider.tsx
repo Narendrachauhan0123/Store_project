@@ -4,72 +4,62 @@ import { API_ENDPOINTS } from "@api/api-endpoints";
 import http from "@api/http";
 import { IUser } from "@interfaces/Order";
 import { ReactNode, createContext, useEffect, useState } from "react";
-
+import Cookies from "js-cookie";
+import { AUTH_TOKEN, setToken } from ".";
 
 export interface IAuth {
   user?: IUser;
-  isAuthenticated: boolean;
-  wishlistProductIds: Array<number>;
+isAuthenticated: boolean;
 }
 
 const initialAuthData = {
   user: {},
   isAuthenticated: false,
-  wishlistProductIds: []
-}
+};
 
-export const AuthContext = createContext(initialAuthData as unknown as IAuth);
+export const AuthContext = createContext(initialAuthData as IAuth);
 
 interface IResponseProp {
   user: IUser;
   isAuthenticated: boolean;
-  wishlistProductIds: Array<number>;
 }
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({
+  children,
+  token,
+}: {
+  children: ReactNode;
+  token: string;
+}) {
   const [authData, setAuthData] = useState({} as IResponseProp);
-  const [wishlist, setWishlist] = useState([] as Array<number>);
-
-  const getWishlist = async () => {
-    const { data } = await http.get(API_ENDPOINTS.WISHLIST);
-    if (data & data.lenght) {
-      const ids = data?.map((a: any) => a.product_id);
-      setWishlist(ids);
-    }
-  }
-
   const getUser = async () => {
+    if (!token) return;
     try {
-      const { data } = await http.get(API_ENDPOINTS.USER);
-      if (data.user) {
+      if (token) {
         setAuthData({
-          user: data.user as IUser,
+          user: {} as IUser,
           isAuthenticated: true,
-          wishlistProductIds: wishlist,
-        })
+        });
       }
+      const { data} = await http.get(API_ENDPOINTS.USER);
       setAuthData({
         user: data as IUser,
         isAuthenticated: true,
-        wishlistProductIds: wishlist,
-      })
+      });
     } catch (error) {
       setAuthData({
         isAuthenticated: false,
         user: {} as IUser,
-        wishlistProductIds: wishlist,
-      })
+      });
     }
-  }
-
+  };
+  console.log({token})
   useEffect(() => {
-    getWishlist();
-    getUser()
-  }, [])
+    setToken(token)
+    getUser();
+  }, [token]);
 
   return (
-    <AuthContext.Provider value={authData}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={authData}>{children}</AuthContext.Provider>
   );
 }
