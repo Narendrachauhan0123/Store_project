@@ -23,13 +23,13 @@ export default function HomePageOtherList() {
             categories={categories}
             heading="Browse By Categories"
             breakpoints={CATEGORY_RESPONSIVE_CAROUSEL}
-          /> 
+          />
         </GlobalSection>
       )}
 
       {sections?.slice(0, 2)?.map((section) => (
         <GlobalSection className="px-3 lg:px-0" key={section.id}>
-          <ProductsCarousel section={section} />
+          <ProductsCarousel section={section} type="sections" />
         </GlobalSection>
       ))}
 
@@ -55,7 +55,7 @@ export default function HomePageOtherList() {
 
       {sections?.slice(2)?.map((section) => (
         <GlobalSection className="px-3" key={section.id}>
-          <ProductsCarousel section={section}  />
+          <ProductsCarousel section={section} type="sections" />
         </GlobalSection>
       ))}
     </>

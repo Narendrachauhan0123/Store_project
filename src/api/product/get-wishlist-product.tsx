@@ -1,7 +1,6 @@
 import http from '@api/http';
 import { API_ENDPOINTS } from '@api/api-endpoints';
 import { useQuery } from 'react-query';
-import { QueryOptionsType } from '@interfaces/index';
 import { IWishlist } from '@interfaces/Wishlist';
 
 export const fetchWishlistProducts = async ({ queryKey }: any) => {
