@@ -1,10 +1,8 @@
 "use client";
+
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { setToken } from "@auth/token";
 import { AUTH_TOKEN } from "./auth";
-import Cookies from "js-cookie";
-import { cookies } from "next/headers";
 
 const AUTH_ROUTE = [
   "my-wishlist",
@@ -35,7 +33,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(
       new URL(
         "https://app.khanglobalstudies.com?redirect=https://store.khanglobalstudies.com/&isAuth=1&r_slug=" +
-          pathname,
+        pathname,
         request.url
       )
     );

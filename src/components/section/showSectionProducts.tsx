@@ -20,7 +20,7 @@ const ShowSectionProducts = ({ slug }: IData) => {
       {sectionData && <>
 
         <h1 className=" text-lg font-semibold text-gray-800  sm:text-2xl ">
-          {sectionData.section.name} ({sectionData?.products?.length || 0} Products Found)
+          {sectionData?.section.name} ({sectionData?.products?.length || 0} Products Found)
         </h1>
 
         <Empty
