@@ -30,15 +30,20 @@ export default function ShoppingPage({ params, searchParams: x }: any) {
     // brands: brands,
     categories: categories!,
     page: Number(x?.page) || 1,
-    per_page:50,
+    per_page: 50,
     sort_by: sortBy,
   });
 
   const handleFilter = (type: string, value: string) => {};
 
-  const [categoryId, setCategoryId] = useState(
-    all_categories?.find((category) => category.slug === categories)?.id
-  );
+  const [categoryId, setCategoryId] = useState<number>();
+
+  useEffect(() => {
+    setCategoryId(
+      all_categories?.find((category) => category.slug === categories)?.id
+    );
+  }, [categories, all_categories]);
+
   const [categoryData, setCategoryData] = useState<IProduct[]>([]);
 
   useEffect(() => {
