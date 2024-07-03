@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams, params }: any) {
   };
 }
 
-const Page = ({ params }: { params: { slug: string } }) => {
+const Page = ({ params  }: { params: { slug: string } }) => {
   return (
     <>
       <div className="mb-10 mt-8">
