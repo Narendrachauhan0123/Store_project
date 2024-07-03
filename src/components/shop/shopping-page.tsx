@@ -14,8 +14,10 @@ import ProductGridPagination from "@components/productDetails/product-grid-pagin
 
 export default function ShoppingPage({ params, searchParams: x }: any) {
   const router = useRouter();
-  const searchParams = useSearchParams().get("categories");
-  const categories = searchParams;
+  const searchParams = useSearchParams();
+  const categories = searchParams.get("categories");
+  const initialSortBy = searchParams.get("sort_by") || "newest";
+
   // const brands: any = searchParams;
 
   const [sortBy, setSortBy] = useState(
@@ -101,7 +103,9 @@ export default function ShoppingPage({ params, searchParams: x }: any) {
                           onClickItem={(selectedCategory) => {
                             setCategoryId(selectedCategory.id);
                             router.push(
-                              `products?categories=${selectedCategory.slug}`
+                              selectedCategory.slug == "all-books"
+                                ? `products?categories=&sort_by=${sortBy}`
+                                : `products?categories=${selectedCategory.slug}&sort_by=${sortBy}`
                             );
                           }}
                         />
@@ -117,6 +121,12 @@ export default function ShoppingPage({ params, searchParams: x }: any) {
                           data={SORT_BY}
                           onClickItem={(selectedValue) => {
                             setSortByValue(selectedValue.value);
+                            setSortBy(selectedValue.value);
+                            router.push(
+                              categories == null
+                                ? `products?categories=&sort_by=${selectedValue.value}`
+                                : `products?categories=${categories}&sort_by=${selectedValue.value}`
+                            );
                           }}
                         />
                       </div>

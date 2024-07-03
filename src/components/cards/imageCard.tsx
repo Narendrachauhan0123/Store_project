@@ -16,7 +16,7 @@ const ImageCard = ({ image, title="KGS Books", height, width, className, slug }:
     <div>
       {title ? (
         <div className="w-full h-full">
-          <Link href={`/shop?categories=${slug}`}>
+          <Link href={slug=="" ?`/shop` : `/shop?categories=${slug}&sort_by=newest`}>
             <div className="flex justify-center ">
               <Image
                 src={image}

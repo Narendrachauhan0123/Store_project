@@ -1,7 +1,7 @@
 "use client";
 
 import React, { memo, useContext } from "react";
-import { WishlistEmpty, WishlistFill } from "@Icons/index";
+import { NotWishlist, WishList, WishlistBook, WishlistEmpty, WishlistFill } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
 import http from "@api/http";
 import { API_ENDPOINTS } from "@api/api-endpoints";
@@ -50,9 +50,9 @@ const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
         onClick={(e) => handleWishlist(product_id, e)}
       >
         {wishlist?.find((p) => p == product_id) ? (
-          <WishlistFill />
+          <WishlistBook />
         ) : (
-          <WishlistEmpty />
+          <NotWishlist />
         )}
       </div>
     </>

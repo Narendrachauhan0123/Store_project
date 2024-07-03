@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { CartWithBackground, WishList } from "@Icons/index";
+import { AddCart, CartWithBackground, NotCart, WishList } from "@Icons/index";
 import Link from "next/link";
 import recentlyViewedStore from "@store/recentlyViewed";
 import ReactStarRatings from "react-star-ratings";
@@ -37,7 +37,7 @@ const BookCard = ({
     addToViewed(data, id);
   };
 
-  const { addToCart } = useCartStore((state: any) => state);
+  const { products,addToCart } = useCartStore((state: any) => state);
 
   const handleAddToCart = async (e: any) => {
     e.preventDefault();
@@ -47,6 +47,8 @@ const BookCard = ({
     localStorage.setItem("ACTIVE_TAB", "1");
   };
 
+  const isInCart = products.some((product: any) => product.id === id);
+
   return (
     <div className="">
       <div className="border border-transparent  hover:border-[#2E3192] rounded-xl card-onhover   overflow-hidden">
@@ -54,7 +56,7 @@ const BookCard = ({
           <div className="relative  bg-[#F6F7FB] ">
             <div className="absolute items-center p-1.5 hidden card-functions">
               <div className="mr-1" onClick={handleAddToCart}>
-                <CartWithBackground />
+              {isInCart ? <AddCart /> : <NotCart />}
               </div>
 
               <WishlistFunctionality product_id={id} />
