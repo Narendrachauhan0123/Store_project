@@ -1,23 +1,35 @@
 "use client";
 
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Form, Input, Select, Col, Row, Button, message, Space } from 'antd';
 import { API_ENDPOINTS } from '@api/api-endpoints';
 import http from '@api/http';
 import PIN_CODES from '@public/api/pincodes.json';
 import { AuthContext } from '@auth/provider';
 
-const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress = null }: any) => {
+const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress = null, isEdit, isProfileSave }: any) => {
   const {  user } = useContext(AuthContext);
   const [selectedState, setSelectedState] = useState(selectedAddress?.state || "");
   const [selectedCity, setSelectCity] = useState(selectedAddress?.city || "");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  useEffect(() => {
+    if (isEdit) {
+      setSelectedState(selectedAddress?.state || "");
+      setSelectCity(selectedAddress?.city || "");
+    } else {
+      setSelectedState("");
+      setSelectCity("");
+    }
+  }, [selectedAddress, isEdit]);
+
   const onFinish = async (values: any) => {
     setIsSubmitting(true);
+    console.log(selectedAddress.id)
     try {
       if (selectedAddress && selectedAddress.id) {
-        const { data } = await http.put(API_ENDPOINTS.ADDRESS + "/" + selectedAddress.id, values);
+        const { data } = await http.post(API_ENDPOINTS.ADDRESS + "/" + selectedAddress.id, values);
+        console.log(data)
         handleNewAddress(data?.address)
       } else {
         const { data } = await http.post(API_ENDPOINTS.ADDRESS, values);
@@ -27,6 +39,7 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
       message.success("Address Successful Saved");
       setIsSubmitting(false);
     } catch (error) {
+      console.log(error)
       setIsSubmitting(false);
     }
   };
@@ -50,8 +63,13 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
         className='my-5'
         size="large"
         initialValues={{
-          full_name: user?.name,
-          phone: user?.phone
+          full_name: selectedAddress?.full_name || user?.name,
+          phone: selectedAddress?.phone || user?.phone,
+          address: selectedAddress?.address,
+          pincode: selectedAddress?.pincode,
+          city: selectedCity,
+          state: selectedState,
+          country: "in"
         }}
       >
         <Row gutter={16}>
@@ -106,6 +124,9 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
               label="Select City"
               name={"city"}
               initialValue={selectedCity}
+              rules={[
+                { required: true, message: 'Please select a city' },
+              ]}
             >
               <Select showSearch placeholder="Select a city/district" defaultValue={selectedCity}>
                 <Select.Option value={selectedCity}>{selectedCity}</Select.Option>
@@ -117,6 +138,9 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
               label="Select State"
               name="state"
               initialValue={selectedState}
+              rules={[
+                { required: true, message: 'Please select a state' },
+              ]}
             >
               <Select showSearch placeholder="Select a state" defaultValue={selectedState}>
                 <Select.Option value={selectedState}>{selectedState}</Select.Option>
@@ -136,8 +160,8 @@ const AddAddress = ({ selectedAddress, setEditable, editable, handleNewAddress =
               size="large" htmlType="button" loading={isSubmitting}>
               Cancel
             </Button>} */}
-            <Button type="primary" size="large" htmlType="submit" loading={isSubmitting}>
-              Save & Proceed To Checkout
+            <Button type="primary" size="large" htmlType="submit" loading={isSubmitting} style={{marginTop:"10px"}}>
+              {isEdit ? "Save Address"  :"Save & Proceed To Checkout"}
             </Button>
           </Space>
         </Row>

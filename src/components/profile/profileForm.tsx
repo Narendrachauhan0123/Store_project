@@ -4,7 +4,7 @@ import { useContext, useState } from "react";
 import { AuthContext } from "@auth/provider";
 import { Avatar, Button, Descriptions, Divider, List } from "antd";
 import { useAddressQuery } from "@api/address/address";
-import { PlusCircleOutlined } from "@ant-design/icons";
+import { EditOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import AddAddress from "@components/address/addAddress";
 import { IAddress } from "@interfaces/Address";
 
@@ -16,7 +16,14 @@ export default function ProfileForm() {
 
   const handleNewAddress = (item: any) => {
     let list = data || [];
-    list?.push(item);
+    const itemIndex = list.findIndex((address) => address.id === item.id);
+
+    if (itemIndex !== -1) {
+      list[itemIndex] = item;
+    } else {
+      list.push(item);
+    }
+  
     setSelectedAddress(item);
   };
 
@@ -53,6 +60,12 @@ export default function ProfileForm() {
               description={`${item.phone}, ${item.address}, ${item.city}, ${item.state}, India`}
             />
             <p>Pincode : {item.pincode}</p>
+            <div
+              className="ml-2 md:ml-10 text-lg md:text-2xl cursor-pointer"
+              onClick={() => handleEditOrCreateAddress(item.id)}
+            >
+              <EditOutlined />
+            </div>
           </List.Item>
         )}
       />
@@ -71,6 +84,8 @@ export default function ProfileForm() {
         selectedAddress={selectedAddress}
         setEditable={setEditable}
         handleNewAddress={handleNewAddress}
+        isEdit
+        isProfileSave
       />
     </div>
   );
