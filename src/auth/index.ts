@@ -7,3 +7,6 @@ export function setToken(token: string|null) {
     return Cookies.set(AUTH_TOKEN, token);
   }
   
+  export function removeToken() {
+    return Cookies.remove(AUTH_TOKEN);
+  }

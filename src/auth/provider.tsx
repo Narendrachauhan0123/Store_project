@@ -9,7 +9,7 @@ import { AUTH_TOKEN, setToken } from ".";
 
 export interface IAuth {
   user?: IUser;
-isAuthenticated: boolean;
+  isAuthenticated: boolean;
 }
 
 const initialAuthData = {

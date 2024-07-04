@@ -112,8 +112,10 @@ export const MULTI_IMAGE_RESPONSIVE_CAROUSEL = {
 };
 
 export const LOGOUT_MENU = [
-  { name: "Login", link: "/login" },
-  { name: "Sign up", link: "/register" },
+  { name: "Shop", link: "/shop" },
+  { name: "Cart", link: "/cart" },
+  { name: "Login", link: "#" },
+  
 ];
 
 export const ORDER_STATUS = [
