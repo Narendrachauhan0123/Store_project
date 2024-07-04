@@ -19,6 +19,7 @@ import useCartStore from "@store/cartStore";
 import { redirectToLogin } from "@utils/helper";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
+import { removeToken } from "@auth/index";
 
 const Navbar = ({ isScroll }: any) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -43,16 +44,14 @@ const Navbar = ({ isScroll }: any) => {
       ),
       link: "/my-orders",
     },
-    { name: "Logout", link: "/" },
+    { name: "Logout", link: "#" },
   ];
 
   const handleLogout = async () => {
     try {
-      Cookies.remove("auth_token");
-      localStorage.removeItem("auth_token")
-      router.refresh();
-    } catch (error) {
-    }
+      removeToken();
+      window.location.reload();
+    } catch (error) {}
   };
 
   return (
@@ -86,12 +85,12 @@ const Navbar = ({ isScroll }: any) => {
                       <Image
                         src="images/loginBanner.png"
                         alt="login banner"
-                        className="w-full "
+                        className="w-full h-[6rem]"
                         width={0}
                         height={0}
                       />
 
-                      <div className="absolute left-7 top-7 flex">
+                      <div className="absolute left-7 top-5 flex">
                         <LoginProfileIcon />
                         <div className="ml-3 ">
                           <p className="text-md font-bold text-indigo-900">
@@ -115,7 +114,10 @@ const Navbar = ({ isScroll }: any) => {
                         <li key={index} className="mb-3 w-full px-3 py-2">
                           <Link
                             href={menu.link}
-                            onClick={() => setMenuOpen(false)}
+                            onClick={() => {
+                              setMenuOpen(false),
+                                menu.name == "Logout" && handleLogout();
+                            }}
                           >
                             {menu.name}
                           </Link>
@@ -129,18 +131,15 @@ const Navbar = ({ isScroll }: any) => {
                       <Image
                         src="images/loginBanner.png"
                         alt="login banner"
-                        className="w-full "
+                        className="w-full h-[6rem]"
                         width={0}
                         height={0}
                       />
 
                       <div className="absolute left-5 top-4 w-3/5">
-                        <span className="text-md font-semibold text-indigo-900">
+                        <span className="text-sm md:text-base font-semibold text-indigo-900">
                           Empower your learning with Khan Global Studies
                         </span>
-                        <p className="text-lg text-indigo-900 font-medium">
-                          Sign up / Login
-                        </p>
                       </div>
                       <div className="absolute right-2 top-1 w-1/3">
                         <Image
@@ -149,7 +148,7 @@ const Navbar = ({ isScroll }: any) => {
                           width={0}
                           height={0}
                           className="w-11/12"
-                        />ut
+                        />
                       </div>
 
                       <div
@@ -160,14 +159,20 @@ const Navbar = ({ isScroll }: any) => {
                       </div>
                     </div>
                     <div className="p-5">
-                      {LOGOUT_MENU.map((menu, index) => (
-                        <li key={index} className="mb-3 w-full px-3 py-2">
+                      {LOGOUT_MENU.map((logout, index) => (
+                        <li key={index} className="mb-3 w-full px-3">
                           <Link
-                            href={menu.link}
-                            onClick={() => setMenuOpen(false)}
+                            href={
+                              logout.name == "Login"
+                                ? redirectToLogin("/")
+                                : logout.link
+                            }
+                            onClick={() => {
+                              setMenuOpen(false);
+                            }}
                             className="text-[#324054] text-lg font-medium"
                           >
-                            {menu.name}
+                            {logout.name}
                           </Link>
                         </li>
                       ))}
