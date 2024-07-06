@@ -1,5 +1,5 @@
 import React, { ReactElement, useCallback, useEffect, useState } from "react";
-import AriaModal from "react-aria-modal";
+  import AriaModal from "react-aria-modal";
 
 interface IModal {
   show: boolean;

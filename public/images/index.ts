@@ -35,8 +35,10 @@ const SomethingWrong = "/images/something-wrong.png";
 const NotFound = "/images/not-found.jpg";
 const FooterImage = "/images/footerImage.png";
 const DemoImage = "/images/demo-image.png"
+const GroupLogo = "/images/groupLogo.png"
 
 export {
+  GroupLogo,
   DemoImage,
   FooterImage,
   NotFound,
