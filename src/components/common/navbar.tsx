@@ -3,7 +3,7 @@
 import Cross from "@Icons/cross";
 import Hamburger from "@Icons/hamburger";
 import LoginProfileIcon from "@Icons/loginProfileIcon";
-import { LogoImage } from "@Image/index";
+import { GroupLogo, LogoImage } from "@Image/index";
 import { LOGOUT_MENU } from "@utils/constant";
 import Image from "next/image";
 import Link from "next/link";
@@ -185,11 +185,13 @@ const Navbar = ({ isScroll }: any) => {
               <div className="my-2 flex items-center justify-end text-xl md:my-0">
                 {!isScroll ? (
                   <Image
-                    src="/images/logo.svg"
+                    src={GroupLogo}
                     alt="logo"
                     width={0}
                     height={0}
-                    className="w-28 md:w-32 lg:w-36 xl:w-40"
+                    className="w-28 md:w-32 lg:w-36 xl:w-40 h-auto"
+                    quality={10}
+                    objectFit="contain"
                   />
                 ) : (
                   <Image
