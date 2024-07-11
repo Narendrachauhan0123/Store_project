@@ -3,9 +3,7 @@
 import WishlistFunctionality from "@components/wishlistFunctionality";
 import {
   Offers,
-  Share,
   ShareFacebook,
-  ShareInstagram,
   ShareTwitter,
   ShareWhatsapp,
   Shipping,
@@ -16,6 +14,11 @@ import { useUrl } from "nextjs-current-url";
 import { useEffect, useState } from "react";
 import { IProduct } from "@interfaces/Product";
 import { message } from "antd";
+import {
+  FacebookShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+} from "react-share";
 
 interface IProps {
   product?: IProduct;
@@ -75,10 +78,11 @@ export default function ProductDetails({ product }: IProps) {
             />
           </div>
         )}
-        <div className="flex mt-8 lg:mt-12 items-center">
+        <div className="flex mt-8 lg:mt-8 items-center">
           <Offers height={30} width={30} />
           <p className="font-medium text-base lg:text-lg ml-5">
-            The total price includes all taxes, with no additional charges at checkout
+            The total price includes all taxes, with no additional charges at
+            checkout
           </p>
         </div>
         <div className="flex mt-5 items-center">
@@ -89,22 +93,34 @@ export default function ProductDetails({ product }: IProps) {
         </div>
 
         <div className="flex mt-8">
-          <p className="font-medium text-base lg:text-lg flex items-center">Share: </p>
-          <div className="flex ml-4">
-            <div className="cursor-pointer">
-              <ShareFacebook />
-            </div>
-            <div className="mx-3 cursor-pointer">
-              <ShareInstagram />
-            </div>
-            <div className="cursor-pointer">
-              <ShareTwitter />
-            </div>
-            <div className="ml-3 cursor-pointer">
-              <ShareWhatsapp />
-            </div>
+          <p className="font-medium text-base lg:text-lg flex items-center">
+            Share:{" "}
+          </p>
+
+          <div className="ml-3 flex gap-3">
+            <FacebookShareButton url={currentUrl!} onClick={handleShareClick}>
+              <div className="cursor-pointer">
+                <ShareFacebook />
+              </div>
+            </FacebookShareButton>
+            <TwitterShareButton url={currentUrl!} onClick={handleShareClick}>
+              <div className="cursor-pointer">
+                <ShareTwitter />
+              </div>
+            </TwitterShareButton>
+            <WhatsappShareButton url={currentUrl!} onClick={handleShareClick}>
+              <div className=" cursor-pointer">
+                <ShareWhatsapp />
+              </div>
+            </WhatsappShareButton>
           </div>
         </div>
+
+        {product?.stock! == 0 && (
+          <button className="bg-[#7E7E7E] w-1/3 py-2 rounded-lg text-white mt-8 font-semibold text-lg">
+            Out of Stock
+          </button>
+         )} 
       </div>
     </div>
   );

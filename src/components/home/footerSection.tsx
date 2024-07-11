@@ -9,10 +9,10 @@ const FooterSection = () => {
     <GlobalSection className=" footer-section-shadow border !h-fit  border-[#EFEFEF] rounded-xl bg-white  relative top-6">
       <div className="py-10  px-4 md:px-8 lg:px-12 grid md:grid-cols-[70%_30%] lg:grid-cols-[50%_50%]">
         <div className="h-fit ">
-          <h1 className="text-lg md:text-2xl xl:text-4xl font-semibold">
+          <h2 className="text-lg md:text-2xl xl:text-4xl font-semibold">
             Ask Questions,{" "}
             <span className="text-[#888888]">get help go beyond.</span>
-          </h1>
+          </h2>
           <p className="mt-5 w-full md:w-10/12 lg:w-11/12 xl:w-9/12 text-[#3C4852]">
             Our experts can answer all your questions regarding any Khan Global
             books over a phone call.

@@ -18,7 +18,7 @@ export async function generateMetadata() {
   return {
     title: `Buy Best Books to Prepare for Entrance or Government Exams`,
     description: `Discover the best books to prepare for Entrance and Government Exams. Boost your success with top-rated study guides and practice materials. Buy Now!`,
-    keywords: `buy online competition books, buy government exam books, online kgs store, kgs store online, purchase books for competitive exams`,
+    keywords: `buy online competition books, buy government exam books, online kgs store books, kgs store online, purchase books for competitive exams`,
     alternates: {
       canonical: `/`,
     },
@@ -67,8 +67,40 @@ export default async function RootLayout({
     ],
   };
 
-    return (
+  return (
     <html lang="en">
+      <head>
+        <meta property="og:type" content="Website" />
+        <meta property="og:url" content="https://khanglobalstudies.com/" />
+        <meta
+          property="og:title"
+          content="Khan Global Studies | India's Most Trusted Learning Platform"
+        />
+        <meta
+          property="og:image"
+          content="https://khanglobalstudies.com/Images/logos/logo.png"
+        />
+        <meta
+          property="og:description"
+          content="KGS is India's most trusted online education platform that provides affordable &amp; comprehensive learning experience to students for various competitive exam."
+        />
+
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://khanglobalstudies.com/" />
+        <meta
+          property="twitter:title"
+          content="Khan Global Studies | India's Most Trusted Learning Platform"
+        />
+        <meta
+          property="twitter:image"
+          content="https://khanglobalstudies.com/Images/logos/logo.png"
+        />
+        <meta
+          property="twitter:description"
+          content="KGS is India's most trusted online education platform that provides affordable &amp; comprehensive learning experience to students for various competitive exam."
+        />
+      </head>
+      
       <body>
         <Providers>
           <AuthProvider token={getToken()!}>
@@ -91,21 +123,22 @@ export default async function RootLayout({
         </Providers>
 
         <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-ZBX164JYFS"
-        ></Script>
-        <Script id='google-analytics' strategy='afterInteractive'>
-          {`window.dataLayer = window.dataLayer || [];
+        async
+        src="https://www.googletagmanager.com/gtag/js?id=G-ZBX164JYFS"
+      ></Script>
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-ZBX164JYFS');`}
-        </Script>
+      </Script>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       </body>
+      
     </html>
   );
 }

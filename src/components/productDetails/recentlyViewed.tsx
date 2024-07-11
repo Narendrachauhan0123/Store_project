@@ -28,7 +28,7 @@ const RecentlyViewed = () => {
           <BookCard
             bookTitle={book.name!}
             mrp_price={book.mrp_price!}
-            selling_price={book.mrp_price!}
+            selling_price={book.price!}
             book={book}
             slug={book.slug!}
             id={book.id}

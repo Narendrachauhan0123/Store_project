@@ -89,7 +89,7 @@ const GlobalCarousel = ({
     >
       <div className={`mb-2 flex justify-center items-center ${innerCarousel}`}>
         <div className={`w-full flex justify-between max-sm:mb-8`}>
-          <h1 className="text-3xl font-bold text-[#3D2F2F]">{title}</h1>
+          <h2 className="text-3xl font-bold text-[#3D2F2F]">{title}</h2>
         </div>
         <div className="flex mb-2 mr-2 justify-between items-center gap-5">
           <div onClick={previous}>

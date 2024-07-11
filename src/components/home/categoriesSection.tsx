@@ -53,9 +53,9 @@ const CategoriesSection: React.FC<IProps> = ({
   return (
     <div className={styleClass}>
       <div className=" flex justify-between items-center py-1 ">
-        <h1 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
+        <h2 className={`text-2xl font-bold text-[#3D2F2F]  ${headingStyle}`}>
           {heading}
-        </h1>
+        </h2>
         <div className="flex  justify-between items-center gap-2 md:gap-4">
           <div onClick={goPrev} className="cursor-pointer w-7 md:w-10">
             <PrevArrow className="fill-transparent hover:fill-[#C6BDFF]	" />
