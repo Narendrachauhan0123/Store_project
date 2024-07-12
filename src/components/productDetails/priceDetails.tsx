@@ -138,7 +138,7 @@ export default function PriceDetails({
       </div>
 
       <div className="">
-        {product.stock! && (
+        {product.stock! > 0 && (
           <div className="mt-4 lg:mt-8 flex">
             <CartFunctionality
               buttonName="Buy Now"
@@ -161,8 +161,7 @@ export default function PriceDetails({
               isOnClick
             />
           </div>
-        ) }
-       
+        )}
       </div>
 
       <CustomModal

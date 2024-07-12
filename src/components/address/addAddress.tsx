@@ -157,6 +157,15 @@ const AddAddress = ({
                 message:
                   "Please enter a valid address (letters, hyphens, and spaces only)",
               },
+              { max: 200, message: "Address cannot be longer than 200 characters" },
+              () => ({
+                validator(_, value) {
+                  if (/\s{2,}/.test(value)) {
+                    return Promise.reject(new Error('No consecutive spaces allowed'));
+                  }
+                  return Promise.resolve();
+                },
+              }), 
             ]}
           >
             <Input.TextArea />
