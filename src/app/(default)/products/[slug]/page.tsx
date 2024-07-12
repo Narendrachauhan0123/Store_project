@@ -8,9 +8,9 @@ export async function generateMetadata({ searchParams, params }: any) {
     title: `${categoryName}`,
     description: `${categoryName}`,
     keywords: `Buy online books, buy books online, buy books for competition exam preparation, online books for entrance exam prepartion, kgs store online`,
-    // alternates: {
-    //   canonical: `/shop/${params.category}/product-detail?id=${params.id}`,
-    // },
+    alternates: {
+      canonical: `/shop/`,
+    },
   };
 }
 

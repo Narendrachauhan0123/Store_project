@@ -8,7 +8,7 @@ import { memo } from "react";
 
 const ProductsCarousel = ({ section, type="shop"}: { section: ISection, type?:string}) => {
     return (
-        <div>
+       section.products?.length! > 0 && <div>
             <DataSectionCarousel
                 key={section.id}
                 slug={section.slug}

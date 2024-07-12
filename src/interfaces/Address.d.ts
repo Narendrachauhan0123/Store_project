@@ -17,6 +17,7 @@ export interface IAddress {
   phone: string
   country: string
   address: string
+  landmark:string
   state: string
   city: string
   pincode: string

@@ -18,7 +18,6 @@ import React from "react";
 
 
 export async function generateMetadata() {
- 
   return {
     title: ` Get Amazing Offers on Competitive Books for Exam Preparation`,
     description: `Get amazing offers on competitive exam books. Get the best deals on top study guides and succeed in your entrance and government exams. Buy Now!`,

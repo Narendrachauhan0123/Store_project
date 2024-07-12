@@ -2,7 +2,7 @@
 
 import ReactStarRatings from "react-star-ratings";
 import CartFunctionality from "@components/cartFunctionality";
-import { MultiImagePrevArrow } from "@Icons/index";
+import { MultiImagePrevArrow, Tick } from "@Icons/index";
 import { useState } from "react";
 import Button from "@components/customButton";
 import CustomModal from "@components/modal";
@@ -15,7 +15,11 @@ interface IProps {
   setQuantity: any;
 }
 
-export default function PriceDetails({ product, quantity, setQuantity }: IProps) {
+export default function PriceDetails({
+  product,
+  quantity,
+  setQuantity,
+}: IProps) {
   const [showSample, setShowSample] = useState(false);
 
   return (
@@ -31,14 +35,16 @@ export default function PriceDetails({ product, quantity, setQuantity }: IProps)
         />
         <p className="pl-2 text-[#151875] font-normal pt-1 text-base">({9})</p>
 
-        {product?.detail?.pdf_url && <Button
-          type="empty"
-          name="Read Sample"
-          className="px-4 py-1 lg:px-7 lg:py-2 rounded-lg mx-4 md:mx-1 lg:mx-6 sample-button-shadow text-xs lg:text-base"
-          onClick={() => setShowSample(true)}
-        />}
+        {product?.detail?.pdf_url && (
+          <Button
+            type="empty"
+            name="Read Sample"
+            className="px-4 py-1 lg:px-7 lg:py-2 rounded-lg mx-4 md:mx-1 lg:mx-6 sample-button-shadow text-xs lg:text-base"
+            onClick={() => setShowSample(true)}
+          />
+        )}
 
-        {/* {product?.stock > 0 ? (
+        {product?.stock! > 0 ? (
           <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
             <div className="flex items-center ">
               <Tick />
@@ -49,7 +55,7 @@ export default function PriceDetails({ product, quantity, setQuantity }: IProps)
           <div className=" px-5 py-2 w-fit  rounded-lg bg-blue-50ß">
             <div className="  text-red-500 ">out of stock</div>
           </div>
-        )} */}
+        )}
       </div>
 
       <div className="mt-5 flex">
@@ -82,6 +88,7 @@ export default function PriceDetails({ product, quantity, setQuantity }: IProps)
                 max={5}
                 defaultValue={quantity}
                 onChange={(value) => setQuantity(value)}
+                disabled={product?.stock === 0 }
               />
             </div>
           </div>
@@ -131,28 +138,31 @@ export default function PriceDetails({ product, quantity, setQuantity }: IProps)
       </div>
 
       <div className="">
-        <div className="mt-4 lg:mt-8 flex">
-          <CartFunctionality
-            buttonName="Buy Now"
-            className="rounded-md px-4 py-2 font-bold w-1/2 md:w-1/3"
-            buttonType="filled"
-            data={product}
-            id={product?.id!}
-            quantity={quantity}
-            buyNow={true}
-            isOnClick
-          />
+        {product.stock! && (
+          <div className="mt-4 lg:mt-8 flex">
+            <CartFunctionality
+              buttonName="Buy Now"
+              className="rounded-md px-4 py-2 font-bold w-1/2 md:w-1/3"
+              buttonType="filled"
+              data={product}
+              id={product?.id!}
+              quantity={quantity}
+              buyNow={true}
+              isOnClick
+            />
 
-          <CartFunctionality
-            buttonName="Add to Cart"
-            className="ml-3 px-4 py-2 rounded-md w-1/2 md:w-1/3"
-            buttonType="empty"
-            data={product}
-            id={product?.id!}
-            quantity={quantity}
-            isOnClick
-          />
-        </div>
+            <CartFunctionality
+              buttonName="Add to Cart"
+              className="ml-3 px-4 py-2 rounded-md w-1/2 md:w-1/3"
+              buttonType="empty"
+              data={product}
+              id={product?.id!}
+              quantity={quantity}
+              isOnClick
+            />
+          </div>
+        ) }
+       
       </div>
 
       <CustomModal

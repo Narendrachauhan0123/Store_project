@@ -3,8 +3,6 @@ import FooterSection from "@components/home/footerSection";
 import HomePageOtherList from "./other-home-list";
 import HomeSliders from "./home-sliders";
 
-
-
 export default async function Page() {
   return (
     <div className="mt-3">

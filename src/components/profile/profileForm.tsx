@@ -2,11 +2,25 @@
 
 import { useContext, useState } from "react";
 import { AuthContext } from "@auth/provider";
-import { Avatar, Button, Descriptions, Divider, List } from "antd";
+import {
+  Avatar,
+  Button,
+  Descriptions,
+  Divider,
+  List,
+  Modal,
+  message,
+} from "antd";
 import { useAddressQuery } from "@api/address/address";
-import { EditOutlined, PlusCircleOutlined } from "@ant-design/icons";
+import {
+  DeleteOutlined,
+  EditOutlined,
+  PlusCircleOutlined,
+} from "@ant-design/icons";
 import AddAddress from "@components/address/addAddress";
 import { IAddress } from "@interfaces/Address";
+import http from "@api/http";
+import { API_ENDPOINTS } from "@api/api-endpoints";
 
 export default function ProfileForm() {
   const { isAuthenticated, user } = useContext(AuthContext);
@@ -23,7 +37,7 @@ export default function ProfileForm() {
     } else {
       list.push(item);
     }
-  
+
     setSelectedAddress(item);
   };
 
@@ -38,6 +52,18 @@ export default function ProfileForm() {
     }
   };
 
+  const handleDelete = (id: number) => {
+    Modal.confirm({
+      title: "Are you sure you want to delete this address?",
+      onOk: async () => {
+        const { data } = await http.delete(API_ENDPOINTS.ADDRESS + "/" + id);
+        window.location.reload();
+        message.success("Item deleted successfully");
+      },
+      onCancel: () => {},
+    });
+  };
+
   return (
     <div className="mb-7 rounded-lg border px-10 pb-12 pt-7 box-shadow">
       <h2 className="mb-9 text-3xl font-semibold">Welcome {user?.name}</h2>
@@ -45,6 +71,15 @@ export default function ProfileForm() {
         <Descriptions.Item label="Phone">+91 {user?.phone}</Descriptions.Item>
         <Descriptions.Item label="Email">{user?.email}</Descriptions.Item>
       </Descriptions>
+
+      {/* <div className="flex items-center">
+        <p className="text-base text-[#8C8C90] ">
+          Want to edit your email address?
+        </p>
+        <Button type="primary" className="ml-3">
+          Edit Now
+        </Button>
+      </div> */}
 
       <h3 className="mt-9 mb-3 text-sm">Saved Address :</h3>
       <List
@@ -57,14 +92,29 @@ export default function ProfileForm() {
             <List.Item.Meta
               avatar={<Avatar src={`/images/location.png`} />}
               title={item.full_name}
-              description={`${item.phone}, ${item.address}, ${item.city}, ${item.state}, India`}
+              description={
+                <div>
+                  <div>{`${item.phone}, ${item.email ? item.email : ""}`}</div>
+                  <div>{`${item.address}, ${
+                    item.landmark ? item.landmark : ""
+                  }, ${item.city}, ${item.state}, India`}</div>
+                </div>
+              }
             />
-            <p>Pincode : {item.pincode}</p>
-            <div
-              className="ml-2 md:ml-10 text-lg md:text-2xl cursor-pointer"
-              onClick={() => handleEditOrCreateAddress(item.id)}
-            >
-              <EditOutlined />
+            <div className="flex items-center">
+              <p>Pincode : {item.pincode}</p>
+              <div
+                className="ml-2 md:ml-10 text-lg md:text-2xl cursor-pointer"
+                onClick={() => handleEditOrCreateAddress(item.id)}
+              >
+                <EditOutlined />
+              </div>
+              <div
+                className="ml-2 md:ml-4 text-lg md:text-2xl cursor-pointer"
+                onClick={() => handleDelete(item.id)}
+              >
+                <DeleteOutlined />
+              </div>
             </div>
           </List.Item>
         )}

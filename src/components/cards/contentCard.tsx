@@ -37,7 +37,7 @@ export default function ContentCard({
   return (
     <div className={`${className} w-${width}`}>
       {icon && <div className="mb-5">{icon}</div>}
-      <h1 className={`${headingStyles?.className} mb-6`}>{heading}</h1>
+      <h3 className={`${headingStyles?.className} mb-6`}>{heading}</h3>
       {formInput && (
         <form className="w-full max-w-sm">
           <div className="flex items-center py-2 border-b border-gray-400">
