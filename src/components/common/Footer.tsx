@@ -160,24 +160,34 @@ export default function Footer() {
                   </a>
                 </div>
               ))}
-
               <div className="mt-6">
-                <Image
-                  alt="app store"
-                  src={AppStore}
-                  width={0}
-                  height={0}
-                  className="h-1/2 w-1/2"
-                />
+                <Link
+                  href="https://apps.apple.com/in/app/khan-global-studies/id6446599376"
+                  target="_blank"
+                >
+                  <Image
+                    alt="app store"
+                    src={AppStore}
+                    width={0}
+                    height={0}
+                    className="h-1/2 w-1/2"
+                  />
+                </Link>
               </div>
+
               <div className="mt-4">
-                <Image
-                  alt="app store"
-                  src={PlayStore}
-                  width={0}
-                  height={0}
-                  className="h-1/2 w-1/2"
-                />
+                <Link
+                  href="https://play.google.com/store/apps/details?id=xyz.penpencil.khansirofficial&hl=en&gl=US&utm_source=web&utm_medium=bigradar&utm_campaign=br_web&pli=1"
+                  target="_blank"
+                >
+                  <Image
+                    alt="app store"
+                    src={PlayStore}
+                    width={0}
+                    height={0}
+                    className="h-1/2 w-1/2"
+                  />
+                </Link>{" "}
               </div>
             </div>
           </div>

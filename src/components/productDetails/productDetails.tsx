@@ -36,13 +36,14 @@ export default function ProductDetails({ product }: IProps) {
 
   const { href: currentUrl } = useUrl() ?? {};
 
-  const handleShareClick = async () => {
+  const handleShareClick = async (e: any, url: string) => {
     try {
-      const url = currentUrl;
+      e.preventDefault();
       await navigator.clipboard.writeText(url!);
       message.success("URL copied to clipboard");
+      window.open(url, "_blank");
     } catch (error) {
-      message.error("Error copying URL");
+      // message.error("Error copying URL");
     }
   };
 
@@ -98,21 +99,48 @@ export default function ProductDetails({ product }: IProps) {
           </p>
 
           <div className="ml-3 flex gap-3">
-            <FacebookShareButton url={currentUrl!} onClick={handleShareClick}>
+            <FacebookShareButton
+              url={currentUrl!}
+              onClick={(e) =>
+                handleShareClick(
+                  e,
+                  `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`
+                )
+              }
+            >
               <div className="cursor-pointer">
                 <ShareFacebook />
               </div>
             </FacebookShareButton>
-            <TwitterShareButton url={currentUrl!} onClick={handleShareClick}>
+
+            <TwitterShareButton
+              url={currentUrl!}
+              onClick={(e) =>
+                handleShareClick(
+                  e,
+                  `https://twitter.com/share?url=${currentUrl}`
+                )
+              }
+            >
               <div className="cursor-pointer">
                 <ShareTwitter />
               </div>
             </TwitterShareButton>
-            <WhatsappShareButton url={currentUrl!} onClick={handleShareClick}>
+            <WhatsappShareButton
+              url={currentUrl!}
+              onClick={(e) =>
+                handleShareClick(
+                  e,
+                  `https://api.whatsapp.com/send?text=${currentUrl}`
+                )
+              }
+            >
               <div className=" cursor-pointer">
                 <ShareWhatsapp />
               </div>
             </WhatsappShareButton>
+
+           
           </div>
         </div>
 
@@ -120,7 +148,7 @@ export default function ProductDetails({ product }: IProps) {
           <button className="bg-[#7E7E7E] w-1/3 py-2 rounded-lg text-white mt-8 font-semibold text-lg">
             Out of Stock
           </button>
-         )} 
+        )}
       </div>
     </div>
   );
