@@ -48,7 +48,7 @@ export default function HomePageOtherList() {
                     height={0}
                     className="w-full"
                     referrerPolicy="no-referrer"
-                    priority
+                    loading="lazy"
                   />
                 </Link>
               ))}

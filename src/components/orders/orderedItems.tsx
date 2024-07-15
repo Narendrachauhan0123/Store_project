@@ -49,7 +49,7 @@ const OrderedItems = () => {
               />
             </div>
             <div className="ml-10">
-              <h1 className="text-2xl font-bold">No Orders</h1>
+              <h2 className="text-2xl font-bold">No Orders</h2>
               <div className="mt-2 text-gray-500">
                 <p>No Orders has been Placed yet!</p>
               </div>

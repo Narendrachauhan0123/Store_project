@@ -2,37 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Cross, Offers } from "@Icons/index";
+import { Offers } from "@Icons/index";
 import Navbar from "./navbar";
-import { IUser } from "@interfaces/Order";
 
 export default function Header() {
-  const [pin, setPin] = useState<string | null>(null);
-
-  // const handlePin = async () => {
-  //   const getAdd = localStorage.getItem("DEFAULT-ADDRESS");
-  //   // console.log(getAdd);
-  //   const [res] = await privateApi<Address>("frontend/address", {
-  //     next: { tags: ["saved-address"] },
-  //   });
-  //   // console.log(res.data);
-  //   if (res.data) {
-  //     const findPin = res.data.find((id:any) => id.id === Number(getAdd));
-  //     // console.log(findPin?.zip_code);
-  //     if (findPin) {
-  //       setPin(findPin?.zip_code!);
-  //     } else {
-  //       setPin(null);
-  //     }
-  //   }
-  // };
-  // console.log(pin);
-  // useEffect(() => {
-  //   handlePin();
-  // }, []);
-
-  // console.log(pin)
-
+  
   const [isScrollDown, setIsScrollDown] = useState(false);
 
   useEffect(() => {
@@ -72,14 +46,6 @@ export default function Header() {
               </p>
             </div>
             <div className="flex  divide-[#D9D9D9]  divide-x-2">
-              {/* {auth?.token && pin && (
-                <div className="flex items-center mr-4">
-                  <Location />
-                  <p className="text-[#666666] ml-2 text-xs md:text-lg">
-                    Deliver to {pin}
-                  </p>
-                </div>
-              )} */}
               <div className="flex items-center pl-2">
                 <Offers height={18} width={18} />
                 <Link

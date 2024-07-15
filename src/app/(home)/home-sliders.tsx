@@ -11,11 +11,11 @@ import Link from "next/link";
 
 const HomeSliders = () => {
   const { data } = useSlidersQuery();
-//   console.log(data)
+  //   console.log(data)
   return (
     <GlobalSection className="px-3 lg:px-0">
       {!data ? (
-        <ShimmerComponent type="banner" />
+        <></>
       ) : (
         <Carousel
           numberOfItems={1}
@@ -29,10 +29,13 @@ const HomeSliders = () => {
                 <Image
                   src={slider.image || FALLBACK_IMAGE}
                   alt="banner-image"
+                  layout="responsive"
                   width={0}
                   height={0}
                   className="w-full xl:h-[55vh]"
-                  priority
+                  priority={true}
+                  loading="eager"
+                  objectFit="contain"
                 />
               </Link>
             </div>

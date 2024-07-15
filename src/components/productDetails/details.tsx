@@ -9,7 +9,7 @@ const Details = ({ product }: IProps) => {
   return (
     <div className="rounded-lg pl-5 ">
       <div className="w-10/12">
-        {/* <h1 className="text-2xl font-semibold mb-10 mt-12">Product Detail</h1> */}
+        {/* <h2 className="text-2xl font-semibold mb-10 mt-12">Product Detail</h2> */}
 
         <p className="mb-4 flex">
           <span className="w-28">Publisher - </span>

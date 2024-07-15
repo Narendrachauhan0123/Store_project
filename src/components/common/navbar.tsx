@@ -17,8 +17,6 @@ import { Cart, Shop, WishList } from "@Icons/index";
 import { AuthContext } from "@auth/provider";
 import useCartStore from "@store/cartStore";
 import { redirectToLogin } from "@utils/helper";
-import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
 import { removeToken } from "@auth/index";
 
 const Navbar = ({ isScroll }: any) => {
@@ -28,7 +26,6 @@ const Navbar = ({ isScroll }: any) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { isAuthenticated, user } = useContext(AuthContext);
   const { products } = useCartStore((state: any) => state);
-  const router = useRouter();
 
   const loginMenu = [
     { name: "My Profile", link: "/my-profile" },
@@ -56,15 +53,15 @@ const Navbar = ({ isScroll }: any) => {
 
   return (
     <div
-      className={` grid-rows grid border-[#C2C2C2] border-b-2 ${
+      className={` grid-rows grid border-[#C2C2C2] border-b-2  ${
         isScroll
           ? "fixed top-0 w-full bg-white z-[12] animatedNavbar stickyNavbar"
-          : ""
+          : "h-20 md:h-24 lg:h-24 xl:h-28"
       }`}
     >
       <div
         className={`flex items-center ${
-          isScroll ? "py-1 lg:py-0.5" : "py-2.5"
+          isScroll ? "py-1.5 lg:py-1" : "md:py-2.5"
         } `}
       >
         <div className="w-full mx-3 lg:w-10/12 flex lg:mx-auto justify-between max-w-[1446px] ">
@@ -222,7 +219,7 @@ const Navbar = ({ isScroll }: any) => {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     type="button"
                     ref={buttonRef}
-                    className="flex items-center rounded-lg  bg-[#F2F3FF] px-2.5 py-2.5"
+                    className="flex items-center rounded-lg  bg-[#F2F3FF] px-2.5 py-2.5 w-36"
                   >
                     <div className="mr-2 flex items-center">
                       <Profile />
@@ -278,7 +275,7 @@ const Navbar = ({ isScroll }: any) => {
                     <Button
                       name="Login"
                       type="filled"
-                      className="rounded-lg sm:px-5 sm:py-1 md:px-8 md:py-1.5 font-medium"
+                      className="rounded-lg sm:px-5 sm:py-1 md:px-12 md:py-1.5 font-medium"
                     />
                   </a>
                 </div>
