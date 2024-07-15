@@ -5,8 +5,7 @@ import { Button, Radio, Space, message } from "antd";
 import AddAddress from "./addAddress";
 import { useAddressQuery } from "@api/address/address";
 import { IAddress } from "@interfaces/Address";
-import { AuthContext } from "@auth/provider";
-import { redirect, useSearchParams } from "next/navigation";
+import {  useSearchParams } from "next/navigation";
 
 interface IProps {
   shippingAddressId: number;

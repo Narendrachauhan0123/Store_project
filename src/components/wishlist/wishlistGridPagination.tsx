@@ -23,7 +23,7 @@ const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] })
             />
           </div>
           <div className="ml-10">
-            <h1 className="text-2xl font-bold">No Favorites</h1>
+            <h2 className="text-2xl font-bold">No Favorites</h2>
             <div className="mt-2 text-gray-500">
               <p>You have nothing on your list yet</p>
               <p>Its never too lateto change it :)</p>

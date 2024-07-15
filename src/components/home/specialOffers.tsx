@@ -52,7 +52,7 @@ const SpecialOffers = ({ isDiscover }: any) => {
     <div>
       <div>
         <div className="w-11/12 lg:w-8/12 xl:w-7/12 text-center mx-auto ">
-          <h1 className="text-[#3D2F2F] font-bold text-4xl ">Special Offers</h1>
+          <h2 className="text-[#3D2F2F] font-bold text-4xl ">Special Offers</h2>
           <p className="text-black text-xl opacity-60 mt-5">
             Explore all discounts, or special deals on books
           </p>
@@ -76,9 +76,9 @@ const SpecialOffers = ({ isDiscover }: any) => {
       {isDiscover && (
         <div className="mt-40">
           <div className="w-10/12 lg:w-7/12 text-center mx-auto ">
-            <h1 className="text-[#3D2F2F] font-bold text-4xl ">
+            <h2 className="text-[#3D2F2F] font-bold text-4xl ">
               Discover Our Store
-            </h1>
+            </h2>
             <p className="text-black text-xl opacity-60 mt-5">
               Explore our wide range of books and experience the joy of reading.
             </p>

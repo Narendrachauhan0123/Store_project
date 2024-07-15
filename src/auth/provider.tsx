@@ -55,7 +55,7 @@ export function AuthProvider({
   };
   console.log({token})
   useEffect(() => {
-    setToken(token)
+    // setToken(token)
     getUser();
   }, [token]);
 

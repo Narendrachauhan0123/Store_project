@@ -17,7 +17,7 @@ import { getToken } from "@auth/header";
 export async function generateMetadata() {
   return {
     title: `Buy Best Books to Prepare for Entrance or Government Exams`,
-    description: `Discover the best books to prepare for Entrance and Government Exams. Boost your success with top-rated study guides and practice materials. Buy Now!`,
+    description: `Discover the best books to prepare for Entrance and Government Exams Books. Boost your success with top-rated study guides and practice materials. Buy Now!`,
     keywords: `buy online competition books, buy government exam books, online kgs store books, kgs store online, purchase books for competitive exams`,
     alternates: {
       canonical: `/`,

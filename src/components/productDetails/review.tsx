@@ -53,12 +53,12 @@ const Review = ({reviews}: IProps) => {
               <div className="items-center py-8 sm:flex">
                 <div className="flex justify-center sm:mr-5 sm:w-2/5 lg:w-1/2 xl:w-2/5 sm:justify-end">
                   <div>
-                    <h1 className="flex items-center justify-center text-4xl font-bold review-font">
+                    <h2 className="flex items-center justify-center text-4xl font-bold review-font">
                       {/* {Number(data.data.review_average).toFixed(1)} */}
                       <span className="md:lg-3 lg:ml-4">
                         <Star fill={true} width={40} height={40} />
                       </span>{" "}
-                    </h1>
+                    </h2>
                     <div className="flex justify-center ">
                       <button
                         className="w-auto px-2 py-1 mt-3 text-sm text-white rounded-full cursor-pointer "

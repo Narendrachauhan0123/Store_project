@@ -57,9 +57,9 @@ export default function ProductDetails({ product }: IProps) {
           <div>
             <div className="mt-10 md:mt-0">
               <div className="flex ">
-                <h1 className="flex items-center text-lg lg:text-xl  xl:text-2xl 2xl:text-3xl font-bold text-[#0D134E]">
+                <h2 className="flex items-center text-lg lg:text-xl  xl:text-2xl 2xl:text-3xl font-bold text-[#0D134E]">
                   {product?.name}
-                </h1>
+                </h2>
                 <div className="flex mt-2 ml-3">
                   <WishlistFunctionality product_id={product?.id!} />
                 </div>
