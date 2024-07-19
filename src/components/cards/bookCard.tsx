@@ -37,7 +37,7 @@ const BookCard = ({
     addToViewed(data, id);
   };
 
-  const { products,addToCart } = useCartStore((state: any) => state);
+  const { products, addToCart } = useCartStore((state: any) => state);
 
   const handleAddToCart = async (e: any) => {
     e.preventDefault();
@@ -56,14 +56,14 @@ const BookCard = ({
           <div className="relative  bg-[#F6F7FB] ">
             <div className="absolute items-center p-1.5 hidden card-functions">
               <div className="mr-1" onClick={handleAddToCart}>
-              {isInCart ? <AddCart /> : <NotCart />}
+                {isInCart ? <AddCart /> : <NotCart />}
               </div>
 
               <WishlistFunctionality product_id={id} />
             </div>
             <div className="flex justify-center pt-10 md:pt-8 pb-4 lg:pt-10">
               <Image
-                src={image ? image : DemoImage }
+                src={image ? image : DemoImage}
                 referrerPolicy="no-referrer"
                 alt="book"
                 width={0}
@@ -96,22 +96,28 @@ const BookCard = ({
                 />
               </div>
 
-              <div className=" flex items-center mt-3">
-                <p className=" text-[#757575] text-sm font-normal line-through ">
-                  &#8377;{Number(mrp_price)}
-                </p>
-                <p className="font-normal text-[#151875] text-sm px-3">
+              {mrp_price === selling_price ? (
+                <p className="font-normal text-[#151875] text-sm mt-3">
                   &#8377;{Number(selling_price)}
                 </p>
+              ) : (
+                <div className=" flex items-center mt-3">
+                  <p className=" text-[#757575] text-sm font-normal line-through ">
+                    &#8377;{Number(mrp_price)}
+                  </p>
+                  <p className="font-normal text-[#151875] text-sm px-3">
+                    &#8377;{Number(selling_price)}
+                  </p>
 
-                <p className="saveprice-onhover text-[#249B3E] text-sm font-medium hidden sm:block">
-                  Save - &#8377;{Number(mrp_price) - Number(selling_price!)}
-                </p>
-              </div>
+                  <p className="saveprice-onhover text-[#249B3E] text-sm font-medium hidden sm:block">
+                    Save - &#8377;{Number(mrp_price) - Number(selling_price!)}
+                  </p>
+                </div>
+              )}
 
-              <p className="mt-2 saveprice-onhover text-[#249B3E] text-sm font-medium block sm:hidden">
+              {/* <p className="mt-2 saveprice-onhover text-[#249B3E] text-sm font-medium block sm:hidden">
                 Save - &#8377;{Number(mrp_price) - Number(selling_price!)}
-              </p>
+              </p> */}
             </div>
           </div>
         </Link>
