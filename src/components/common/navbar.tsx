@@ -183,7 +183,7 @@ const Navbar = ({ isScroll }: any) => {
                 {!isScroll ? (
                   <Image
                     src={GroupLogo}
-                    alt="logo"
+                    alt="KGS Store"
                     width={0}
                     height={0}
                     className="w-28 md:w-32 lg:w-36 xl:w-40 h-auto"
@@ -193,7 +193,7 @@ const Navbar = ({ isScroll }: any) => {
                 ) : (
                   <Image
                     src={LogoImage}
-                    alt="logo"
+                    alt="KGS Store"
                     width={0}
                     height={0}
                     className="w-12  lg:w-16"
