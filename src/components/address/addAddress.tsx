@@ -15,6 +15,7 @@ const AddAddress = ({
   isEdit,
   isProfileSave,
 }: any) => {
+  
   const { user } = useContext(AuthContext);
   const [selectedState, setSelectedState] = useState(
     selectedAddress?.state || ""
@@ -34,14 +35,12 @@ const AddAddress = ({
 
   const onFinish = async (values: any) => {
     setIsSubmitting(true);
-    console.log(selectedAddress.id);
     try {
       if (selectedAddress && selectedAddress.id) {
         const { data } = await http.post(
           API_ENDPOINTS.ADDRESS + "/" + selectedAddress.id,
           values
         );
-        console.log(data);
         handleNewAddress(data?.address);
       } else {
         const { data } = await http.post(API_ENDPOINTS.ADDRESS, values);
@@ -163,9 +162,12 @@ const AddAddress = ({
                   if (/\s{2,}/.test(value)) {
                     return Promise.reject(new Error('No consecutive spaces allowed'));
                   }
+                  if (value && value.startsWith(' ')) {
+                    return Promise.reject(new Error('Address cannot start with a space'));
+                  }
                   return Promise.resolve();
                 },
-              }), 
+              }),
             ]}
           >
             <Input.TextArea />
@@ -181,6 +183,14 @@ const AddAddress = ({
                 pattern: /^[A-Za-z0-9\s]+$/,
                 message: "Please enter a valid landmark",
               },
+              () => ({
+                validator(_, value) {
+                  if (value.startsWith(' ')) {
+                    return Promise.reject(new Error("Landmark cannot start with a space"));
+                  }
+                  return Promise.resolve();
+                },
+              }),
             ]}
           >
             <Input placeholder="Please enter a landmark" />

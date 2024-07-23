@@ -8,20 +8,23 @@ const OrderSummary = (order: { order: IOrder }) => {
     <div className="border border-gray-200 rounded-xl py-4 px-3 ">
       <div className="divide-dashed divide-y-2 ">
         <p className="font-semibold text-center text-xl pb-3">Order Summary</p>
-        {order.order.products?.map((orderDatum, index) => (
-          <div className="py-3"  key={index}>
+        {order.order.order_items?.map((orderDatum, index) => (
+          <div className="py-3" key={index}>
             <div className="flex">
               <Image
                 alt="image"
-                src={orderDatum?.item?.cover || DemoImage}
+                src={orderDatum?.cover}
+                onError={(error) => {
+                  return (error.currentTarget.src = DemoImage);
+                }}
                 height={20}
                 width={60}
                 className="rounded-lg"
               />
               <div className="ml-2">
-                <p className="font-semibold text-lg">{orderDatum?.item?.name}</p>
+                <p className="font-semibold text-lg">{orderDatum?.name}</p>
                 <div className="flex font-medium">
-                  <p>&#8377; {Number(orderDatum?.item?.price).toFixed(2)}</p>
+                  <p>&#8377; {Number(orderDatum?.price).toFixed(2)}</p>
                   <p className="ml-3">Quantity : {orderDatum?.quantity}</p>
                 </div>
               </div>
@@ -39,7 +42,9 @@ const OrderSummary = (order: { order: IOrder }) => {
           </div>
           <div className="flex justify-between">
             <p>Shipping Charge</p>
-            <span>&#8377; {Number(order?.order?.shipping_charge).toFixed(2)}</span>
+            <span>
+              &#8377; {Number(order?.order?.shipping_charge).toFixed(2)}
+            </span>
           </div>
           <div className="flex justify-between mt-1">
             <p>Discount</p>
@@ -50,7 +55,9 @@ const OrderSummary = (order: { order: IOrder }) => {
         <div className="py-4">
           <div className="flex justify-between">
             <p className="font-semibold">Total</p>
-            <span className="font-semibold">&#8377; {Number(order?.order?.total).toFixed(2)}</span>
+            <span className="font-semibold">
+              &#8377; {Number(order?.order?.total).toFixed(2)}
+            </span>
           </div>
         </div>
       </div>

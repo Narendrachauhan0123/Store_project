@@ -64,14 +64,14 @@ export default function AppLayout({ children }: IProp) {
       <Header />
       <React.StrictMode>
         <div>{children}</div>
-        <Suspense>
+        {/* <Suspense>
           <ProgressBar
             height="4px"
             color="#031287"
             options={{ showSpinner: false }}
             shallowRouting
           />
-        </Suspense>
+        </Suspense> */}
       </React.StrictMode>
       <Footer />
 

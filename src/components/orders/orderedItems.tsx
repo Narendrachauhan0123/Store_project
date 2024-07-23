@@ -21,6 +21,9 @@ const OrderedItems = () => {
   const { data, isLoading } = useOrdersQuery();
   const [submitReview, setSubmitReview] = useState(false);
 
+  console.log(data)
+
+
   const submitreview = () => {
     const res = http.post(API_ENDPOINTS.PRODUCT_REVIEW);
     return res;
@@ -103,14 +106,18 @@ const OrderedItems = () => {
               </div>
 
               <div>
-                {order?.products?.map((orderItem) => (
-                  <div key={orderItem.product_id} className="pb-6">
+                {order?.order_items?.map((orderItem, index) => (
+                  <div key={index} className="pb-6">
                     <div className=" ">
                       <div className="mx-2 mt-3 grid grid-cols-12 grid-rows-1 ">
                         <div className="col-span-12 sm:col-span-6 grid grid-cols-12">
                           <div className="col-span-3 sm:col-span-4 md:col-span-3 xl:col-span-2 ">
                             <Image
-                              src={orderItem?.item?.cover || DemoImage}
+                              src={orderItem?.cover}
+                              onError={(error)=>{
+                                return error.currentTarget.src=DemoImage
+                              }}
+
                               alt="book-image"
                               width={0}
                               height={0}
@@ -119,11 +126,8 @@ const OrderedItems = () => {
                           </div>
                           <div className=" col-span-9 sm:col-span-8 md:col-span-9 xl:col-span-8 ml-3  lg:ml-3  ">
                             <h3 className="text-sm md:text-lg lg:text-xl font-semibold order-book-name">
-                              {orderItem?.item?.name}
+                              {orderItem?.name}
                             </h3>
-                            {/* <p className="order-book-name mt-2 w-10/12 text-xs">
-                            {orderItem?.item?.short_desc}
-                          </p> */}
                             <p className="mt-2 font-semibold text-[#797979]">
                               Quantity - {orderItem?.quantity}
                             </p>

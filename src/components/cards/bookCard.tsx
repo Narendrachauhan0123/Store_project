@@ -11,7 +11,7 @@ import { message } from "antd";
 import { DemoImage } from "@public/images";
 
 interface IBookCard {
-  bookTitle: string;
+  bookTitle?: string;
   mrp_price: string | number;
   selling_price: string | number;
   book?: any;
@@ -37,17 +37,19 @@ const BookCard = ({
     addToViewed(data, id);
   };
 
-  const { products, addToCart } = useCartStore((state: any) => state);
+  const { products, addToCart, removeFromCart } = useCartStore(
+    (state: any) => state
+  );
+  
+  const isInCart = products.some((product: any) => product.id === id);
 
-  const handleAddToCart = async (e: any) => {
-    e.preventDefault();
+  const handleAddToCart = async () => {
     const item = generateCartItem(book, 1);
-    addToCart(item, 1);
-    message.success("Book added to cart");
+      addToCart(item, 1);
+      message.success("Book added to cart");
+   
     localStorage.setItem("ACTIVE_TAB", "1");
   };
-
-  const isInCart = products.some((product: any) => product.id === id);
 
   return (
     <div className="">
@@ -55,7 +57,7 @@ const BookCard = ({
         <Link href={`/products/${slug}`} onClick={() => handleAddToView(book)}>
           <div className="relative  bg-[#F6F7FB] ">
             <div className="absolute items-center p-1.5 hidden card-functions">
-              <div className="mr-1" onClick={handleAddToCart}>
+              <div className="mr-1" onClick={(e)=>{e.preventDefault();handleAddToCart()}}>
                 {isInCart ? <AddCart /> : <NotCart />}
               </div>
 
@@ -63,7 +65,10 @@ const BookCard = ({
             </div>
             <div className="flex justify-center pt-10 md:pt-8 pb-4 lg:pt-10">
               <Image
-                src={image ? image : DemoImage}
+                src={image!}
+                onError={(error) => {
+                  return (error.currentTarget.src = DemoImage);
+                }}
                 referrerPolicy="no-referrer"
                 alt="book"
                 width={0}

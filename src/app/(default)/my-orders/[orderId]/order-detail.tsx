@@ -22,6 +22,8 @@ export default function OrderDetail({ orderId }: { orderId: number | string }) {
         getOrderDetail()
     }, []);
 
+    console.log(order)
+
     return (
         <div>
             {order && <OrderInvoicePage order={order} />}

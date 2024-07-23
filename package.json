@@ -22,6 +22,7 @@
     "next": "14.1.4",
     "next-nprogress-bar": "^2.3.12",
     "nextjs-current-url": "^1.0.3",
+    "nextjs-toploader": "^1.6.12",
     "react": "^18.2.0",
     "react-aria-modal": "^5.0.2",
     "react-dom": "^18",
