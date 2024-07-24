@@ -61,6 +61,8 @@ export default function CartProducts() {
     window.location.reload();
   };
 
+  console.log(products)
+
   return (
     <div className="">
       <div className="mb-5">
@@ -78,7 +80,10 @@ export default function CartProducts() {
                   <div className={`flex w-5/12`}>
                     <div className="relative">
                       <Image
-                        src={product.cover ? product.cover : DemoImage}
+                        src={product.cover!}
+                        onError={(error) => {
+                          return (error.currentTarget.src = DemoImage);
+                        }}
                         alt="book-image"
                         className="min-w-14 max-w-14 sm:min-w-16 sm:max-w-16 xl:min-w-16 xl:max-w-16 rounded-sm"
                         width={0}

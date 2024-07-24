@@ -7,8 +7,7 @@ import { IWishlist} from "@interfaces/Wishlist";
 import Image from "next/image";
 
 const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] }) => {
-  console.log(wishlistData)
-  return (
+    return (
     <Empty
       isEmpty={wishlistData?.length === 0}
       EmptyComponent={

@@ -1,3 +1,4 @@
+import { getToken } from "@api/get-token";
 import { STATIC_END_POINT } from "./baseUrl";
 import { ORDER_STATUS } from "./constant";
 
@@ -10,7 +11,19 @@ export const parsePrice = (price?: number): number => {
 }
 
 export const redirectToLogin = (response_slug: string): string => {
+  
   return `${KGS_WEBSITE}?redirect=${STATIC_END_POINT}&r_slug=${response_slug}&isAuth=1`
+}
+
+export const redirectToDashboard =()=>{
+  const  token = getToken()
+  console.log(token)
+    let url = `${KGS_WEBSITE}`
+    if(token){
+      url = url+`?auth_token=${token}`
+    }
+    console.log(url)
+  return url
 }
 
 export const simpleEncrypt = (plaintext: string):string|null => {

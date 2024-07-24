@@ -257,7 +257,7 @@ export const USEFULL_LINKS = [
   },
   {
     name: "User Dashboard",
-    link: "https://app.khanglobalstudies.com",
+    link: "",
   },
   {
     name: "Daily Current Affairs",
@@ -342,7 +342,7 @@ export const KNOW_US = [
   },
   {
     name: "Contact Us",
-    link: "https://khanglobalstudies.com/contact",
+    link: "https://khanglobalstudies.com/contact-us",
   },
   {
     name: "Enquiry",

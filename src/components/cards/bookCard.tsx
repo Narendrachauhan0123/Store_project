@@ -40,16 +40,18 @@ const BookCard = ({
   const { products, addToCart, removeFromCart } = useCartStore(
     (state: any) => state
   );
-  
+
   const isInCart = products.some((product: any) => product.id === id);
 
   const handleAddToCart = async () => {
     const item = generateCartItem(book, 1);
-      addToCart(item, 1);
-      message.success("Book added to cart");
-   
+    const cart = {...item , id:id}
+    addToCart(cart, 1);
+    message.success("Book added to cart");
+
     localStorage.setItem("ACTIVE_TAB", "1");
   };
+
 
   return (
     <div className="">
@@ -57,12 +59,20 @@ const BookCard = ({
         <Link href={`/products/${slug}`} onClick={() => handleAddToView(book)}>
           <div className="relative  bg-[#F6F7FB] ">
             <div className="absolute items-center p-1.5 hidden card-functions">
-              <div className="mr-1" onClick={(e)=>{e.preventDefault();handleAddToCart()}}>
+              <div
+                className="mr-1"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleAddToCart();
+                }}
+              >
                 {isInCart ? <AddCart /> : <NotCart />}
               </div>
 
               <WishlistFunctionality product_id={id} />
             </div>
+
             <div className="flex justify-center pt-10 md:pt-8 pb-4 lg:pt-10">
               <Image
                 src={image!}
