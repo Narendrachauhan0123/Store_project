@@ -22,7 +22,7 @@ export default function OrderDetail({ orderId }: { orderId: number | string }) {
         getOrderDetail()
     }, []);
 
-    console.log(order)
+    // console.log(order)
 
     return (
         <div>

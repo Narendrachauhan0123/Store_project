@@ -7,7 +7,7 @@ const ViewAllCategories = () => {
   return (
     <div className="">
       <div className="mb-10 mt-8">
-        <Breadcrumbs currentPageTitle="Order Complete" />
+        <Breadcrumbs currentPageTitle="Categories" />
       </div>
 
       <GlobalSection className="mt-10 mb-96">

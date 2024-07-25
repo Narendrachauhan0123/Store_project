@@ -164,7 +164,7 @@ export default function Footer() {
               <p className="mb-3 text-xl font-bold">Explore</p>
               {KNOW_US.map((item: any, index: number) => (
                 <div key={index} className="mb-3 cursor-pointer">
-                  <Link href={item.link}>{item.name}</Link>
+                  <Link target="_blank" href={item.link}>{item.name}</Link>
                 </div>
               ))}
             </div>
@@ -222,7 +222,7 @@ export default function Footer() {
             <div className="">
               {POPULAR_SEARCHES.map((item: any, index: number) => (
                 <span key={index} className="pr-2">
-                  <Link href={item.link}>{item.name}</Link> |{" "}
+                  <Link target="_blank" href={item.link}>{item.name}</Link> |{" "}
                 </span>
               ))}
             </div>

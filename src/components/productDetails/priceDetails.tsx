@@ -45,14 +45,14 @@ export default function PriceDetails({
         )}
 
         {product?.stock! > 0 ? (
-          <div className=" flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
+          <div className="ml-4 flex items-center  justify-center rounded-lg bg-blue-50 px-5 py-2 text-xs lg:text-base  w-fit ">
             <div className="flex items-center ">
               <Tick />
             </div>
             <span className="pl-2 text-[#78A962] font-medium ">in stock</span>
           </div>
         ) : (
-          <div className=" px-5 py-2 w-fit  rounded-lg bg-blue-50ß">
+          <div className="ml-4 px-5 py-2 w-fit  rounded-lg bg-blue-50ß">
             <div className="  text-red-500 ">out of stock</div>
           </div>
         )}

@@ -19,10 +19,10 @@ const FooterSection = () => {
           </p>
 
           <div className="flex mt-5 divide-x-2">
-            <Button name="Get a call from us" type="filled" className=" lg:py-2 px-6 rounded-md text-xs lg:text-sm font-bold mr-5" />
+            {/* <Button name="Get a call from us" type="filled" className=" lg:py-2 px-6 rounded-md text-xs lg:text-sm font-bold mr-5" /> */}
 
             <div className=" pl-5">
-              <p className="text-[#7A8B94] font-extrabold">Or call us</p>
+              <p className="text-[#7A8B94] font-extrabold">Call us</p>
               <div className="flex items-center">
                 <Call />
                 <span className="ml-2 text-[#3C4852] font-extrabold text-xs md:text-sm lg:text-lg">+91 8757354880</span>

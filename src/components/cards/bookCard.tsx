@@ -44,14 +44,17 @@ const BookCard = ({
   const isInCart = products.some((product: any) => product.id === id);
 
   const handleAddToCart = async () => {
-    const item = generateCartItem(book, 1);
-    const cart = {...item , id:id}
-    addToCart(cart, 1);
-    message.success("Book added to cart");
+    if (book.stock > 0) {
+      const item = generateCartItem(book, 1);
+      const cart = { ...item, id: id };
+      addToCart(cart, 1);
+      message.success("Book added to cart");
 
-    localStorage.setItem("ACTIVE_TAB", "1");
+      localStorage.setItem("ACTIVE_TAB", "1");
+    }else{
+      message.success("Book added to cart");
+    }
   };
-
 
   return (
     <div className="">

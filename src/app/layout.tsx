@@ -102,7 +102,7 @@ export default async function RootLayout({
         />
       </head>
 
-      <body>
+      <body >
         <Providers>
           <AuthProvider token={getToken()!}>
             <AntdRegistry>

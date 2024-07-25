@@ -42,8 +42,8 @@ const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
         if (data) {
           message.success(`Product ${messageText} your wishlist`);
         }
-        router.refresh();
-        // window.location.reload()
+        // router.refresh();
+        window.location.reload()
       } catch (error) {
         message.error("Something went wrong");
       }
