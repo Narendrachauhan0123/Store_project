@@ -45,7 +45,7 @@ export default function Header() {
                 Welcome to KGS Store
               </p>
             </div>
-            <div className="flex  divide-[#D9D9D9]  divide-x-2">
+            {/* <div className="flex  divide-[#D9D9D9]  divide-x-2">
               <div className="flex items-center pl-2">
                 <Offers height={18} width={18} />
                 <Link
@@ -55,7 +55,7 @@ export default function Header() {
                   All Offers
                 </Link>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       )}

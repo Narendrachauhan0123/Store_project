@@ -19,10 +19,12 @@ import {
   Twitter,
   Youtube,
 } from "@Icons/index";
+import { redirectToDashboard } from "@utils/helper";
+import { redirect, useRouter } from "next/navigation";
 
 export default function Footer() {
   const [showSubscribe, setShowSubscribe] = React.useState(true);
-
+  const router = useRouter();
   React.useEffect(() => {
     const handleResize = () => {
       setShowSubscribe(window.innerWidth > 600);
@@ -58,6 +60,14 @@ export default function Footer() {
       behavior: "smooth",
     });
   };
+  const handleNavigation = (e: any, item: any) => {
+    e.preventDefault();
+    if (item.name === "User Dashboard") {
+      window.open(redirectToDashboard(), "_blank");
+    } else {
+      window.open(item.link);
+    }
+  };
 
   return (
     <div className="w-full bg-[#282747] ">
@@ -76,8 +86,18 @@ export default function Footer() {
                 />
               </Link>
               <div className="w-3/4  text-white">
-                Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower
-                B, Sector 62, Noida, Uttar Pradesh 201309
+                <p
+                  onClick={() =>
+                    window.open(
+                      "https://maps.google.com/maps?q=Khan Global Studies Pvt. Ltd. 5th Floor,A13A, Graphix 1 Tower B, Sector 62,Noida, Uttar Pradesh 201309",
+                      "_blank"
+                    )
+                  }
+                  className="cursor-pointer"
+                >
+                  Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower
+                  B, Sector 62, Noida, Uttar Pradesh 201309
+                </p>
                 <Link
                   href={"mailto:enquiry@khanglobalstudies.com"}
                   type="email"
@@ -144,7 +164,7 @@ export default function Footer() {
               <p className="mb-3 text-xl font-bold">Explore</p>
               {KNOW_US.map((item: any, index: number) => (
                 <div key={index} className="mb-3 cursor-pointer">
-                  <Link href={item.link}>{item.name}</Link>
+                  <Link target="_blank" href={item.link}>{item.name}</Link>
                 </div>
               ))}
             </div>
@@ -155,7 +175,10 @@ export default function Footer() {
               <p className="mb-3 text-xl  font-bold">Our APP</p>
               {USEFULL_LINKS.map((item: any, index: any) => (
                 <div className="mb-3 cursor-pointer" key={index}>
-                  <a target="_blank" href={item.link}>
+                  <a
+                    target="_blank"
+                    onClick={(e: any) => handleNavigation(e, item)}
+                  >
                     {item.name}
                   </a>
                 </div>
@@ -199,7 +222,7 @@ export default function Footer() {
             <div className="">
               {POPULAR_SEARCHES.map((item: any, index: number) => (
                 <span key={index} className="pr-2">
-                  <Link href={item.link}>{item.name}</Link> |{" "}
+                  <Link target="_blank" href={item.link}>{item.name}</Link> |{" "}
                 </span>
               ))}
             </div>

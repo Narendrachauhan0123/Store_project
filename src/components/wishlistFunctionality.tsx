@@ -1,7 +1,13 @@
 "use client";
 
 import React, { memo, useContext } from "react";
-import { NotWishlist, WishList, WishlistBook, WishlistEmpty, WishlistFill } from "@Icons/index";
+import {
+  NotWishlist,
+  WishList,
+  WishlistBook,
+  WishlistEmpty,
+  WishlistFill,
+} from "@Icons/index";
 import { AuthContext } from "@auth/provider";
 import http from "@api/http";
 import { API_ENDPOINTS } from "@api/api-endpoints";
@@ -19,8 +25,9 @@ const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
 
   const router = useRouter();
 
-  const handleWishlist = async (id: number, e: any) => {
+  const handleWishlist = async (id: number, e: any) => {  
     e.preventDefault();
+    e.stopPropagation();
     if (isAuthenticated) {
       try {
         const isItemWishlist = wishlist.some((datumId) => datumId === id);
@@ -35,8 +42,8 @@ const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
         if (data) {
           message.success(`Product ${messageText} your wishlist`);
         }
-
-        router.refresh();
+        // router.refresh();
+        window.location.reload()
       } catch (error) {
         message.error("Something went wrong");
       }

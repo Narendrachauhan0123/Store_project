@@ -7,7 +7,7 @@ import { GroupLogo, LogoImage } from "@Image/index";
 import { LOGOUT_MENU } from "@utils/constant";
 import Image from "next/image";
 import Link from "next/link";
-import React, { memo, useContext, useRef, useState } from "react";
+import React, { memo, useContext, useEffect, useRef, useState } from "react";
 import SearchBar from "./searchBar";
 import MobileSearch from "@Icons/mobileSearch";
 import Profile from "@Icons/profile";
@@ -26,6 +26,25 @@ const Navbar = ({ isScroll }: any) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { isAuthenticated, user } = useContext(AuthContext);
   const { products } = useCartStore((state: any) => state);
+
+  useEffect(() => {
+    const handleClickOutside = (event:any) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        !buttonRef.current?.contains(event.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
 
   const loginMenu = [
     { name: "My Profile", link: "/my-profile" },

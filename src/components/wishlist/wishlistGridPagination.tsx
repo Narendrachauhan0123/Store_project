@@ -1,14 +1,13 @@
 "use client";
 
-import { EmptyWishlist } from "@Image/index";
+import { DemoImage, EmptyWishlist } from "@Image/index";
 import Empty from "@components/Empty";
 import BookCard from "@components/cards/bookCard";
 import { IWishlist} from "@interfaces/Wishlist";
 import Image from "next/image";
 
 const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] }) => {
-  // console.log(wishlistData)
-  return (
+    return (
     <Empty
       isEmpty={wishlistData?.length === 0}
       EmptyComponent={
@@ -36,16 +35,16 @@ const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] })
         <h2 className="mb-9 text-3xl font-semibold">My Wishlist</h2>
         <div className="mb-16 mt-5 grid gap-x-4 gap-y-8 md:gap-y-14 lg:gap-y-20 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-5">
           {wishlistData?.map((item: IWishlist, index: number) => {
-            return item.product ? <BookCard
+            return  <BookCard
               key={index}
-              bookTitle={item?.product?.name}
-              mrp_price={item.product.mrp_price!}
-              selling_price={item.product.price.toString()!}
+              bookTitle={item.product?.name}
+              mrp_price={item.product?.mrp_price!}
+              selling_price={item.product?.price?.toString()!}
               book={item.product}
-              slug={item.product.slug!}
-              id={item.product.id}
-              image={item.product.cover}
-            /> : <></>
+              slug={item.product?.slug!}
+              id={item.product_id}
+              image={item.product?.cover}
+            />
           })}
         </div>
       </div>

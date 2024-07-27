@@ -37,18 +37,16 @@ export default function ProfileForm() {
     } else {
       list.push(item);
     }
-
-    setSelectedAddress(item);
   };
 
   const handleEditOrCreateAddress = (value: number) => {
-    const item = data?.find((f) => f.id == value);
+    const item = data?.find((f) => f.id === value);
     if (item) {
-      setSelectedAddress(item);
-      setEditable(true);
-    } else {
       setEditable(!editable);
-      setSelectedAddress({} as IAddress);
+      setSelectedAddress(editable ? ({} as IAddress) : item);
+    } else {
+      setSelectedAddress({} as IAddress)
+      setEditable(!editable);
     }
   };
 

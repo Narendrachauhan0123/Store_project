@@ -15,7 +15,6 @@ export default function HomePageOtherList() {
   const { data: sections } = useSectionalProductsQuery();
   const { data: promotions } = useAllPromotionProductsQuery();
 
-
   return (
     <>
       {categories && (

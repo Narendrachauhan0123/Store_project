@@ -3,6 +3,7 @@
 import Image from "next/image";
 import useCartStore from "@store/cartStore";
 import { ICartItem } from "@interfaces/Cart";
+import { DemoImage } from "@public/images";
 
 
 export default function CheckoutItems() {
@@ -16,7 +17,10 @@ export default function CheckoutItems() {
                             <div className={`flex w-5/12`}>
                                 <div className="relative">
                                     <Image
-                                        src={product.cover || "/images/book-image.png"}
+                                        src={product.cover!}
+                                        onError={(error) => {
+                                            return (error.currentTarget.src = DemoImage);
+                                          }}
                                         alt="book-image"
                                         className="min-w-12 rounded-sm"
                                         width={0}

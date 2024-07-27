@@ -22,10 +22,6 @@ const Checkout = () => {
   const { products } = useCartStore();
   const [Razorpay] = useRazorpay();
 
-
-
-
-
   const createOrderAndAcceptPayment = async () => {
     if (!isAuthenticated) {
       window.location.assign(redirectToLogin("checkout"));
@@ -106,15 +102,15 @@ const Checkout = () => {
   };
 
   return (
-    <div className="lg:flex lg:flex-row gap-8">
-      <div className="w-full sm:w-11/12 sm:mx-auto lg:w-3/5 px-10 py-8 bg-[#F8F8FD] lg:mb-96">
+    <div className="lg:flex lg:flex-row gap-8 h-fit">
+      <div className="w-full sm:w-11/12 sm:mx-auto lg:w-3/5 px-10 py-8 bg-[#F8F8FD] ">
         <CheckoutAddress
           shippingAddressId={shippingAddressId}
           setShippingAddressId={setShippingAddressId}
         />
       </div>
 
-      <div className="w-full sm:w-11/12 sm:mx-auto lg:w-2/5 lg:my-0">
+      <div className=" w-full sm:w-11/12 sm:mx-auto lg:w-2/5 lg:my-0">
         <CheckoutItems />
         <CheckoutSummaryPayment>
           <Button

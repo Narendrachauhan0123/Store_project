@@ -257,7 +257,7 @@ export const USEFULL_LINKS = [
   },
   {
     name: "User Dashboard",
-    link: "https://app.khanglobalstudies.com",
+    link: "",
   },
   {
     name: "Daily Current Affairs",
@@ -276,10 +276,6 @@ export const SUPPORTS = [
   },
   {
     name: "Shipping Policy",
-    link: "/shipping-policy",
-  },
-  {
-    name: "Contact Us",
     link: "/shipping-policy",
   },
   {
@@ -342,11 +338,7 @@ export const KNOW_US = [
   },
   {
     name: "Contact Us",
-    link: "https://khanglobalstudies.com/contact",
-  },
-  {
-    name: "Enquiry",
-    link: "https://khanglobalstudies.com/contact",
+    link: "https://khanglobalstudies.com/contact-us",
   },
   {
     name: "Career",
@@ -420,14 +412,14 @@ export const NOTIFICATIONS = [
 export const POPULAR_SEARCHES = [
   {
     name: "Khan Sir Courses",
-    link: "https://khanglobalstudies.com/explore/khan-sir-courses",
+    link: "https://khanglobalstudies.com/khan-sir-courses",
   },
   {
     name: "UPSC and State PSC Course",
     link: "https://khanglobalstudies.com/explore/upsc-state-psc",
   },
   {
-    name: "NEET, JEE and CUET Exam Course",
+    name: "NEET-JEE-CUET Exam Course",
     link: "https://khanglobalstudies.com/explore/neet-jee-cuet-exam",
   },
   {
@@ -448,7 +440,7 @@ export const POPULAR_SEARCHES = [
   },
   {
     name: "UPSC Monthly Current Affairs Magazine",
-    link: "https://store.khanglobalstudies.com/shop?categories=upsc-monthly-current-affairs-magazine",
+    link: "https://store.khanglobalstudies.com/sections/upsc-psc-books",
   },
   {
     name: "UPSC Books",
@@ -460,7 +452,7 @@ export const POPULAR_SEARCHES = [
   },
   {
     name: "NEET Books",
-    link: "https://store.khanglobalstudies.com/shop?categories=neet-exams-books",
+    link: "https://store.khanglobalstudies.com/sections/neet-books",
   },
   {
     name: "CUET Books",

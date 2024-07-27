@@ -13,6 +13,7 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
 import { getToken } from "@auth/header";
+import NextTopLoader from "nextjs-toploader";
 
 export async function generateMetadata() {
   return {
@@ -100,8 +101,8 @@ export default async function RootLayout({
           content="KGS is India's most trusted online education platform that provides affordable &amp; comprehensive learning experience to students for various competitive exam."
         />
       </head>
-      
-      <body>
+
+      <body >
         <Providers>
           <AuthProvider token={getToken()!}>
             <AntdRegistry>
@@ -115,6 +116,7 @@ export default async function RootLayout({
                 }}
               >
                 <Suspense>
+                  <NextTopLoader />
                   <AppLayout>{children}</AppLayout>
                 </Suspense>
               </ConfigProvider>
@@ -123,22 +125,21 @@ export default async function RootLayout({
         </Providers>
 
         <Script
-        async
-        src="https://www.googletagmanager.com/gtag/js?id=G-ZBX164JYFS"
-      ></Script>
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-ZBX164JYFS"
+        ></Script>
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-ZBX164JYFS');`}
-      </Script>
+        </Script>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
-      
     </html>
   );
 }

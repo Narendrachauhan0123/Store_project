@@ -2,6 +2,7 @@
 
 import Search from "@Icons/search";
 import http from "@api/http";
+import useDisableScrollBody from "@components/disableScroll";
 import { IProduct } from "@interfaces/Product";
 import useDebounce from "@utils/debounce";
 import Image from "next/image";
@@ -10,14 +11,14 @@ import React, { useEffect, useRef, useState } from "react";
 
 const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState<string | null>(null);
-  const [searchResults, setSearchResults] = useState([] as IProduct[])
+  const [searchResults, setSearchResults] = useState([] as IProduct[]);
   const [showDropdown, setShowDropdown] = useState(false);
 
-  const searcRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {
-      if (searcRef.current && !searcRef.current.contains(event.target)) {
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
         setShowDropdown(false);
       }
     };
@@ -34,15 +35,16 @@ const SearchBar = () => {
       const { data } = await http.get("search?q=" + searchQuery);
       setSearchResults(data.data);
       setShowDropdown(true);
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   useDebounce(handleSearch, searchQuery);
 
+  // useDisableScrollBody(showDropdown);
+
   return (
     <>
-      <div ref={searcRef} className="hidden sm:block relative">
+      <div ref={searchRef} className="hidden sm:block relative">
         <div className="py-2.5  flex items-center bg-[#F2F3FF]  rounded-lg  ">
           <div className="ml-3 sm:text-gray-400">
             <Search />

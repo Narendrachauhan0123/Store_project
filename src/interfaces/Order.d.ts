@@ -21,7 +21,7 @@ export interface IOrder {
   status: number
   created_at: string
   shipping_address: IShippingAddress
-  products: IOrderItem[]
+  order_items: IOrderItem[]
 }
 
 export interface IShippingAddress {
@@ -37,9 +37,13 @@ export interface IShippingAddress {
 }
 
 export interface IOrderItem {
+  cover:string
+  mrp_price:string
+  name:string
+  price:string
+  slug:string
   product_id: number
   quantity: number
-  item: IProduct
 }
 
 export interface IOrderProduct {

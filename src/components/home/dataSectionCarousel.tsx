@@ -103,12 +103,14 @@ const DataSectionCarousel: React.FC<IProps> = ({
       </div>
 
       {!isCheckout && (
-        <Link
-          href={`/${type}/${slug}`}
-          className="text-md flex items-center justify-end text-[#2E3192] sm:text-lg font-medium "
-        >
-          View All
-        </Link>
+        <div className="!w-full flex items-end justify-end  ">
+          <Link
+            href={`/${type}/${slug}`}
+            className="text-md  w-fit  text-[#2E3192] sm:text-lg font-medium "
+          >
+            View All
+          </Link>
+        </div>
       )}
     </div>
   );

@@ -7,11 +7,11 @@ import useTokenStore from "@store/token";
 import Footer from "@components/common/Footer";
 import Header from "@components/common/Header";
 import recentlyViewedStore from "@store/recentlyViewed";
-import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { useWishlistDataQuery } from "@api/wishlist/getWishlist";
 import useWishlistStore from "@store/wishlistStore";
 import { TopIcon } from "@public/icons";
 import useWindowSize from "@utils/windowResize";
+import { usePathname } from "next/navigation";
 
 interface IProp {
   children: any;
@@ -59,21 +59,15 @@ export default function AppLayout({ children }: IProp) {
     else setShowTopIcon(false);
   }, [windowSize.height, windowSize.scrollY]);
 
+  const pathname = usePathname()
+
   return (
     <div className="font-family">
-      <Header />
+      {pathname !== '/checkout' && <Header />}
       <React.StrictMode>
         <div>{children}</div>
-        <Suspense>
-          <ProgressBar
-            height="4px"
-            color="#031287"
-            options={{ showSpinner: false }}
-            shallowRouting
-          />
-        </Suspense>
       </React.StrictMode>
-      <Footer />
+      {pathname !== '/checkout' && <Footer />}
 
       {showTopIcon && (
         <div

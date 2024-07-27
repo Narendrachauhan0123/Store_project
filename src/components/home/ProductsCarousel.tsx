@@ -27,6 +27,7 @@ const ProductsCarousel = ({ section, type="shop"}: { section: ISection, type?:st
                         slug={book.slug!}
                         id={book.id}
                         image={book.cover}
+                        rating={Number(book.rating_star)}
                     />
                 )}
             </DataSectionCarousel>

@@ -22,6 +22,7 @@ const useCartStore = create(
       products: [],
       pending: [],
       addToCart: (item: ICartItem) => {
+        console.log(item, "cartstore")
         const existingItem = get().products.find((product) => product.id === item.id);
         if (existingItem) {
           set((state) => ({

@@ -18,6 +18,7 @@ const WishlistPage = () => {
   //     return window.location.assign(redirectToLogin("my-wishlist"));
   // }, [authToken,isAuthenticated]);
 
+
   return <WishlistGridPagination wishlistData={wishlist!} />;
 };
 

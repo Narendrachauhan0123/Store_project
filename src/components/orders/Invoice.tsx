@@ -184,7 +184,7 @@ import { IOrder, IOrderItem } from '@interfaces/Order';
             Invoice No: <strong>${data?.s_no}</strong>
           </td>
           <td>
-            ${data?.shipping_address?.email ? data?.shipping_address?.email : ""}
+            ${data?.shipping_address?.email}
           </td>
         </tr>
       </table>
@@ -200,12 +200,13 @@ import { IOrder, IOrderItem } from '@interfaces/Order';
           </tr>
         </thead>
         <tbody>
-        ${data.products.map((item:IOrderItem) =>`
+        jyt
+        ${data?.order_items?.map((item:IOrderItem) =>`
           <tr>
-            <td>${item.quantity ? item.quantity : "" }</td>
-            <td>${item?.item?.name ? item.item.name : ""}</td>
-            <td class="right"> &#8377;${Number(item?.item?.price).toFixed(2)}</td>
-            <td class="bold"> &#8377; ${(item?.quantity * item?.item?.price).toFixed(2)}</td>
+            <td>${item?.quantity}</td>
+            <td>${item?.name}</td>
+            <td class="right"> &#8377;${Number(item?.price).toFixed(2)}</td>
+            <td class="bold"> &#8377; ${(item?.quantity * Number(item?.price)).toFixed(2)}</td>
           </tr>
         `).join('')}
          
