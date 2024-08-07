@@ -103,7 +103,7 @@ export default function Footer() {
                   type="email"
                   className="my-3 flex items-center cursor-pointer gap-2"
                 >
-                  <Mail /> enquiry@khanglobalstudies.com
+                  <Mail /> store@khanglobalstudies.com
                 </Link>
               </div>
             </div>
