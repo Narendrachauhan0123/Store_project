@@ -28,7 +28,7 @@ const Navbar = ({ isScroll }: any) => {
   const { products } = useCartStore((state: any) => state);
 
   useEffect(() => {
-    const handleClickOutside = (event:any) => {
+    const handleClickOutside = (event: any) => {
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target) &&
@@ -38,13 +38,12 @@ const Navbar = ({ isScroll }: any) => {
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-
 
   const loginMenu = [
     { name: "My Profile", link: "/my-profile" },
@@ -74,7 +73,7 @@ const Navbar = ({ isScroll }: any) => {
     <div
       className={` grid-rows grid border-[#C2C2C2] border-b-2  ${
         isScroll
-          ? "fixed top-0 w-full bg-white z-[12] animatedNavbar stickyNavbar"
+          ? "fixed top-0 w-full bg-white z-50 animatedNavbar stickyNavbar"
           : "h-20 md:h-24 lg:h-24 xl:h-28"
       }`}
     >
@@ -83,7 +82,7 @@ const Navbar = ({ isScroll }: any) => {
           isScroll ? "py-1.5 lg:py-1" : "md:py-2.5"
         } `}
       >
-        <div className="w-full mx-3 lg:w-10/12 flex lg:mx-auto justify-between max-w-[1446px] ">
+        <div className="w-full mx-3  lg:w-10/12 flex gap-4 lg:mx-auto justify-between max-w-[1446px] ">
           <div className="flex">
             <div className="mr-4 flex items-center justify-items-end sm:!hidden">
               <div onClick={() => setMenuOpen(true)}>
@@ -222,9 +221,11 @@ const Navbar = ({ isScroll }: any) => {
             </Link>
           </div>
 
-          <div className="flex items-center">
+          <div className="hidden sm:flex items-center w-1/3 lg:w-2/5 2xl:w-1/2">
             <SearchBar />
-
+          </div>
+          
+          <div className="flex items-center ">
             <div className="mx-4">
               <div className="flex items-center sm:hidden">
                 <div>
@@ -238,18 +239,19 @@ const Navbar = ({ isScroll }: any) => {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     type="button"
                     ref={buttonRef}
-                    className="flex items-center rounded-lg  bg-[#F2F3FF] px-2.5 py-2.5 w-36"
+                    className="flex items-center rounded-lg  bg-[#F2F3FF] px-2.5 py-2.5 w-fit"
                   >
                     <div className="mr-2 flex items-center">
                       <Profile />
                     </div>
                     <span className="text-sm text-[#020887] font-bold">
-                      {user?.name?.split(" ")[0]}
+                      {(user?.name?.split(" ")[0])?.substring(0, 10)}
                     </span>
                     <div className="ml-10 text-indigo-700">
                       <DownIcon width="9" height="5" />
                     </div>
                   </button>
+
                   {dropdownOpen && (
                     <div
                       ref={dropdownRef}
@@ -287,6 +289,7 @@ const Navbar = ({ isScroll }: any) => {
                       </div>
                     </div>
                   )}
+
                 </div>
               ) : (
                 <div className="hidden sm:block md:flex md:items-center">
@@ -317,7 +320,7 @@ const Navbar = ({ isScroll }: any) => {
                   <div className="w-8 lg:w-7">
                     <WishList />
                   </div>
-                  <p className="ml-1 text-[#616161] text-base font-semibold hidden xl:block">
+                  <p className="ml-1 text-[#616161] text-xs font-semibold hidden xl:block">
                     My Wishlist
                   </p>
                 </Link>
@@ -335,7 +338,7 @@ const Navbar = ({ isScroll }: any) => {
                   <div className="w-8 lg:w-7">
                     <Cart />
                   </div>
-                  <p className="ml-2 text-[#616161] font-semibold text-base hidden xl:block ">
+                  <p className="ml-2 text-[#616161] font-semibold text-xs hidden xl:block ">
                     My Cart
                   </p>
                 </Link>

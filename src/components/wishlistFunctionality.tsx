@@ -20,6 +20,7 @@ interface IAddWishlist {
 }
 
 const WishlistFunctionality = ({ product_id }: IAddWishlist) => {
+
   const { isAuthenticated } = useContext(AuthContext);
   const { wishlist } = useWishlistStore((state) => state);
 

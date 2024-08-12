@@ -86,7 +86,7 @@ const CategoriesSection: React.FC<IProps> = ({
                       <ImageCard
                         image={cat.image}
                         title={cat.name}
-                        slug={cat.slug === "all-books" ? "" : cat.slug}
+                        slug={cat.slug}
                       />
                     ) : (
                       <ShimmerComponent type="circle" />
@@ -98,12 +98,14 @@ const CategoriesSection: React.FC<IProps> = ({
         </Swiper>
       </div>
 
-      <Link
-        href={"/categories"}
-        className="text-md flex items-center justify-end text-[#2E3192] sm:text-lg font-medium "
-      >
-        View All
-      </Link>
+      <div className="!w-full flex items-end justify-end  ">
+        <Link
+          href={"/categories"}
+          className="text-md w-fit text-[#2E3192] sm:text-lg font-medium "
+        >
+          View All
+        </Link>
+      </div>
     </div>
   );
 };

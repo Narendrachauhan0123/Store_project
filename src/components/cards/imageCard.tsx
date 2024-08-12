@@ -16,7 +16,7 @@ const ImageCard = ({ image, title="KGS Books", height, width, className, slug }:
     <div>
       {title ? (
         <div className="w-full h-full">
-          <Link href={slug=="" ?`/shop` : `/shop?categories=${slug}&sort_by=newest`}>
+          <Link href={slug=="all-books" ?`/shop` : `/shop?categories=${slug}&sort_by=newest`}>
             <div className="flex justify-center ">
               <Image
                 src={image}
@@ -24,7 +24,7 @@ const ImageCard = ({ image, title="KGS Books", height, width, className, slug }:
                 referrerPolicy="no-referrer"
                 width={0}
                 height={0}
-                className="w-fit min-h-[6rem] max-h-[6rem] md:min-h-[7rem] md:max-h-[7rem] lg:min-h-[9rem] lg:max-h-[9rem] object-contain"
+                className="w-full  min-h-[6rem] max-h-[6rem] md:min-h-[7rem] md:max-h-[7rem] lg:min-h-[9rem] lg:max-h-[9rem] object-contain"
                 loading="lazy"
               />
             </div>
