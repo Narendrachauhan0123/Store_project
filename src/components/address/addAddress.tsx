@@ -34,6 +34,8 @@ const AddAddress = ({
   }, [selectedAddress, isEdit]);
 
   const onFinish = async (values: any) => {
+    setSelectedState("")
+    setSelectCity("")
     setIsSubmitting(true);
     try {
       if (selectedAddress && selectedAddress.id) {
@@ -156,7 +158,7 @@ const AddAddress = ({
                 message:
                   "Please enter a valid address (letters, hyphens, and spaces only)",
               },
-              { max: 200, message: "Address cannot be longer than 200 characters" },
+              { max: 190, message: "Address cannot be longer than 200 characters" },
               () => ({
                 validator(_, value) {
                   if (/\s{2,}/.test(value)) {

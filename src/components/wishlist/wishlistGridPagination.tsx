@@ -7,6 +7,7 @@ import { IWishlist} from "@interfaces/Wishlist";
 import Image from "next/image";
 
 const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] }) => {
+  // console.log(wishlistData)
     return (
     <Empty
       isEmpty={wishlistData?.length === 0}
@@ -22,10 +23,10 @@ const WishlistGridPagination = ({ wishlistData }: { wishlistData: IWishlist[] })
             />
           </div>
           <div className="ml-10">
-            <h2 className="text-2xl font-bold">No Favorites</h2>
+            <h2 className="text-2xl font-bold">No Favourites</h2>
             <div className="mt-2 text-gray-500">
               <p>You have nothing on your list yet</p>
-              <p>Its never too lateto change it :)</p>
+              <p>Its never too late to change it :)</p>
             </div>
           </div>
         </div>
