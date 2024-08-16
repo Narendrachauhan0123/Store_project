@@ -65,8 +65,8 @@ export default function ProductDetails({ product }: IProps) {
                 </div>
               </div>
 
-              <p className="mt-4 text-xs lg:text-sm xl:text-base font-medium">
-                {product?.short_desc}
+              <p className="mt-4 text-xs lg:text-sm xl:text-base font-medium" dangerouslySetInnerHTML={{ __html: product?.short_desc || "" }}>
+                {/* {product?.short_desc} */}
               </p>
               <p className="mt-2 text-base font-semibold leading-8">
                 By Khan Global Studies

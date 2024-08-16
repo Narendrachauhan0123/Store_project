@@ -35,6 +35,8 @@ const CartFunctionality = ({
   const router = useRouter();
   const { addToCart } = useCartStore((state: any) => state);
 
+  console.log(data)
+
   const handleAddToCart = async () => {
     const item = generateCartItem(data, quantity);
     addToCart(item, quantity);

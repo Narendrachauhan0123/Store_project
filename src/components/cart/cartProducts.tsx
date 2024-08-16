@@ -25,13 +25,15 @@ export default function CartProducts() {
   const router = useRouter();
 
   const onChangeQuantity = (value:number|null, item:ICartItem) => {
+    // console.log({value,item})
     if(!value) return;
-    if(item.stock < 1) return message.error("Sorry!, Stock Not Available");
-    if(value > 5) return message.error("Max Quantity Reached");
+    // if(item.stock < 1) return message.error("Sorry!, Stock Not Available");
+    if(value > item.max_quantity) return message.error("Max Quantity Reached");
     if(value < 1) return message.error("Min Quantity Required");
+    // if(value == null) return message.error("Value can not be empty")
     const cartItem  = generateCartItem(item, value);
     incrementQuantity(cartItem, value);
-    console.log(value,cartItem)
+    // console.log(value,cartItem)
   };
 
   const handleOpenDialog = (id: number) => {
@@ -61,7 +63,7 @@ export default function CartProducts() {
     window.location.reload();
   };
 
-  console.log(products)
+  // console.log(products)
 
   return (
     <div className="">
@@ -113,8 +115,9 @@ export default function CartProducts() {
                     <InputNumber 
                         controls={true} 
                         size="large" 
-                        min={1} 
-                        max={5} 
+                        // min={1} 
+                        minLength={1}
+                        maxLength={product.max_quantity} 
                         defaultValue={product.quantity}
                         onChange={(value) => onChangeQuantity(value, product)}
                     />
