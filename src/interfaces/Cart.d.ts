@@ -5,12 +5,12 @@ export interface ICartItem {
     mrp_price: number
     unit: number;
     cover?: string;
-    stock: number;
+    stock?: number;
     quantity: number;
-    cover: string;
     total: number | string;
     tax: number;
     taxPrice: number | string;
+    max_quantity:number
 }
 
 export interface ISummary {

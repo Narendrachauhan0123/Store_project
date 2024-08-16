@@ -85,7 +85,7 @@ export default function PriceDetails({
                 controls={true}
                 size="large"
                 min={1}
-                max={5}
+                max={product.max_quantity}
                 defaultValue={quantity}
                 onChange={(value) => setQuantity(value)}
                 disabled={product?.stock === 0 }

@@ -320,7 +320,7 @@ const Navbar = ({ isScroll }: any) => {
                   <div className="w-8 lg:w-7">
                     <WishList />
                   </div>
-                  <p className="ml-1 text-[#616161] text-xs font-semibold hidden xl:block">
+                  <p className="ml-1 text-[#616161] text-base font-semibold hidden xl:block">
                     My Wishlist
                   </p>
                 </Link>
@@ -338,7 +338,7 @@ const Navbar = ({ isScroll }: any) => {
                   <div className="w-8 lg:w-7">
                     <Cart />
                   </div>
-                  <p className="ml-2 text-[#616161] font-semibold text-xs hidden xl:block ">
+                  <p className="ml-2 text-[#616161] font-semibold text-base hidden xl:block ">
                     My Cart
                   </p>
                 </Link>

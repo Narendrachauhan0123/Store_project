@@ -3,7 +3,7 @@ import { ICartItem, ISummary } from "@interfaces/Cart";
 import { IOrderProduct } from "@interfaces/Order";
 
 export function generateCartItem(item: IProduct | ICartItem, quantity: number): ICartItem {
-  const { id, name, cover, price, mrp_price, unit = 1, stock = 5 } = item;
+  const { id, name, cover, price, mrp_price, unit = 1,  max_quantity } = item;
   const image = cover;
   const taxPrice = +((item.price / 100) * item.tax * quantity).toFixed(2);
   const total = (item.price * quantity).toFixed(2);
@@ -12,7 +12,7 @@ export function generateCartItem(item: IProduct | ICartItem, quantity: number): 
     name,
     unit,
     cover: image,
-    stock,
+    max_quantity,
     price,
     mrp_price,
     quantity,
