@@ -88,7 +88,7 @@ export default function PriceDetails({
                 max={product.max_quantity}
                 defaultValue={quantity}
                 onChange={(value) => setQuantity(value)}
-                disabled={product?.stock === 0 }
+                disabled={product?.stock === 0}
               />
             </div>
           </div>
@@ -150,16 +150,18 @@ export default function PriceDetails({
               buyNow={true}
               isOnClick
             />
-
-            <CartFunctionality
-              buttonName="Add to Cart"
-              className="ml-3 px-4 py-2 rounded-md w-1/2 md:w-1/3"
-              buttonType="empty"
-              data={product}
-              id={product?.id!}
-              quantity={quantity}
-              isOnClick
-            />
+              <CartFunctionality
+                buttonName={<div className="flex items-center justify-center gap-1">
+                  <span className="bg-[#2E3192] px-1.5 py-[0.9px] text-xs text-white rounded-full">{quantity}</span>
+                  Added to Cart
+                </div>}
+                className="ml-3 px-4 py-2 rounded-md w-1/2 md:w-1/3"
+                buttonType="empty"
+                data={product}
+                id={product?.id!}
+                quantity={quantity}
+                isOnClick
+              />
           </div>
         )}
       </div>

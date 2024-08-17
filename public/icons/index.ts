@@ -81,8 +81,10 @@ import NotWishlist from "@Icons/book-icons/notWishlist"
 import WishlistBook from "@Icons/book-icons/wishlistBook"
 import NotCart from "@Icons/book-icons/notCart"
 import AddCart from "@Icons/book-icons/addCart"
+import OutOfStockCart from "@Icons/outOfStockCart"
 
 export {
+  OutOfStockCart,
   AddCart,
   NotCart,
   WishlistBook,

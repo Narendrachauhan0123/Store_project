@@ -86,7 +86,7 @@ export default function Carousel({
   };
   return (
     <div className="slider-container w-full ">
-      <Slider {...settings} className={`h-full w-full  ${className}`}>
+      <Slider autoplay {...settings} className={`h-full w-full  ${className}`}>
         {children}
       </Slider>
     </div>

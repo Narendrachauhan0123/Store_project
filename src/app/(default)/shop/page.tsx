@@ -1,10 +1,10 @@
 import ShoppingPage from "@components/shop/shopping-page";
 import { Suspense } from "react";
 
-const Page = () => {
+const Page = ({searchParams}:any) => {
   return (
     <Suspense>
-      <ShoppingPage />
+      <ShoppingPage searchParams={searchParams}  />
     </Suspense>
   );
 };

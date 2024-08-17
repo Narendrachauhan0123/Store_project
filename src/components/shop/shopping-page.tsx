@@ -19,7 +19,6 @@ export default function ShoppingPage({ params, searchParams: x }: any) {
   const initialSortBy = searchParams.get("sort_by") || "newest";
 
   // const brands: any = searchParams;
-
   const [sortBy, setSortBy] = useState(
     "newest" as
       | "newest"
@@ -78,6 +77,7 @@ export default function ShoppingPage({ params, searchParams: x }: any) {
     );
   }
 
+  console.log(productList)
   return (
     <div className="mx-3 lg:mx-auto">
       <div className="mb-10 mt-8">
