@@ -13,10 +13,6 @@ import { InputNumber, message } from "antd";
 import { generateCartItem } from "@utils/generate-cart-item";
 import { DemoImage } from "@public/images";
 
-interface ICart {
-  isCheckout?: boolean;
-}
-
 export default function CartProducts() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isClearCartOpen, setIsClearCartOpen] = useState(false);
@@ -115,7 +111,8 @@ export default function CartProducts() {
                     <InputNumber 
                         controls={true} 
                         size="large" 
-                        // min={1} 
+                        min={1}
+                        max={product.max_quantity}
                         minLength={1}
                         maxLength={product.max_quantity} 
                         defaultValue={product.quantity}
@@ -123,7 +120,7 @@ export default function CartProducts() {
                     />
                   </div>
 
-                  <div className={`flex items-center justify-center "w-2/12`}>
+                  <div className={`flex items-center justify-center w-2/12`}>
                     <p className="text-sm sm:text-base font-semibold text-[#15245E]">
                       &#8377;{product.total}
                     </p>

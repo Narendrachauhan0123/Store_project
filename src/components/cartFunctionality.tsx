@@ -12,7 +12,7 @@ interface IProps {
   id: number;
   quantity: number;
   data: IProduct;
-  buttonName: string;
+  buttonName: any;
   icon?: ReactElement;
   className?: string;
   buyNow?: boolean;
@@ -33,9 +33,7 @@ const CartFunctionality = ({
   notClickable,
 }: IProps) => {
   const router = useRouter();
-  const { addToCart } = useCartStore((state: any) => state);
-
-  console.log(data)
+  const { addToCart, products } = useCartStore((state: any) => state);
 
   const handleAddToCart = async () => {
     const item = generateCartItem(data, quantity);
@@ -47,6 +45,8 @@ const CartFunctionality = ({
       message.success("Book added to cart");
     }
   };
+  console.log(products)
+
 
   return (
     <Button

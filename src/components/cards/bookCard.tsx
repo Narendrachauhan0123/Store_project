@@ -1,6 +1,12 @@
 import React from "react";
 import Image from "next/image";
-import { AddCart, CartWithBackground, NotCart, WishList } from "@Icons/index";
+import {
+  AddCart,
+  CartWithBackground,
+  NotCart,
+  OutOfStockCart,
+  WishList,
+} from "@Icons/index";
 import Link from "next/link";
 import recentlyViewedStore from "@store/recentlyViewed";
 import ReactStarRatings from "react-star-ratings";
@@ -9,12 +15,13 @@ import WishlistFunctionality from "@components/wishlistFunctionality";
 import { generateCartItem } from "@utils/generate-cart-item";
 import { message } from "antd";
 import { DemoImage } from "@public/images";
+import { IProduct } from "@interfaces/Product";
 
 interface IBookCard {
   bookTitle?: string;
   mrp_price: string | number;
   selling_price: string | number;
-  book?: any;
+  book: IProduct;
   slug: string;
   id: number;
   rating?: number;
@@ -44,18 +51,17 @@ const BookCard = ({
   const isInCart = products.some((product: any) => product.id === id);
 
   const handleAddToCart = async () => {
-    console.log(id)
-    if (book.stock > 0) {
+    console.log(id);
+    if (book.stock! > 0) {
       const item = generateCartItem(book, 1);
       const cart = { ...item, id: id };
-      console.log(cart)
       addToCart(cart, 1);
       message.success("Book added to cart");
 
-      localStorage.setItem("ACTIVE_TAB", "1");
-    }else{
+      // localStorage.setItem("ACTIVE_TAB", "1");
+    } else {
       message.success("Book added to cart");
-      console.log("no-stock")
+      console.log("no-stock");
     }
   };
 
@@ -64,20 +70,40 @@ const BookCard = ({
       <div className="border border-transparent  hover:border-[#2E3192] rounded-xl card-onhover   overflow-hidden">
         <Link href={`/products/${slug}`} onClick={() => handleAddToView(book)}>
           <div className="relative  bg-[#F6F7FB] ">
-            <div className="absolute items-center p-1.5 hidden card-functions">
-              <div
-                className="mr-1"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  handleAddToCart();
-                }}
-              >
-                {isInCart ? <AddCart /> : <NotCart />}
-              </div>
+            {book.stock! > 0 ? (
+              <>
+                <div className="absolute items-center p-1.5 hidden card-functions">
+                  <div
+                    className="mr-1"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleAddToCart();
+                    }}
+                  >
+                    {isInCart ? <AddCart /> : <NotCart />}
+                  </div>
 
-              <WishlistFunctionality product_id={id} />
-            </div>
+                  <WishlistFunctionality product_id={id} />
+                </div>
+              </>
+            ) : (
+              <>
+                <div
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                  className="absolute items-center p-1.5 hidden  card-functions !cursor-not-allowed"
+                >
+                  <OutOfStockCart />{" "}
+                </div>
+
+                <div className="absolute right-0 top-3 text-sm font-bold px-4 py-2 hidden card-functions text-[#580000] bg-[#FAD1D1] rounded-tl-xl rounded-bl-xl">
+                  Out of Stock
+                </div>
+              </>
+            )}
 
             <div className="flex justify-center pt-10 md:pt-8 pb-4 lg:pt-10">
               <Image

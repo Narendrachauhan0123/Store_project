@@ -27,8 +27,11 @@ const useCartStore = create(
           set((state) => ({
             products: state.products.map((product) => {
               if (product.id == item.id) {
+                const newQuantity = Math.min(product.quantity + item.quantity, item.max_quantity);
                 return {
-                  ...product
+                  ...product,
+                  quantity:newQuantity,
+                  total:(product.price*newQuantity)
                 };
               }
               return product;
@@ -39,7 +42,8 @@ const useCartStore = create(
             products: [
               ...state.products,
               {
-                ...item
+                ...item,
+                quantity:item.quantity
               },
             ],
           }));

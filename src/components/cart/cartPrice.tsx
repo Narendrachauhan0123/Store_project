@@ -13,7 +13,7 @@ export default function CartPrice() {
   const [cartSummary, setCartSummary] = useState({} as ISummary);
   const { products } = useCartStore((state: any) => state);
   const router = useRouter();
-  const summary = getCartSummary(products)
+  // const summary = getCartSummary(products)
 
   useEffect(() => {
     const summary = getCartSummary(products);
