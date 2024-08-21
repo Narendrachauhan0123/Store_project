@@ -49,7 +49,7 @@ const ShowPromotions = ({ slug }: IData) => {
         }
       >
         <div className="my-12 w-full  grid gap-x-4 gap-y-8 md:gap-y-14 lg:gap-y-20 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-5 ">
-          {promotionsData?.products.map((data, index) => (
+          {/* {promotionsData?.products.map((data, index) => (
             <BookCard
               key={index}
               bookTitle={data.name}
@@ -61,7 +61,7 @@ const ShowPromotions = ({ slug }: IData) => {
               // rating={Number(data.review_average)}
               image={data.cover}
             />
-          ))}
+          ))} */}
         </div>
       </Empty>
     </div>
