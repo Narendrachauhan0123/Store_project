@@ -204,9 +204,8 @@ const Navbar = ({ isScroll }: any) => {
                     alt="KGS Store"
                     width={0}
                     height={0}
-                    className="w-28 md:w-32 lg:w-36 xl:w-40 h-auto"
+                    className="w-28 md:w-32 lg:w-36 xl:w-40 h-auto object-contain"
                     quality={10}
-                    objectFit="contain"
                   />
                 ) : (
                   <Image

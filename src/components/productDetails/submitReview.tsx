@@ -80,9 +80,8 @@ const SubmitReview = ({ close, onClick, onSubmitReview }: IReview) => {
           </div>
 
           <div className="w-full sm:w-10/12">
-            <p className="mt-2 text-lg md:text-xl font-light md:w-4/5 xl:w-2/3">
-              Sorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu
-              turpis molestie, dictum est a, mattis tellus.
+            <p className="mt-2 text-lg md:text-xl font-light ">
+           {` We value your feedback! 🌟 Share your experience with use to help others make informed decisions. Your honest review not only helps us improve but also guides future customers. Tell us what you loved, what could be better, or anything else you'd like to share. Thank you for being a part of our community!`}
             </p>
 
             <div className="mt-2 ">
@@ -148,7 +147,7 @@ const SubmitReview = ({ close, onClick, onSubmitReview }: IReview) => {
                 <span className="text-red-500">Message is required</span>
               )}
 
-              <label htmlFor="checkbox" className="mt-8 flex items-center">
+              {/* <label htmlFor="checkbox" className="mt-8 flex items-center">
                 <input
                   type="checkbox"
                   id="checkbox"
@@ -159,11 +158,11 @@ const SubmitReview = ({ close, onClick, onSubmitReview }: IReview) => {
                 <span className="ml-2 text-sm font-medium text-gray-500">
                   I have read and accept the privacy policy
                 </span>
-              </label>
+              </label> */}
 
-              {errors.policy && (
+              {/* {errors.policy && (
                 <span className="text-red-500">Tick the checkbox</span>
-              )}
+              )} */}
             </div>
 
             <div className="my-8">

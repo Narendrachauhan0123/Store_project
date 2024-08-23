@@ -13,7 +13,7 @@ export default async function Page() {
       <div className="mb-7 rounded-lg border px-8 pb-12 pt-10 shadow-xl">
         <h2 className="mb-9 text-3xl font-semibold">My Notifications</h2>
         <div className="mb-32 ml-12 mr-8 mt-12 divide-y divide-solid">
-          {NOTIFICATIONS.map((list, index) => (
+          {/* {NOTIFICATIONS.map((list, index) => (
             <div key={index} className="mt-2 flex justify-between ">
               <div className="mt-5 flex" key={index}>
                 <div
@@ -31,7 +31,7 @@ export default async function Page() {
                 <Cross height={10} width={10}  />
               </div>
             </div>
-          ))}
+          ))} */}
           <hr className="my-4 border-t border-gray-200" />
         </div>
       </div>

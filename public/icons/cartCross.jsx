@@ -14,14 +14,14 @@ export default function CartCross() {
       <path
         d="M7.8002 4.2L4.2002 7.8"
         stroke="white"
-        stroke-width="2"
+        strokeWidth="2"
         strokeLinecap="round"
         stroke-linejoin="round"
       />
       <path
         d="M4.2002 4.2L7.8002 7.8"
         stroke="white"
-        stroke-width="2"
+        strokeWidth="2"
         strokeLinecap="round"
         stroke-linejoin="round"
       />

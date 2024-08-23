@@ -7,7 +7,7 @@ export default function AppCards() {
       <div className="mx-4 mt-10 block rounded-3xl border bg-indigo-900 px-5 py-16 sm:hidden ">
         <ContentCard
           heading="Download our app for iOS and iPadOS"
-          content="Lorem ipsum dolor sit amet consectetur adipiscing elit dolor semper at ac tempus"
+          content="Enhance your experience by downloading our app for iOS and iPadOS, and access a wealth of information anytime, anywhere. Get it now from the App Store!"
           button={
             <>
               <Apple />
@@ -32,7 +32,7 @@ export default function AppCards() {
       <div className="mx-4 mt-10 block rounded-3xl border border-gray-400 px-5 py-16 sm:hidden">
         <ContentCard
           heading="Download our app for Android"
-          content="Lorem ipsum dolor sit amet consectetur adipiscing elit dolor semper at ac tempus"
+          content="To access all our features and stay connected on the go. Enjoy a seamless experience and stay up-to-date with the latest updates."
           button={
             <div className="flex items-center">
               <Android />
