@@ -1,16 +1,16 @@
-"use client";
+// "use client";
 
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import { useEffect } from "react";
 
 export default function Page() {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, []);
+  // useEffect(() => {
+  //   window.scrollTo({
+  //     top: 0,
+  //     behavior: "smooth",
+  //   });
+  // }, []);
   return (
     <div className="mx-3 lg:mx-auto mb-96">
       <div className="mb-10 mt-8">
@@ -22,7 +22,7 @@ export default function Page() {
             <h1 className="text-3xl font-bold ">KGS Store - Contact Us</h1>
           </div>
           <div className="mt-12 w-full lg:w-11/12">
-            <p>
+            {/* <p>
               Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
               tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
               mauris dui facilisis aliquet erat. Eu mi vitae ultrices at amet
@@ -53,7 +53,7 @@ export default function Page() {
               etiam volutpat sit vitae risus sem. Magna justo eget vitae risus
               varius gravida. Imperdiet tincidunt pellentesque eget ultrices
               viverra eu vel.
-            </p>
+            </p> */}
           </div>
         </div>
       </GlobalSection>

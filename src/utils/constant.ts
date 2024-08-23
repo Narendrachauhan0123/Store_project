@@ -246,7 +246,7 @@ export const Exams = [
   { label: "English Foundation", link: "/" },
 ];
 
-export const USEFULL_LINKS = [
+export const USE_FULL_LINKS = [
   {
     name: " Khan Global Studies - Android APP",
     link: "https://play.google.com/store/apps/details?id=xyz.penpencil.khansirofficial&hl=en&gl=US&utm_source=web&utm_medium=bigradar&utm_campaign=br_web",

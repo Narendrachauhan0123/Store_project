@@ -10,7 +10,7 @@ export default function MultiImagePrevArrow() {
       <path
         d="M15.75 4.5L8.25 12L15.75 19.5"
         stroke="black"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         strokeLinecap="round"
         stroke-linejoin="round"
       />

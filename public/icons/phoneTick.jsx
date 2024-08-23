@@ -12,7 +12,7 @@ export default function PhoneTick() {
       <path
         d="M27 47.6923L45.7826 65L75 38"
         stroke="white"
-        stroke-width="7"
+        strokeWidth="7"
         strokeLinecap="round"
       />
     </svg>

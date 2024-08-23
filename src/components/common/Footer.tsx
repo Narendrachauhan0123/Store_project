@@ -4,7 +4,7 @@ import {
   KNOW_US,
   POPULAR_SEARCHES,
   SUPPORTS,
-  USEFULL_LINKS,
+  USE_FULL_LINKS,
 } from "@utils/constant";
 import Image from "next/image";
 import { AppStore, LogoImage, PlayStore } from "public/images";
@@ -87,13 +87,13 @@ export default function Footer() {
               </Link>
               <div className="w-3/4  text-white">
                 <p
-                  onClick={() =>
-                    window.open(
-                      "https://maps.google.com/maps?q=Khan Global Studies Pvt. Ltd. 5th Floor,A13A, Graphix 1 Tower B, Sector 62,Noida, Uttar Pradesh 201309",
-                      "_blank"
-                    )
-                  }
-                  className="cursor-pointer"
+                  // onClick={() =>
+                  //   window.open(
+                  //     "https://maps.google.com/maps?q=Khan Global Studies Pvt. Ltd. 5th Floor,A13A, Graphix 1 Tower B, Sector 62,Noida, Uttar Pradesh 201309",
+                  //     "_blank"
+                  //   )
+                  // }
+                  // className="cursor-pointer"
                 >
                   Khan Global Studies Pvt. Ltd. 5th Floor, A13A, Graphix 1 Tower
                   B, Sector 62, Noida, Uttar Pradesh 201309
@@ -132,16 +132,12 @@ export default function Footer() {
                 Subscribe
               </button>
             </div> */}
-              <div className="mt-5 flex">
+              <div className="mt-5 flex flex-wrap gap-4 ">
                 {socialMedia.map((item, index) => (
-                  <div
-                    key={index}
-                    className="ml-1 mr-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:border-2"
-                    onClick={scrollToTop}
-                  >
-                    <a href={item.link} target="_blank">
+                  <div key={index} className="flex cursor-pointer items-center justify-center"  onClick={scrollToTop} >
+                    <Link href={item.link} target="_blank" className="hover:border-white border-2 border-transparent rounded-full ">
                       {item.label}
-                    </a>
+                    </Link>
                   </div>
                 ))}
               </div>
@@ -173,7 +169,7 @@ export default function Footer() {
           <div className=" sm:mt-0 mt-10 mb-10 sm:mb-10  justify-center sm:px-4 text-white  lg:grid xl:grid">
             <div>
               <p className="mb-3 text-xl  font-bold">Our APP</p>
-              {USEFULL_LINKS.map((item: any, index: any) => (
+              {USE_FULL_LINKS.map((item: any, index: any) => (
                 <div className="mb-3 cursor-pointer" key={index}>
                   <a
                     target="_blank"
@@ -183,7 +179,7 @@ export default function Footer() {
                   </a>
                 </div>
               ))}
-              <div className="mt-6">
+              {/* <div className="mt-6">
                 <Link
                   href="https://apps.apple.com/in/app/khan-global-studies/id6446599376"
                   target="_blank"
@@ -211,7 +207,7 @@ export default function Footer() {
                     className="h-1/2 w-1/2"
                   />
                 </Link>{" "}
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

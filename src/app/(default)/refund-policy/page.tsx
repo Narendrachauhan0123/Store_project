@@ -1,16 +1,16 @@
-"use client";
+// "use client";
 
 import Breadcrumbs from "@components/breadcrumb";
 import GlobalSection from "@components/globalSection";
 import React, { useEffect } from "react";
 
 const RefundPolicy = () => {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, []);
+  // useEffect(() => {
+  //   window.scrollTo({
+  //     top: 0,
+  //     behavior: "smooth",
+  //   });
+  // }, []);
   return (
     <div className="mx-3 lg:mx-auto mb-96">
       <div className="mb-10 mt-8">
@@ -23,7 +23,7 @@ const RefundPolicy = () => {
               KGS Store - Refund Policy
             </h1>
           </div>
-          <div className="mt-12 w-full lg:w-11/12">
+          {/* <div className="mt-12 w-full lg:w-11/12">
             <p>
               Lorem ipsum dolor sit amet consectetur. Purus mattis ipsum
               tincidunt vivamus integer blandit ac. Sit et adipiscing cursus
@@ -122,7 +122,7 @@ const RefundPolicy = () => {
               varius gravida. Imperdiet tincidunt pellentesque eget ultrices
               viverra eu vel.
             </p>
-          </div>
+          </div> */}
         </div>
       </GlobalSection>
     </div>
