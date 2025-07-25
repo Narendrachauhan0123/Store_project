@@ -1,0 +1,77 @@
+image: atlassian/default-image:3
+
+definitions:
+  staging: &staging
+    - step:
+        name: build
+        script:
+          - docker build -t store-frontend:staging-$BITBUCKET_BUILD_NUMBER .
+          - pipe: atlassian/aws-ecr-push-image:2.6.0
+            variables:
+              AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY
+              AWS_SECRET_ACCESS_KEY: $AWS_SECRET
+              AWS_DEFAULT_REGION: $AWS_REGION
+              IMAGE_NAME: store-frontend
+              TAGS: "staging-$BITBUCKET_BUILD_NUMBER"
+        services:
+          - docker
+        caches:
+          - docker
+
+    - step:
+        name: deploy
+        script:
+          - pipe: docker://yvogl/aws-eks-helm-deploy:1.3.0
+            variables:
+              AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY
+              AWS_SECRET_ACCESS_KEY: $AWS_SECRET
+              AWS_REGION: $AWS_REGION
+              CLUSTER_NAME: $DEV_EKS
+              RELEASE_NAME: store-frontend
+              NAMESPACE: store-staging
+              CHART: deployment
+              DEBUG: "true"
+              WAIT: "true"
+              VALUES:
+                - deployment/values-staging.yaml
+              SET:
+                - image.tag=staging-$BITBUCKET_BUILD_NUMBER
+  dev: &dev
+    - step:
+        name: build
+        script:
+          - docker build -t store-frontend:development-$BITBUCKET_BUILD_NUMBER .
+          - pipe: atlassian/aws-ecr-push-image:2.6.0
+            variables:
+              AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY
+              AWS_SECRET_ACCESS_KEY: $AWS_SECRET
+              AWS_DEFAULT_REGION: $AWS_REGION
+              IMAGE_NAME: store-frontend
+              TAGS: "development-$BITBUCKET_BUILD_NUMBER"
+        services:
+          - docker
+        caches:
+          - docker
+
+    - step:
+        name: deploy
+        script:
+          - pipe: docker://yvogl/aws-eks-helm-deploy:1.3.0
+            variables:
+              AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY
+              AWS_SECRET_ACCESS_KEY: $AWS_SECRET
+              AWS_REGION: $AWS_REGION
+              CLUSTER_NAME: $DEV_EKS
+              RELEASE_NAME: store-frontend
+              NAMESPACE: store
+              CHART: deployment
+              DEBUG: "true"
+              WAIT: "true"
+              VALUES:
+                - deployment/values-dev.yaml
+              SET:
+                - image.tag=development-$BITBUCKET_BUILD_NUMBER
+pipelines:
+  branches:
+    staging: *staging
+    dev: *dev
